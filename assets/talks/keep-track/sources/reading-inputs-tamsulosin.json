@@ -1,0 +1,214 @@
+{
+ "source": "keep-track PR #30; the plain-b8 search trace (gpt-5.4-mini, word price, budget 8), the rows the ranking run read, and that run's selection for this pair",
+ "case_id": "EMBASE:L2007453892:1231:1366:3:9",
+ "attempts": [
+  {
+   "attempt": 1,
+   "outcome": "rejection",
+   "decision": null,
+   "covered_words": 0,
+   "total_words": 23,
+   "edits": 0
+  },
+  {
+   "attempt": 2,
+   "outcome": "rejection",
+   "decision": null,
+   "covered_words": 0,
+   "total_words": 23,
+   "edits": 0
+  },
+  {
+   "attempt": 3,
+   "outcome": "decision",
+   "decision": {
+    "relation": "DRUG : DISEASE - THERAPEUTIC_USE",
+    "facticity": "fact"
+   },
+   "covered_words": 6,
+   "total_words": 23,
+   "edits": 5
+  },
+  {
+   "attempt": 4,
+   "outcome": "decision",
+   "decision": {
+    "relation": "DRUG : DISEASE - THERAPEUTIC_USE",
+    "facticity": "fact"
+   },
+   "covered_words": 6,
+   "total_words": 23,
+   "edits": 5
+  },
+  {
+   "attempt": 5,
+   "outcome": "decision",
+   "decision": {
+    "relation": "DRUG : DISEASE - THERAPEUTIC_USE",
+    "facticity": "fact"
+   },
+   "covered_words": 6,
+   "total_words": 23,
+   "edits": 5
+  },
+  {
+   "attempt": 6,
+   "outcome": "decision",
+   "decision": {
+    "relation": "DRUG : DISEASE - THERAPEUTIC_USE",
+    "facticity": "fact"
+   },
+   "covered_words": 6,
+   "total_words": 23,
+   "edits": 5
+  },
+  {
+   "attempt": 7,
+   "outcome": "decision",
+   "decision": {
+    "relation": "DRUG : DISEASE - THERAPEUTIC_USE",
+    "facticity": "fact"
+   },
+   "covered_words": 6,
+   "total_words": 23,
+   "edits": 5
+  },
+  {
+   "attempt": 8,
+   "outcome": "decision",
+   "decision": {
+    "relation": "DRUG : DISEASE - THERAPEUTIC_USE",
+    "facticity": "fact"
+   },
+   "covered_words": 6,
+   "total_words": 23,
+   "edits": 5
+  }
+ ],
+ "option_from_attempt": 3,
+ "program_note": "# embedded-code: `program` is the Python the search LLM submitted for this pair, attempt 3 of the plain-b8 trace (harness-20261101/plain-b8/cases.jsonl.gz), kept byte for byte so it matches the run record",
+ "program": "def propose_program(public_input: str, instructions: str, current_code: str, feedback: str) -> PairProgram:\n    def extract(case: PairInput) -> PairAnswer:\n        subject: Span = span_at(case.case_id, 0, *case.head_range)\n        object_: Span = span_at(case.case_id, 0, *case.tail_range)\n        evidence: Span = span_at(case.case_id, 0, 0, len(case.sentence))\n        predicate_source: Span = span_at(case.case_id, 0, 0, 41)\n        predicate: RefinedSpan = refine_relation(predicate_source, \"DRUG : DISEASE - THERAPEUTIC_USE\")\n        return make_relation(subject, predicate, object_, evidence, commitment=\"affirmed\")\n\n    return extract",
+ "program_output": {
+  "relation": "DRUG : DISEASE - THERAPEUTIC_USE",
+  "facticity": "fact"
+ },
+ "proof": {
+  "span_proofs": [
+   {
+    "doc_id": "EMBASE:L2007453892:1231:1366:3:9",
+    "root_location": 0,
+    "root_start": 66,
+    "root_end": 76,
+    "source_surface": "tamsulosin",
+    "rendered_surface": "tamsulosin",
+    "chain": [
+     {
+      "kind": "span_at",
+      "detail": "source[66:76]: 'tamsulosin'"
+     }
+    ]
+   },
+   {
+    "doc_id": "EMBASE:L2007453892:1231:1366:3:9",
+    "root_location": 0,
+    "root_start": 0,
+    "root_end": 41,
+    "source_surface": "Normalization of urgency and incontinence",
+    "rendered_surface": "DRUG : DISEASE - THERAPEUTIC_USE",
+    "chain": [
+     {
+      "kind": "span_at",
+      "detail": "source[0:41]: 'Normalization of urgency and incontinence'"
+     },
+     {
+      "kind": "refine_relation",
+      "detail": "'Normalization of urgency and incontinence' -> 'DRUG : DISEASE - THERAPEUTIC_USE'; undeclared mapping; cost=5"
+     }
+    ]
+   },
+   {
+    "doc_id": "EMBASE:L2007453892:1231:1366:3:9",
+    "root_location": 0,
+    "root_start": 29,
+    "root_end": 41,
+    "source_surface": "incontinence",
+    "rendered_surface": "incontinence",
+    "chain": [
+     {
+      "kind": "span_at",
+      "detail": "source[29:41]: 'incontinence'"
+     }
+    ]
+   },
+   {
+    "doc_id": "EMBASE:L2007453892:1231:1366:3:9",
+    "root_location": 0,
+    "root_start": 0,
+    "root_end": 135,
+    "source_surface": "Normalization of urgency and incontinence was 19.1% and 60.7% for tamsulosin + mirabegron and 18.2% and 60.0% for tamsulosin + placebo.",
+    "rendered_surface": "Normalization of urgency and incontinence was 19.1% and 60.7% for tamsulosin + mirabegron and 18.2% and 60.0% for tamsulosin + placebo.",
+    "chain": [
+     {
+      "kind": "span_at",
+      "detail": "source[0:135]: 'Normalization of urgency and incontinence was 19.1% and 60.7% for tamsulosin + mirabegron and 18.2% and 60.0% for tamsulosin + placebo.'"
+     }
+    ]
+   }
+  ],
+  "budgets": {
+   "edit": "5/8"
+  },
+  "checks": [
+   {
+    "stage": "lexical",
+    "status": "passed"
+   },
+   {
+    "stage": "schema",
+    "status": "passed"
+   },
+   {
+    "stage": "ontology",
+    "status": "not run"
+   }
+  ]
+ },
+ "selection": {
+  "case_id": "EMBASE:L2007453892:1231:1366:3:9",
+  "readings": [
+   "Tamsulosin is presented as treating or relieving incontinence, based on the normalization of urgency and incontinence.",
+   "The sentence does not discuss any of the task's relations between tamsulosin and incontinence, not even to deny, doubt or question one."
+  ],
+  "orders": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "chosen": 0,
+  "prediction": {
+   "case_id": "EMBASE:L2007453892:1231:1366:3:9",
+   "outcome": "decision",
+   "decision": {
+    "relation": "DRUG : DISEASE - THERAPEUTIC_USE",
+    "facticity": "fact"
+   }
+  }
+ }
+}
