@@ -1,0 +1,202 @@
+{
+ "source": "plain gpt-5.6-sol with the paper's zero-shot prompt (keep-track PR #39, a5d647a), all 1,767 pairs; totals from experiments.biorelfact.score_predictions",
+ "picked": "for each case, the pair with the shortest sentence, ties going to the first in the gold file",
+ "factuality_accuracy": [
+  0.8085519922254616,
+  1029
+ ],
+ "conditional_factuality_accuracy": [
+  0.8938356164383562,
+  876
+ ],
+ "cases": {
+  "rel-hit": {
+   "description": "gold relation, predicted with its facticity",
+   "pairs": 783,
+   "example": {
+    "case_id": "EMBASE:L2028626533:1581:1641:10:19",
+    "sentence": "rs1800629 may serve as a genetic marker for severe COVID-19.",
+    "head_range": [
+     0,
+     9
+    ],
+    "tail_range": [
+     51,
+     59
+    ],
+    "gold": {
+     "relation": "GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION",
+     "facticity": "possible"
+    },
+    "prediction": {
+     "case_id": "EMBASE:L2028626533:1581:1641:10:19",
+     "outcome": "decision",
+     "decision": {
+      "relation": "GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION",
+      "facticity": "possible"
+     }
+    }
+   }
+  },
+  "rel-wrongfact": {
+   "description": "gold relation, predicted with another facticity",
+   "pairs": 93,
+   "example": {
+    "case_id": "EMBASE:L640429951:185:283:0:1",
+    "sentence": "Subsequently, allopurinol has received attention as a repurposed agent in schizophrenia and mania.",
+    "head_range": [
+     14,
+     25
+    ],
+    "tail_range": [
+     92,
+     97
+    ],
+    "gold": {
+     "relation": "DRUG : DISEASE - THERAPEUTIC_USE",
+     "facticity": "fact"
+    },
+    "prediction": {
+     "case_id": "EMBASE:L640429951:185:283:0:1",
+     "outcome": "decision",
+     "decision": {
+      "relation": "DRUG : DISEASE - THERAPEUTIC_USE",
+      "facticity": "possible"
+     }
+    }
+   }
+  },
+  "rel-wrongrel": {
+   "description": "gold relation, another relation predicted",
+   "pairs": 57,
+   "example": {
+    "case_id": "EMBASE:L2013482508:1507:1571:4:11",
+    "sentence": "The phosphorylation of JAK2 and STAT3 was repressed by apatinib.",
+    "head_range": [
+     55,
+     63
+    ],
+    "tail_range": [
+     23,
+     27
+    ],
+    "gold": {
+     "relation": "DRUG : GENE - MODULATES",
+     "facticity": "fact"
+    },
+    "prediction": {
+     "case_id": "EMBASE:L2013482508:1507:1571:4:11",
+     "outcome": "decision",
+     "decision": {
+      "relation": "DRUG : GENE - ANTAGONIST",
+      "facticity": "fact"
+     }
+    }
+   }
+  },
+  "rel-nr": {
+   "description": "gold relation, NO_RELATION predicted",
+   "pairs": 96,
+   "example": {
+    "case_id": "EMBASE:L2022201909:1142:1205:15:17",
+    "sentence": "Thus, TIPE2 may be a new target for breast cancer chemotherapy.",
+    "head_range": [
+     6,
+     11
+    ],
+    "tail_range": [
+     36,
+     49
+    ],
+    "gold": {
+     "relation": "GENE : DISEASE - MODULATES",
+     "facticity": "possible"
+    },
+    "prediction": {
+     "case_id": "EMBASE:L2022201909:1142:1205:15:17",
+     "outcome": "decision",
+     "decision": {
+      "relation": "NO_RELATION",
+      "facticity": null
+     }
+    }
+   }
+  },
+  "rel-failure": {
+   "description": "gold relation, a reply with no valid label",
+   "pairs": 0
+  },
+  "nr-rel": {
+   "description": "gold NO_RELATION, a relation predicted",
+   "pairs": 231,
+   "example": {
+    "case_id": "EMBASE:L641164180:630:682:6:11",
+    "sentence": "HOMA-IR was calculated from GLUC and insulin values.",
+    "head_range": [
+     37,
+     44
+    ],
+    "tail_range": [
+     5,
+     7
+    ],
+    "gold": {
+     "relation": "NO_RELATION",
+     "facticity": null
+    },
+    "prediction": {
+     "case_id": "EMBASE:L641164180:630:682:6:11",
+     "outcome": "decision",
+     "decision": {
+      "relation": "GENE : DISEASE - BIOMARKER",
+      "facticity": "fact"
+     }
+    }
+   }
+  },
+  "nr-nr": {
+   "description": "gold NO_RELATION, NO_RELATION predicted",
+   "pairs": 507,
+   "example": {
+    "case_id": "EMBASE:L2026633552:669:731:0:5",
+    "sentence": "Further, SESN1 improved sevoflurane-induced cell inflammation.",
+    "head_range": [
+     24,
+     35
+    ],
+    "tail_range": [
+     9,
+     14
+    ],
+    "gold": {
+     "relation": "NO_RELATION",
+     "facticity": null
+    },
+    "prediction": {
+     "case_id": "EMBASE:L2026633552:669:731:0:5",
+     "outcome": "decision",
+     "decision": {
+      "relation": "NO_RELATION",
+      "facticity": null
+     }
+    }
+   }
+  },
+  "nr-failure": {
+   "description": "gold NO_RELATION, a reply with no valid label",
+   "pairs": 0
+  }
+ },
+ "relation": {
+  "hits": 876,
+  "false_positives": 288,
+  "misses": 153,
+  "F1": 79.9
+ },
+ "joint": {
+  "hits": 783,
+  "false_positives": 381,
+  "misses": 246,
+  "F1": 71.4
+ }
+}
