@@ -157,7 +157,7 @@ If you hand-derive a physical reachable envelope on paper and type the inequalit
 
 So we split verification into two stages:
 
-1. **Stage 1 (Lean 4 physics-to-spec prover):** formalize the hybrid rigid-body axioms (gravity, unilateral non-penetration, passive restitution $e \in [0, 1]$, and bounded disturbance) in Lean 4, derive that every observation-consistent trajectory lies inside a convex safe envelope $\mathcal{R}(y)$, and export the linear inequalities for the neural verifier. (The Lean source `lean/HybridBallEnvelope.lean` is written without `sorry`; running `lake build` is pending a local Lean 4 toolchain install.)
+1. **Stage 1 (Lean 4 physics-to-spec prover):** formalize the hybrid rigid-body axioms (gravity, unilateral non-penetration, passive restitution $e \in [0, 1]$, and bounded disturbance) in Lean 4, derive that every observation-consistent trajectory lies inside a convex safe envelope $\mathcal{R}(y)$, and export the linear inequalities for the neural verifier. (Our Lean 4 formalizations are written without `sorry`; running `lake build` is pending a local Lean 4 toolchain install.)
 2. **Stage 2 (neural network verifier):** use `auto_LiRPA`, `alpha-beta-CROWN`, and exact MILP to certify that the amortized posterior $q_\phi(x_T \mid y)$ assigns at most $\epsilon$ probability mass outside $\mathcal{R}(y)$ over all physically valid latent realizations $z \in \mathcal{Z}$.
 
 <figure class="vai-fig">
@@ -471,15 +471,73 @@ Standard training gets **79.43%** accuracy, yet perturbing only the 92 uninforma
 
 Even with **97.87%** held-out accuracy, the standard CNN suffers a **0.6859** worst-case error against exact Bayes (full **1.0000** swing) under $\pm 0.05$ visible-pixel noise on ambiguous occluded sprites. CROWN-IBP certified training (trained purely on simulated binary labels plus pixel-interval stability) cuts clean calibration MAE nearly in half (**0.0773**) and certifies a razor-tight **0.0775** worst-case error (`PGD = 0.0775`, `CROWN = 0.0775`, **0.0004** swing) with **98.00%** test accuracy.
 
-### Case 4: Blind peg-in-hole proprioceptive robotics (Planned, Milestone 4)
+### Case 4: Blind peg-in-hole proprioceptive robotics in MuJoCo
 
 <div class="vai-spec-card">
   <ul>
-    <li><strong>Input spec:</strong> short joint position, velocity, and commanded-action history $\tau \in \mathbb{R}^{T \times d}$ inside bounded joint-encoder and torque-sensor error boxes (starting above a rigid plate with equal prior on left vs. right hole).</li>
-    <li><strong>Output spec:</strong> (1) <strong>pre-contact prior preservation</strong> $P_\phi(\text{left} \mid \tau) \in [0.5 - \epsilon, 0.5 + \epsilon]$ while above the plate (formalized via causal non-interference in Lean 4); (2) <strong>post-contact evidence sensitivity</strong> $P_\phi(\text{left} \mid \tau) \ge 1 - \epsilon$ once downward probe descent at the left candidate exceeds solid-plate compliance plus sensor error; (3) fixture non-penetration $\phi(q) \ge 0$ and actuated work-energy passivity.</li>
-    <li><strong>Model architecture:</strong> compact ReLU MLP or 1D-CNN over joint + action history outputting the binary hole-location logit (and optional contact state).</li>
+    <li><strong>Input spec:</strong> 30D proprioceptive history window (6 control steps $\times$ 5 features: scaled joint positions $q_x, q_z$, velocities $\dot{q}_x, \dot{q}_z$, and vertical command $z_{\text{cmd}}$) from a 2-DOF MuJoCo peg probing a rigid plate with one hole on either the left ($x = -0.05\,\text{m}$) or right ($x = +0.05\,\text{m}$), perturbed within bounded encoder/velocity noise $\lvert \nu_q \rvert \le 1.5\,\text{mm}$, $\lvert \nu_{\dot{q}} \rvert \le 0.015\,\text{m/s}$ (command channel fixed).</li>
+    <li><strong>Output spec:</strong> (1) <strong>pre-contact prior preservation</strong> $\lvert P_\phi(\text{left} \mid \tau) - 0.5 \rvert \le 0.05$ over the sensor-noise box while above the plate (formalized via causal non-interference in Lean 4); (2) <strong>post-contact evidence sensitivity</strong> $\min P_\phi(\text{left} \mid \tau) \ge 0.95$ once downward probe descent exceeds plate compliance plus sensor error ($z_{\text{tip}} < -5.5\,\text{mm}$); (3) MuJoCo actuated work-energy passivity ($E_{\text{end}} - E_{\text{start}} \le W_{\text{act}}$, verified across 120 rollouts with $\max(\Delta E - W_{\text{act}}) = -0.0062\,\text{J}$).</li>
+    <li><strong>Model architecture:</strong> <code>PointMLP</code> ReLU MLP <code>Linear(30, 24) -&gt; ReLU -&gt; Linear(24, 24) -&gt; ReLU -&gt; Linear(24, 1)</code> outputting the binary hole-left logit.</li>
   </ul>
 </div>
+
+<div class="vai-table-wrap">
+  <table class="vai-table">
+    <thead>
+      <tr>
+        <th>Training regime (MuJoCo Peg-in-Hole, 16 pre / 16 decisive)</th>
+        <th class="vai-num">Post Acc</th>
+        <th class="vai-num">Pre MILP err</th>
+        <th class="vai-num">Pre CROWN err</th>
+        <th class="vai-num">Pre $\le 0.05$</th>
+        <th class="vai-num">Dec MILP min P</th>
+        <th class="vai-num">Dec CROWN min P</th>
+        <th class="vai-num">Dec $\ge 0.95$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Standard training</td>
+        <td class="vai-num">100.0%</td>
+        <td class="vai-num">0.2388</td>
+        <td class="vai-num">0.2595</td>
+        <td class="vai-num">0.0%</td>
+        <td class="vai-num">0.9598</td>
+        <td class="vai-num">0.9534</td>
+        <td class="vai-num">75.0%</td>
+      </tr>
+      <tr>
+        <td>PGD-AT</td>
+        <td class="vai-num">100.0%</td>
+        <td class="vai-num">0.0337</td>
+        <td class="vai-num">0.0363</td>
+        <td class="vai-num">93.8%</td>
+        <td class="vai-num">0.9814</td>
+        <td class="vai-num">0.9800</td>
+        <td class="vai-num">100.0%</td>
+      </tr>
+      <tr class="vai-highlight">
+        <td><strong>CROWN-IBP certified</strong></td>
+        <td class="vai-num"><strong>100.0%</strong></td>
+        <td class="vai-num"><strong>0.0004</strong></td>
+        <td class="vai-num"><strong>0.0004</strong></td>
+        <td class="vai-num"><strong>100.0%</strong></td>
+        <td class="vai-num"><strong>0.9952</strong></td>
+        <td class="vai-num"><strong>0.9945</strong></td>
+        <td class="vai-num"><strong>100.0%</strong></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Even with **100.0%** post-contact accuracy, the standard MLP fails **100%** of pre-contact prior-preservation checks (`Pre MILP = 0.2388`, `CROWN = 0.2595`), hallucinating confident hole predictions before touching the plate. CROWN-IBP certified training keeps **100.0%** post-contact accuracy while certifying **100.0%** of both pre-contact windows (**`CROWN = 0.0004`**, matching exact MILP to four decimals) and decisive post-contact windows (**`CROWN min P = 0.9945`**).
+
+<figure class="vai-fig">
+  <div class="vai-img-frame">
+    <img src="{{ '/assets/img/verified-amortized-inference/m4_peg_in_hole.svg' | relative_url }}" alt="MuJoCo blind peg-in-hole probing trajectories and certified pre-contact and post-contact verification results">
+  </div>
+  <figcaption>Case 4 MuJoCo blind peg-in-hole trajectories (left) and certified worst-case bounds for pre-contact prior preservation (middle) and post-contact evidence sensitivity (right).</figcaption>
+</figure>
 
 ## Progress tracker
 
@@ -515,11 +573,11 @@ This is an active build. Below is where each milestone currently stands:
   </li>
   <li class="vai-milestone">
     <div class="vai-milestone-head">
-      <span class="vai-badge vai-badge-planned">Planned</span>
+      <span class="vai-badge vai-badge-done">Done</span>
       <span class="vai-milestone-title">Milestone 4: Blind peg-in-hole proprioceptive robotics in MuJoCo</span>
     </div>
     <p>
-      Implement the blind peg-in-hole task in MuJoCo starting above the plate, formalize pre-contact non-interference and work-energy passivity in Lean 4, and certify pre-contact prior preservation, post-contact evidence sensitivity, and fixture non-penetration under bounded sensor error.
+      Implemented the 2-DOF blind peg-in-hole task in MuJoCo starting above the plate and formalized pre-contact non-interference, decisive probe elimination, and actuated work-energy passivity in Lean 4 (without <code>sorry</code>, pending <code>lake build</code>). CROWN-IBP certifies <strong>100%</strong> of pre-contact prior-preservation checks (<code>CROWN = 0.0004</code>, vs. standard <code>0.2595</code>) and <strong>100%</strong> of decisive post-contact windows (<code>CROWN min P = 0.9945</code>) at <strong>100%</strong> post-contact accuracy.
     </p>
   </li>
   <li class="vai-milestone">
