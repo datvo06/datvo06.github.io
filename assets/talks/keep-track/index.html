@@ -98,12 +98,12 @@
     #joint-f1 .facticity { background: #fdf0c4; border-radius: 3px; padding: 0 0.2em; font-weight: 600; }
     #biorelfact-models .result-table { font-size: 0.56em; }
     #biorelfact-models .result-table td { padding: 0.14em 0.5em; }
-    #two-shot .source-panel, #sol-model .source-panel, #open-models .source-panel { width: 1120px; }
+    #two-shot .source-panel, #sol-model .source-panel, #open-models .source-panel, #verified-bilateral-q2 .source-panel { width: 1120px; }
     #two-shot .source-panel code.language-text, #sol-model .source-panel code.language-text, #open-models .source-panel code.language-text { white-space: pre-wrap; }
     #sol-model .source-panel code.language-json, #open-models .source-panel code.language-json { white-space: pre-wrap; overflow-wrap: anywhere; }
     #open-models table td:first-child { width: auto; }
     #open-models td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
-    #two-shot h2, #sol-model h2, #open-models h2 { margin-bottom: 0.4em; }
+    #two-shot h2, #sol-model h2, #open-models h2, #verified-bilateral-q2 h2 { margin-bottom: 0.4em; }
     /* A model name in a title wraps as a whole, never at its hyphens. */
     .model-name { white-space: nowrap; }
     #open-models table { font-size: 0.6em; margin: 0.4em 0; }
@@ -174,17 +174,17 @@
     /* A subgroup holds one model's bars inside a metric cluster, named underneath. */
     .metric-sub { position: relative; display: flex; align-items: flex-end; gap: 3px; height: 100%; }
     .metric-sub > small { position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); font-size: 13px; color: var(--muted); white-space: nowrap; }
-    #sol-model .metric-bars, #two-shot .metric-bars { gap: 18px; }
+    #sol-model .metric-bars, #two-shot .metric-bars, #verified-bilateral-q2 .metric-bars { gap: 18px; }
     #two-shot .metric-plot { margin-bottom: 64px; }
     /* The merged typed claims slide shows one plot per model, sharing the axis, legend and metric names; only the lower plot names its columns. */
     .metric-model { margin: 10px 0 0 36px; color: var(--ink); font-size: 15px; font-weight: 600; }
-    #sol-model .metric-plot { height: 108px; margin: 4px 0 64px 36px; }
-    #sol-model .metric-plot.upper { margin-bottom: 4px; }
-    #sol-model .metric-plot.upper .metric-name { display: none; }
-    #sol-model .metric-family { width: 190px; }
-    #sol-model .metric-sub > span { width: 28px; }
-    #sol-model .metric-bars b { font-size: 12px; }
-    #sol-model .metric-name, #two-shot .metric-name { top: calc(100% + 30px); }
+    #sol-model .metric-plot, #verified-bilateral-q2 .metric-plot { height: 108px; margin: 4px 0 64px 36px; }
+    #sol-model .metric-plot.upper, #verified-bilateral-q2 .metric-plot.upper { margin-bottom: 4px; }
+    #sol-model .metric-plot.upper .metric-name, #verified-bilateral-q2 .metric-plot.upper .metric-name { display: none; }
+    #sol-model .metric-family, #verified-bilateral-q2 .metric-family { width: 190px; }
+    #sol-model .metric-sub > span, #verified-bilateral-q2 .metric-sub > span { width: 28px; }
+    #sol-model .metric-bars b, #verified-bilateral-q2 .metric-bars b { font-size: 12px; }
+    #sol-model .metric-name, #two-shot .metric-name, #verified-bilateral-q2 .metric-name { top: calc(100% + 30px); }
     /* Pipeline arms carry a 45 and 135 degree cross-hatch over their colour, in bars and legend swatches alike, so the two families read apart without colour. */
     .metric-sub > .hatched, .metric-key.hatched-key::before { background-image: repeating-linear-gradient(45deg, #ffffff8c 0 1.5px, transparent 1.5px 6px), repeating-linear-gradient(135deg, #ffffff8c 0 1.5px, transparent 1.5px 6px); }
     .metric-name { position: absolute; top: calc(100% + 8px); left: 0; right: 0; text-align: center; }
@@ -1361,10 +1361,11 @@ def propose_program(public_input: str, instructions: str, current_code: str, fee
       <tr><td>Search + ranking typed claims</td><td>74.7</td><td>82.6</td><td>78.4</td></tr>
       <tr><td>Search + ranking typed claims, guideline rules</td><td>76.4</td><td>79.5</td><td>77.9</td></tr>
       <tr><td>2-shot search + ranking typed claims</td><td>76.3</td><td>82.9</td><td>79.5</td></tr>
+      <tr><td><strong>2-shot search + verified bilateral Q1/Q2 (PR #61)</strong></td><td><strong>80.3</strong></td><td><strong>81.3</strong></td><td><strong>80.8</strong></td></tr>
     </tbody>
   </table>
-  <p class="note">The last row ties the paper's zero-shot prompt, +1.3 (−0.3 to 2.9), and leads its 2-shot prompt, +2.6 (0.9 to 4.4). The table does not isolate formal reasoning. <a href="sources/fullrun-results.json">Interpretation</a> · <a href="sources/reading-ranking-examples.json">Ranking</a> · <a href="sources/two-shot-results.json">2-shot</a> · <a href="sources/sol-results.json">Typed claims</a> · <a href="sources/typed-two-shot-results.json">Typed 2-shot</a> · <a href="https://github.com/datvo06/keep-track/blob/b3bc8f9/experiments/LEXICON_RESULTS.md">Lexicon report</a></p>
-  <aside class="notes">All 1,767 pairs come from 1,408 documents, with 1,029 positive relations. The reviewed pipeline uses 5,301 model completions. The 75.9 mentioned in the lexicon report is the paper's GPT-4o 2-shot definition baseline, not a verified result of this pipeline. Do not substitute it for 75.116883 without a new run artifact; our own reproduction of that prompt gives 74.4 (see the paper-prompt slide). The LLM-priced search and the reading ranker rows are from keep-track PR #30: the LLM-priced search alone, and the November 19 budget-8 search's programs selected by ranking LLM-written readings with gpt-5.4-mini, both one trial on these 1,767 pairs. The paper's zero-shot row is gpt-5.4-mini with the paper's prompt through OpenAI (PR #31). The 2-shot search + LLM-written readings row is a fresh budget-8 search shown the paper's 2-shot demonstrations, gold labels of other documents, and ranked zero-shot (PR #32); it is +0.8 (−0.8 to 2.5) over the paper's zero-shot row. The paper's 2-shot row is the same runner with the paper's 2-shot prompt (PR #31). The two typed-claims rows on the November 20 zero-shot search are keep-track PRs #36 and #38, ranked by our rules and by the annotation guidelines' rules; the last row ranks the November 20 2-shot search with typed claims (PR #40) and is +1.0 (−0.4 to 2.4) over the zero-shot search. Ranked by the typed ranker shown the examples, the two searches score 77.1 and 78.5 (see the gpt-5.6-sol slide). The proved arm was revised over three full gpt-5.4-mini runs on these pairs, and the "ranking typed claims" rows use its fourth version; the guideline ranker's prompt was revised twice, each time after a run that stopped partway. The GPT-5.6-sol rows are on the next slide. Rows without a model name use gpt-5.4-mini. The plain GPT-5.4-mini row is our prompt through OpenRouter; through OpenAI it scores 73.4. Earlier 65-pair studies and different selection rules are not directly comparable to this table.</aside>
+  <p class="note">The last row beats the paper's zero-shot prompt, +2.6 (0.8 to 4.4), its 2-shot prompt, +3.9 (2.1 to 5.7), and prior typed claims, +1.3 (0.1 to 2.6), with joint F1 72.7 (+4.8). <a href="sources/fullrun-results.json">Interpretation</a> · <a href="sources/reading-ranking-examples.json">Ranking</a> · <a href="sources/two-shot-results.json">2-shot</a> · <a href="sources/sol-results.json">Typed claims</a> · <a href="sources/typed-two-shot-results.json">Typed 2-shot</a> · <a href="sources/verified-bilateral-q2-results.json">Verified Q1/Q2</a> · <a href="https://github.com/datvo06/keep-track/blob/b3bc8f9/experiments/LEXICON_RESULTS.md">Lexicon report</a></p>
+  <aside class="notes">All 1,767 pairs come from 1,408 documents, with 1,029 positive relations. The reviewed pipeline uses 5,301 model completions. The 75.9 mentioned in the lexicon report is the paper's GPT-4o 2-shot definition baseline, not a verified result of this pipeline. Do not substitute it for 75.116883 without a new run artifact; our own reproduction of that prompt gives 74.4 (see the paper-prompt slide). The LLM-priced search and the reading ranker rows are from keep-track PR #30: the LLM-priced search alone, and the November 19 budget-8 search's programs selected by ranking LLM-written readings with gpt-5.4-mini, both one trial on these 1,767 pairs. The paper's zero-shot row is gpt-5.4-mini with the paper's prompt through OpenAI (PR #31). The 2-shot search + LLM-written readings row is a fresh budget-8 search shown the paper's 2-shot demonstrations, gold labels of other documents, and ranked zero-shot (PR #32); it is +0.8 (−0.8 to 2.5) over the paper's zero-shot row. The paper's 2-shot row is the same runner with the paper's 2-shot prompt (PR #31). The two typed-claims rows on the November 20 zero-shot search are keep-track PRs #36 and #38, ranked by our rules and by the annotation guidelines' rules; the 2-shot typed-claims row (PR #40) ranks the November 20 2-shot search with typed claims and is +1.0 (−0.4 to 2.4) over the zero-shot search. The last row (PR #61, b63fb19) ranks the same 2-shot search with Condorcet bilateral Q1, isolated 3-vote biomarker verification (0/3 rejection) and 3-vote Q2 facticity classification, reaching 80.8 relation F1 / 72.7 joint F1. Ranked by the typed ranker shown the examples, the two searches score 77.1 and 78.5 (see the gpt-5.6-sol slide). The proved arm was revised over three full gpt-5.4-mini runs on these pairs, and the "ranking typed claims" rows use its fourth version; the guideline ranker's prompt was revised twice, each time after a run that stopped partway. The GPT-5.6-sol rows are on the next slide. Rows without a model name use gpt-5.4-mini. The plain GPT-5.4-mini row is our prompt through OpenRouter; through OpenAI it scores 73.4. Earlier 65-pair studies and different selection rules are not directly comparable to this table.</aside>
 </section>
 
 <section id="biorelfact-models" class="no-marks">
@@ -1378,6 +1379,7 @@ def propose_program(public_input: str, instructions: str, current_code: str, fee
       <tr><td>Plain GPT-5.6-sol, paper's 2-shot prompt</td><td>77.8</td><td>85.6</td><td>81.5</td></tr>
       <tr><td>GPT-5.6-sol search + ranking typed claims</td><td>79.7</td><td>84.1</td><td>81.8</td></tr>
       <tr><td>GPT-5.6-sol 2-shot search + ranking typed claims</td><td>80.2</td><td>84.1</td><td>82.1</td></tr>
+      <tr><td><strong>GPT-5.6-sol search + verified bilateral Q1/Q2 (PR #61)</strong></td><td><strong>87.0</strong></td><td><strong>81.0</strong></td><td><strong>83.8</strong></td></tr>
       <tr><td>Plain gpt-oss-20b, reasoning low</td><td>64.3</td><td>81.2</td><td>71.8</td></tr>
       <tr><td>Plain Qwen3-8B Thinking</td><td>68.0</td><td>85.2</td><td>75.7</td></tr>
       <tr><td>Plain Qwen3-8B Non-Thinking</td><td>57.2</td><td>78.0</td><td>66.0</td></tr>
@@ -1387,8 +1389,8 @@ def propose_program(public_input: str, instructions: str, current_code: str, fee
       <tr><td>Plain MedGemma 27B, 4-bit</td><td>59.3</td><td>82.8</td><td>69.1</td></tr>
     </tbody>
   </table>
-  <p class="note">On GPT-5.6-sol both pipelines tie the paper's 2-shot prompt, +0.3 (−0.9 to 1.6) and +0.6 (−0.7 to 1.7). <a href="sources/sol-results.json">GPT-5.6-sol</a> · <a href="sources/typed-two-shot-results.json">Typed 2-shot</a> · <a href="sources/open-models-results.json">Open-weight models</a></p>
-  <aside class="notes">The GPT-5.6-sol rows are keep-track PRs #39 and #40: the paper's prompts through the paper-prompt runner, and the zero-shot and 2-shot searches (word price, edit budget 8, 8 submissions) ranked with typed claims, gpt-5.6-sol for every call; the 2-shot search sees the seed-0 2-shot draw of our paper-prompt runs. The pipeline is +1.9 (0.8 to 3.2) over the zero-shot prompt and +0.3 (−0.9 to 1.6) over the 2-shot one; the 2-shot search adds +0.2 (−0.7 to 1.2). The zero-shot search row joins two runs of the same search, the first stopped after 365 pairs by a provider error. Ranked by the typed ranker shown the examples, the two GPT-5.6-sol searches score 81.8 and 81.8 (see the gpt-5.6-sol slide). The typed ranker was revised over three full gpt-5.4-mini runs on these pairs, and gpt-5.6-sol ran its fourth version once on each search. The open-weight rows are keep-track PR #35, the paper's Table 6 configurations on vLLM, one run each at temperature 0; the paper reports their 2-shot definitions relation F1 as 77.3, 74.5, 65.9, 63.8, 62.5, 69.2 and 70.6 in this row order, means of three runs. Paired bootstrap over pairs, 2,000 resamples, seed 20261103.</aside>
+  <p class="note">On GPT-5.6-sol, verified bilateral Q1/Q2 (zero-shot search) beats the paper's 2-shot prompt, +2.4 (1.0 to 3.9), and prior typed claims, +2.0 (0.9 to 3.3), with joint F1 77.3 (+4.4 / +4.0). <a href="sources/sol-results.json">GPT-5.6-sol</a> · <a href="sources/typed-two-shot-results.json">Typed 2-shot</a> · <a href="sources/verified-bilateral-q2-results.json">Verified Q1/Q2</a> · <a href="sources/open-models-results.json">Open-weight models</a></p>
+  <aside class="notes">The GPT-5.6-sol rows are keep-track PRs #39, #40 and #61: the paper's prompts through the paper-prompt runner, the zero-shot and 2-shot searches (word price, edit budget 8, 8 submissions) ranked with typed claims, and the PR #61 verified-bilateral-q2-readings-none run (b63fb19) over the zero-shot search trace, gpt-5.6-sol for every call; the 2-shot search sees the seed-0 2-shot draw of our paper-prompt runs. The PR #61 row reaches 83.8 relation F1 / 77.3 joint F1 (+2.4 [1.0 to 3.9] rel and +4.4 [2.4 to 6.5] joint over the paper's 2-shot prompt; +2.0 [0.9 to 3.3] rel and +4.0 [2.0 to 6.0] joint over PR #39 typed claims). The earlier typed-claims pipeline is +1.9 (0.8 to 3.2) over the zero-shot prompt and +0.3 (−0.9 to 1.6) over the 2-shot one; the 2-shot search adds +0.2 (−0.7 to 1.2). The zero-shot search row joins two runs of the same search, the first stopped after 365 pairs by a provider error. Ranked by the typed ranker shown the examples, the two GPT-5.6-sol searches score 81.8 and 81.8 (see the gpt-5.6-sol slide). The typed ranker was revised over three full gpt-5.4-mini runs on these pairs, and gpt-5.6-sol ran its fourth version once on each search; verified bilateral Q1/Q2 was tuned on gpt-5.4-mini slices only and transferred untouched to gpt-5.6-sol. The open-weight rows are keep-track PR #35, the paper's Table 6 configurations on vLLM, one run each at temperature 0; the paper reports their 2-shot definitions relation F1 as 77.3, 74.5, 65.9, 63.8, 62.5, 69.2 and 70.6 in this row order, means of three runs. Paired bootstrap over pairs, 2,000 resamples, seed 20261103.</aside>
 </section>
 
 <section id="interpretation-fullrun" class="no-marks">
@@ -2271,6 +2273,118 @@ Sentence: Methods: In this case-control retrospective study which was conducted 
   <p class="definitions fragment">Except gpt-oss-20b at 2-shot, 5.5 below, every relation F1 is within about 3 points of the paper's or above it. 52 of gpt-oss-20b's 58 failed zero-shot replies carry an invalid label.</p>
   <p class="nav"><a href="#/research-map">Research map</a></p>
   <aside class="notes">Source: keep-track PR #35 at 81786ed, merged with #39 and #40, run on November 27, 2026 (US Eastern; set up the evening before) on a rented H100 80GB. One trial per row, temperature 0, the paper's Table 6 configurations: Qwen3-8B Thinking and gpt-oss-20b get 8,192 output tokens, the others 512; the paper states no allowance. vLLM 0.34.0 with the openai_gptoss and qwen3 reasoning parsers, so a reply's content holds no reasoning; vLLM 0.34 dropped bitsandbytes, so the unsloth 4-bit Gemma 3 27B and MedGemma 27B ran on vLLM 0.11.0 with transformers 4.57.1, whose 5.x releases break Gemma 3's rope configuration under vLLM 0.11; vLLM 0.34.0 ran with transformers 5.22.2 (versions.txt beside the runs). Max model length 16,384. gpt-oss-20b's saved reasoning can disagree with its reply: the example's reasoning concludes NO_RELATION while the content gives an association with facticity null. The 2-shot demonstrations are the seed-0 draw of our GPT runs; the paper draws its own and averages three runs. Failed replies, zero-shot then 2-shot: gpt-oss-20b 58 and 8, Qwen3-8B Thinking 67 and 69, Non-Thinking 45 and 23, Qwen2.5-7B 269 and 39, Aloe 414 and 70, Gemma 55 and 4, MedGemma 95 and 0; most are a reply that does not list exactly one relation, or an invalid label, and each counts as a missed gold relation. The paper's runs and failures are not public, so how it counted them is unknown. 2-shot over zero-shot, paired bootstrap, 2,000 resamples, seed 20261103, relation F1: gpt-oss-20b 0.0 (−1.7 to 1.7), joint +2.5 (0.5 to 4.6); Qwen3-8B Thinking +0.2 (−1.7 to 2.0); Non-Thinking +5.1 (3.1 to 7.1); Qwen2.5-7B +2.1 (−0.2 to 4.3), joint −2.5 (−5.1 to 0.0); Aloe +6.9 (4.8 to 9.0); Gemma +4.7 (2.9 to 6.6); MedGemma +3.5 (1.8 to 5.1). Precision and recall per run and the paper's are in the summary file. What lowers gpt-oss-20b is untested; how vLLM serves its reasoning format next to the structured output, or a serving setup the paper does not state, are candidates. The paper also reports labels-only and 5-shot prompts, which the runner does not have; its best overall is gpt-oss-20b, 77.3 relation F1 with 2-shot definitions and 65.3 factuality F1 with 5-shot. Run records are experiments/runs/open-models-20261127 in the private HF dataset datvo06/keeptrack-biorelfact-runs; the paper is Gabryszak et al., LREC 2026, Table 6.</aside>
+</section>
+
+<section id="verified-bilateral-q2" class="no-marks" data-date="2026-12-06" data-prs="61">
+  <p class="eyebrow">December 6, 2026 · Condorcet Q1, Q2 facticity &amp; biomarker check · all 1,767 pairs</p>
+  <h2>Decoupling facticity and verifying biomarkers</h2>
+  <div class="code-example">
+    <div class="code-reference"><button type="button">Verified bilateral Q1/Q2 · source</button><div class="source-panel" role="region" aria-label="Condorcet selection, Q2 facticity classification, and isolated biomarker verification"><p><strong>experiments/rank_biorelfact_readings.py at b63fb19 (PR #61, excerpt).</strong> Condorcet pairwise majority replaces Borda over the 5 shuffles, and a single lazy <code>Finalize[S]</code> hook runs 3-vote biomarker verification (unanimous 0/3 rejection, short-circuiting on the first positive vote) followed by 3-vote strict-majority Q2 facticity classification.</p><pre><code class="language-python">def select_winner(orders: Sequence[Sequence[int]], count: int) -&gt; int:
+    """Condorcet winner (strict pairwise majority over every other option),
+    falling back to lowest mean rank (Borda) then offered order."""
+    majority = len(orders) / 2
+    for i in range(count):
+        if all(
+            sum(1 for order in orders if order.index(i) &lt; order.index(j)) &gt; majority
+            for j in range(count)
+            if j != i
+        ):
+            return i
+    positions = [mean(order.index(i) for order in orders) for i in range(count)]
+    return min(range(count), key=lambda i: (positions[i], i))
+
+
+def verified_q2_facticity(
+    case: PairInput, chosen: Option, view: Callable[[], Shown]
+) -&gt; PairLabel:
+    """Reject a winning GENE : DISEASE - BIOMARKER claim on VERIFY_SAMPLES
+    unanimous negative verification votes (short-circuiting on the first
+    positive vote), then run Q2 facticity on any surviving positive claim."""
+    match chosen:
+        case Claim(label=PositiveLabel(relation="GENE : DISEASE - BIOMARKER")):
+            match view():
+                case ReadClaim() as read:
+                    sentence = mark(case.sentence, case.head_range, case.tail_range)
+                    kept = any(
+                        verify_biomarker_claim(
+                            sentence,
+                            read.claim.predicate.source_surface,
+                            read.reading,
+                        ).is_biomarker
+                        for _ in range(VERIFY_SAMPLES)
+                    )
+                    if not kept:
+                        return NO_RELATION
+                case other:
+                    raise TypeError(
+                        "expected ReadClaim for BIOMARKER verification, "
+                        f"got {type(other).__name__}"
+                    )
+    return q2_facticity(case, chosen, view)</code></pre><p><strong>experiments/biorelfact_verify.py at b63fb19 (verbatim opening).</strong> Kept separate from <code>biorelfact_ranking.py</code> because <code>effectful</code>'s <code>AgentLoop._skill_system_prompt</code> dumps the defining module's source (<code>## Module</code>) into every skill's system prompt; isolating it prevents double-filtering in Q1 and keeps the verifier prompt compact (~5.6 KB plus official guidelines and worked examples).</p><pre><code class="language-python">@Skill.define
+def verify_biomarker_claim(
+    sentence: str, predicate_words: str, reading: str
+) -&gt; BiomarkerVerdict:
+    """Decide strictly whether this biomedical sentence discusses &lt;H&gt; as a
+    GENE : DISEASE - BIOMARKER for &lt;T&gt;, following BioRelFact's official
+    annotation guidelines and worked examples below.
+
+    Sentence, with gene &lt;H&gt;...&lt;/H&gt; and disease &lt;T&gt;...&lt;/T&gt;: {sentence}
+    Candidate predicate words: {predicate_words}
+    Candidate reading: {reading}
+    ...
+    {GUIDELINE_RULES}
+
+    {GUIDELINE_EXAMPLE_TEXT}
+    """
+    raise NotHandled</code></pre><p><strong>Key gains across both models (all 1,767 pairs):</strong> on <code>gpt-5.4-mini</code>, <code>GENE : DISEASE - BIOMARKER</code> rises from 53.4 to 72.4 F1 (+19.0; 0/3 rejected bucket had 7/53 = 13.2% precision) and facticity accuracy rises from 85.5% to 90.0%. Transferred zero-shot without retuning to <code>gpt-5.6-sol</code> (zero-shot search trace), precision jumps from 79.7 to 87.0 (FP 220 to 125), <code>BIOMARKER</code> rises from 55.6 to 69.9 (+14.3), <code>DRUG : GENE - AGONIST</code> from 79.2 to 86.4 (+7.2), <code>ANTAGONIST</code> from 88.7 to 92.6 (+4.0), and facticity accuracy from 89.6% to 92.2% at 5.98 calls/pair (95.9% cached). Full scores, per-relation tables, bootstrap CIs and usage: <a href="sources/verified-bilateral-q2-results.json" target="_blank" rel="noopener">summary</a>.</p></div></div>
+    <figure class="metric-chart" data-caption="Precision, recall, relation F1 and joint F1 on all 1,767 pairs for plain prompting, prior typed claims, and verified bilateral Q1/Q2, one panel per model.">
+      <div class="metric-legend"><span class="metric-family fragment" data-fragment-index="1">Plain prompt</span><span class="metric-key s2 fragment" data-fragment-index="1">paper's zero-shot prompt</span><span class="metric-key s3 fragment" data-fragment-index="2">paper's 2-shot prompt</span></div>
+      <div class="metric-legend"><span class="metric-family fragment" data-fragment-index="3">keeptrack</span><span class="metric-key s4 hatched-key fragment" data-fragment-index="3">typed claims (zero-shot)</span><span class="metric-key s6 hatched-key fragment" data-fragment-index="4">typed claims (2-shot search)</span><span class="metric-key s7 hatched-key fragment" data-fragment-index="5">verified bilateral Q1/Q2 (PR #61)</span></div>
+      <div class="metric-model">gpt-5.4-mini</div>
+      <div class="metric-plot upper">
+        <div class="metric-axis" aria-hidden="true"><span style="--v: 0"><i>0</i></span><span style="--v: 20"><i>20</i></span><span style="--v: 40"><i>40</i></span><span style="--v: 60"><i>60</i></span><span style="--v: 80"><i>80</i></span><span style="--v: 100"><i>100</i></span></div>
+        <div class="metric-group">
+          <div class="metric-bars"><div class="metric-sub"><span class="s2 fragment" data-fragment-index="1" data-v="73.8"></span><span class="s3 fragment" data-fragment-index="2" data-v="73.8"></span></div><div class="metric-sub"><span class="s4 hatched fragment" data-fragment-index="3" data-v="74.7"></span><span class="s6 hatched fragment" data-fragment-index="4" data-v="76.3"></span><span class="s7 hatched fragment" data-fragment-index="5" data-v="80.3"></span></div></div>
+          <span class="metric-name">Precision</span>
+        </div>
+        <div class="metric-group">
+          <div class="metric-bars"><div class="metric-sub"><span class="s2 fragment" data-fragment-index="1" data-v="83.1"></span><span class="s3 fragment" data-fragment-index="2" data-v="80.3"></span></div><div class="metric-sub"><span class="s4 hatched fragment" data-fragment-index="3" data-v="82.6"></span><span class="s6 hatched fragment" data-fragment-index="4" data-v="82.9"></span><span class="s7 hatched fragment" data-fragment-index="5" data-v="81.3"></span></div></div>
+          <span class="metric-name">Recall</span>
+        </div>
+        <div class="metric-group">
+          <div class="metric-bars"><div class="metric-sub"><span class="s2 best fragment" data-fragment-index="1" data-v="78.2"></span><span class="s3 fragment" data-fragment-index="2" data-v="76.9"></span></div><div class="metric-sub"><span class="s4 hatched fragment" data-fragment-index="3" data-v="78.4"></span><span class="s6 hatched fragment" data-fragment-index="4" data-v="79.5"></span><span class="s7 best hatched fragment" data-fragment-index="5" data-v="80.8"></span></div></div>
+          <span class="metric-name">Relation F1</span>
+        </div>
+        <div class="metric-group">
+          <div class="metric-bars"><div class="metric-sub"><span class="s2 fragment" data-fragment-index="1" data-v="67.2"></span><span class="s3 best fragment" data-fragment-index="2" data-v="67.6"></span></div><div class="metric-sub"><span class="s4 hatched fragment" data-fragment-index="3" data-v="67.8"></span><span class="s6 hatched fragment" data-fragment-index="4" data-v="67.9"></span><span class="s7 best hatched fragment" data-fragment-index="5" data-v="72.7"></span></div></div>
+          <span class="metric-name">Joint F1</span>
+        </div>
+      </div>
+      <div class="metric-model">gpt-5.6-sol</div>
+      <div class="metric-plot">
+        <div class="metric-axis" aria-hidden="true"><span style="--v: 0"><i>0</i></span><span style="--v: 20"><i>20</i></span><span style="--v: 40"><i>40</i></span><span style="--v: 60"><i>60</i></span><span style="--v: 80"><i>80</i></span><span style="--v: 100"><i>100</i></span></div>
+        <div class="metric-group">
+          <div class="metric-bars"><div class="metric-sub"><span class="s2 fragment" data-fragment-index="1" data-v="75.3"></span><span class="s3 fragment" data-fragment-index="2" data-v="77.8"></span><small class="fragment" data-fragment-index="1">Plain prompt</small></div><div class="metric-sub"><span class="s4 hatched fragment" data-fragment-index="3" data-v="79.7"></span><span class="s6 hatched fragment" data-fragment-index="4" data-v="80.2"></span><span class="s7 hatched fragment" data-fragment-index="5" data-v="87.0"></span><small class="fragment" data-fragment-index="3">keeptrack</small></div></div>
+          <span class="metric-name">Precision</span>
+        </div>
+        <div class="metric-group">
+          <div class="metric-bars"><div class="metric-sub"><span class="s2 fragment" data-fragment-index="1" data-v="85.1"></span><span class="s3 fragment" data-fragment-index="2" data-v="85.6"></span><small class="fragment" data-fragment-index="1">Plain prompt</small></div><div class="metric-sub"><span class="s4 hatched fragment" data-fragment-index="3" data-v="84.1"></span><span class="s6 hatched fragment" data-fragment-index="4" data-v="84.1"></span><span class="s7 hatched fragment" data-fragment-index="5" data-v="81.0"></span><small class="fragment" data-fragment-index="3">keeptrack</small></div></div>
+          <span class="metric-name">Recall</span>
+        </div>
+        <div class="metric-group">
+          <div class="metric-bars"><div class="metric-sub"><span class="s2 fragment" data-fragment-index="1" data-v="79.9"></span><span class="s3 best fragment" data-fragment-index="2" data-v="81.5"></span><small class="fragment" data-fragment-index="1">Plain prompt</small></div><div class="metric-sub"><span class="s4 hatched fragment" data-fragment-index="3" data-v="81.8"></span><span class="s6 hatched fragment" data-fragment-index="4" data-v="82.1"></span><span class="s7 best hatched fragment" data-fragment-index="5" data-v="83.8"></span><small class="fragment" data-fragment-index="3">keeptrack</small></div></div>
+          <span class="metric-name">Relation F1</span>
+        </div>
+        <div class="metric-group">
+          <div class="metric-bars"><div class="metric-sub"><span class="s2 fragment" data-fragment-index="1" data-v="71.4"></span><span class="s3 best fragment" data-fragment-index="2" data-v="72.9"></span><small class="fragment" data-fragment-index="1">Plain prompt</small></div><div class="metric-sub"><span class="s4 hatched fragment" data-fragment-index="3" data-v="73.3"></span><span class="s6 hatched fragment" data-fragment-index="4" data-v="73.1"></span><span class="s7 best hatched fragment" data-fragment-index="5" data-v="77.3"></span><small class="fragment" data-fragment-index="3">keeptrack</small></div></div>
+          <span class="metric-name">Joint F1</span>
+        </div>
+      </div>
+    </figure>
+  </div>
+  <p class="note fragment">Prompts were iterated on gpt-5.4-mini slices only, then transferred untouched to gpt-5.6-sol (zero-shot search): +2.4 relation F1 and +4.4 joint F1 over plain 2-shot (+2.0 / +4.0 over typed claims).</p>
+  <p class="nav"><a href="#/research-map">Research map</a></p>
+  <aside class="notes">Source: keep-track Draft PR #61 (commit b63fb19, arm verified-bilateral-q2-readings-none). All scores on all 1,767 BioRelFact pairs, one trial per arm, paired bootstrap with 2,000 resamples and seed 20261103. Bold marks each model's highest relation F1 and joint F1 within plain prompting and within keeptrack. Pipeline changes: (1) Condorcet pairwise majority over 5 shuffles (eliminates Borda clone-splitting against NO_RELATION), (2) balanced Attachment + Coverage Q1 ranker (rank_bilateral_proved_readings, adding explicit GENE : DISEASE boundary criteria and DRUG : GENE cohort/direction rules), (3) isolated 3-vote GENE : DISEASE - BIOMARKER verifier (biorelfact_verify.py, rejecting only on 0/3 unanimous False and short-circuiting on the first True), and (4) 3-vote strict-majority clause/presupposition-scoped Q2 facticity classification (classify_facticity, falling back to the winner's original facticity on ties). On gpt-5.4-mini (ranking the PR #40 2-shot search trace two-b8-all): bilateral-q2-readings-none ran across 24 shards (79.44 / 71.53, 12,127 calls, 89.3% cached) and the isolated verify_biomarker_claim ran over all 117 BIOMARKER winners (0/3 rejected 7 TP / 46 FP = 13.2% precision), reaching 80.79 relation F1 / 72.68 joint F1 (vs plain 0-shot: +2.60 [0.80, 4.40] rel, +5.47 [3.21, 7.73] joint; vs plain 2-shot: +3.92 [2.08, 5.74] rel, +5.12 [2.89, 7.28] joint; vs PR #40 typed claims: +1.33 [0.14, 2.59] rel, +4.77 [2.63, 6.88] joint). On gpt-5.6-sol (ranking the PR #39 zero-shot search trace all-sol-joined directly via --arm verified-bilateral-q2-readings-none --model openai/gpt-5.6-sol across 24 shards, zero retuning): 86.95 precision / 80.95 recall / 83.84 relation F1 / 77.30 joint F1, 92.2% facticity accuracy, 10,575 calls (5.98/pair, 201.9M prompt tokens with 95.9% cached, 1.68M completion, 0 truncated); biomarker verifier tested 77 winners (0/3 rejected 8 TP / 18 FP = 30.8% precision; kept 36 TP / 15 FP = 70.6%). Paired bootstrap on gpt-5.6-sol: vs plain 0-shot +3.95 [2.49, 5.48] rel, +5.89 [3.90, 7.93] joint; vs plain 2-shot +2.35 [0.96, 3.85] rel, +4.41 [2.38, 6.52] joint; vs typed claims 0-shot (#39) +2.01 [0.87, 3.26] rel, +3.98 [1.97, 5.95] joint; vs typed claims 2-shot (#40) +1.78 [0.45, 3.13] rel, +4.15 [2.03, 6.31] joint. Dead ends backtracked during iteration on dev-strat-240 + val-unseen-240 (480 pairs): attack-gated rebuttal with predicate blocklist (76.64 dev rel F1), facticity-neutral read_back_relation, LLM missing-relation completion (79.23) and zero-LLM sibling-subtype expansion (80.70), reasoning_effort=medium (79.29), and global verify_contested on nv>=2.</aside>
 </section>
 
 <section id="search-objective" data-date="2026-10-01" data-prs="13">
