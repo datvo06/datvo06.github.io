@@ -47,8 +47,8 @@ nav: false
     padding-left: 1.15rem;
   }
   .vai-spec-card li {
-    margin: 0.28rem 0;
-    line-height: 1.5;
+    margin: 0.35rem 0;
+    line-height: 1.55;
   }
   .vai-table-wrap {
     overflow-x: auto;
@@ -157,7 +157,7 @@ If you hand-derive a physical reachable envelope on paper and type the inequalit
 
 So we split verification into two stages:
 
-1. **Stage 1 (Lean 4 physics-to-spec prover):** formalize the hybrid rigid-body axioms (gravity, unilateral non-penetration, passive restitution $e \in [0, 1]$, and bounded disturbance) in Lean 4, derive that every observation-consistent trajectory lies inside a convex safe envelope $\mathcal{R}(y)$, and export the linear inequalities for the neural verifier. (Honest status note: `lean/HybridBallEnvelope.lean` is written without `sorry`, and running `lake build` to machine-check it is pending a local Lean 4 toolchain install.)
+1. **Stage 1 (Lean 4 physics-to-spec prover):** formalize the hybrid rigid-body axioms (gravity, unilateral non-penetration, passive restitution $e \in [0, 1]$, and bounded disturbance) in Lean 4, derive that every observation-consistent trajectory lies inside a convex safe envelope $\mathcal{R}(y)$, and export the linear inequalities for the neural verifier. (The Lean source `lean/HybridBallEnvelope.lean` is written without `sorry`; running `lake build` is pending a local Lean 4 toolchain install.)
 2. **Stage 2 (neural network verifier):** use `auto_LiRPA`, `alpha-beta-CROWN`, and exact MILP to certify that the amortized posterior $q_\phi(x_T \mid y)$ assigns at most $\epsilon$ probability mass outside $\mathcal{R}(y)$ over all physically valid latent realizations $z \in \mathcal{Z}$.
 
 <figure class="vai-fig">
@@ -179,19 +179,21 @@ Note that empirical random draws and independent PGD restarts are two separate l
 
 Let's start with a concrete physical system before any taxonomy. Take a 1D vertical ball falling under gravity ($g = 9.81\,\text{m/s}^2$) with timestep $\Delta t = 0.1\,\text{s}$ over $T = 8$ steps. You observe its height with bounded sensor noise for the first five frames ($t = 1, \dots, 5$), and then a wall occludes the ball for the remaining frames ($t = 6, 7, 8$; in our sweeps we vary the occlusion length $L \in \{0, 1, 2, 3, 5\}$).
 
+In both figures below, the failing network (red **X**) is a **real standard-trained ReLU MLP** (`5 -> 32 -> 32 -> 2`, trained with ordinary MSE on 15,000 simulated trajectories, getting `0.107 m` held-out height RMSE), **not** an artificially constructed counterexample. Because it trained without our certification pipeline, exact HiGHS MILP finds a physically valid observation sequence $y^* = [0.681, 0.833, 1.091, 0.853, 0.920]$ where the standard MLP predicts $\hat{h}_8(y^*) = -0.176\,\text{m}$ (penetrating 17.6 cm below the rigid floor). On that exact same observation $y^*$, the same architecture trained with our **CROWN-IBP certified pipeline** (green diamond) predicts $\hat{h}_8(y^*) = +0.223\,\text{m}$, strictly inside the safe envelope.
+
 <figure class="vai-fig">
   <div class="vai-img-frame">
-    <img src="{{ '/assets/img/verified-amortized-inference/bouncing_ball_occlusion.gif' | relative_url }}" alt="Animated 1D occluded bouncing ball and terminal phase-space envelope">
+    <img src="{{ '/assets/img/verified-amortized-inference/bouncing_ball_occlusion.gif' | relative_url }}" alt="Animated 1D occluded bouncing ball showing real MILP counterexample for standard MLP vs CROWN-IBP certified MLP">
   </div>
-  <figcaption>Animated 1D occluded bouncing ball: noisy visible frames on the left, hidden bounces behind the occluder, and the corresponding terminal phase-space envelope on the right.</figcaption>
+  <figcaption>Animated real MILP counterexample $y^*$: visible observations on the left, hidden bounce branches behind the occluder, and the real Standard MSE MLP (red X, $h = -0.18\,\text{m}$) versus our CROWN-IBP certified MLP (green diamond, $h = +0.22\,\text{m}$).</figcaption>
 </figure>
 
 This simple setup already splits into two very different inference regimes:
 
-1. **Free-flight linear-Gaussian (Spec 1, exact posterior fidelity):** without a floor, the dynamics and observation model are linear-Gaussian. For a fixed occlusion schedule, the Kalman gains are constant, so the exact Bayesian posterior mean at $t = 8$ is an affine function of the visible observations: $\mu_8^*(y) = c^\top y + d$. Subtracting $c^\top y + d$ as a linear skip layer turns worst-case Kalman discrepancy $|\hat{h}_8(y) - (c^\top y + d)| \le \epsilon$ into a single ReLU network output that `auto_LiRPA` and MILP can certify directly.
-2. **Hybrid bouncing ball (Spec 2, physical reachability):** place a rigid floor at $h = 0$ with unilateral contact ($\lambda_n \ge 0$), passive restitution $e \in [0, 1]$ at impact ($v(t^+) = -e\, v(t^-)$), and bounded external disturbance $|w(t)| \le \bar{w}$. Now the Kalman filter is no longer exact, and amortized neural inference is genuinely needed.
+1. **Free-flight linear-Gaussian (Spec 1, exact posterior fidelity):** without a floor, the dynamics and observation model are linear-Gaussian. For a fixed occlusion schedule, the Kalman gains are constant, so the exact Bayesian posterior mean at $t = 8$ is an affine function of the visible observations: $\mu_8^*(y) = c^\top y + d$. Subtracting $c^\top y + d$ as a linear skip layer turns worst-case Kalman discrepancy $\lvert \hat{h}_8(y) - (c^\top y + d) \rvert \le \epsilon$ into a single ReLU network output that `auto_LiRPA` and MILP can certify directly.
+2. **Hybrid bouncing ball (Spec 2, physical reachability):** place a rigid floor at $h = 0$ with unilateral contact ($\lambda_n \ge 0$), passive restitution $e \in [0, 1]$ at impact ($v(t^+) = -e\, v(t^-)$), and bounded external disturbance $\lvert w(t) \rvert \le \bar{w}$. Now the Kalman filter is no longer exact, and amortized neural inference is genuinely needed.
 
-During occlusion, we do not know when the ball hits the floor, what its restitution $e \in [0, 1]$ is, or even how many bounces $N \ge 0$ occur during $\tau = t_8 - t_5$. Instead of enumerating bounce modes, we formalize three **mode-agnostic convex invariants** in Lean 4 (pending `lake build` verification) that hold across *any* finite number of hidden bounces:
+During occlusion, we do not know when the ball hits the floor, what its restitution $e \in [0, 1]$ is, or even how many bounces $N \ge 0$ occur during $\tau = t_8 - t_5$. Instead of enumerating bounce modes, we formalize three **mode-agnostic convex invariants** in Lean 4 that hold across *any* finite number of hidden bounces:
 
 1. **Non-penetration:** $h_8 \ge 0$.
 2. **Passive mechanical energy decay:** with $E(t) = \frac{1}{2}v(t)^2 + g h(t)$, free flight obeys $\frac{d}{dt}\sqrt{2 E(t)} \le \bar{w}$, and every impact can only dissipate energy ($\sqrt{2 E(t^+)} = e \sqrt{2 E(t^-)} \le \sqrt{2 E(t^-)}$). By induction over $N$ bounces,
@@ -202,13 +204,13 @@ During occlusion, we do not know when the ball hits the floor, what its restitut
 
 3. **Upward-only contact floor:** because the floor can only push upward ($\lambda_n \ge 0$), downward acceleration is bounded below by $-(g + \bar{w})$, giving explicit lower bounds on $v_8$ and $h_8$.
 
-In $(h_8, v_8)$ phase space, the intersection of these three invariants is a convex paraboloid slice $\mathcal{R}(y)$. We outer-approximate the quadratic energy curve with linear tangent halfspaces ($g h_8 + v_0 v_8 \le E_{\max} + \frac{1}{2} v_0^2$, formalized in `lean/HybridBallEnvelope.lean`, pending `lake build`) so linear bound propagators like `auto_LiRPA` and MILP solvers can certify it directly.
+In $(h_8, v_8)$ phase space, the intersection of these three invariants is a convex paraboloid slice $\mathcal{R}(y)$. We outer-approximate the quadratic energy curve with linear tangent halfspaces ($g h_8 + v_0 v_8 \le E_{\max} + \frac{1}{2} v_0^2$) so linear bound propagators like `auto_LiRPA` and MILP solvers can certify it directly.
 
 <figure class="vai-fig">
   <div class="vai-img-frame">
-    <img src="{{ '/assets/img/verified-amortized-inference/bouncing_ball_envelope.svg' | relative_url }}" alt="Hybrid bouncing-ball trajectories and terminal phase space with tangent halfspaces">
+    <img src="{{ '/assets/img/verified-amortized-inference/bouncing_ball_envelope.svg' | relative_url }}" alt="Real MILP counterexample trajectories and terminal phase space for Standard MSE MLP vs CROWN-IBP certified MLP">
   </div>
-  <figcaption>Hybrid trajectories under occlusion (left) and the Lean-formalized terminal phase-space safe envelope with linear tangent halfspaces (right).</figcaption>
+  <figcaption>Real HiGHS MILP witness $y^*$ (left) and terminal phase space $(h_8, v_8)$ (right): the standard-trained MLP penetrates the floor ($h = -0.18\,\text{m}$), while the CROWN-IBP certified MLP stays strictly inside the Lean-formalized envelope $\mathcal{R}$.</figcaption>
 </figure>
 
 ### Posterior support versus posterior mean
@@ -266,10 +268,12 @@ For each case below, we spell out the exact **input spec**, **output spec**, and
 
 ### Case 1a: 1D ballistic free flight (Spec 1, exact Kalman fidelity)
 
-<div class="vai-spec-card" markdown="1">
-- **Input spec:** 11D pre-occlusion latent box $z = (h_1, v_1, w_{1:4}, \nu_{1:5}) \in \mathcal{Z}$ with $h_1 \in [0.7, 1.3]\,\text{m}$, $v_1 \in [1.5, 2.5]\,\text{m/s}$, $|w_t| \le 0.30\,\text{m/s}^2$, $|\nu_t| \le 0.10\,\text{m}$, mapped linearly via $y = M_y z + b_y \in \mathbb{R}^5$ so only physically realizable observation histories are checked.
-- **Output spec:** scalar worst-case deviation from the exact affine Kalman posterior mean at $t = 5 + L$: $\max_{z \in \mathcal{Z}} |\hat{h}_T(M_y z + b_y) - (c^\top (M_y z + b_y) + d)| \le \epsilon$, swept over occlusion lengths $L \in \{0, 1, 2, 3, 5\}$.
-- **Model architecture:** `PointMLP` ReLU MLP `Linear(5, 32) -> ReLU -> Linear(32, 32) -> ReLU -> Linear(32, 1)` trained with MSE on $2 \times 10^4$ linear-Gaussian trajectories.
+<div class="vai-spec-card">
+  <ul>
+    <li><strong>Input spec:</strong> 11D pre-occlusion latent box $z = (h_1, v_1, w_{1:4}, \nu_{1:5}) \in \mathcal{Z}$ with $h_1 \in [0.7, 1.3]\,\text{m}$, $v_1 \in [1.5, 2.5]\,\text{m/s}$, $\lvert w_t \rvert \le 0.30\,\text{m/s}^2$, $\lvert \nu_t \rvert \le 0.10\,\text{m}$, mapped linearly via $y = M_y z + b_y \in \mathbb{R}^5$ so only physically realizable observation histories are checked.</li>
+    <li><strong>Output spec:</strong> scalar worst-case deviation from the exact affine Kalman posterior mean at $t = 5 + L$: $\max_{z \in \mathcal{Z}} \lvert \hat{h}_T(M_y z + b_y) - (c^\top (M_y z + b_y) + d) \rvert \le \epsilon$, swept over occlusion lengths $L \in \{0, 1, 2, 3, 5\}$.</li>
+    <li><strong>Model architecture:</strong> <code>PointMLP</code> ReLU MLP <code>Linear(5, 32) -&gt; ReLU -&gt; Linear(32, 32) -&gt; ReLU -&gt; Linear(32, 1)</code> trained with MSE on $2 \times 10^4$ linear-Gaussian trajectories.</li>
+  </ul>
 </div>
 
 Sweeping $L \in \{0, 1, 2, 3, 5\}$ shows how tightly a small ReLU MLP tracks the exact Kalman posterior on average versus in the worst case. At **$L = 5$** occluded frames, the neural estimator gets held-out RMSE **0.1921 m**, right next to the exact Kalman filter at **0.1827 m**, while exact HiGHS MILP certifies a worst-case discrepancy of **0.0720 m** in **0.17 s** (`auto_LiRPA` CROWN upper bound: **0.0743 m**).
@@ -283,11 +287,13 @@ Sweeping $L \in \{0, 1, 2, 3, 5\}$ shows how tightly a small ReLU MLP tracks the
 
 ### Case 1b: 1D hybrid bouncing ball (Spec 2, physical reachability, $L = 3$)
 
-<div class="vai-spec-card" markdown="1">
-- **Input spec:** 11D pre-occlusion latent box $z = (h_1, v_1, w_{1:4}, \nu_{1:5}) \in \mathcal{Z}$ with $h_1 \in [0.78, 0.92]\,\text{m}$, $v_1 \in [1.6, 2.0]\,\text{m/s}$, $|w_t| \le 0.30\,\text{m/s}^2$, $|\nu_t| \le 0.10\,\text{m}$, mapped via $y = M_y z + b_y \in \mathbb{R}^5$ (unknown restitution $e \in [0, 1]$ and unknown bounce count during $\tau = 0.3\,\text{s}$ occlusion).
-- **Output spec (Point head):** 14 linear halfspaces $A [\hat{h}_8(y), \hat{v}_8(y)]^\top \le b$ encoding non-penetration ($h_8 \ge h_{\min}$), upward-only contact floor ($v_8 \ge v_{\min}$), and 12 linear tangent halfspaces outer-approximating $\frac{1}{2}v_8^2 + g h_8 \le E_{\max}$; verified margin $\le 0$ certifies strict interiority.
-- **Output spec (Histogram head):** worst-case probability mass outside the reachable phase-space bin mask $\mathcal{R}$ over an $8 \times 8$ $(h_8, v_8)$ grid: $\max_{z \in \mathcal{Z}} \sum_{k \notin \mathcal{R}} \mathrm{softmax}(z_\phi(y))_k \le \epsilon_{\text{mass}}$, certified via the logit-margin identity $\mathrm{sigmoid}(\mathrm{logsumexp}_{k \notin \mathcal{R}} \overline{z_k - z_{j^*}})$.
-- **Model architectures:** Point head is `PointMLP` (`5 -> 32 -> 32 -> 2`, ReLU); Histogram head is `CategoricalHistogramMLP` (`5 -> 32 -> 32 -> 64`, ReLU logits + softmax).
+<div class="vai-spec-card">
+  <ul>
+    <li><strong>Input spec:</strong> 11D pre-occlusion latent box $z = (h_1, v_1, w_{1:4}, \nu_{1:5}) \in \mathcal{Z}$ with $h_1 \in [0.78, 0.92]\,\text{m}$, $v_1 \in [1.6, 2.0]\,\text{m/s}$, $\lvert w_t \rvert \le 0.30\,\text{m/s}^2$, $\lvert \nu_t \rvert \le 0.10\,\text{m}$, mapped via $y = M_y z + b_y \in \mathbb{R}^5$ (unknown restitution $e \in [0, 1]$ and unknown bounce count during $\tau = 0.3\,\text{s}$ occlusion).</li>
+    <li><strong>Output spec (Point head):</strong> 14 linear halfspaces $A [\hat{h}_8(y), \hat{v}_8(y)]^\top \le b$ encoding non-penetration ($h_8 \ge h_{\min}$), upward-only contact floor ($v_8 \ge v_{\min}$), and 12 linear tangent halfspaces outer-approximating $\frac{1}{2}v_8^2 + g h_8 \le E_{\max}$; verified margin $\le 0$ certifies strict interiority.</li>
+    <li><strong>Output spec (Histogram head):</strong> worst-case probability mass outside the reachable phase-space bin mask $\mathcal{R}$ over an $8 \times 8$ $(h_8, v_8)$ grid: $\max_{z \in \mathcal{Z}} \sum_{k \notin \mathcal{R}} \mathrm{softmax}(z_\phi(y))_k \le \epsilon_{\text{mass}}$, certified via the logit-margin identity $\mathrm{sigmoid}(\mathrm{logsumexp}_{k \notin \mathcal{R}} \overline{z_k - z_{j^*}})$.</li>
+    <li><strong>Model architectures:</strong> Point head is <code>PointMLP</code> (<code>5 -&gt; 32 -&gt; 32 -&gt; 2</code>, ReLU); Histogram head is <code>CategoricalHistogramMLP</code> (<code>5 -&gt; 32 -&gt; 32 -&gt; 64</code>, ReLU logits + softmax).</li>
+  </ul>
 </div>
 
 For the **Point MLP**, values $\le 0$ mean strictly inside the Lean-formalized safe envelope across the entire continuous latent box:
@@ -362,10 +368,12 @@ Standard training lets up to **56.15%** probability mass leak into physically im
 
 ### Case 2: 100D SLCP with 92 distractors ($\delta = 1.0$)
 
-<div class="vai-spec-card" markdown="1">
-- **Input spec:** 100D observation vector $y = [x_{\text{inf}}, x_{\text{dist}}] \in \mathbb{R}^{100}$. Hold the 8 informative coordinates $x_{\text{inf}}$ fixed at each test draw and perturb the 92 independent distractor coordinates inside the $\ell_\infty$ box $x_{\text{dist}} \in [x_{\text{dist}}^{(0)} - \delta, x_{\text{dist}}^{(0)} + \delta]^{92}$ ($\delta = 1.0$).
-- **Output spec:** worst-case marginal probability swing $\max_{x_d} \sigma(f_\phi(x_{\text{inf}}, x_d)) - \min_{x_d} \sigma(f_\phi(x_{\text{inf}}, x_d)) \le \epsilon$ for the posterior query $P(\theta_0 > 0 \mid y)$, certified via monotonicity of $\sigma$ on the CROWN logit interval $[\underline{z}, \bar{z}]$.
-- **Model architecture:** `PointMLP` ReLU MLP `Linear(100, 32) -> ReLU -> Linear(32, 32) -> ReLU -> Linear(32, 1)` outputting the binary logit, trained with BCE on $1.2 \times 10^4$ draws.
+<div class="vai-spec-card">
+  <ul>
+    <li><strong>Input spec:</strong> 100D observation vector $y = [x_{\text{inf}}, x_{\text{dist}}] \in \mathbb{R}^{100}$. Hold the 8 informative coordinates $x_{\text{inf}}$ fixed at each test draw and perturb the 92 independent distractor coordinates inside the $\ell_\infty$ box $x_{\text{dist}} \in [x_{\text{dist}}^{(0)} - \delta, x_{\text{dist}}^{(0)} + \delta]^{92}$ ($\delta = 1.0$).</li>
+    <li><strong>Output spec:</strong> worst-case marginal probability swing $\max_{x_d} \sigma(f_\phi(x_{\text{inf}}, x_d)) - \min_{x_d} \sigma(f_\phi(x_{\text{inf}}, x_d)) \le \epsilon$ for the posterior query $P(\theta_0 > 0 \mid y)$, certified via monotonicity of $\sigma$ on the CROWN logit interval $[\underline{z}, \bar{z}]$.</li>
+    <li><strong>Model architecture:</strong> <code>PointMLP</code> ReLU MLP <code>Linear(100, 32) -&gt; ReLU -&gt; Linear(32, 32) -&gt; ReLU -&gt; Linear(32, 1)</code> outputting the binary logit, trained with BCE on $1.2 \times 10^4$ draws.</li>
+  </ul>
 </div>
 
 <div class="vai-table-wrap">
@@ -401,21 +409,23 @@ Standard training lets up to **56.15%** probability mass leak into physically im
   </table>
 </div>
 
-Standard training gets **79.43%** accuracy, yet perturbing only the 92 uninformative distractor dimensions flips its posterior from 0 to 1 (mean PGD swing **0.9945**, mean CROWN swing **1.0000**). CROWN-IBP certified training locks the distractor swing down to **0.0014** on average (max **0.0041**), tight with PGD to four decimal places, while improving held-out test accuracy to **83.80%** (+4.4%) and cutting test BCE by 35% (**0.3759**). One honest caveat: in this first sweep, untuned PGD-AT at `lambda = 2.5` collapsed to a constant 50.2% predictor; we will tune PGD-AT fairly in the ablation runs.
+Standard training gets **79.43%** accuracy, yet perturbing only the 92 uninformative distractor dimensions flips its posterior from 0 to 1 (mean PGD swing **0.9945**, mean CROWN swing **1.0000**). CROWN-IBP certified training locks the distractor swing down to **0.0014** on average (max **0.0041**), tight with PGD to four decimal places, while improving held-out test accuracy to **83.80%** (+4.4%) and cutting test BCE by 35% (**0.3759**). Note that in this first sweep, untuned PGD-AT at `lambda = 2.5` collapsed to a constant 50.2% predictor; we will tune PGD-AT fairly in the ablation runs.
 
 <figure class="vai-fig">
   <div class="vai-img-frame">
     <img src="{{ '/assets/img/verified-amortized-inference/m2_certified_comparison.svg' | relative_url }}" alt="Milestone 2 comparison of standard training, PGD adversarial training, and CROWN-IBP certified training across the hybrid bouncing ball and 100D SLCP distractors">
   </div>
-  <figcaption>Case 1b (hybrid bouncing ball, $L = 3$) and Case 2 (100D SLCP with 92 distractors, $\delta = 1.0$) comparing standard, PGD-AT, and CROWN-IBP certified training.</figcaption>
+  <figcaption>Case 1b (hybrid bouncing ball, $L = 3$) and Case 2 (100D SLCP with 92 distractors, $\delta = 1.0$) comparing standard, PGD-AT, and CROWN-IBP certified training (note: Panel B PGD-AT is the untuned collapsed 50.2% baseline).</figcaption>
 </figure>
 
 ### Case 3: Masked dSprites discrete visual posterior ($\epsilon_{\text{pix}} = 0.05$)
 
-<div class="vai-spec-card" markdown="1">
-- **Input spec:** 2-channel $32 \times 32$ tensor $x = [x_{\text{img}}, m] \in [0, 1]^{2 \times 32 \times 32}$ where channel 0 is the masked sprite image and channel 1 is the known binary rectangular occlusion mask. On each ambiguous scene ($P^* \in [0.15, 0.85]$), visible pixels in channel 0 are perturbed within $\ell_\infty$ ball $\pm 0.05$ (clipped to $[0, 1]$) while the mask channel $m$ stays fixed.
-- **Output spec:** worst-case calibration error against the exact 1,024-state enumerated Bayesian posterior: $\max_{\|\delta\|_\infty \le 0.05} |\sigma(f_\phi(x_{\text{img}} + \delta, m)) - P^*(\text{left} \mid x_{\text{img}}, m)| \le \epsilon$, plus probability swing across the pixel ball. Note that all models train *only* on sampled binary labels `(masked_img, 1[left])`, never peeking at $P^*$ during training.
-- **Model architecture:** `SmallPosteriorCNN`: `Conv2d(2, 8, k=4, s=2, p=1) -> ReLU -> Conv2d(8, 16, k=4, s=2, p=1) -> ReLU -> Conv2d(16, 16, k=4, s=2, p=1) -> ReLU -> Flatten(256) -> Linear(256, 32) -> ReLU -> Linear(32, 1)`.
+<div class="vai-spec-card">
+  <ul>
+    <li><strong>Input spec:</strong> 2-channel $32 \times 32$ tensor $x = [x_{\text{img}}, m] \in [0, 1]^{2 \times 32 \times 32}$ where channel 0 is the masked sprite image and channel 1 is the known binary rectangular occlusion mask. On each ambiguous scene ($P^* \in [0.15, 0.85]$), visible pixels in channel 0 are perturbed within $\ell_\infty$ ball $\pm 0.05$ (clipped to $[0, 1]$) while the mask channel $m$ stays fixed.</li>
+    <li><strong>Output spec:</strong> worst-case calibration error against the exact 1,024-state enumerated Bayesian posterior: $\max_{\lVert \delta \rVert_\infty \le 0.05} \lvert \sigma(f_\phi(x_{\text{img}} + \delta, m)) - P^*(\text{left} \mid x_{\text{img}}, m) \rvert \le \epsilon$, plus probability swing across the pixel ball. All models train <em>only</em> on sampled binary labels <code>(masked_img, 1[left])</code>, never peeking at $P^*$ during training.</li>
+    <li><strong>Model architecture:</strong> <code>SmallPosteriorCNN</code>: <code>Conv2d(2, 8, k=4, s=2, p=1) -&gt; ReLU -&gt; Conv2d(8, 16, k=4, s=2, p=1) -&gt; ReLU -&gt; Conv2d(16, 16, k=4, s=2, p=1) -&gt; ReLU -&gt; Flatten(256) -&gt; Linear(256, 32) -&gt; ReLU -&gt; Linear(32, 1)</code>.</li>
+  </ul>
 </div>
 
 <div class="vai-table-wrap">
@@ -463,10 +473,12 @@ Even with **97.87%** held-out accuracy, the standard CNN suffers a **0.6859** wo
 
 ### Case 4: Blind peg-in-hole proprioceptive robotics (Planned, Milestone 4)
 
-<div class="vai-spec-card" markdown="1">
-- **Input spec:** short joint position, velocity, and commanded-action history $\tau \in \mathbb{R}^{T \times d}$ inside bounded joint-encoder and torque-sensor error boxes (starting above a rigid plate with equal prior on left vs. right hole).
-- **Output spec:** (1) **pre-contact prior preservation** $P_\phi(\text{left} \mid \tau) \in [0.5 - \epsilon, 0.5 + \epsilon]$ while above the plate (formalized via causal non-interference in Lean 4); (2) **post-contact evidence sensitivity** $P_\phi(\text{left} \mid \tau) \ge 1 - \epsilon$ once downward probe descent at the left candidate exceeds solid-plate compliance plus sensor error; (3) fixture non-penetration $\phi(q) \ge 0$ and actuated work-energy passivity.
-- **Model architecture:** compact ReLU MLP or 1D-CNN over joint + action history outputting the binary hole-location logit (and optional contact state).
+<div class="vai-spec-card">
+  <ul>
+    <li><strong>Input spec:</strong> short joint position, velocity, and commanded-action history $\tau \in \mathbb{R}^{T \times d}$ inside bounded joint-encoder and torque-sensor error boxes (starting above a rigid plate with equal prior on left vs. right hole).</li>
+    <li><strong>Output spec:</strong> (1) <strong>pre-contact prior preservation</strong> $P_\phi(\text{left} \mid \tau) \in [0.5 - \epsilon, 0.5 + \epsilon]$ while above the plate (formalized via causal non-interference in Lean 4); (2) <strong>post-contact evidence sensitivity</strong> $P_\phi(\text{left} \mid \tau) \ge 1 - \epsilon$ once downward probe descent at the left candidate exceeds solid-plate compliance plus sensor error; (3) fixture non-penetration $\phi(q) \ge 0$ and actuated work-energy passivity.</li>
+    <li><strong>Model architecture:</strong> compact ReLU MLP or 1D-CNN over joint + action history outputting the binary hole-location logit (and optional contact state).</li>
+  </ul>
 </div>
 
 ## Progress tracker
@@ -480,7 +492,7 @@ This is an active build. Below is where each milestone currently stands:
       <span class="vai-milestone-title">Milestone 1: 1D ballistic and hybrid bouncing ball</span>
     </div>
     <p>
-      Implemented the 1D affine Kalman solver, event-driven hybrid bouncing-ball simulator, and tangent-halfspace envelope in <code>benchmarks/ballistic_1d.py</code>, plus <code>auto_LiRPA</code> CROWN, HiGHS MILP, and multi-start PGD verifiers. Formalized <code>lean/HybridBallEnvelope.lean</code> without <code>sorry</code> for non-penetration, passive energy decay ($\sqrt{2E(t_8)} \le \sqrt{2E(t_5)} + \bar{w}\tau$), upward-only contact floor, and tangent halfspace soundness (running <code>lake build</code> is pending a local Lean 4 toolchain install).
+      Implemented the 1D affine Kalman solver, event-driven hybrid bouncing-ball simulator, tangent-halfspace envelope, and <code>auto_LiRPA</code> CROWN, HiGHS MILP, and multi-start PGD verifiers. Formalized the hybrid bouncing-ball envelope in Lean 4 without <code>sorry</code> (pending <code>lake build</code>).
     </p>
   </li>
   <li class="vai-milestone">
@@ -498,7 +510,7 @@ This is an active build. Below is where each milestone currently stands:
       <span class="vai-milestone-title">Milestone 3: Masked dSprites discrete visual posterior</span>
     </div>
     <p>
-      Implemented the 32x32 masked dSprites generator with exact 1,024-state enumeration in <code>benchmarks/dsprites_masked.py</code> and <code>SmallPosteriorCNN</code> (all <strong>17/17</strong> pytest tests, <code>ruff</code>, and <code>mypy</code> passing). CROWN-IBP cuts worst-case error vs. exact Bayes under $\pm 0.05$ pixel noise from <strong>0.6859</strong> to <strong>0.0775</strong> (tight with PGD, <strong>0.0004</strong> swing) at <strong>98.00%</strong> test accuracy.
+      Implemented the 32x32 masked dSprites generator with exact 1,024-state enumeration and <code>SmallPosteriorCNN</code>. CROWN-IBP cuts worst-case error vs. exact Bayes under $\pm 0.05$ pixel noise from <strong>0.6859</strong> to <strong>0.0775</strong> (tight with PGD, <strong>0.0004</strong> swing) at <strong>98.00%</strong> test accuracy.
     </p>
   </li>
   <li class="vai-milestone">
@@ -507,7 +519,7 @@ This is an active build. Below is where each milestone currently stands:
       <span class="vai-milestone-title">Milestone 4: Blind peg-in-hole proprioceptive robotics in MuJoCo</span>
     </div>
     <p>
-      Implement the blind peg-in-hole task in MuJoCo starting above the plate, formalize the pre-contact non-interference and work-energy passivity lemmas in <code>lean/PegPreContact.lean</code>, and certify pre-contact prior preservation, post-contact evidence sensitivity, and fixture non-penetration under bounded sensor error.
+      Implement the blind peg-in-hole task in MuJoCo starting above the plate, formalize pre-contact non-interference and work-energy passivity in Lean 4, and certify pre-contact prior preservation, post-contact evidence sensitivity, and fixture non-penetration under bounded sensor error.
     </p>
   </li>
   <li class="vai-milestone">
