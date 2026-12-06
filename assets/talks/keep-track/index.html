@@ -277,6 +277,20 @@
     .vq-label-fact { left: 968px; top: 420px; text-align: left; }
     .vq-out { left: 792px; top: 448px; width: 404px; height: 88px; }
     #verified-bilateral-q2-flow .vq-q1 > strong small { display: block; margin-top: 1px; }
+    #verified-bilateral-q2-flow .block:has(.vq-term:hover, .vq-term:focus, .vq-term:focus-within) { z-index: 45; }
+    .vq-term { position: relative; display: inline-block; border-bottom: 2px dotted var(--blue); cursor: help; }
+    .vq-term:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 2px; }
+    .vq-tip { visibility: hidden; opacity: 0; pointer-events: none; position: absolute; z-index: 60; left: 0; top: calc(100% + 8px); box-sizing: border-box; width: 440px; padding: 12px 14px; border-radius: 8px; background: #1f2330; color: #f8fafc; box-shadow: 0 8px 24px #0004; text-align: left; font-size: 13.5px; font-weight: 400; line-height: 1.45; white-space: normal; cursor: auto; }
+    .vq-tip-up { top: auto; bottom: calc(100% + 8px); }
+    .vq-tip::after { content: ""; position: absolute; left: 0; bottom: 100%; width: 100%; height: 12px; }
+    .vq-tip-up::after { bottom: auto; top: 100%; }
+    .vq-tip b { display: block; margin-bottom: 4px; color: #93c5fd; font-weight: 600; font-size: 14px; }
+    .vq-tip .vq-tip-p { display: block; margin: 0 0 6px; line-height: 1.42; }
+    .vq-tip .vq-tip-p:last-child { margin-bottom: 0; }
+    .vq-tip code { background: #ffffff1a; color: #e2e8f0; padding: 0 3px; border-radius: 3px; font-size: 12.5px; }
+    .vq-tip .semantic-mark.role-relation { color: #e9d5ff; background: #6b338a66; border-bottom-color: #c084fc; }
+    .vq-term:hover .vq-tip, .vq-term:focus .vq-tip, .vq-term:focus-within .vq-tip { visibility: visible; opacity: 1; pointer-events: auto; }
+    @media print { .vq-tip { display: none; } }
     /* The failure slide sets the error counts beside what the rankers argue; search errors and ranker errors take the first two palette slots. */
     #failure-modes h2 { margin-bottom: 0.5em; }
     .failure-grid { display: grid; grid-template-columns: 540px 1fr; gap: 40px; font-size: 16px; line-height: 1.4; }
@@ -2346,12 +2360,12 @@ verify_biomarker_claim votes: [False, False, False] -&gt; NO_RELATION (Q2 skippe
       <div class="block vq-sentence"><strong>Tagged sentence <small>· real pair</small></strong>“Samples from <code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">COVID-19</span><code class="tag">&lt;/T&gt;</code> positive individuals also displayed marked increases in CXCL9, <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">CXCL10</span><code class="tag">&lt;/H&gt;</code>, and CXCL11 transcripts…”<div class="vq-meta">Gold: <strong>NO_RELATION</strong> · search offered <code>BIOMARKER</code>; verifier votes 0/3 False.</div></div>
       <div class="block inject vq-q1 fragment" data-fragment-index="1"><strong>rank_bilateral_proved_readings <small>Q1 · 5 shuffles</small></strong>
         <dl>
-          <dt>1. Attachment</dt><dd>checks clause linkage; rejects cohort or drug-product inference</dd>
-          <dt>2. Coverage</dt><dd>keeps negated, hedged, and study-aim claims; separates <code>BIOMARKER</code>, <code>MODULATES</code>, and <code>AGONIST</code></dd>
+          <dt><span class="vq-term" tabindex="0">1. Attachment<span class="vq-tip" role="tooltip"><b>Attachment check (precision guard)</b><span class="vq-tip-p">Verifies that the sentence's syntax and clause structure actually link <code>&lt;H&gt;</code> specifically to <code>&lt;T&gt;</code> under the claimed relation, rather than mere co-occurrence.</span><span class="vq-tip-p">Rejects wrong grammatical agents, parallel or "respectively" lists pairing <code>&lt;H&gt;</code> with another item, cohort mentions, and world-knowledge <code>DRUG : GENE</code> inference (e.g. drug <code>&lt;H&gt;</code> used in <code>&lt;T&gt;</code>-positive/mutated patients, or <code>&lt;H&gt;</code> as a <code>&lt;T&gt;</code> concentrate, without stating <code>&lt;H&gt;</code> acts on <code>&lt;T&gt;</code>).</span></span></span></dt><dd>checks clause linkage; rejects cohort or drug-product inference</dd>
+          <dt><span class="vq-term" tabindex="0">2. Coverage<span class="vq-tip" role="tooltip"><b>Coverage &amp; relation-boundary check (recall guard)</b><span class="vq-tip-p">When <code>&lt;H&gt;</code> and <code>&lt;T&gt;</code> are linked, picks the task relation that fits explicitly or implicitly, keeping negated, hedged, doubtful, study-aim, and clinical-trial discussions instead of over-rejecting them to <code>NO_RELATION</code>.</span><span class="vq-tip-p"><code>GENE : DISEASE</code>: separates <code>BIOMARKER</code> (diagnostic/prognostic/severity marker, not mere tissue expression or cell phenotype), <code>MODULATES</code> (targeting <code>&lt;H&gt;</code> alters disease course), and <code>CAUSAL_EFFECT</code> (<code>&lt;H&gt;</code> drives/induces <code>&lt;T&gt;</code>). <code>DRUG : GENE</code>: <code>ANTAGONIST</code> (inhibits/reduces), <code>AGONIST</code> (activates/increases), <code>MODULATES</code> (nondirectional).</span></span></span></dt><dd>keeps negated, hedged, and study-aim claims; separates <code>BIOMARKER</code>, <code>MODULATES</code>, and <code>AGONIST</code></dd>
         </dl>
       </div>
       <span class="arrow-label vq-label-orders fragment" data-fragment-index="1">5 shuffled orders</span>
-      <div class="block inject vq-condorcet fragment" data-fragment-index="1"><strong>Condorcet select_winner <small>· clone-proof</small></strong>Strict pairwise majority (&gt; 2.5/5), Borda fallback on cycles. Stops facticity clones from outvoting 3/5 <code>NO_RELATION</code>.</div>
+      <div class="block inject vq-condorcet fragment" data-fragment-index="1"><strong><span class="vq-term" tabindex="0">Condorcet<span class="vq-tip vq-tip-up" role="tooltip"><b>Condorcet pairwise majority (clone-proof)</b><span class="vq-tip-p">An option wins if it beats every other option head-to-head in strictly more than half of the 5 shuffles (&gt; 2.5/5, i.e. at least 3-2). Cycles or even ties fall back to mean rank (Borda), then offered order.</span><span class="vq-tip-p">Why it replaces Borda: when search offers 3 facticity clones of one relation (<code>fact</code>, <code>possible</code>, <code>uncommitted</code>), the 2 shuffles where positive wins push <code>NO_RELATION</code> to rank 3, letting a clone beat <code>NO_RELATION</code> on mean rank even when <code>NO_RELATION</code> wins 3/5 shuffles. Under Condorcet, <code>NO_RELATION</code> beats every clone 3-2.</span></span></span> select_winner <small>· clone-proof</small></strong>Strict pairwise majority (&gt; 2.5/5), Borda fallback on cycles. Stops facticity clones from outvoting 3/5 <code>NO_RELATION</code>.</div>
       <span class="arrow-label vq-label-norel fragment" data-fragment-index="1">NO_RELATION</span>
       <div class="block unread vq-norel fragment" data-fragment-index="1"><strong>NO_RELATION <small>· stops here</small></strong>Skips biomarker verification and Q2 facticity (0 extra calls).</div>
       <span class="arrow-label vq-label-bio fragment" data-fragment-index="2">BIOMARKER<br>wins</span>
