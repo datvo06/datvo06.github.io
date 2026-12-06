@@ -156,6 +156,17 @@
         "fn": 164,
         "jtp": 771
       },
+      "bilateral_q2": {
+        "precision": 85.47,
+        "recall": 81.73,
+        "relation_f1": 83.56,
+        "joint_f1": 77.1,
+        "facticity_accuracy": 92.27,
+        "tp": 841,
+        "fp": 143,
+        "fn": 188,
+        "jtp": 776
+      },
       "verified_bilateral_q2": {
         "precision": 86.95,
         "recall": 80.95,
