@@ -499,38 +499,45 @@ Even with **97.87%** held-out accuracy, the standard CNN suffers a **0.6859** wo
       <tr>
         <td>Standard training</td>
         <td class="vai-num">100.0%</td>
-        <td class="vai-num">0.2388</td>
-        <td class="vai-num">0.2595</td>
-        <td class="vai-num">0.0%</td>
-        <td class="vai-num">0.9598</td>
-        <td class="vai-num">0.9534</td>
-        <td class="vai-num">75.0%</td>
+        <td class="vai-num">0.0376</td>
+        <td class="vai-num">0.0455</td>
+        <td class="vai-num">68.8%</td>
+        <td class="vai-num">0.9507</td>
+        <td class="vai-num">0.9302</td>
+        <td class="vai-num">18.8%</td>
       </tr>
       <tr>
         <td>PGD-AT</td>
         <td class="vai-num">100.0%</td>
-        <td class="vai-num">0.0337</td>
-        <td class="vai-num">0.0363</td>
-        <td class="vai-num">93.8%</td>
-        <td class="vai-num">0.9814</td>
-        <td class="vai-num">0.9800</td>
+        <td class="vai-num">0.0022</td>
+        <td class="vai-num">0.0022</td>
+        <td class="vai-num">100.0%</td>
+        <td class="vai-num">0.9875</td>
+        <td class="vai-num">0.9844</td>
         <td class="vai-num">100.0%</td>
       </tr>
       <tr class="vai-highlight">
         <td><strong>CROWN-IBP certified</strong></td>
         <td class="vai-num"><strong>100.0%</strong></td>
-        <td class="vai-num"><strong>0.0004</strong></td>
-        <td class="vai-num"><strong>0.0004</strong></td>
+        <td class="vai-num"><strong>0.0000</strong></td>
+        <td class="vai-num"><strong>0.0000</strong></td>
         <td class="vai-num"><strong>100.0%</strong></td>
-        <td class="vai-num"><strong>0.9952</strong></td>
-        <td class="vai-num"><strong>0.9945</strong></td>
+        <td class="vai-num"><strong>0.9883</strong></td>
+        <td class="vai-num"><strong>0.9883</strong></td>
         <td class="vai-num"><strong>100.0%</strong></td>
       </tr>
     </tbody>
   </table>
 </div>
 
-Even with **100.0%** post-contact accuracy, the standard MLP fails **100%** of pre-contact prior-preservation checks (`Pre MILP = 0.2388`, `CROWN = 0.2595`), hallucinating confident hole predictions before touching the plate. CROWN-IBP certified training keeps **100.0%** post-contact accuracy while certifying **100.0%** of both pre-contact windows (**`CROWN = 0.0004`**, matching exact MILP to four decimals) and decisive post-contact windows (**`CROWN min P = 0.9945`**).
+Even with **100.0%** post-contact accuracy, the standard MLP certifies only **68.8%** of pre-contact windows (`CROWN = 0.0455`, with individual windows swinging up to `[0.398, 0.605]`) and only **18.8%** of decisive post-contact windows (`CROWN min P = 0.9302`). CROWN-IBP certified training keeps **100.0%** post-contact accuracy while certifying **100.0%** of both pre-contact windows (**`CROWN = 0.0000`**) and decisive post-contact windows (**`CROWN min P = 0.9883`**, matching exact MILP to four decimals).
+
+<figure class="vai-fig">
+  <div class="vai-img-frame">
+    <img src="{{ '/assets/img/verified-amortized-inference/peg_in_hole_rollout.gif' | relative_url }}" alt="Animated MuJoCo blind peg-in-hole rollouts for hole left and hole right with live Standard vs CROWN-IBP certified posterior curves">
+  </div>
+  <figcaption>Animated real MuJoCo blind peg-in-hole rollouts (Panels A and B) and live sliding-window posterior $P_\phi(\text{left} \mid \tau_t)$ with certified sensor-noise bands (Panel C): CROWN-IBP stays pinned at 0.500 throughout pre-contact ($t \le 0.22\,\text{s}$) and snaps cleanly to $\ge 0.987$ (left) or $\le 0.001$ (right) upon contact.</figcaption>
+</figure>
 
 <figure class="vai-fig">
   <div class="vai-img-frame">
@@ -577,7 +584,7 @@ This is an active build. Below is where each milestone currently stands:
       <span class="vai-milestone-title">Milestone 4: Blind peg-in-hole proprioceptive robotics in MuJoCo</span>
     </div>
     <p>
-      Implemented the 2-DOF blind peg-in-hole task in MuJoCo starting above the plate and formalized pre-contact non-interference, decisive probe elimination, and actuated work-energy passivity in Lean 4 (without <code>sorry</code>, pending <code>lake build</code>). CROWN-IBP certifies <strong>100%</strong> of pre-contact prior-preservation checks (<code>CROWN = 0.0004</code>, vs. standard <code>0.2595</code>) and <strong>100%</strong> of decisive post-contact windows (<code>CROWN min P = 0.9945</code>) at <strong>100%</strong> post-contact accuracy.
+      Implemented the 2-DOF blind peg-in-hole task in MuJoCo starting above the plate and formalized pre-contact non-interference, decisive probe elimination, and actuated work-energy passivity in Lean 4 (without <code>sorry</code>, pending <code>lake build</code>). CROWN-IBP certifies <strong>100%</strong> of pre-contact prior-preservation checks (<code>CROWN = 0.0000</code>, vs. standard <code>68.8%</code>) and <strong>100%</strong> of decisive post-contact windows (<code>CROWN min P = 0.9883</code>, vs. standard <code>18.8%</code>) at <strong>100%</strong> post-contact accuracy.
     </p>
   </li>
   <li class="vai-milestone">
