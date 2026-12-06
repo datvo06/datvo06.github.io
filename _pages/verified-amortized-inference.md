@@ -1,0 +1,524 @@
+---
+layout: page
+title: "Verified Amortized Inference"
+permalink: /verified-amortized-inference/
+description: Formal verification and certified training for amortized neural Bayesian inference.
+nav: false
+---
+
+<style>
+  .vai-page figure.vai-fig {
+    margin: 1.4rem 0;
+    text-align: center;
+  }
+  .vai-page figure.vai-fig .vai-img-frame {
+    background: #ffffff;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 6px;
+    padding: 0.75rem;
+    display: inline-block;
+    max-width: 100%;
+  }
+  .vai-page figure.vai-fig img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .vai-page figure.vai-fig figcaption {
+    font-size: 0.875rem;
+    color: var(--global-text-color-light);
+    margin-top: 0.55rem;
+    text-align: center;
+  }
+  .vai-spec-card {
+    border-left: 3px solid #2563eb;
+    background: var(--global-card-bg-color);
+    border-top: 1px solid var(--global-divider-color);
+    border-right: 1px solid var(--global-divider-color);
+    border-bottom: 1px solid var(--global-divider-color);
+    border-radius: 0 6px 6px 0;
+    padding: 0.75rem 1rem;
+    margin: 0.9rem 0 1.2rem;
+    font-size: 0.92rem;
+  }
+  .vai-spec-card ul {
+    margin: 0;
+    padding-left: 1.15rem;
+  }
+  .vai-spec-card li {
+    margin: 0.28rem 0;
+    line-height: 1.5;
+  }
+  .vai-table-wrap {
+    overflow-x: auto;
+    margin: 1rem 0 1.4rem;
+  }
+  .vai-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  .vai-table th,
+  .vai-table td {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--global-divider-color);
+    vertical-align: top;
+    text-align: left;
+  }
+  .vai-table thead th {
+    border-bottom: 2px solid var(--global-divider-color);
+    font-weight: 600;
+  }
+  .vai-table tr.vai-highlight {
+    background: rgba(31, 78, 121, 0.08);
+  }
+  .vai-num {
+    text-align: right !important;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .vai-milestone-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.2rem 0 1.8rem;
+  }
+  .vai-milestone {
+    border: 1px solid var(--global-divider-color);
+    border-radius: 6px;
+    padding: 0.9rem 1.05rem;
+    margin-bottom: 0.85rem;
+    background: var(--global-card-bg-color);
+  }
+  .vai-milestone-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.45rem;
+  }
+  .vai-milestone-title {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .vai-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+  }
+  .vai-badge-done {
+    color: #1b6b3a;
+    background: rgba(27, 107, 58, 0.12);
+    border-color: rgba(27, 107, 58, 0.35);
+  }
+  .vai-badge-progress {
+    color: #9a5b00;
+    background: rgba(154, 91, 0, 0.12);
+    border-color: rgba(154, 91, 0, 0.35);
+  }
+  .vai-badge-planned {
+    color: var(--global-text-color-light);
+    background: rgba(128, 128, 128, 0.1);
+    border-color: var(--global-divider-color);
+  }
+  html[data-theme='dark'] .vai-badge-done {
+    color: #6ee7a0;
+    background: rgba(110, 231, 160, 0.14);
+    border-color: rgba(110, 231, 160, 0.35);
+  }
+  html[data-theme='dark'] .vai-badge-progress {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.14);
+    border-color: rgba(251, 191, 36, 0.35);
+  }
+  .vai-milestone p {
+    margin: 0.3rem 0 0;
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+</style>
+
+<div class="vai-page" markdown="1">
+
+Recently, we have been working on a question that sits right between probabilistic inference and formal verification: when you train a neural network to amortize Bayesian inference, how do you know it will not break physical laws or hallucinate certainty on an unseen observation?
+
+Right now, amortized neural inference networks (simulation-based inference, neural posterior estimation, learned filters) are evaluated almost exclusively on average-case held-out metrics: RMSE, negative log-likelihood (NLL), simulation-based calibration (SBC), and classifier two-sample tests (C2ST). Those metrics tell you how the network behaves on a typical test draw. They say nothing about worst-case behavior. A network with near-optimal test RMSE can still predict a ball teleporting through a floor during occlusion, shift its posterior when you wiggle an uninformative distractor dimension, or report 99% confidence before any informative contact has happened.
+
+This page introduces **Verified Amortized Inference** and tracks our implementation progress across five milestones. The core idea is a two-stage verification chain: formalize the physical specification in Lean 4, then certify (and train) the neural posterior against that specification with `auto_LiRPA`, `alpha-beta-CROWN`, and exact MILP.
+
+## The two-stage pipeline
+
+If you hand-derive a physical reachable envelope on paper and type the inequalities into Python, you leave a fragile gap in the Trusted Computing Base (TCB). A single sign error or a missed multi-bounce corner case means the neural verifier ends up certifying the wrong spec.
+
+So we split verification into two stages:
+
+1. **Stage 1 (Lean 4 physics-to-spec prover):** formalize the hybrid rigid-body axioms (gravity, unilateral non-penetration, passive restitution $e \in [0, 1]$, and bounded disturbance) in Lean 4, derive that every observation-consistent trajectory lies inside a convex safe envelope $\mathcal{R}(y)$, and export the linear inequalities for the neural verifier. (Honest status note: `lean/HybridBallEnvelope.lean` is written without `sorry`, and running `lake build` to machine-check it is pending a local Lean 4 toolchain install.)
+2. **Stage 2 (neural network verifier):** use `auto_LiRPA`, `alpha-beta-CROWN`, and exact MILP to certify that the amortized posterior $q_\phi(x_T \mid y)$ assigns at most $\epsilon$ probability mass outside $\mathcal{R}(y)$ over all physically valid latent realizations $z \in \mathcal{Z}$.
+
+<figure class="vai-fig">
+  <div class="vai-img-frame">
+    <img src="{{ '/assets/img/verified-amortized-inference/pipeline.svg' | relative_url }}" alt="Two-stage Lean 4 physics-to-spec prover and neural network verifier pipeline">
+  </div>
+  <figcaption>Target two-stage verification pipeline: Lean 4 formalizes the observation-consistent safe envelope, and Stage 2 certifies the neural posterior against those exported inequalities.</figcaption>
+</figure>
+
+For every specification, we also run random sampling and multi-start projected gradient descent (PGD) inside the exact same valid input set $\mathcal{Z}$, so every result reports the full lower-to-upper bracket:
+
+$$
+\max\big(\text{Empirical max},\; \text{PGD lower bound}\big) \;\le\; \text{True worst-case} \;\le\; \text{Certified upper bound}.
+$$
+
+Note that empirical random draws and independent PGD restarts are two separate lower bounds (occasionally $10^4$ random draws slightly edge out 128 unseeded PGD restarts, and both stay below exact MILP). That bracket keeps us honest: if a fast bound propagator is loose, the gap between the lower bound (or exact MILP) and the certified upper bound shows up immediately.
+
+## Motivating example: an occluded bouncing ball
+
+Let's start with a concrete physical system before any taxonomy. Take a 1D vertical ball falling under gravity ($g = 9.81\,\text{m/s}^2$) with timestep $\Delta t = 0.1\,\text{s}$ over $T = 8$ steps. You observe its height with bounded sensor noise for the first five frames ($t = 1, \dots, 5$), and then a wall occludes the ball for the remaining frames ($t = 6, 7, 8$; in our sweeps we vary the occlusion length $L \in \{0, 1, 2, 3, 5\}$).
+
+<figure class="vai-fig">
+  <div class="vai-img-frame">
+    <img src="{{ '/assets/img/verified-amortized-inference/bouncing_ball_occlusion.gif' | relative_url }}" alt="Animated 1D occluded bouncing ball and terminal phase-space envelope">
+  </div>
+  <figcaption>Animated 1D occluded bouncing ball: noisy visible frames on the left, hidden bounces behind the occluder, and the corresponding terminal phase-space envelope on the right.</figcaption>
+</figure>
+
+This simple setup already splits into two very different inference regimes:
+
+1. **Free-flight linear-Gaussian (Spec 1, exact posterior fidelity):** without a floor, the dynamics and observation model are linear-Gaussian. For a fixed occlusion schedule, the Kalman gains are constant, so the exact Bayesian posterior mean at $t = 8$ is an affine function of the visible observations: $\mu_8^*(y) = c^\top y + d$. Subtracting $c^\top y + d$ as a linear skip layer turns worst-case Kalman discrepancy $|\hat{h}_8(y) - (c^\top y + d)| \le \epsilon$ into a single ReLU network output that `auto_LiRPA` and MILP can certify directly.
+2. **Hybrid bouncing ball (Spec 2, physical reachability):** place a rigid floor at $h = 0$ with unilateral contact ($\lambda_n \ge 0$), passive restitution $e \in [0, 1]$ at impact ($v(t^+) = -e\, v(t^-)$), and bounded external disturbance $|w(t)| \le \bar{w}$. Now the Kalman filter is no longer exact, and amortized neural inference is genuinely needed.
+
+During occlusion, we do not know when the ball hits the floor, what its restitution $e \in [0, 1]$ is, or even how many bounces $N \ge 0$ occur during $\tau = t_8 - t_5$. Instead of enumerating bounce modes, we formalize three **mode-agnostic convex invariants** in Lean 4 (pending `lake build` verification) that hold across *any* finite number of hidden bounces:
+
+1. **Non-penetration:** $h_8 \ge 0$.
+2. **Passive mechanical energy decay:** with $E(t) = \frac{1}{2}v(t)^2 + g h(t)$, free flight obeys $\frac{d}{dt}\sqrt{2 E(t)} \le \bar{w}$, and every impact can only dissipate energy ($\sqrt{2 E(t^+)} = e \sqrt{2 E(t^-)} \le \sqrt{2 E(t^-)}$). By induction over $N$ bounces,
+
+   $$
+   \sqrt{2 E(t_8)} \;\le\; \sqrt{2 E(t_5)} + \bar{w}\tau, \qquad \text{so} \qquad \frac{1}{2}v_8^2 + g h_8 \;\le\; E_{\max}(y_{1:5}).
+   $$
+
+3. **Upward-only contact floor:** because the floor can only push upward ($\lambda_n \ge 0$), downward acceleration is bounded below by $-(g + \bar{w})$, giving explicit lower bounds on $v_8$ and $h_8$.
+
+In $(h_8, v_8)$ phase space, the intersection of these three invariants is a convex paraboloid slice $\mathcal{R}(y)$. We outer-approximate the quadratic energy curve with linear tangent halfspaces ($g h_8 + v_0 v_8 \le E_{\max} + \frac{1}{2} v_0^2$, formalized in `lean/HybridBallEnvelope.lean`, pending `lake build`) so linear bound propagators like `auto_LiRPA` and MILP solvers can certify it directly.
+
+<figure class="vai-fig">
+  <div class="vai-img-frame">
+    <img src="{{ '/assets/img/verified-amortized-inference/bouncing_ball_envelope.svg' | relative_url }}" alt="Hybrid bouncing-ball trajectories and terminal phase space with tangent halfspaces">
+  </div>
+  <figcaption>Hybrid trajectories under occlusion (left) and the Lean-formalized terminal phase-space safe envelope with linear tangent halfspaces (right).</figcaption>
+</figure>
+
+### Posterior support versus posterior mean
+
+Here is a subtle point that trips up naive physics-informed specs. Under multimodal contact (say the ball might either still be falling or have already bounced during occlusion), the exact Bayesian posterior mean $\mathbb{E}[x_T \mid y]$ can sit in an empty gap between modes and follow *no* single physical trajectory.
+
+That means physical laws constrain the **support of the posterior distribution** $q_\phi(x_T \mid y)$, not point-trajectory equality. Only *convex* invariants (such as non-penetration $h_8 \ge 0$ and the convex energy sublevel set $\frac{1}{2}v_8^2 + g h_8 \le E_{\max}$) transfer directly to the posterior mean by Jensen's inequality. For full distributional posteriors (such as our categorical histogram MLP), we certify directly that total probability mass placed outside the reachable bin set $\mathcal{R}(y)$ is bounded by $\epsilon_{\text{mass}}$.
+
+## Four property classes, four benchmarks
+
+Formal verification of amortized inference does not require a tractable closed-form posterior. We organize verifiable specifications into four property classes across two regimes:
+
+<div class="vai-table-wrap">
+  <table class="vai-table">
+    <thead>
+      <tr>
+        <th>Regime</th>
+        <th>Property class</th>
+        <th>What we certify</th>
+        <th>Exact posterior needed?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Model-exact</td>
+        <td>Posterior fidelity</td>
+        <td>Worst-case closeness of $q_\phi(\cdot \mid y)$ or $\hat{\mu}_\phi(y)$ to a known analytical or enumerable posterior over $y \in \mathcal{Y}$.</td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <td>Likelihood-free</td>
+        <td>Physical reachability</td>
+        <td>Posterior assigns at most $\epsilon_{\text{mass}}$ mass outside the Lean-formalized reachable set $\mathcal{R}(y)$ under hybrid dynamics and bounded noise.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Likelihood-free</td>
+        <td>Invariance and prior preservation</td>
+        <td>Posterior stays invariant to uninformative distractors, symmetries, or pre-contact observations.</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Likelihood-free</td>
+        <td>Evidence sensitivity</td>
+        <td>Posterior concentrates ($\ge 1 - \epsilon$) on the true hypothesis once observations cross a physically decisive contact threshold.</td>
+        <td>No</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## Cases, specifications, and verified results
+
+For each case below, we spell out the exact **input spec**, **output spec**, and **model architecture** alongside our verified measurements.
+
+### Case 1a: 1D ballistic free flight (Spec 1, exact Kalman fidelity)
+
+<div class="vai-spec-card" markdown="1">
+- **Input spec:** 11D pre-occlusion latent box $z = (h_1, v_1, w_{1:4}, \nu_{1:5}) \in \mathcal{Z}$ with $h_1 \in [0.7, 1.3]\,\text{m}$, $v_1 \in [1.5, 2.5]\,\text{m/s}$, $|w_t| \le 0.30\,\text{m/s}^2$, $|\nu_t| \le 0.10\,\text{m}$, mapped linearly via $y = M_y z + b_y \in \mathbb{R}^5$ so only physically realizable observation histories are checked.
+- **Output spec:** scalar worst-case deviation from the exact affine Kalman posterior mean at $t = 5 + L$: $\max_{z \in \mathcal{Z}} |\hat{h}_T(M_y z + b_y) - (c^\top (M_y z + b_y) + d)| \le \epsilon$, swept over occlusion lengths $L \in \{0, 1, 2, 3, 5\}$.
+- **Model architecture:** `PointMLP` ReLU MLP `Linear(5, 32) -> ReLU -> Linear(32, 32) -> ReLU -> Linear(32, 1)` trained with MSE on $2 \times 10^4$ linear-Gaussian trajectories.
+</div>
+
+Sweeping $L \in \{0, 1, 2, 3, 5\}$ shows how tightly a small ReLU MLP tracks the exact Kalman posterior on average versus in the worst case. At **$L = 5$** occluded frames, the neural estimator gets held-out RMSE **0.1921 m**, right next to the exact Kalman filter at **0.1827 m**, while exact HiGHS MILP certifies a worst-case discrepancy of **0.0720 m** in **0.17 s** (`auto_LiRPA` CROWN upper bound: **0.0743 m**).
+
+<figure class="vai-fig">
+  <div class="vai-img-frame">
+    <img src="{{ '/assets/img/verified-amortized-inference/m1_occlusion_sweep.svg' | relative_url }}" alt="Milestone 1 occlusion sweep comparing held-out RMSE against worst-case Kalman discrepancy">
+  </div>
+  <figcaption>Case 1a sweep across occlusion lengths: held-out RMSE stays close to the exact Kalman filter while HiGHS MILP and CROWN certify the worst-case discrepancy.</figcaption>
+</figure>
+
+### Case 1b: 1D hybrid bouncing ball (Spec 2, physical reachability, $L = 3$)
+
+<div class="vai-spec-card" markdown="1">
+- **Input spec:** 11D pre-occlusion latent box $z = (h_1, v_1, w_{1:4}, \nu_{1:5}) \in \mathcal{Z}$ with $h_1 \in [0.78, 0.92]\,\text{m}$, $v_1 \in [1.6, 2.0]\,\text{m/s}$, $|w_t| \le 0.30\,\text{m/s}^2$, $|\nu_t| \le 0.10\,\text{m}$, mapped via $y = M_y z + b_y \in \mathbb{R}^5$ (unknown restitution $e \in [0, 1]$ and unknown bounce count during $\tau = 0.3\,\text{s}$ occlusion).
+- **Output spec (Point head):** 14 linear halfspaces $A [\hat{h}_8(y), \hat{v}_8(y)]^\top \le b$ encoding non-penetration ($h_8 \ge h_{\min}$), upward-only contact floor ($v_8 \ge v_{\min}$), and 12 linear tangent halfspaces outer-approximating $\frac{1}{2}v_8^2 + g h_8 \le E_{\max}$; verified margin $\le 0$ certifies strict interiority.
+- **Output spec (Histogram head):** worst-case probability mass outside the reachable phase-space bin mask $\mathcal{R}$ over an $8 \times 8$ $(h_8, v_8)$ grid: $\max_{z \in \mathcal{Z}} \sum_{k \notin \mathcal{R}} \mathrm{softmax}(z_\phi(y))_k \le \epsilon_{\text{mass}}$, certified via the logit-margin identity $\mathrm{sigmoid}(\mathrm{logsumexp}_{k \notin \mathcal{R}} \overline{z_k - z_{j^*}})$.
+- **Model architectures:** Point head is `PointMLP` (`5 -> 32 -> 32 -> 2`, ReLU); Histogram head is `CategoricalHistogramMLP` (`5 -> 32 -> 32 -> 64`, ReLU logits + softmax).
+</div>
+
+For the **Point MLP**, values $\le 0$ mean strictly inside the Lean-formalized safe envelope across the entire continuous latent box:
+
+<div class="vai-table-wrap">
+  <table class="vai-table">
+    <thead>
+      <tr>
+        <th>Training regime (Point MLP, $L=3$)</th>
+        <th class="vai-num">Exact MILP violation</th>
+        <th class="vai-num">CROWN upper bound</th>
+        <th>Verdict</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Standard training</td>
+        <td class="vai-num">+0.1763</td>
+        <td class="vai-num">+9.39</td>
+        <td>Violates physical envelope</td>
+      </tr>
+      <tr>
+        <td>PGD-AT</td>
+        <td class="vai-num">-0.0733</td>
+        <td class="vai-num">+14.76</td>
+        <td>Safe under MILP, uncertifiable by CROWN</td>
+      </tr>
+      <tr class="vai-highlight">
+        <td><strong>CROWN-IBP certified</strong></td>
+        <td class="vai-num"><strong>-0.1789</strong></td>
+        <td class="vai-num"><strong>-0.1268</strong></td>
+        <td><strong>Provably inside envelope ($\le 0$)</strong></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Notice the PGD-AT row: adversarial training pushes the exact MILP violation negative (`-0.0733`), yet the fast `CROWN` upper bound blows up to **`+14.76`**, so the network remains uncertifiable by bound propagation. CROWN-IBP certified training pushes *both* below zero (**`MILP = -0.1789`**, **`CROWN = -0.1268`**).
+
+For the **Categorical Histogram MLP (64 bins)**, we bound worst-case unreachable probability mass alongside held-out NLL:
+
+<div class="vai-table-wrap">
+  <table class="vai-table">
+    <thead>
+      <tr>
+        <th>Training regime (Categorical Histogram MLP, 64 bins, $L=3$)</th>
+        <th class="vai-num">CROWN unreachable mass</th>
+        <th class="vai-num">Held-out NLL</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Standard training</td>
+        <td class="vai-num">0.5615</td>
+        <td class="vai-num">1.5578</td>
+      </tr>
+      <tr>
+        <td>PGD-AT</td>
+        <td class="vai-num">0.0489</td>
+        <td class="vai-num">1.5719</td>
+      </tr>
+      <tr class="vai-highlight">
+        <td><strong>CROWN-IBP certified</strong></td>
+        <td class="vai-num"><strong>0.0000</strong></td>
+        <td class="vai-num"><strong>1.5533</strong></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Standard training lets up to **56.15%** probability mass leak into physically impossible phase-space bins in the worst case. CROWN-IBP certified training drives the certified unreachable mass all the way to **0.0000** while achieving a *better* held-out NLL (**1.5533**) than standard training.
+
+### Case 2: 100D SLCP with 92 distractors ($\delta = 1.0$)
+
+<div class="vai-spec-card" markdown="1">
+- **Input spec:** 100D observation vector $y = [x_{\text{inf}}, x_{\text{dist}}] \in \mathbb{R}^{100}$. Hold the 8 informative coordinates $x_{\text{inf}}$ fixed at each test draw and perturb the 92 independent distractor coordinates inside the $\ell_\infty$ box $x_{\text{dist}} \in [x_{\text{dist}}^{(0)} - \delta, x_{\text{dist}}^{(0)} + \delta]^{92}$ ($\delta = 1.0$).
+- **Output spec:** worst-case marginal probability swing $\max_{x_d} \sigma(f_\phi(x_{\text{inf}}, x_d)) - \min_{x_d} \sigma(f_\phi(x_{\text{inf}}, x_d)) \le \epsilon$ for the posterior query $P(\theta_0 > 0 \mid y)$, certified via monotonicity of $\sigma$ on the CROWN logit interval $[\underline{z}, \bar{z}]$.
+- **Model architecture:** `PointMLP` ReLU MLP `Linear(100, 32) -> ReLU -> Linear(32, 32) -> ReLU -> Linear(32, 1)` outputting the binary logit, trained with BCE on $1.2 \times 10^4$ draws.
+</div>
+
+<div class="vai-table-wrap">
+  <table class="vai-table">
+    <thead>
+      <tr>
+        <th>Training regime (100D SLCP, $\delta=1.0$, 32 test points)</th>
+        <th class="vai-num">Test Acc</th>
+        <th class="vai-num">Test BCE</th>
+        <th class="vai-num">Mean PGD swing</th>
+        <th class="vai-num">Mean CROWN swing</th>
+        <th class="vai-num">Max CROWN swing</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Standard training</td>
+        <td class="vai-num">79.43%</td>
+        <td class="vai-num">0.5770</td>
+        <td class="vai-num">0.9945</td>
+        <td class="vai-num">1.0000</td>
+        <td class="vai-num">1.0000</td>
+      </tr>
+      <tr class="vai-highlight">
+        <td><strong>CROWN-IBP certified</strong></td>
+        <td class="vai-num"><strong>83.80%</strong></td>
+        <td class="vai-num"><strong>0.3759</strong></td>
+        <td class="vai-num"><strong>0.0014</strong></td>
+        <td class="vai-num"><strong>0.0014</strong></td>
+        <td class="vai-num"><strong>0.0041</strong></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Standard training gets **79.43%** accuracy, yet perturbing only the 92 uninformative distractor dimensions flips its posterior from 0 to 1 (mean PGD swing **0.9945**, mean CROWN swing **1.0000**). CROWN-IBP certified training locks the distractor swing down to **0.0014** on average (max **0.0041**), tight with PGD to four decimal places, while improving held-out test accuracy to **83.80%** (+4.4%) and cutting test BCE by 35% (**0.3759**). One honest caveat: in this first sweep, untuned PGD-AT at `lambda = 2.5` collapsed to a constant 50.2% predictor; we will tune PGD-AT fairly in the ablation runs.
+
+<figure class="vai-fig">
+  <div class="vai-img-frame">
+    <img src="{{ '/assets/img/verified-amortized-inference/m2_certified_comparison.svg' | relative_url }}" alt="Milestone 2 comparison of standard training, PGD adversarial training, and CROWN-IBP certified training across the hybrid bouncing ball and 100D SLCP distractors">
+  </div>
+  <figcaption>Case 1b (hybrid bouncing ball, $L = 3$) and Case 2 (100D SLCP with 92 distractors, $\delta = 1.0$) comparing standard, PGD-AT, and CROWN-IBP certified training.</figcaption>
+</figure>
+
+### Case 3: Masked dSprites discrete visual posterior ($\epsilon_{\text{pix}} = 0.05$)
+
+<div class="vai-spec-card" markdown="1">
+- **Input spec:** 2-channel $32 \times 32$ tensor $x = [x_{\text{img}}, m] \in [0, 1]^{2 \times 32 \times 32}$ where channel 0 is the masked sprite image and channel 1 is the known binary rectangular occlusion mask. On each ambiguous scene ($P^* \in [0.15, 0.85]$), visible pixels in channel 0 are perturbed within $\ell_\infty$ ball $\pm 0.05$ (clipped to $[0, 1]$) while the mask channel $m$ stays fixed.
+- **Output spec:** worst-case calibration error against the exact 1,024-state enumerated Bayesian posterior: $\max_{\|\delta\|_\infty \le 0.05} |\sigma(f_\phi(x_{\text{img}} + \delta, m)) - P^*(\text{left} \mid x_{\text{img}}, m)| \le \epsilon$, plus probability swing across the pixel ball. Note that all models train *only* on sampled binary labels `(masked_img, 1[left])`, never peeking at $P^*$ during training.
+- **Model architecture:** `SmallPosteriorCNN`: `Conv2d(2, 8, k=4, s=2, p=1) -> ReLU -> Conv2d(8, 16, k=4, s=2, p=1) -> ReLU -> Conv2d(16, 16, k=4, s=2, p=1) -> ReLU -> Flatten(256) -> Linear(256, 32) -> ReLU -> Linear(32, 1)`.
+</div>
+
+<div class="vai-table-wrap">
+  <table class="vai-table">
+    <thead>
+      <tr>
+        <th>Training regime (Masked dSprites, $\epsilon_{\text{pix}} = 0.05$, 20 ambiguous scenes)</th>
+        <th class="vai-num">Test Acc</th>
+        <th class="vai-num">Clean MAE vs $P^*$</th>
+        <th class="vai-num">PGD Err LB</th>
+        <th class="vai-num">CROWN Err UB</th>
+        <th class="vai-num">CROWN Swing</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Standard CNN</td>
+        <td class="vai-num">97.87%</td>
+        <td class="vai-num">0.1434</td>
+        <td class="vai-num">0.6859</td>
+        <td class="vai-num">0.6859</td>
+        <td class="vai-num">1.0000</td>
+      </tr>
+      <tr>
+        <td>PGD-AT</td>
+        <td class="vai-num">98.53%</td>
+        <td class="vai-num">0.1909</td>
+        <td class="vai-num">0.1911</td>
+        <td class="vai-num">0.2016</td>
+        <td class="vai-num">0.0200</td>
+      </tr>
+      <tr class="vai-highlight">
+        <td><strong>CROWN-IBP certified</strong></td>
+        <td class="vai-num"><strong>98.00%</strong></td>
+        <td class="vai-num"><strong>0.0773</strong></td>
+        <td class="vai-num"><strong>0.0775</strong></td>
+        <td class="vai-num"><strong>0.0775</strong></td>
+        <td class="vai-num"><strong>0.0004</strong></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Even with **97.87%** held-out accuracy, the standard CNN suffers a **0.6859** worst-case error against exact Bayes (full **1.0000** swing) under $\pm 0.05$ visible-pixel noise on ambiguous occluded sprites. CROWN-IBP certified training (trained purely on simulated binary labels plus pixel-interval stability) cuts clean calibration MAE nearly in half (**0.0773**) and certifies a razor-tight **0.0775** worst-case error (`PGD = 0.0775`, `CROWN = 0.0775`, **0.0004** swing) with **98.00%** test accuracy.
+
+### Case 4: Blind peg-in-hole proprioceptive robotics (Planned, Milestone 4)
+
+<div class="vai-spec-card" markdown="1">
+- **Input spec:** short joint position, velocity, and commanded-action history $\tau \in \mathbb{R}^{T \times d}$ inside bounded joint-encoder and torque-sensor error boxes (starting above a rigid plate with equal prior on left vs. right hole).
+- **Output spec:** (1) **pre-contact prior preservation** $P_\phi(\text{left} \mid \tau) \in [0.5 - \epsilon, 0.5 + \epsilon]$ while above the plate (formalized via causal non-interference in Lean 4); (2) **post-contact evidence sensitivity** $P_\phi(\text{left} \mid \tau) \ge 1 - \epsilon$ once downward probe descent at the left candidate exceeds solid-plate compliance plus sensor error; (3) fixture non-penetration $\phi(q) \ge 0$ and actuated work-energy passivity.
+- **Model architecture:** compact ReLU MLP or 1D-CNN over joint + action history outputting the binary hole-location logit (and optional contact state).
+</div>
+
+## Progress tracker
+
+This is an active build. Below is where each milestone currently stands:
+
+<ul class="vai-milestone-list">
+  <li class="vai-milestone">
+    <div class="vai-milestone-head">
+      <span class="vai-badge vai-badge-done">Done</span>
+      <span class="vai-milestone-title">Milestone 1: 1D ballistic and hybrid bouncing ball</span>
+    </div>
+    <p>
+      Implemented the 1D affine Kalman solver, event-driven hybrid bouncing-ball simulator, and tangent-halfspace envelope in <code>benchmarks/ballistic_1d.py</code>, plus <code>auto_LiRPA</code> CROWN, HiGHS MILP, and multi-start PGD verifiers. Formalized <code>lean/HybridBallEnvelope.lean</code> without <code>sorry</code> for non-penetration, passive energy decay ($\sqrt{2E(t_8)} \le \sqrt{2E(t_5)} + \bar{w}\tau$), upward-only contact floor, and tangent halfspace soundness (running <code>lake build</code> is pending a local Lean 4 toolchain install).
+    </p>
+  </li>
+  <li class="vai-milestone">
+    <div class="vai-milestone-head">
+      <span class="vai-badge vai-badge-done">Done</span>
+      <span class="vai-milestone-title">Milestone 2: Certified training and 100D SLCP distractors</span>
+    </div>
+    <p>
+      Implemented Standard, PGD-AT, and CROWN-IBP certified trainers plus the 100D <code>sbibm</code> SLCP-Distractors benchmark. CROWN-IBP certifies strict interiority on the hybrid bouncing-ball point MLP ($\text{CROWN} = -0.1268 \le 0$), drives histogram unreachable mass to <strong>0.0000</strong> with improved NLL (<strong>1.5533</strong>), and reduces 100D SLCP distractor swing from <strong>1.0000</strong> to <strong>0.0014</strong> while lifting accuracy from <strong>79.43%</strong> to <strong>83.80%</strong>.
+    </p>
+  </li>
+  <li class="vai-milestone">
+    <div class="vai-milestone-head">
+      <span class="vai-badge vai-badge-done">Done</span>
+      <span class="vai-milestone-title">Milestone 3: Masked dSprites discrete visual posterior</span>
+    </div>
+    <p>
+      Implemented the 32x32 masked dSprites generator with exact 1,024-state enumeration in <code>benchmarks/dsprites_masked.py</code> and <code>SmallPosteriorCNN</code> (all <strong>17/17</strong> pytest tests, <code>ruff</code>, and <code>mypy</code> passing). CROWN-IBP cuts worst-case error vs. exact Bayes under $\pm 0.05$ pixel noise from <strong>0.6859</strong> to <strong>0.0775</strong> (tight with PGD, <strong>0.0004</strong> swing) at <strong>98.00%</strong> test accuracy.
+    </p>
+  </li>
+  <li class="vai-milestone">
+    <div class="vai-milestone-head">
+      <span class="vai-badge vai-badge-planned">Planned</span>
+      <span class="vai-milestone-title">Milestone 4: Blind peg-in-hole proprioceptive robotics in MuJoCo</span>
+    </div>
+    <p>
+      Implement the blind peg-in-hole task in MuJoCo starting above the plate, formalize the pre-contact non-interference and work-energy passivity lemmas in <code>lean/PegPreContact.lean</code>, and certify pre-contact prior preservation, post-contact evidence sensitivity, and fixture non-penetration under bounded sensor error.
+    </p>
+  </li>
+  <li class="vai-milestone">
+    <div class="vai-milestone-head">
+      <span class="vai-badge vai-badge-planned">Planned</span>
+      <span class="vai-milestone-title">Milestone 5: Solver scalability, ONNX/vnnlib artifacts, and manuscript</span>
+    </div>
+    <p>
+      Run solver scalability and tightness sweeps (<code>Gurobi</code> MILP/MIQCP vs. <code>alpha-beta-CROWN</code> with and without branch-and-bound across width, depth, and tangent halfspace count), export reproducible <code>ONNX</code> and <code>vnnlib</code> verification benchmarks, and draft the paper.
+    </p>
+  </li>
+</ul>
+
+</div>
