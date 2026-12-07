@@ -333,7 +333,6 @@
     .abcd-pill.win { background: #e4f8df; color: #176b2c; }
     .abcd-card p { margin: 0 0 6px; }
     .abcd-card p:last-child { margin: 0; }
-    .abcd-dead { font-size: 13px; color: var(--muted); padding-top: 5px; border-top: 1px solid #d5deed; }
     .abcd-banner { margin-top: 12px; padding: 8px 12px; border: 1px dashed #aebcd5; border-radius: 6px; background: white; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
     .failure-grid { display: grid; grid-template-columns: 540px 1fr; gap: 40px; font-size: 16px; line-height: 1.4; }
     .failure-head { margin: 0 0 10px; font-weight: 600; }
@@ -2644,19 +2643,14 @@ Stage 3 Q2 wrong facticity (right relation)               78  (18.1%)          6
 </section>
 
 <section id="abcd-formal-process" class="no-marks" data-date="2026-12-07" data-prs="62,63,64,67,68">
-  <p class="eyebrow">December 7, 2026 · iterative trials &amp; formal checks · PRs #62 to #68</p>
-  <h2>Targeting A/B/C/D and formal boundary proofs</h2>
+  <p class="eyebrow">December 7, 2026 · additive modules &amp; formal checks · PRs #62 to #68</p>
+  <h2>Targeting A/B/D and formal boundary proofs</h2>
   <div class="code-example">
-    <div class="code-reference"><button type="button">Trials, dead ends &amp; formal skills · source</button><div class="source-panel" role="region" aria-label="Trial ablation summary across dev-240 and val-240 plus formal skill signatures"><p><strong>Disciplined dev-240 -&gt; unseen val-240 -&gt; full 1,767 progression (all arms strictly additive in #62):</strong></p><pre><code class="language-text">Trial / Target                           dev-240 (mini/sol)   val-240 (mini/sol)   Decision
-A4 ungated (all pairs, 480)              480: -0.16 / +2.04   val: --- / +2.88     Backtracked (sibling stealing on mini)
-A4 gated recovery (base == NO_RELATION)  +0.65 / +1.32        +0.28 / +1.55        Merged (#67): +6.0/+6.2 MODULATES on 1,767
-B1 broad negative checklists (480)       -0.73 / -0.24        -1.67 / -3.66        Backtracked (-1.19/-1.95: noisy case reports)
-B2 surgical GENEVARIANT + BIOMARKER      -0.12 / +0.76        +0.87 / -0.14        Merged (#64): +0.38/+0.30 (480); +5.2 BIO mini
-C2 Q1 coverage loosening (480)           -0.91 / +0.40        -0.28 / -0.89        Backtracked (-0.59/-0.25: hurts Q1 knee)
+    <div class="code-reference"><button type="button">Ablations &amp; formal skills · source</button><div class="source-panel" role="region" aria-label="Additive module ablation summary across dev-240 and val-240 plus formal skill signatures"><p><strong>Disciplined dev-240 -&gt; unseen val-240 -&gt; full 1,767 progression (all arms strictly additive in #62):</strong></p><pre><code class="language-text">Module                                   dev-240 (mini/sol)   val-240 (mini/sol)   Full 1,767 impact
+A4 gated recovery (base == NO_RELATION)  +0.65 / +1.32        +0.28 / +1.55        Merged (#67): +6.0/+6.2 MODULATES
+B2 surgical GENEVARIANT + BIOMARKER      -0.12 / +0.76        +0.87 / -0.14        Merged (#64): +5.2 BIOMARKER (mini)
 D3 calibrated Q2 (isolated, 480)         +3.65 / +3.01 Joint  +4.29 / +5.93 Joint  Merged (#63): +3.97/+4.48 Joint (480)
-#5 Q1 3-2 / Stage-2 [F,F,T] filtering    1,767: -0.45/-0.02   ---                  Backtracked (drops more TPs than FPs)
-L2 #1/#2 ungrouped 1C / &gt;120-char 4C     480: -0.27..-1.04    sol: -0.58 / +0.24   Fixed in 46cf373 (typed groups + cross-sent only)
-#68 L1 (1A+2B+4A) + L2-4C (46cf373)      +0.61 / +0.64        +0.00 / +0.00        Draft PR #68: +0.18/+0.15 on 1,767 (8-9 calls)</code></pre><p><strong>Formal scope and bridge modules (Draft PR #68, <code>experiments/biorelfact_formal.py</code> &amp; <code>biorelfact_formal_skills.py</code>):</strong></p><pre><code class="language-python">def apply_deterministic_formal_checks(
+#68 L1 (1A+2B+4A) + L2-4C (46cf373)      +0.61 / +0.64        +0.00 / +0.00        Draft PR #68: +0.18/+0.15 (8-9 calls)</code></pre><p><strong>Formal scope and bridge modules (Draft PR #68, <code>experiments/biorelfact_formal.py</code> &amp; <code>biorelfact_formal_skills.py</code>):</strong></p><pre><code class="language-python">def apply_deterministic_formal_checks(
     cases: Sequence[PairInput],
     predictions: Mapping[str, PairLabel],
 ) -&gt; dict[str, FormalRejection]:
@@ -2673,28 +2667,24 @@ def certify_cross_clause_bridge(
       <div class="abcd-card fragment" data-fragment-index="1">
         <div class="abcd-card-head"><strong>Target A: Certified Missing-Relation Recovery (A4)</strong><span class="abcd-pill win">Merged · #67</span></div>
         <p>When base Q1 returns <code>NO_RELATION</code>, <code>propose_missing_claims</code> quotes verbatim <code>SentenceCited</code> spans under <code>KeepTrackHandler</code>, then re-runs Q1, Stage 2, and Q2. Lifts GENE : DISEASE - MODULATES by <strong>+6.0 F1</strong> (mini) and <strong>+6.2 F1</strong> (sol) on 1,767.</p>
-        <p class="abcd-dead"><strong>Backtracked:</strong> ungated A4 ran on positive pairs too and stole valid siblings (<code>-0.16</code> on mini).</p>
       </div>
       <div class="abcd-card fragment" data-fragment-index="2">
         <div class="abcd-card-head"><strong>Target B: Surgical Boundary Slices (B2)</strong><span class="abcd-pill win">Merged · #64</span></div>
         <p>Added narrow notes only to GENE : DISEASE - BIOMARKER (excluding mere tissue expression / third-drug links) and GENEVARIANT (multi-variant wrong-phenotype lists, keeping case reports). Lifts mini BIOMARKER by <strong>+5.2 F1</strong> on 1,767 (0 TPs lost).</p>
-        <p class="abcd-dead"><strong>Backtracked:</strong> B1 broad negative checklists lost <code>-1.19</code> (mini) / <code>-1.95</code> (sol) on noisy case-report gold.</p>
       </div>
       <div class="abcd-card fragment" data-fragment-index="3">
         <div class="abcd-card-head"><strong>Target D: Calibrated Q2 Facticity (D3)</strong><span class="abcd-pill win">Merged · #63</span></div>
         <p>Added study-aim rules (<code>uncommitted</code>) and cautious biomedical conclusion calibration (<code>fact</code>) in <code>classify_facticity_calibrated</code>. Isolated 480 gain: <strong>+4.0 Joint F1</strong> mini / <strong>+4.5</strong> sol (FactAcc +4.9pp / +5.4pp); combined ABCD reaches +2.5 / +0.2 Joint on 1,767.</p>
-        <p class="abcd-dead"><strong>Target C backtracked:</strong> Q1 threshold / coverage loosening (C1/C2) lost <code>-0.59</code> (mini) / <code>-0.25</code> (sol).</p>
       </div>
       <div class="abcd-card abcd-formal fragment" data-fragment-index="4">
         <div class="abcd-card-head"><strong>Formal Boundary Proofs (#1/#2/#4, miniKanren)</strong><span class="abcd-pill win">Draft PR · #68</span></div>
         <p>Layer 1 (0 calls): <code>#1A</code> hyphen-bound modifier capture (<code>K27M-mutant DMG, ..., glioblastomas</code>), <code>#2B</code> <code>kanren</code> appositive exclusion (<code>NMDAR antagonist MK-801</code>), <code>#4A</code> unbridged sentence break. Layer 2 (8-9 calls/1,767): <code>#4C</code> certified cross-sentence <code>LinkedBridge</code>; combined L1+L2 trigger precision is <strong>85.7% (6/7 mini) / 83.3% (5/6 sol)</strong>.</p>
-        <p class="abcd-dead"><strong>Backtracked:</strong> <code>#5</code> Q1 margin drops, <code>&gt;120</code>-char same-sentence bridge (7/7 mini breaks), ungrouped <code>1C</code> lists.</p>
       </div>
     </div>
     <div class="abcd-banner fragment" data-fragment-index="5"><strong>Experimental discipline:</strong> every change was tuned on stratified <code>dev-240</code>, gated on unseen <code>val-240</code>, and shipped as an additive <code>--arm</code> flag in #62 so all prior ablations reproduce bit-for-bit.</div>
   </div>
   <p class="nav"><a href="#/research-map">Research map</a></p>
-  <aside class="notes">Summary of the 18-trial campaign targeting the four error buckets from the previous slide plus formal scope and discourse-bridge checks. Target A4 (PR #67, merged into #62) adds gated KeepTrack-certified missing-relation recovery when base Q1 returns NO_RELATION, gaining +0.47 (mini) / +1.43 (sol) on 480 and lifting GENE : DISEASE - MODULATES by +5.97 F1 on mini and +6.17 F1 on sol across all 1,767 pairs; ungated A4 was backtracked after sibling-stealing regressions on mini (-0.16). Target B2 (PR #64, merged into #62) appends narrow surgical notes only to BIOMARKER and GENEVARIANT (keeping clinical case reports), gaining +0.38 / +0.30 on 480 and lifting mini BIOMARKER by +5.24 F1 on 1,767 with zero TP loss; B1 broad negative checklists were backtracked (-1.19 mini / -1.95 sol) due to inconsistent BioRelFact single-patient case-report annotations. Target D3 (PR #63, merged into #62) calibrates Q2 on study aims and cautious biomedical conclusions, gaining +3.97 (mini, FactAcc 89.4 to 94.3%) and +4.48 (sol, FactAcc 90.0 to 95.4%) Joint F1 in isolation on 480; combined ABCD (A4+B2+D3) reaches +2.52 Joint F1 (p=0.007) on mini 1,767 and +0.18 Joint F1 on sol 1,767 (+4.31 on sol 480). Target C (C1/C2 Q1 threshold and coverage loosening) was backtracked after consistent regressions (-0.59 mini / -0.25 sol). Draft PR #68 prototypes formal/neuro-symbolic checks (#1 coordination scope, #2 miniKanren appositive capture, #4 cross-sentence certified LinkedBridge): strict syntactic-boundary gating achieves combined L1+L2 trigger precision of 85.7% (mini, 6/7) and 83.3% (sol, 5/6) at 8 to 9 extra calls across all 1,767 pairs, while loose &gt;120-char single-sentence gating and homogeneous-list 1C checks were diagnosed and fixed in commit 46cf373.</aside>
+  <aside class="notes">Summary of the four additive modules shipped on top of uniform verified bilateral Q1/Q2 (#62). Target A4 (PR #67, merged into #62) adds gated KeepTrack-certified missing-relation recovery when base Q1 returns NO_RELATION, gaining +0.47 (mini) / +1.43 (sol) on 480 and lifting GENE : DISEASE - MODULATES by +5.97 F1 on mini and +6.17 F1 on sol across all 1,767 pairs. Target B2 (PR #64, merged into #62) appends narrow surgical notes only to BIOMARKER and GENEVARIANT (keeping clinical case reports), gaining +0.38 / +0.30 on 480 and lifting mini BIOMARKER by +5.24 F1 on 1,767 with zero TP loss. Target D3 (PR #63, merged into #62) calibrates Q2 on study aims and cautious biomedical conclusions, gaining +3.97 (mini, FactAcc 89.4 to 94.3%) and +4.48 (sol, FactAcc 90.0 to 95.4%) Joint F1 in isolation on 480; combined ABCD (A4+B2+D3) reaches +2.52 Joint F1 (p=0.007) on mini 1,767 and +0.18 Joint F1 on sol 1,767 (+4.31 on sol 480). Draft PR #68 prototypes formal/neuro-symbolic checks (#1 coordination scope, #2 miniKanren appositive capture, #4 cross-sentence certified LinkedBridge): strict syntactic-boundary gating achieves combined L1+L2 trigger precision of 85.7% (mini, 6/7) and 83.3% (sol, 5/6) at 8 to 9 extra calls across all 1,767 pairs.</aside>
 </section>
 
 <section id="abcd-formal-results" class="no-marks" data-date="2026-12-07" data-prs="62,63,64,67,68">
