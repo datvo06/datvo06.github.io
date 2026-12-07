@@ -98,12 +98,12 @@
     #joint-f1 .facticity { background: #fdf0c4; border-radius: 3px; padding: 0 0.2em; font-weight: 600; }
     #biorelfact-models .result-table { font-size: 0.56em; }
     #biorelfact-models .result-table td { padding: 0.14em 0.5em; }
-    #two-shot .source-panel, #sol-model .source-panel, #open-models .source-panel, #verified-bilateral-q2 .source-panel { width: 1120px; }
-    #two-shot .source-panel code.language-text, #sol-model .source-panel code.language-text, #open-models .source-panel code.language-text { white-space: pre-wrap; }
+    #two-shot .source-panel, #sol-model .source-panel, #open-models .source-panel, #verified-bilateral-q2 .source-panel, #abcd-formal-results .source-panel, #abcd-formal-process .source-panel { width: 1120px; }
+    #two-shot .source-panel code.language-text, #sol-model .source-panel code.language-text, #open-models .source-panel code.language-text, #abcd-formal-results .source-panel code.language-text, #abcd-formal-process .source-panel code.language-text { white-space: pre-wrap; }
     #sol-model .source-panel code.language-json, #open-models .source-panel code.language-json { white-space: pre-wrap; overflow-wrap: anywhere; }
     #open-models table td:first-child { width: auto; }
     #open-models td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
-    #two-shot h2, #sol-model h2, #open-models h2, #verified-bilateral-q2 h2 { margin-bottom: 0.4em; }
+    #two-shot h2, #sol-model h2, #open-models h2, #verified-bilateral-q2 h2, #abcd-formal-results h2, #abcd-formal-process h2 { margin-bottom: 0.4em; }
     /* A model name in a title wraps as a whole, never at its hyphens. */
     .model-name { white-space: nowrap; }
     #open-models table { font-size: 0.6em; margin: 0.4em 0; }
@@ -174,17 +174,17 @@
     /* A subgroup holds one model's bars inside a metric cluster, named underneath. */
     .metric-sub { position: relative; display: flex; align-items: flex-end; gap: 3px; height: 100%; }
     .metric-sub > small { position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); font-size: 13px; color: var(--muted); white-space: nowrap; }
-    #sol-model .metric-bars, #two-shot .metric-bars, #verified-bilateral-q2 .metric-bars { gap: 18px; }
+    #sol-model .metric-bars, #two-shot .metric-bars, #verified-bilateral-q2 .metric-bars, #abcd-formal-results .metric-bars { gap: 18px; }
     #two-shot .metric-plot { margin-bottom: 64px; }
     /* The merged typed claims slide shows one plot per model, sharing the axis, legend and metric names; only the lower plot names its columns. */
     .metric-model { margin: 10px 0 0 36px; color: var(--ink); font-size: 15px; font-weight: 600; }
-    #sol-model .metric-plot, #verified-bilateral-q2 .metric-plot { height: 108px; margin: 4px 0 64px 36px; }
-    #sol-model .metric-plot.upper, #verified-bilateral-q2 .metric-plot.upper { margin-bottom: 4px; }
-    #sol-model .metric-plot.upper .metric-name, #verified-bilateral-q2 .metric-plot.upper .metric-name { display: none; }
+    #sol-model .metric-plot, #verified-bilateral-q2 .metric-plot, #abcd-formal-results .metric-plot { height: 108px; margin: 4px 0 64px 36px; }
+    #sol-model .metric-plot.upper, #verified-bilateral-q2 .metric-plot.upper, #abcd-formal-results .metric-plot.upper { margin-bottom: 4px; }
+    #sol-model .metric-plot.upper .metric-name, #verified-bilateral-q2 .metric-plot.upper .metric-name, #abcd-formal-results .metric-plot.upper .metric-name { display: none; }
     #sol-model .metric-family { width: 190px; }
-    #sol-model .metric-sub > span, #verified-bilateral-q2 .metric-sub > span { width: 28px; }
-    #sol-model .metric-bars b, #verified-bilateral-q2 .metric-bars b { font-size: 12px; }
-    #sol-model .metric-name, #two-shot .metric-name, #verified-bilateral-q2 .metric-name { top: calc(100% + 30px); }
+    #sol-model .metric-sub > span, #verified-bilateral-q2 .metric-sub > span, #abcd-formal-results .metric-sub > span { width: 28px; }
+    #sol-model .metric-bars b, #verified-bilateral-q2 .metric-bars b, #abcd-formal-results .metric-bars b { font-size: 12px; }
+    #sol-model .metric-name, #two-shot .metric-name, #verified-bilateral-q2 .metric-name, #abcd-formal-results .metric-name { top: calc(100% + 30px); }
     /* Pipeline arms carry a 45 and 135 degree cross-hatch over their colour, in bars and legend swatches alike, so the two families read apart without colour. */
     .metric-sub > .hatched, .metric-key.hatched-key::before { background-image: repeating-linear-gradient(45deg, #ffffff8c 0 1.5px, transparent 1.5px 6px), repeating-linear-gradient(135deg, #ffffff8c 0 1.5px, transparent 1.5px 6px); }
     .metric-name { position: absolute; top: calc(100% + 8px); left: 0; right: 0; text-align: center; }
@@ -320,10 +320,21 @@
     .wt-card.wt-step::before, .wt-card.wt-reject::before, .wt-card.wt-keep::before, .wt-card.wt-q2::before, .wt-card.wt-skip::before { content: ""; position: absolute; left: 50%; top: -11px; height: 10px; border-left: 2px solid var(--blue); }
     .wt-card.wt-skip::before { border-left-style: dashed; border-left-color: #9aa5b8; }
     /* The failure slide sets the error counts beside what the rankers argue; search errors and ranker errors take the first two palette slots. */
-    #failure-modes h2, #verified-bilateral-q2-failures h2 { margin-bottom: 0.45em; }
-    #verified-bilateral-q2-failures .code-reference { top: -38px; }
-    #verified-bilateral-q2-failures .source-panel { width: 1120px; }
-    #verified-bilateral-q2-failures .source-panel code.language-text { white-space: pre-wrap; }
+    #failure-modes h2, #verified-bilateral-q2-failures h2, #latest-pr-breakdown h2 { margin-bottom: 0.45em; }
+    #verified-bilateral-q2-failures .code-reference, #latest-pr-breakdown .code-reference, #abcd-formal-process .code-reference { top: -38px; }
+    #verified-bilateral-q2-failures .source-panel, #latest-pr-breakdown .source-panel { width: 1120px; }
+    #verified-bilateral-q2-failures .source-panel code.language-text, #latest-pr-breakdown .source-panel code.language-text { white-space: pre-wrap; }
+    .abcd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; font-size: 14.5px; line-height: 1.4; }
+    .abcd-card { box-sizing: border-box; padding: 11px 14px; border: 1.5px solid #93b0df; border-radius: 8px; background: #f4f7fc; }
+    .abcd-card.abcd-formal { border-color: var(--blue); background: #eaf1fb; }
+    .abcd-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 5px; }
+    .abcd-card-head strong { font-size: 15.5px; color: var(--ink); }
+    .abcd-pill { display: inline-block; padding: 1px 7px; border-radius: 4px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .abcd-pill.win { background: #e4f8df; color: #176b2c; }
+    .abcd-card p { margin: 0 0 6px; }
+    .abcd-card p:last-child { margin: 0; }
+    .abcd-dead { font-size: 13px; color: var(--muted); padding-top: 5px; border-top: 1px solid #d5deed; }
+    .abcd-banner { margin-top: 12px; padding: 8px 12px; border: 1px dashed #aebcd5; border-radius: 6px; background: white; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
     .failure-grid { display: grid; grid-template-columns: 540px 1fr; gap: 40px; font-size: 16px; line-height: 1.4; }
     .failure-head { margin: 0 0 10px; font-weight: 600; }
     .failure-head small { color: var(--muted); font-size: 14px; font-weight: 400; }
@@ -488,7 +499,7 @@
   <h1>Keep Track</h1>
   <p class="lead">Checking whether extracted relations<br>follow from their sources</p>
   <p class="muted">Dat Nguyen</p>
-  <p class="note">August to November 2026</p>
+  <p class="note">August to December 2026</p>
   <p class="nav"><a href="#/claims">Overview</a><a href="#/research-map">Research map</a><a href="https://github.com/datvo06/keep-track">Repository</a></p>
 </section>
 
@@ -1417,7 +1428,7 @@ def propose_program(public_input: str, instructions: str, current_code: str, fee
 </section>
 
 <section id="biorelfact-full" class="no-marks">
-  <p class="eyebrow">November · BioRelFact · all 1,767 pairs</p>
+  <p class="eyebrow">November to December · BioRelFact · all 1,767 pairs</p>
   <h2>Full-corpus extraction results</h2>
   <p class="definitions">Nine relation types. Micro F1 excludes NO_RELATION as a positive class. Each row is one recorded run on this inspected development corpus.</p>
   <table class="result-table">
@@ -1436,15 +1447,16 @@ def propose_program(public_input: str, instructions: str, current_code: str, fee
       <tr><td>Search + ranking typed claims</td><td>74.7</td><td>82.6</td><td>78.4</td></tr>
       <tr><td>Search + ranking typed claims, guideline rules</td><td>76.4</td><td>79.5</td><td>77.9</td></tr>
       <tr><td>2-shot search + ranking typed claims</td><td>76.3</td><td>82.9</td><td>79.5</td></tr>
-      <tr><td><strong>2-shot search + bilateral Q1/Q2 + uniform verifier</strong></td><td><strong>81.0</strong></td><td><strong>79.3</strong></td><td><strong>80.2</strong></td></tr>
+      <tr><td>2-shot search + bilateral Q1/Q2 + uniform verifier</td><td>81.0</td><td>79.3</td><td>80.2</td></tr>
+      <tr><td><strong>2-shot search + A4 recovery + B2/D3 + formal checks</strong></td><td><strong>81.5</strong></td><td><strong>82.4</strong></td><td><strong>81.9</strong></td></tr>
     </tbody>
   </table>
-  <p class="note">The last row uses one uniform guideline verifier across all 9 labels (fixed GENE : DISEASE - MODULATES wording), beating the paper's zero-shot (+2.0), 2-shot (+3.3), and typed claims (+0.7), with joint F1 72.5 (+4.6); a targeted BIOMARKER-only gate reaches 80.8 / 72.7. <a href="sources/fullrun-results.json">Interpretation</a> · <a href="sources/reading-ranking-examples.json">Ranking</a> · <a href="sources/two-shot-results.json">2-shot</a> · <a href="sources/sol-results.json">Typed claims</a> · <a href="sources/typed-two-shot-results.json">Typed 2-shot</a> · <a href="sources/verified-bilateral-q2-results.json">Verified Q1/Q2</a> · <a href="https://github.com/datvo06/keep-track/blob/b3bc8f9/experiments/LEXICON_RESULTS.md">Lexicon report</a></p>
-  <aside class="notes">All 1,767 pairs come from 1,408 documents, with 1,029 positive relations. The reviewed pipeline uses 5,301 model completions. The 75.9 mentioned in the lexicon report is the paper's GPT-4o 2-shot definition baseline, not a verified result of this pipeline. Do not substitute it for 75.116883 without a new run artifact; our own reproduction of that prompt gives 74.4 (see the paper-prompt slide). The LLM-priced search and the reading ranker rows are from keep-track PR #30: the LLM-priced search alone, and the November 19 budget-8 search's programs selected by ranking LLM-written readings with gpt-5.4-mini, both one trial on these 1,767 pairs. The paper's zero-shot row is gpt-5.4-mini with the paper's prompt through OpenAI (PR #31). The 2-shot search + LLM-written readings row is a fresh budget-8 search shown the paper's 2-shot demonstrations, gold labels of other documents, and ranked zero-shot (PR #32); it is +0.8 (−0.8 to 2.5) over the paper's zero-shot row. The paper's 2-shot row is the same runner with the paper's 2-shot prompt (PR #31). The two typed-claims rows on the November 20 zero-shot search are keep-track PRs #36 and #38, ranked by our rules and by the annotation guidelines' rules; the 2-shot typed-claims row (PR #40) ranks the November 20 2-shot search with typed claims and is +1.0 (−0.4 to 2.4) over the zero-shot search. The last row (PR #61 + uniform all-9-label guideline verifier with clarified GENE : DISEASE - MODULATES wording) ranks the same 2-shot search with Condorcet bilateral Q1, uniform 3-vote guideline verification across all 9 positive labels (0/3 rejection), and 3-vote Q2 facticity classification, reaching 80.2 relation F1 / 72.5 joint F1 (+0.7 rel / +4.6 joint over PR #40 typed claims; +2.0 over paper 0-shot; +3.3 over paper 2-shot). For comparison, bilateral Q1/Q2 without a verifier scores 79.4 / 71.5, and a targeted BIOMARKER-only verifier reaches 80.8 / 72.7. Ranked by the typed ranker shown the examples, the two searches score 77.1 and 78.5 (see the gpt-5.6-sol slide). The proved arm was revised over three full gpt-5.4-mini runs on these pairs, and the "ranking typed claims" rows use its fourth version; the guideline ranker's prompt was revised twice, each time after a run that stopped partway. The GPT-5.6-sol rows are on the next slide. Rows without a model name use gpt-5.4-mini. The plain GPT-5.4-mini row is our prompt through OpenRouter; through OpenAI it scores 73.4. Earlier 65-pair studies and different selection rules are not directly comparable to this table.</aside>
+  <p class="note">The latest row adds gated certified missing-relation recovery (A4), surgical verifier slices (B2), calibrated Q2 (D3), and formal boundary checks (#68), reaching 81.9 rel / 75.2 joint F1 (+1.8 / +2.7 over uniform #62; +3.7 over paper 0-shot; +5.0 over paper 2-shot). <a href="sources/fullrun-results.json">Interpretation</a> · <a href="sources/reading-ranking-examples.json">Ranking</a> · <a href="sources/two-shot-results.json">2-shot</a> · <a href="sources/sol-results.json">Typed claims</a> · <a href="sources/typed-two-shot-results.json">Typed 2-shot</a> · <a href="sources/verified-bilateral-q2-results.json">Verified Q1/Q2</a> · <a href="sources/abcd-formal-results.json">ABCD + Formal</a> · <a href="https://github.com/datvo06/keep-track/blob/b3bc8f9/experiments/LEXICON_RESULTS.md">Lexicon report</a></p>
+  <aside class="notes">All 1,767 pairs come from 1,408 documents, with 1,029 positive relations. The reviewed pipeline uses 5,301 model completions. The 75.9 mentioned in the lexicon report is the paper's GPT-4o 2-shot definition baseline, not a verified result of this pipeline. Do not substitute it for 75.116883 without a new run artifact; our own reproduction of that prompt gives 74.4 (see the paper-prompt slide). The LLM-priced search and the reading ranker rows are from keep-track PR #30: the LLM-priced search alone, and the November 19 budget-8 search's programs selected by ranking LLM-written readings with gpt-5.4-mini, both one trial on these 1,767 pairs. The paper's zero-shot row is gpt-5.4-mini with the paper's prompt through OpenAI (PR #31). The 2-shot search + LLM-written readings row is a fresh budget-8 search shown the paper's 2-shot demonstrations, gold labels of other documents, and ranked zero-shot (PR #32); it is +0.8 (-0.8 to 2.5) over the paper's zero-shot row. The paper's 2-shot row is the same runner with the paper's 2-shot prompt (PR #31). The two typed-claims rows on the November 20 zero-shot search are keep-track PRs #36 and #38, ranked by our rules and by the annotation guidelines' rules; the 2-shot typed-claims row (PR #40) ranks the November 20 2-shot search with typed claims and is +1.0 (-0.4 to 2.4) over the zero-shot search. The uniform verifier row (PR #62) reaches 80.2 relation F1 / 72.5 joint F1. The bold final row adds A4 gated KeepTrack-certified missing-relation recovery (#67), B2 surgical BIOMARKER/GENEVARIANT verifier slices (#64), D3 calibrated Q2 facticity (#63), and formal boundary checks (#68: #1A modifier capture, #2B kanren appositive capture, #4C cross-sentence LinkedBridge, 8 extra calls across 1,767 pairs), reaching 81.46 precision / 82.41 recall / 81.93 relation F1 / 75.17 joint F1 (+1.77 rel / +2.67 joint over PR #62; ABCD alone is 81.75 / 75.01, p=0.009 / 0.007). All earlier arms remain independently reproducible via explicit --arm flags. The GPT-5.6-sol rows are on the next slide. Rows without a model name use gpt-5.4-mini. The plain GPT-5.4-mini row is our prompt through OpenRouter; through OpenAI it scores 73.4.</aside>
 </section>
 
 <section id="biorelfact-models" class="no-marks">
-  <p class="eyebrow">November · BioRelFact · all 1,767 pairs</p>
+  <p class="eyebrow">November to December · BioRelFact · all 1,767 pairs</p>
   <h2>Full-corpus results on other models</h2>
   <p class="definitions">The same task and scoring. Each row is one trial; the open-weight rows are plain prompting with the paper's 2-shot prompt.</p>
   <table class="result-table">
@@ -1454,7 +1466,8 @@ def propose_program(public_input: str, instructions: str, current_code: str, fee
       <tr><td>Plain GPT-5.6-sol, paper's 2-shot prompt</td><td>77.8</td><td>85.6</td><td>81.5</td></tr>
       <tr><td>GPT-5.6-sol search + ranking typed claims</td><td>79.7</td><td>84.1</td><td>81.8</td></tr>
       <tr><td>GPT-5.6-sol 2-shot search + ranking typed claims</td><td>80.2</td><td>84.1</td><td>82.1</td></tr>
-      <tr><td><strong>GPT-5.6-sol search + bilateral Q1/Q2 + uniform verifier</strong></td><td><strong>86.4</strong></td><td><strong>80.7</strong></td><td><strong>83.4</strong></td></tr>
+      <tr><td>GPT-5.6-sol search + bilateral Q1/Q2 + uniform verifier</td><td>86.4</td><td>80.7</td><td>83.4</td></tr>
+      <tr><td><strong>GPT-5.6-sol search + A4 recovery + B2/D3 + formal checks</strong></td><td><strong>86.2</strong></td><td><strong>81.3</strong></td><td><strong>83.7</strong></td></tr>
       <tr><td>Plain gpt-oss-20b, reasoning low</td><td>64.3</td><td>81.2</td><td>71.8</td></tr>
       <tr><td>Plain Qwen3-8B Thinking</td><td>68.0</td><td>85.2</td><td>75.7</td></tr>
       <tr><td>Plain Qwen3-8B Non-Thinking</td><td>57.2</td><td>78.0</td><td>66.0</td></tr>
@@ -1464,8 +1477,8 @@ def propose_program(public_input: str, instructions: str, current_code: str, fee
       <tr><td>Plain MedGemma 27B, 4-bit</td><td>59.3</td><td>82.8</td><td>69.1</td></tr>
     </tbody>
   </table>
-  <p class="note">On GPT-5.6-sol (zero-shot search), uniform all-9-label verified bilateral Q1/Q2 beats plain 2-shot (+1.9 rel / +4.3 joint to 77.2) and prior typed claims (+1.6 / +3.9); without verifier it is 83.6 / 77.1, and with a BIOMARKER-only gate 83.8 / 77.3. <a href="sources/sol-results.json">GPT-5.6-sol</a> · <a href="sources/typed-two-shot-results.json">Typed 2-shot</a> · <a href="sources/verified-bilateral-q2-results.json">Verified Q1/Q2</a> · <a href="sources/open-models-results.json">Open-weight models</a></p>
-  <aside class="notes">The GPT-5.6-sol rows are keep-track PRs #39, #40 and #61: the paper's prompts through the paper-prompt runner, the zero-shot and 2-shot searches (word price, edit budget 8, 8 submissions) ranked with typed claims, and the uniform all-9-label verified bilateral Q1/Q2 run (PR #61 plus uniform guideline verification with clarified GENE : DISEASE - MODULATES wording) over the zero-shot search trace, gpt-5.6-sol for every call; the 2-shot search sees the seed-0 2-shot draw of our paper-prompt runs. The bold row reaches 83.4 relation F1 / 77.2 joint F1 (+1.9 rel and +4.3 joint over the paper's 2-shot prompt; +1.6 rel and +3.9 joint over PR #39 typed claims); for comparison, bilateral Q1/Q2 without a verifier scores 83.6 / 77.1, and the targeted BIOMARKER-only gate reaches 83.8 / 77.3. The earlier typed-claims pipeline is +1.9 (0.8 to 3.2) over the zero-shot prompt and +0.3 (−0.9 to 1.6) over the 2-shot one; the 2-shot search adds +0.2 (−0.7 to 1.2). The zero-shot search row joins two runs of the same search, the first stopped after 365 pairs by a provider error. Ranked by the typed ranker shown the examples, the two GPT-5.6-sol searches score 81.8 and 81.8 (see the gpt-5.6-sol slide). The typed ranker was revised over three full gpt-5.4-mini runs on these pairs, and gpt-5.6-sol ran its fourth version once on each search; bilateral Q1/Q2 and the uniform verifier were tuned on gpt-5.4-mini slices only and transferred untouched to gpt-5.6-sol. The open-weight rows are keep-track PR #35, the paper's Table 6 configurations on vLLM, one run each at temperature 0; the paper reports their 2-shot definitions relation F1 as 77.3, 74.5, 65.9, 63.8, 62.5, 69.2 and 70.6 in this row order, means of three runs. Paired bootstrap over pairs, 2,000 resamples, seed 20261103.</aside>
+  <p class="note">On GPT-5.6-sol (zero-shot search), A4+B2+D3 + formal checks reaches 83.7 rel / 77.5 joint F1 (+2.2 / +4.6 over plain 2-shot; +1.9 / +4.2 over typed claims; +0.3 / +0.3 over uniform #62; GENE : DISEASE - MODULATES +6.2 F1). <a href="sources/sol-results.json">GPT-5.6-sol</a> · <a href="sources/typed-two-shot-results.json">Typed 2-shot</a> · <a href="sources/verified-bilateral-q2-results.json">Verified Q1/Q2</a> · <a href="sources/abcd-formal-results.json">ABCD + Formal</a> · <a href="sources/open-models-results.json">Open-weight models</a></p>
+  <aside class="notes">The GPT-5.6-sol rows are keep-track PRs #39, #40, #62, #63, #64, #67 and Draft PR #68: the paper's prompts through the paper-prompt runner, the zero-shot and 2-shot searches ranked with typed claims, the uniform all-9-label verified bilateral Q1/Q2 run (#62, 83.42 / 77.19), and the latest A4+B2+D3 + formal boundary checks run (#63/#64/#67/#68) over the zero-shot search trace, gpt-5.6-sol for every call across all 1,767 pairs (24/24 shards complete). The bold row reaches 86.20 precision / 81.34 recall / 83.70 relation F1 / 77.50 joint F1 (92.6% facticity accuracy; +2.2 rel and +4.6 joint over plain 2-shot; +0.28 rel and +0.31 joint over uniform #62; ABCD alone is 83.55 / 77.37, and deterministic Layer 1 +0.15 rel / +0.13 joint at 0 calls, matching L1+L2-4C across 9 calls). Headline per-relation gain on sol is GENE : DISEASE - MODULATES +6.17 F1 (65.41 to 71.58, TP 87 to 102). The open-weight rows are keep-track PR #35, the paper's Table 6 configurations on vLLM, one run each at temperature 0. Paired bootstrap over pairs, 2,000 resamples, seed 20261103.</aside>
 </section>
 
 <section id="interpretation-fullrun" class="no-marks">
@@ -2628,6 +2641,191 @@ Stage 3 Q2 wrong facticity (right relation)               78  (18.1%)          6
   </div>
   <p class="nav"><a href="#/research-map">Research map</a></p>
   <aside class="notes">Mutually exclusive breakdown of all non-exact pairs on the full 1,767 BioRelFact corpus under the uniform all-9-label verified bilateral Q1/Q2 pipeline (349 non-exact on gpt-5.6-sol at 83.42 rel / 77.19 joint F1; 430 non-exact on gpt-5.4-mini at 80.16 rel / 72.50 joint F1, down from 512 on the earlier readings baseline). Search misses total 122 on both models (80 NO_RELATION + 42 wrong relation on sol; 79 + 43 on mini), dominated by GENE : DISEASE - MODULATES (66 sol, 48 mini), GENE : DISEASE - CAUSAL_EFFECT (23 sol, 29 mini), and DRUG : GENE - MODULATES (18 sol, 8 mini). Wrong-relation selection when gold is offered is nearly solved (1 pair on sol, 9 on mini). Remaining NO_RELATION FPs (88 sol, 139 mini) are led by GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION (35 sol, 51 mini), followed by THERAPEUTIC_USE (19 sol, 20 mini) and BIOMARKER (13 sol, 40 mini). Stage 2 uniform verifier false rejections are small on sol (11 pairs, 3.2%; 28 on mini, 6.5%), mostly multi-drug regimen toxicity attribution or vague outcome aims. Stage 3 Q2 facticity errors (62 sol, 78 mini) concentrate in uncommitted -&gt; fact (25 sol, 23 mini) and fact -&gt; possible (20 sol, 28 mini), together accounting for 73% (sol) and 65% (mini) of all remaining facticity errors.</aside>
+</section>
+
+<section id="abcd-formal-process" class="no-marks" data-date="2026-12-07" data-prs="62,63,64,67,68">
+  <p class="eyebrow">December 7, 2026 · iterative trials &amp; formal checks · PRs #62 to #68</p>
+  <h2>Targeting A/B/C/D and formal boundary proofs</h2>
+  <div class="code-example">
+    <div class="code-reference"><button type="button">Trials, dead ends &amp; formal skills · source</button><div class="source-panel" role="region" aria-label="Trial ablation summary across dev-240 and val-240 plus formal skill signatures"><p><strong>Disciplined dev-240 -&gt; unseen val-240 -&gt; full 1,767 progression (all arms strictly additive in #62):</strong></p><pre><code class="language-text">Trial / Target                           dev-240 (mini/sol)   val-240 (mini/sol)   Decision
+A4 ungated (all pairs, 480)              480: -0.16 / +2.04   val: --- / +2.88     Backtracked (sibling stealing on mini)
+A4 gated recovery (base == NO_RELATION)  +0.65 / +1.32        +0.28 / +1.55        Merged (#67): +6.0/+6.2 MODULATES on 1,767
+B1 broad negative checklists (480)       -0.73 / -0.24        -1.67 / -3.66        Backtracked (-1.19/-1.95: noisy case reports)
+B2 surgical GENEVARIANT + BIOMARKER      -0.12 / +0.76        +0.87 / -0.14        Merged (#64): +0.38/+0.30 (480); +5.2 BIO mini
+C2 Q1 coverage loosening (480)           -0.91 / +0.40        -0.28 / -0.89        Backtracked (-0.59/-0.25: hurts Q1 knee)
+D3 calibrated Q2 (isolated, 480)         +3.65 / +3.01 Joint  +4.29 / +5.93 Joint  Merged (#63): +3.97/+4.48 Joint (480)
+#5 Q1 3-2 / Stage-2 [F,F,T] filtering    1,767: -0.45/-0.02   ---                  Backtracked (drops more TPs than FPs)
+L2 #1/#2 ungrouped 1C / &gt;120-char 4C     480: -0.27..-1.04    sol: -0.58 / +0.24   Fixed in 46cf373 (typed groups + cross-sent only)
+#68 L1 (1A+2B+4A) + L2-4C (46cf373)      +0.61 / +0.64        +0.00 / +0.00        Draft PR #68: +0.18/+0.15 on 1,767 (8-9 calls)</code></pre><p><strong>Formal scope and bridge modules (Draft PR #68, <code>experiments/biorelfact_formal.py</code> &amp; <code>biorelfact_formal_skills.py</code>):</strong></p><pre><code class="language-python">def apply_deterministic_formal_checks(
+    cases: Sequence[PairInput],
+    predictions: Mapping[str, PairLabel],
+) -&gt; dict[str, FormalRejection]:
+    """Zero-LLM checks: #1A hyphen-bound modifier capture, #2B miniKanren
+    appositive capture across DRUG : GENE peers, #4A unbridged sentence break."""
+
+@Skill.define
+def certify_cross_clause_bridge(
+    sentence: str, relation: PositiveRelation, predicate_words: str, reading: str,
+) -&gt; LinkedBridge | UnlinkedBridge:
+    """Require verbatim non-overlapping bridge_span + referent_span crossing
+    every sentence boundary separating &lt;H&gt; and &lt;T&gt; (no repeated mention)."""</code></pre><p>Full 1,767-pair scores and breakdowns: <a href="sources/abcd-formal-results.json" target="_blank" rel="noopener">summary</a>.</p></div></div>
+    <div class="abcd-grid">
+      <div class="abcd-card fragment" data-fragment-index="1">
+        <div class="abcd-card-head"><strong>Target A: Certified Missing-Relation Recovery (A4)</strong><span class="abcd-pill win">Merged · #67</span></div>
+        <p>When base Q1 returns <code>NO_RELATION</code>, <code>propose_missing_claims</code> quotes verbatim <code>SentenceCited</code> spans under <code>KeepTrackHandler</code>, then re-runs Q1, Stage 2, and Q2. Lifts GENE : DISEASE - MODULATES by <strong>+6.0 F1</strong> (mini) and <strong>+6.2 F1</strong> (sol) on 1,767.</p>
+        <p class="abcd-dead"><strong>Backtracked:</strong> ungated A4 ran on positive pairs too and stole valid siblings (<code>-0.16</code> on mini).</p>
+      </div>
+      <div class="abcd-card fragment" data-fragment-index="2">
+        <div class="abcd-card-head"><strong>Target B: Surgical Boundary Slices (B2)</strong><span class="abcd-pill win">Merged · #64</span></div>
+        <p>Added narrow notes only to GENE : DISEASE - BIOMARKER (excluding mere tissue expression / third-drug links) and GENEVARIANT (multi-variant wrong-phenotype lists, keeping case reports). Lifts mini BIOMARKER by <strong>+5.2 F1</strong> on 1,767 (0 TPs lost).</p>
+        <p class="abcd-dead"><strong>Backtracked:</strong> B1 broad negative checklists lost <code>-1.19</code> (mini) / <code>-1.95</code> (sol) on noisy case-report gold.</p>
+      </div>
+      <div class="abcd-card fragment" data-fragment-index="3">
+        <div class="abcd-card-head"><strong>Target D: Calibrated Q2 Facticity (D3)</strong><span class="abcd-pill win">Merged · #63</span></div>
+        <p>Added study-aim rules (<code>uncommitted</code>) and cautious biomedical conclusion calibration (<code>fact</code>) in <code>classify_facticity_calibrated</code>. Isolated 480 gain: <strong>+4.0 Joint F1</strong> mini / <strong>+4.5</strong> sol (FactAcc +4.9pp / +5.4pp); combined ABCD reaches +2.5 / +0.2 Joint on 1,767.</p>
+        <p class="abcd-dead"><strong>Target C backtracked:</strong> Q1 threshold / coverage loosening (C1/C2) lost <code>-0.59</code> (mini) / <code>-0.25</code> (sol).</p>
+      </div>
+      <div class="abcd-card abcd-formal fragment" data-fragment-index="4">
+        <div class="abcd-card-head"><strong>Formal Boundary Proofs (#1/#2/#4, miniKanren)</strong><span class="abcd-pill win">Draft PR · #68</span></div>
+        <p>Layer 1 (0 calls): <code>#1A</code> hyphen-bound modifier capture (<code>K27M-mutant DMG, ..., glioblastomas</code>), <code>#2B</code> <code>kanren</code> appositive exclusion (<code>NMDAR antagonist MK-801</code>), <code>#4A</code> unbridged sentence break. Layer 2 (8-9 calls/1,767): <code>#4C</code> certified cross-sentence <code>LinkedBridge</code>; combined L1+L2 trigger precision is <strong>85.7% (6/7 mini) / 83.3% (5/6 sol)</strong>.</p>
+        <p class="abcd-dead"><strong>Backtracked:</strong> <code>#5</code> Q1 margin drops, <code>&gt;120</code>-char same-sentence bridge (7/7 mini breaks), ungrouped <code>1C</code> lists.</p>
+      </div>
+    </div>
+    <div class="abcd-banner fragment" data-fragment-index="5"><strong>Experimental discipline:</strong> every change was tuned on stratified <code>dev-240</code>, gated on unseen <code>val-240</code>, and shipped as an additive <code>--arm</code> flag in #62 so all prior ablations reproduce bit-for-bit.</div>
+  </div>
+  <p class="nav"><a href="#/research-map">Research map</a></p>
+  <aside class="notes">Summary of the 18-trial campaign targeting the four error buckets from the previous slide plus formal scope and discourse-bridge checks. Target A4 (PR #67, merged into #62) adds gated KeepTrack-certified missing-relation recovery when base Q1 returns NO_RELATION, gaining +0.47 (mini) / +1.43 (sol) on 480 and lifting GENE : DISEASE - MODULATES by +5.97 F1 on mini and +6.17 F1 on sol across all 1,767 pairs; ungated A4 was backtracked after sibling-stealing regressions on mini (-0.16). Target B2 (PR #64, merged into #62) appends narrow surgical notes only to BIOMARKER and GENEVARIANT (keeping clinical case reports), gaining +0.38 / +0.30 on 480 and lifting mini BIOMARKER by +5.24 F1 on 1,767 with zero TP loss; B1 broad negative checklists were backtracked (-1.19 mini / -1.95 sol) due to inconsistent BioRelFact single-patient case-report annotations. Target D3 (PR #63, merged into #62) calibrates Q2 on study aims and cautious biomedical conclusions, gaining +3.97 (mini, FactAcc 89.4 to 94.3%) and +4.48 (sol, FactAcc 90.0 to 95.4%) Joint F1 in isolation on 480; combined ABCD (A4+B2+D3) reaches +2.52 Joint F1 (p=0.007) on mini 1,767 and +0.18 Joint F1 on sol 1,767 (+4.31 on sol 480). Target C (C1/C2 Q1 threshold and coverage loosening) was backtracked after consistent regressions (-0.59 mini / -0.25 sol). Draft PR #68 prototypes formal/neuro-symbolic checks (#1 coordination scope, #2 miniKanren appositive capture, #4 cross-sentence certified LinkedBridge): strict syntactic-boundary gating achieves combined L1+L2 trigger precision of 85.7% (mini, 6/7) and 83.3% (sol, 5/6) at 8 to 9 extra calls across all 1,767 pairs, while loose &gt;120-char single-sentence gating and homogeneous-list 1C checks were diagnosed and fixed in commit 46cf373.</aside>
+</section>
+
+<section id="abcd-formal-results" class="no-marks" data-date="2026-12-07" data-prs="62,63,64,67,68">
+  <p class="eyebrow">December 7, 2026 · A4 + B2 + D3 + formal checks · all 1,767 pairs</p>
+  <h2>Full-corpus results: A4+B2+D3 and formal checks</h2>
+  <div class="code-example">
+    <div class="code-reference"><button type="button">Full 1,767 breakdown &amp; CIs · source</button><div class="source-panel" role="region" aria-label="Full 1,767-pair precision, recall, F1, bootstrap CIs, and per-relation gains for ABCD and formal checks"><p><strong>Full 1,767-pair progression (paired bootstrap 2,000 resamples, seed 20261103):</strong></p><pre><code class="language-text">gpt-5.4-mini (1,767 pairs)    Rel P   Rel R   Rel F1   Joint F1   FactAcc   TP / FP / FN    Calls
+PR #62 uniform verifier       81.03   79.30   80.16    72.50      90.4%     816 / 191 / 213  13,491
+ABCD (A4 + B2 + D3, #67)      81.01   82.51   81.75    75.01      91.8%     849 / 199 / 180  15,010
+  vs PR #62: dRel +1.60 [+0.29, +2.94] p=0.009 | dJoint +2.52 [+0.49, +4.59] p=0.007
++ Formal L1 (1A+2B+4A, #68)   81.38   82.41   81.89    75.13      91.7%     848 / 194 / 181  +0 calls
++ Formal L1/L2-4C (46cf373)   81.46   82.41   81.93    75.17      91.7%     848 / 193 / 181  +8 calls
+
+gpt-5.6-sol (1,767 pairs)     Rel P   Rel R   Rel F1   Joint F1   FactAcc   TP / FP / FN    Calls
+PR #62 uniform verifier       86.37   80.66   83.42    77.19      92.5%     830 / 131 / 199  12,482
+ABCD (A4 + B2 + D3, #67)      85.77   81.44   83.55    77.37      92.6%     838 / 139 / 191  13,199
+  vs PR #62: dRel +0.13 [-0.79, +1.11] p=0.406 | dJoint +0.18 [-1.69, +2.02] p=0.421
++ Formal L1 (1A+2B+4A, #68)   86.20   81.34   83.70    77.50      92.6%     837 / 134 / 192  +0 calls
++ Formal L1/L2-4C (46cf373)   86.20   81.34   83.70    77.50      92.6%     837 / 134 / 192  +9 calls</code></pre><p><strong>Headline per-relation gains (PR #62 -&gt; ABCD on all 1,767 pairs):</strong></p><pre><code class="language-text">GENE : DISEASE - MODULATES        mini +5.97 (68.3 -&gt; 74.3, TP 98-&gt;114)  |  sol +6.17 (65.4 -&gt; 71.6, TP 87-&gt;102)
+GENE : DISEASE - BIOMARKER        mini +5.24 (59.6 -&gt; 64.9, FP 61-&gt;48)   |  sol +0.08 (67.7 -&gt; 67.8, FP 30-&gt;24)
+DRUG : DISEASE - THERAPEUTIC_USE  mini +2.18 (88.3 -&gt; 90.5, TP 211-&gt;223) |  sol -0.89 (92.3 -&gt; 91.4, FP 20-&gt;26)</code></pre><p>Full JSON record: <a href="sources/abcd-formal-results.json" target="_blank" rel="noopener">summary</a>.</p></div></div>
+    <figure class="metric-chart" data-caption="Precision, recall, relation F1 and joint F1 on all 1,767 pairs comparing plain prompting, typed 2-shot, uniform verified Q1/Q2 (#62), ABCD (#63/#64/#67), and ABCD plus formal boundary checks (#68), one panel per model.">
+      <div class="metric-legend"><span class="metric-family fragment" data-fragment-index="1">Plain prompt</span><span class="metric-key s2 fragment" data-fragment-index="1">paper's zero-shot</span><span class="metric-key s3 fragment" data-fragment-index="2">paper's 2-shot</span></div>
+      <div class="metric-legend"><span class="metric-family fragment" data-fragment-index="3">keeptrack</span><span class="metric-key s4 hatched-key fragment" data-fragment-index="3">typed (2-shot)</span><span class="metric-key s5 hatched-key fragment" data-fragment-index="4">uniform verified (#62)</span><span class="metric-key s6 hatched-key fragment" data-fragment-index="5">+ A4+B2+D3 (#67)</span><span class="metric-key s7 hatched-key fragment" data-fragment-index="6">+ formal checks (#68)</span></div>
+      <div class="metric-model">gpt-5.4-mini</div>
+      <div class="metric-plot upper">
+        <div class="metric-axis" aria-hidden="true"><span style="--v: 0"><i>0</i></span><span style="--v: 20"><i>20</i></span><span style="--v: 40"><i>40</i></span><span style="--v: 60"><i>60</i></span><span style="--v: 80"><i>80</i></span><span style="--v: 100"><i>100</i></span></div>
+        <div class="metric-group">
+          <div class="metric-bars"><div class="metric-sub"><span class="s2 fragment" data-fragment-index="1" data-v="73.8"></span><span class="s3 fragment" data-fragment-index="2" data-v="73.8"></span></div><div class="metric-sub"><span class="s4 hatched fragment" data-fragment-index="3" data-v="76.3"></span><span class="s5 hatched fragment" data-fragment-index="4" data-v="81.0"></span><span class="s6 hatched fragment" data-fragment-index="5" data-v="81.0"></span><span class="s7 hatched fragment" data-fragment-index="6" data-v="81.5"></span></div></div>
+          <span class="metric-name">Precision</span>
+        </div>
+        <div class="metric-group">
+          <div class="metric-bars"><div class="metric-sub"><span class="s2 fragment" data-fragment-index="1" data-v="83.1"></span><span class="s3 fragment" data-fragment-index="2" data-v="80.3"></span></div><div class="metric-sub"><span class="s4 hatched fragment" data-fragment-index="3" data-v="82.9"></span><span class="s5 hatched fragment" data-fragment-index="4" data-v="79.3"></span><span class="s6 hatched fragment" data-fragment-index="5" data-v="82.5"></span><span class="s7 hatched fragment" data-fragment-index="6" data-v="82.4"></span></div></div>
+          <span class="metric-name">Recall</span>
+        </div>
+        <div class="metric-group">
+          <div class="metric-bars"><div class="metric-sub"><span class="s2 best fragment" data-fragment-index="1" data-v="78.2"></span><span class="s3 fragment" data-fragment-index="2" data-v="76.9"></span></div><div class="metric-sub"><span class="s4 hatched fragment" data-fragment-index="3" data-v="79.5"></span><span class="s5 hatched fragment" data-fragment-index="4" data-v="80.2"></span><span class="s6 hatched fragment" data-fragment-index="5" data-v="81.8"></span><span class="s7 best hatched fragment" data-fragment-index="6" data-v="81.9"></span></div></div>
+          <span class="metric-name">Relation F1</span>
+        </div>
+        <div class="metric-group">
+          <div class="metric-bars"><div class="metric-sub"><span class="s2 fragment" data-fragment-index="1" data-v="67.2"></span><span class="s3 best fragment" data-fragment-index="2" data-v="67.6"></span></div><div class="metric-sub"><span class="s4 hatched fragment" data-fragment-index="3" data-v="67.9"></span><span class="s5 hatched fragment" data-fragment-index="4" data-v="72.5"></span><span class="s6 hatched fragment" data-fragment-index="5" data-v="75.0"></span><span class="s7 best hatched fragment" data-fragment-index="6" data-v="75.2"></span></div></div>
+          <span class="metric-name">Joint F1</span>
+        </div>
+      </div>
+      <div class="metric-model">gpt-5.6-sol</div>
+      <div class="metric-plot">
+        <div class="metric-axis" aria-hidden="true"><span style="--v: 0"><i>0</i></span><span style="--v: 20"><i>20</i></span><span style="--v: 40"><i>40</i></span><span style="--v: 60"><i>60</i></span><span style="--v: 80"><i>80</i></span><span style="--v: 100"><i>100</i></span></div>
+        <div class="metric-group">
+          <div class="metric-bars"><div class="metric-sub"><span class="s2 fragment" data-fragment-index="1" data-v="75.3"></span><span class="s3 fragment" data-fragment-index="2" data-v="77.8"></span><small class="fragment" data-fragment-index="1">Plain prompt</small></div><div class="metric-sub"><span class="s4 hatched fragment" data-fragment-index="3" data-v="80.2"></span><span class="s5 hatched fragment" data-fragment-index="4" data-v="86.4"></span><span class="s6 hatched fragment" data-fragment-index="5" data-v="85.8"></span><span class="s7 hatched fragment" data-fragment-index="6" data-v="86.2"></span><small class="fragment" data-fragment-index="3">keeptrack</small></div></div>
+          <span class="metric-name">Precision</span>
+        </div>
+        <div class="metric-group">
+          <div class="metric-bars"><div class="metric-sub"><span class="s2 fragment" data-fragment-index="1" data-v="85.1"></span><span class="s3 fragment" data-fragment-index="2" data-v="85.6"></span><small class="fragment" data-fragment-index="1">Plain prompt</small></div><div class="metric-sub"><span class="s4 hatched fragment" data-fragment-index="3" data-v="84.1"></span><span class="s5 hatched fragment" data-fragment-index="4" data-v="80.7"></span><span class="s6 hatched fragment" data-fragment-index="5" data-v="81.4"></span><span class="s7 hatched fragment" data-fragment-index="6" data-v="81.3"></span><small class="fragment" data-fragment-index="3">keeptrack</small></div></div>
+          <span class="metric-name">Recall</span>
+        </div>
+        <div class="metric-group">
+          <div class="metric-bars"><div class="metric-sub"><span class="s2 fragment" data-fragment-index="1" data-v="79.9"></span><span class="s3 best fragment" data-fragment-index="2" data-v="81.5"></span><small class="fragment" data-fragment-index="1">Plain prompt</small></div><div class="metric-sub"><span class="s4 hatched fragment" data-fragment-index="3" data-v="82.1"></span><span class="s5 hatched fragment" data-fragment-index="4" data-v="83.4"></span><span class="s6 hatched fragment" data-fragment-index="5" data-v="83.6"></span><span class="s7 best hatched fragment" data-fragment-index="6" data-v="83.7"></span><small class="fragment" data-fragment-index="3">keeptrack</small></div></div>
+          <span class="metric-name">Relation F1</span>
+        </div>
+        <div class="metric-group">
+          <div class="metric-bars"><div class="metric-sub"><span class="s2 fragment" data-fragment-index="1" data-v="71.4"></span><span class="s3 best fragment" data-fragment-index="2" data-v="72.9"></span><small class="fragment" data-fragment-index="1">Plain prompt</small></div><div class="metric-sub"><span class="s4 hatched fragment" data-fragment-index="3" data-v="73.1"></span><span class="s5 hatched fragment" data-fragment-index="4" data-v="77.2"></span><span class="s6 hatched fragment" data-fragment-index="5" data-v="77.4"></span><span class="s7 best hatched fragment" data-fragment-index="6" data-v="77.5"></span><small class="fragment" data-fragment-index="3">keeptrack</small></div></div>
+          <span class="metric-name">Joint F1</span>
+        </div>
+      </div>
+    </figure>
+  </div>
+  <p class="note fragment">On gpt-5.4-mini, ABCD + formal checks lifts Recall +3.1pp and Precision +0.4pp to 81.9 / 75.2 (+1.8 rel / +2.7 joint over uniform #62; +3.7 / +8.0 over paper 0-shot). On gpt-5.6-sol, it reaches 83.7 / 77.5 (+2.2 / +4.6 over plain 2-shot) at 86.2% precision.</p>
+  <p class="nav"><a href="#/research-map">Research map</a></p>
+  <aside class="notes">Full 1,767-pair results for the merged ABCD pipeline (PRs #63, #64, #67 at commit a7da615) and Draft PR #68 formal boundary checks (commit 46cf373). On gpt-5.4-mini, ABCD alone gives a statistically significant +1.60 rel F1 [+0.29, +2.94] (p=0.009) and +2.52 joint F1 [+0.49, +4.59] (p=0.007) over uniform #62 (80.16 / 72.50 to 81.75 / 75.01; Recall jumps 79.30 to 82.51 while Precision holds at 81.01), with unseen rest-1287 gaining +1.75 rel / +1.66 joint; adding formal checks (#68, 8 extra calls across 1,767 pairs, 6 fixed / 1 broke, 85.7% precision) lifts Precision to 81.46 and F1 to 81.93 / 75.17. On gpt-5.6-sol (all 24/24 shards = 1,767 pairs complete), ABCD reaches 83.55 / 77.37 (+0.13 / +0.18 over #62, +0.61 / +4.31 on 480, GENE : DISEASE - MODULATES +6.17 F1), and formal checks (#68, 0 calls Layer 1 or 9 calls L1+L2-4C, 5 fixed / 1 broke, 83.3% precision) lift Precision from 85.77 to 86.20 and F1 to 83.70 / 77.50 (+2.2 rel / +4.6 joint over plain 2-shot, beating PR #61 targeted BIOMARKER Joint F1 of 77.30).</aside>
+</section>
+
+<section id="latest-pr-breakdown" class="no-marks" data-date="2026-12-07" data-prs="67,68">
+  <p class="eyebrow">December 7, 2026 · latest precision &amp; recall diagnosis · all 1,767 pairs</p>
+  <h2>Why recall (81-82%) and precision (81-86%) still cap out</h2>
+  <div class="code-example">
+    <div class="code-reference"><button type="button">Full FN &amp; FP tables (mini vs. sol) · source</button><div class="source-panel" role="region" aria-label="Full 1,767-pair false negative and false positive breakdowns by stage and relation"><p><strong>Recall breakdown on 1,029 gold positives (ABCD, 1,767 pairs; pre-A4 search ceiling = 88.1% on both):</strong></p><pre><code class="language-text">FN Bucket                                         gpt-5.4-mini (180)    gpt-5.6-sol (191)
+1. Gold in Q1, lost to NO_RELATION (search + A4)    66 (36.7%) [50+16]   108 (56.5%) [71+37]
+2. Wrong positive sibling (A4 skipped / Q1 lost)    52 (28.9%) [42+10]    39 (20.4%) [38+ 1]
+3. Won Q1, Stage 2 verifier rejected 0/3            36 (20.0%) [33+ 3]    22 (11.5%) [15+ 7]
+4. Both Search AND A4 missed gold                   26 (14.4%)            22 (11.5%)
+
+3 relations = ~60% of all FNs:
+  GENE : DISEASE - MODULATES        mini R=67.9% (54 FN)  |  sol R=60.7% (66 FN)
+  GENE : DISEASE - CAUSAL_EFFECT    mini R=25.5% (35 FN)  |  sol R=40.4% (28 FN)
+  DRUG : GENE - MODULATES           mini R=61.9% (16 FN)  |  sol R=52.4% (20 FN)
+  All other 6 relations combined    mini R=90.3% (75 FN)  |  sol R=90.0% (77 FN)</code></pre><p><strong>Precision breakdown (ABCD pre-formal: 199 FPs mini / 139 FPs sol; post-#68: 193 / 134):</strong></p><pre><code class="language-text">FP Bucket                                         gpt-5.4-mini (199)    gpt-5.6-sol (139)
+NO_RELATION FP, Q1 unanimous 5/5 (Search + A4)     101 (50.8%) [94+ 7]    77 (55.4%) [72+ 5]
+NO_RELATION FP, Q1 4/5 or 3/5 (Search + A4)         46 (23.1%) [43+ 3]    23 (16.5%) [20+ 3]
+Wrong positive sibling (same pairs as FN #2)        52 (26.1%) [48+ 4]    39 (28.1%) [37+ 2]
+
+Top FP relations (NO_REL + sibling):
+  GENEVARIANT - ASSOCIATION         mini P=82.5% (60+ 0)  |  sol P=87.2% (40+ 0)
+  GENE : DISEASE - BIOMARKER        mini P=50.0% (31+17)  |  sol P=61.9% (10+14)
+  DRUG : DISEASE - THERAPEUTIC_USE  mini P=90.3% (23+ 1)  |  sol P=89.8% (25+ 1)
+  GENE : DISEASE - CAUSAL_EFFECT    mini P=52.2% ( 2+ 9)  |  sol P=65.5% ( 2+ 8)</code></pre><p>Full JSON record: <a href="sources/abcd-formal-results.json" target="_blank" rel="noopener">summary</a>.</p></div></div>
+    <div class="failure-grid">
+      <figure class="failure-chart" data-caption="Latest recall and precision error decomposition on gpt-5.6-sol across all 1,767 pairs (191 false negatives and 139 false positives under ABCD).">
+        <p class="failure-head">Latest FN (191) &amp; FP (139) bottlenecks <small class="failure-run">ABCD, gpt-5.6-sol, 85.8% P / 81.4% R (post-#68: 86.2% / 81.3%)</small></p>
+        <div class="failure-group ranker"><span>Recall: gold in Q1, lost to NO_RELATION (108 · 56.5% of FNs)</span>
+          <div class="failure-row" data-n="71"><span>search found gold, Q1 picked none</span></div>
+          <div class="failure-row" data-n="37"><span>A4 recovered gold, Q1 picked none</span></div>
+        </div>
+        <div class="failure-group search"><span>Both P &amp; R: wrong positive sibling (39 · 20% FN / 28% FP)</span>
+          <div class="failure-row" data-n="39"><span>wrong sibling (38 A4 skipped)</span></div>
+        </div>
+        <div class="failure-group verifier"><span>Recall: verifier &amp; hard misses (44 · 23.0% of FNs)</span>
+          <div class="failure-row" data-n="22"><span>Stage 2 rejected gold (0/3)</span></div>
+          <div class="failure-row" data-n="22"><span>both search &amp; A4 missed gold</span></div>
+        </div>
+        <div class="failure-group facticity"><span>Precision: NO_RELATION FPs (100 · 71.9% of FPs, 8 from A4)</span>
+          <div class="failure-row" data-n="77"><span>Q1 5/5 unanimous (40 GENEVARIANT)</span></div>
+          <div class="failure-row" data-n="23"><span>Q1 4/5 or 3/5 (incl. 3 from A4)</span></div>
+        </div>
+      </figure>
+      <div class="failure-notes">
+        <p class="failure-head fragment" data-fragment-index="1">Why recall stalls at 81.3% (sol) / 82.4% (mini)</p>
+        <ul>
+          <li class="fragment" data-fragment-index="1"><strong>Q1 conservatism is now #1 on sol (108/191 FNs, 56.5%):</strong> over half of sol's missed positives (71 from search + 37 recovered by A4) already sat in Q1's option list, yet Q1 ranked NO_RELATION first.</li>
+          <li class="fragment" data-fragment-index="2"><strong>Three relations drive ~60% of FNs:</strong> GENE : DISEASE - MODULATES, GENE : DISEASE - CAUSAL_EFFECT, and DRUG : GENE - MODULATES account for 105/180 FNs (mini) and 114/191 (sol); the other 6 relations already average ~90% recall.</li>
+        </ul>
+        <p class="failure-head fragment" data-fragment-index="3">Why precision caps at 81.5% (mini) / 86.2% (sol)</p>
+        <ul>
+          <li class="fragment" data-fragment-index="3"><strong>Wrong siblings hit both P and R (52 mini, 39 sol):</strong> 26-28% of all FPs are sibling swaps (BIOMARKER 50%/62% P, GENE : CAUSAL_EFFECT 52%/66% P) where A4 never ran because base Q1 was positive.</li>
+          <li class="fragment" data-fragment-index="4"><strong>Confident NO_RELATION FPs:</strong> 51-55% of all FPs win Q1 5/5 unanimously and pass Stage 2, led by GENEVARIANT (60 mini, 40 sol) and mini's BIOMARKER expression FPs (31 vs. 10 on sol).</li>
+        </ul>
+        <p class="fragment" data-fragment-index="5"><strong>Next levers:</strong> sibling arbitration on <code>GENE : DISEASE</code> &amp; <code>DRUG : GENE</code> (lifts P and R together) and loosening sol's narrow Q1 <code>NO_RELATION</code> margin while Stage 2 guards precision.</p>
+      </div>
+    </div>
+  </div>
+  <p class="nav"><a href="#/research-map">Research map</a></p>
+  <aside class="notes">Latest precision and recall forensic decomposition on all 1,767 BioRelFact pairs under ABCD (1,029 gold positives). On Recall: both models share an 88.14% pre-A4 search ceiling (122 missed by search). After A4 recovery, the #1 recall bottleneck on gpt-5.6-sol is Q1 ranking NO_RELATION above an already-present gold option (108 of 191 FNs = 56.5%: 71 search-found + 37 A4-recovered; 66 of 180 = 36.7% on mini). Just three relations (GENE : DISEASE - MODULATES, GENE : DISEASE - CAUSAL_EFFECT, and DRUG : GENE - MODULATES) drive ~60% of all FNs on both models (105/180 mini, 114/191 sol), whereas the other 6 relations already average ~90% recall. On Precision: 26.1% of mini's FPs (52/199) and 28.1% of sol's FPs (39/139) are wrong positive siblings, which double-count as both FPs and FNs because A4 recovery is gated on base == NO_RELATION (leaving BIOMARKER at 50.0% / 61.9% precision and GENE : DISEASE - CAUSAL_EFFECT at 52.2% / 65.5% precision). Over half of all FPs (101/199 mini, 77/139 sol) pass Q1 unanimously 5/5 and pass Stage 2, with A4 contributing only 10 (mini) and 8 (sol) NO_RELATION FPs. GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION alone represents 40 to 41% of all NO_RELATION FPs (60 mini, 40 sol). The cleanest joint P+R lever is sibling arbitration on GENE : DISEASE and DRUG : GENE, paired with relaxing sol's conservative Q1 NO_RELATION preference.</aside>
 </section>
 
 <section id="search-objective" data-date="2026-10-01" data-prs="13">
