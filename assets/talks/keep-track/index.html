@@ -320,7 +320,10 @@
     .wt-card.wt-step::before, .wt-card.wt-reject::before, .wt-card.wt-keep::before, .wt-card.wt-q2::before, .wt-card.wt-skip::before { content: ""; position: absolute; left: 50%; top: -11px; height: 10px; border-left: 2px solid var(--blue); }
     .wt-card.wt-skip::before { border-left-style: dashed; border-left-color: #9aa5b8; }
     /* The failure slide sets the error counts beside what the rankers argue; search errors and ranker errors take the first two palette slots. */
-    #failure-modes h2 { margin-bottom: 0.5em; }
+    #failure-modes h2, #verified-bilateral-q2-failures h2 { margin-bottom: 0.45em; }
+    #verified-bilateral-q2-failures .code-reference { top: -38px; }
+    #verified-bilateral-q2-failures .source-panel { width: 1120px; }
+    #verified-bilateral-q2-failures .source-panel code.language-text { white-space: pre-wrap; }
     .failure-grid { display: grid; grid-template-columns: 540px 1fr; gap: 40px; font-size: 16px; line-height: 1.4; }
     .failure-head { margin: 0 0 10px; font-weight: 600; }
     .failure-head small { color: var(--muted); font-size: 14px; font-weight: 400; }
@@ -328,6 +331,8 @@
     .failure-group { margin: 0 0 12px; }
     .failure-group.search { --swatch: var(--s2); }
     .failure-group.ranker { --swatch: var(--s1); }
+    .failure-group.verifier { --swatch: var(--s7); }
+    .failure-group.facticity { --swatch: var(--s3); }
     .failure-group > span { display: block; margin: 0 0 4px; color: var(--muted); font-size: 14px; }
     .failure-row { display: grid; grid-template-columns: 250px 1fr; align-items: center; gap: 10px; margin: 0 0 6px; }
     .failure-track { display: flex; align-items: center; gap: 6px; }
@@ -2557,6 +2562,72 @@ Final label:   GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION, uncommitted | Gold
   <p class="note fragment">Uniform all-9-label verification (with clarified GENE : DISEASE - MODULATES wording) reaches 80.2 / 72.5 on gpt-5.4-mini (+0.7 / +4.6 over typed claims) and 83.4 / 77.2 on gpt-5.6-sol (+1.9 / +4.3 over plain 2-shot); a targeted BIOMARKER-only check reaches 80.8 / 72.7 and 83.8 / 77.3.</p>
   <p class="nav"><a href="#/research-map">Research map</a></p>
   <aside class="notes">Source: keep-track Draft PR #61 (commit b63fb19) plus the uniform all-9-label guideline verifier ablation. All scores on all 1,767 BioRelFact pairs, one trial per arm, paired bootstrap with 2,000 resamples and seed 20261103. Bold marks each model's highest relation F1 and joint F1 within plain prompting and within keeptrack. Main uniform pipeline: Stage 1 (Condorcet + balanced Attachment/Coverage Q1 ranker), Stage 2 (isolated verify_relation_claim parameterized by claimed relation across all 9 labels with BioRelFact's official general instructions, entity-pair sibling definitions using clarified GENE : DISEASE - MODULATES wording, and official worked examples; 3-vote short-circuiting with 0/3 unanimous False rejection), and Stage 3 (3-vote clause-scoped Q2 facticity). On gpt-5.4-mini (ranking the PR #40 2-shot search trace two-b8-all): bilateral Q1/Q2 alone scores 77.01 / 82.02 / 79.44 relation F1 and 71.53 joint F1 (90.05% facticity accuracy, 12,127 calls); adding the uniform all-9 verifier (+1,364 calls = +0.77/pair) lifts it to 81.03 / 79.30 / 80.16 relation F1 and 72.50 joint F1 (+0.72 [-0.13, +1.56] rel and +0.97 [+0.17, +1.75] joint over bilateral Q1/Q2; +0.70 rel and +4.59 joint over PR #40 typed claims; 90.44% facticity accuracy). Before fixing the GENE : DISEASE - MODULATES wording, raw official guidelines falsely rejected 20 MODULATES TPs (79.35 / 71.72); fixing it cut MODULATES TP rejections to 5. On gpt-5.6-sol (ranking the PR #39 zero-shot search trace all-sol-joined, zero retuning): bilateral Q1/Q2 alone already reaches 85.47 / 81.73 / 83.56 relation F1 and 77.10 joint F1 (92.27% facticity accuracy); adding the uniform all-9 verifier (+1,056 calls = +0.60/pair; 0/87 MODULATES TPs rejected of 98 tested after wording fix vs 6/87 raw) scores 86.37 / 80.66 / 83.42 relation F1 and 77.19 joint F1 (92.53% facticity accuracy; +1.92 rel / +4.29 joint over plain 2-shot; +1.58 / +3.87 over typed claims #39). For comparison, the targeted BIOMARKER-only verifier with explicit negative criteria (PR #61) reaches 80.79 / 72.68 on gpt-5.4-mini and 83.84 / 77.30 on gpt-5.6-sol. All arms and per-relation counts are in sources/verified-bilateral-q2-results.json.</aside>
+</section>
+
+<section id="verified-bilateral-q2-failures" class="no-marks" data-date="2026-12-06" data-prs="61">
+  <p class="eyebrow">December 6, 2026 · error analysis · uniform verified bilateral Q1/Q2</p>
+  <h2>Where the remaining errors come from</h2>
+  <div class="code-example">
+    <div class="code-reference"><button type="button">Mini vs. Sol counts &amp; examples · source</button><div class="source-panel" role="region" aria-label="Mutually exclusive remaining failure counts and sample sentences for gpt-5.4-mini and gpt-5.6-sol"><p><strong>Mutually exclusive non-exact pair breakdown across all 1,767 pairs (uniform all-9-label verified bilateral Q1/Q2):</strong></p><pre><code class="language-text">Bucket                                              gpt-5.4-mini (430)    gpt-5.6-sol (349)
+Search never offered gold rel (pred NO_RELATION)          79  (18.4%)          80  (22.9%)
+Search never offered gold rel (pred wrong rel)            43  (10.0%)          42  (12.0%)
+Stage 1 Q1 accepted a relation, gold NO_RELATION         139  (32.3%)          88  (25.2%)
+Stage 1 Q1 rejected offered gold rel to NO_RELATION       54  (12.6%)          65  (18.6%)
+Stage 1 Q1 chose wrong relation (gold offered)             9  ( 2.1%)           1  ( 0.3%)
+Stage 2 uniform verifier rejected gold rel (0/3)          28  ( 6.5%)          11  ( 3.2%)
+Stage 3 Q2 wrong facticity (right relation)               78  (18.1%)          62  (17.8%)</code></pre><p><strong>Concrete failure examples (verbatim):</strong></p><pre><code class="language-text">[Search miss · GENE : DISEASE - MODULATES (66 sol, 48 mini)]
+  EMBASE:L2026032768:1097:1279:3:5 (DUSP1 -&gt; tumor, pred NO_RELATION):
+  "Conclusion: Overall, the composition of the tumor microenvironment affects the immunotherapy response of patients, and DUSP1 may be a potential target for overcoming drug resistance."
+
+[Search miss · GENE : DISEASE - CAUSAL_EFFECT (23 sol, 29 mini)]
+  EMBASE:L2015411196:821:945:4:10 (GCP-2 -&gt; pro-inflammatory, pred NO_RELATION):
+  "The levels of pro-inflammatory cytokines, IL-6, IL-8, ENA-78, and GCP-2 were decreased in a carvacrol dose-dependent manner."
+
+[FP on gold NO_RELATION · GENEVARIANT - ASSOCIATION (35 sol, 51 mini)]
+  EMBASE:L2011521032:153:312:3:5 (D651N -&gt; CMT4F, gold NO_RELATION):
+  "This article reports neuropathological findings of the spinal nerve roots, spinal cord, and brain of a patient with CMT4F and a D651N missense mutation in PRX."
+  EMBASE:L2014563788:584:721:4:7 (rs4702 -&gt; glioma, gold NO_RELATION):
+  "However, rs4702-A was associated with increased expression of FURIN and BDNF in the serum and PBMC of glioma patients after radiotherapy."
+
+[Q2 wrong facticity · uncommitted -&gt; fact (25 sol, 23 mini) and fact -&gt; possible (20 sol, 28 mini)]
+  EMBASE:L2016445912:0:188:2:3 (brolucizumab -&gt; nAMD, gold uncommitted, pred fact):
+  "Objectives: To assess the therapeutic response to brolucizumab and aflibercept by deep learning/OCT-based analysis of macular fluid volumes in neovascular age-related macular degeneration."
+  EMBASE:L639855122:3622:3775:5:7 (5-HT2C -&gt; weight gain, gold fact, pred possible):
+  "The development of novel 5-HT2C agonists for weight loss represents a potentially important approach for addressing antipsychotic-associated weight gain."</code></pre></div></div>
+    <div class="failure-grid">
+      <figure class="failure-chart" data-caption="Where the 349 non-exact pairs went wrong under uniform all-9-label verified bilateral Q1/Q2 on gpt-5.6-sol (83.4 relation F1, 77.2 joint F1).">
+        <p class="failure-head">Where the 349 wrong pairs went wrong <small class="failure-run">uniform verified bilateral Q1/Q2, gpt-5.6-sol, 83.4 rel / 77.2 joint F1</small></p>
+        <div class="failure-group search"><span>Search (122 · 35.0%)</span>
+          <div class="failure-row" data-n="80"><span>missed gold rel (pred NO_REL)</span></div>
+          <div class="failure-row" data-n="42"><span>missed gold rel (pred wrong rel)</span></div>
+        </div>
+        <div class="failure-group ranker"><span>Stage 1 Q1, gold offered (154 · 44.1%)</span>
+          <div class="failure-row" data-n="88"><span>accepted a relation, gold none</span></div>
+          <div class="failure-row" data-n="65"><span>rejected offered gold relation</span></div>
+          <div class="failure-row" data-n="1"><span>chose wrong rel (gold offered)</span></div>
+        </div>
+        <div class="failure-group verifier"><span>Stage 2 uniform verifier (11 · 3.2%)</span>
+          <div class="failure-row" data-n="11"><span>rejected gold relation (0/3)</span></div>
+        </div>
+        <div class="failure-group facticity"><span>Stage 3 Q2 facticity (62 · 17.8%)</span>
+          <div class="failure-row" data-n="62"><span>wrong facticity (right relation)</span></div>
+        </div>
+      </figure>
+      <div class="failure-notes">
+        <p class="failure-head fragment" data-fragment-index="1">Search recall is now the #1 ceiling on gpt-5.6-sol</p>
+        <p class="fragment" data-fragment-index="1">Once search offers the gold label, Q1 picks the wrong subtype on only <strong>1 pair</strong> (9 on mini); 42 of 43 wrong-relation errors come from search misses. Across all 122 search misses, most are <code>GENE : DISEASE - MODULATES</code> (66), <code>CAUSAL_EFFECT</code> (23), or <code>DRUG : GENE - MODULATES</code> (18).</p>
+        <p class="failure-head fragment" data-fragment-index="2">Three concrete patterns drive the remaining gaps</p>
+        <ul>
+          <li class="fragment" data-fragment-index="2"><strong>Variant-disease cohort FPs (35 sol, 51 mini):</strong> case reports and gene-expression effects inside diseased cohorts (“a patient with CMT4F and a D651N mutation”) are now ~40% of all <code>NO_RELATION</code> FPs.</li>
+          <li class="fragment" data-fragment-index="3"><strong>Implicit <code>GENE : DISEASE</code> search misses (89 sol, 77 mini):</strong> target/ADC phrasing (“DUSP1 may be a potential target”) and “pro-inflammatory” tagged as a disease entity.</li>
+          <li class="fragment" data-fragment-index="4"><strong>Q2 <code>Objectives</code> vs. modal edge (45/62 sol, 51/78 mini):</strong> <code>uncommitted -&gt; fact</code> (25 sol, 23 mini on study aims) and <code>fact -&gt; possible</code> (20 sol, 28 mini on outer “may”/“potentially”).</li>
+        </ul>
+        <p class="fragment" data-fragment-index="5"><strong>Next levers:</strong> subtype-diverse search across the 8 attempts, tighter <code>GENEVARIANT</code> cohort/case-report rules, and Q2 recalibration on <code>Objectives</code>/<code>Methods</code>.</p>
+      </div>
+    </div>
+  </div>
+  <p class="nav"><a href="#/research-map">Research map</a></p>
+  <aside class="notes">Mutually exclusive breakdown of all non-exact pairs on the full 1,767 BioRelFact corpus under the uniform all-9-label verified bilateral Q1/Q2 pipeline (349 non-exact on gpt-5.6-sol at 83.42 rel / 77.19 joint F1; 430 non-exact on gpt-5.4-mini at 80.16 rel / 72.50 joint F1, down from 512 on the earlier readings baseline). Search misses total 122 on both models (80 NO_RELATION + 42 wrong relation on sol; 79 + 43 on mini), dominated by GENE : DISEASE - MODULATES (66 sol, 48 mini), GENE : DISEASE - CAUSAL_EFFECT (23 sol, 29 mini), and DRUG : GENE - MODULATES (18 sol, 8 mini). Wrong-relation selection when gold is offered is nearly solved (1 pair on sol, 9 on mini). Remaining NO_RELATION FPs (88 sol, 139 mini) are led by GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION (35 sol, 51 mini), followed by THERAPEUTIC_USE (19 sol, 20 mini) and BIOMARKER (13 sol, 40 mini). Stage 2 uniform verifier false rejections are small on sol (11 pairs, 3.2%; 28 on mini, 6.5%), mostly multi-drug regimen toxicity attribution or vague outcome aims. Stage 3 Q2 facticity errors (62 sol, 78 mini) concentrate in uncommitted -&gt; fact (25 sol, 23 mini) and fact -&gt; possible (20 sol, 28 mini), together accounting for 73% (sol) and 65% (mini) of all remaining facticity errors.</aside>
 </section>
 
 <section id="search-objective" data-date="2026-10-01" data-prs="13">
