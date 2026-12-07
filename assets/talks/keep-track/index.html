@@ -292,6 +292,33 @@
     .vq-tip .semantic-mark.role-relation { color: #e9d5ff; background: #6b338a66; border-bottom-color: #c084fc; }
     .vq-term:hover .vq-tip, .vq-term:focus .vq-tip, .vq-term:focus-within .vq-tip { visibility: visible; opacity: 1; pointer-events: auto; }
     @media print { .vq-tip { display: none; } }
+    /* Step-by-step worked examples slide immediately following the block diagram. */
+    #verified-bilateral-q2-walkthrough h2 { margin-bottom: 0.42em; }
+    #verified-bilateral-q2-walkthrough .code-reference { top: -38px; }
+    #verified-bilateral-q2-walkthrough .source-panel { width: 1120px; }
+    #verified-bilateral-q2-walkthrough .source-panel code.language-text { white-space: pre-wrap; }
+    .wt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px 24px; font-size: 14.5px; line-height: 1.38; }
+    .wt-card { position: relative; box-sizing: border-box; padding: 8px 12px; border: 1px solid #aebcd5; border-radius: 8px; background: #f4f6fa; }
+    .wt-card.wt-sent { background: white; border: 1.5px solid #aebcd5; }
+    .wt-card.wt-step { border-color: #93b0df; background: #f4f7fc; }
+    .wt-card.wt-reject { border: 1.5px solid var(--failure); background: #fff5f5; }
+    .wt-card.wt-keep { border: 1.5px solid #176b2c; background: #f2fbf4; }
+    .wt-card.wt-q2 { border: 1.5px solid var(--blue); background: #eaf1fb; }
+    .wt-card.wt-skip { border: 1.5px dashed #aebcd5; background: white; color: var(--muted); }
+    .wt-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+    .wt-head strong { font-size: 15px; color: var(--ink); }
+    .wt-head small { font-size: 12.5px; color: var(--muted); font-weight: 400; }
+    .wt-step-badge { display: inline-block; width: 19px; height: 19px; margin-right: 6px; border-radius: 50%; background: var(--blue); color: white; font-size: 12px; font-weight: 600; line-height: 19px; text-align: center; vertical-align: 1px; }
+    .wt-reject .wt-step-badge { background: var(--failure); }
+    .wt-keep .wt-step-badge { background: #176b2c; }
+    .wt-skip .wt-step-badge { background: #8c96a6; }
+    .wt-quote { margin: 2px 0 0; font-size: 15px; line-height: 1.42; color: var(--ink); }
+    .wt-grid code.tag { font-size: 12.5px; color: var(--blue); }
+    .wt-grid .facticity { background: #fdf0c4; border-radius: 3px; padding: 0 0.2em; font-weight: 600; }
+    .wt-grid .semantic-mark { white-space: normal; }
+    .wt-match { display: inline-block; padding: 1px 6px; border-radius: 4px; background: #e4f8df; color: #176b2c; font-size: 12.5px; font-weight: 600; }
+    .wt-card.wt-step::before, .wt-card.wt-reject::before, .wt-card.wt-keep::before, .wt-card.wt-q2::before, .wt-card.wt-skip::before { content: ""; position: absolute; left: 50%; top: -11px; height: 10px; border-left: 2px solid var(--blue); }
+    .wt-card.wt-skip::before { border-left-style: dashed; border-left-color: #9aa5b8; }
     /* The failure slide sets the error counts beside what the rankers argue; search errors and ranker errors take the first two palette slots. */
     #failure-modes h2 { margin-bottom: 0.5em; }
     .failure-grid { display: grid; grid-template-columns: 540px 1fr; gap: 40px; font-size: 16px; line-height: 1.4; }
@@ -2395,6 +2422,74 @@ Final:      GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION, uncommitted  |  Gold:
     </div>
   </div>
   <aside class="notes">Architecture of uniform verified bilateral Q1/Q2 (keep-track PR #61 plus the all-9-label guideline verifier ablation). Search candidates and read_back_proof reuse the proved-readings pipeline (cited_first). Stage 1 (Q1) runs rank_bilateral_proved_readings across 5 shuffled orders with balanced Attachment and Coverage checks, followed by clone-proof Condorcet select_winner (&gt; 2.5/5). If NO_RELATION wins, processing stops immediately. Stage 2 runs one uniform verify_relation_claim skill across all 9 positive labels in an isolated module (keeping effectful's ## Module system prompt compact and outside Q1). Each claimed relation receives BioRelFact's official general instructions (1, 4, 5, 6, 7), its entity-pair sibling definitions (with clarified GENE : DISEASE - MODULATES wording covering functional/regulatory roles and study-aim investigations, which cut false TP rejections from 20 to 5 on gpt-5.4-mini and 6 to 0 on gpt-5.6-sol), and its official worked examples. Up to 3 votes short-circuit on the first True; unanimous 0/3 False rejects to NO_RELATION and skips Q2 (+0.77 calls/pair on mini, +0.60 on sol). Stage 3 (Q2) runs classify_facticity for 3 votes on any surviving positive claim with search's facticity stripped, applying a clause-scoped presupposition rule and strict majority (ties fall back to the Q1 winner's facticity).</aside>
+</section>
+
+<section id="verified-bilateral-q2-walkthrough" class="no-marks" data-date="2026-12-06" data-prs="61">
+  <p class="eyebrow">December 6, 2026 · step-by-step walkthrough · gpt-5.4-mini</p>
+  <h2>Two real pairs, stage by stage</h2>
+  <div class="code-example">
+    <div class="code-reference"><button type="button">Verbatim trace fields · source</button><div class="source-panel" role="region" aria-label="Verbatim proof chains and selection traces for both walkthrough pairs"><p><strong>Pair 1: EMBASE:L636199642:0:83:0:1 (Drugs -&gt; Indications, gold NO_RELATION).</strong> Verbatim selection and uniform verifier record on <code>gpt-5.4-mini</code>:</p><pre><code class="language-text">Original text: Background: Estrogen unopposed by progestin increases endometrial cancer (EC) risk.
+Head / Tail:   source[34:43] 'progestin' / source[54:72] 'endometrial cancer'
+Predicate:     source[44:53] 'increases' -&gt; 'DRUG : DISEASE - CAUSAL_EFFECT'; undeclared mapping; cost=1
+Reading:       "Progestin increases endometrial cancer."
+Q1 orders:     [[1, 0], [0, 1], [0, 1], [0, 1], [1, 0]]  (Condorcet winner: index 0, 3-2)
+Stage 2:       verify_relation_claim (DRUG : DISEASE guidelines) -&gt; votes [False, False, False] (3 calls)
+Final label:   NO_RELATION (Q2 skipped) | Gold: NO_RELATION</code></pre><p><strong>Pair 2: EMBASE:L634936689:1589:1691:6:10 (Gene Variant -&gt; Indications, gold GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION, uncommitted).</strong> Verbatim selection and uniform verifier record on <code>gpt-5.4-mini</code>:</p><pre><code class="language-text">Original text: The PTC also had two variants of unknown clinical significance: XPC p.Ala483Thr and KPNB1 p.Lys211Glu.
+Head / Tail:   source[68:79] 'p.Ala483Thr' / source[4:7] 'PTC'
+Predicate:     source[33:62] 'unknown clinical significance' -&gt; 'GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION'; cost=3
+Reading:       "The p.Ala483Thr variant in PTC has a doubtful association with a disease or phenotype, as indicated by the words 'unknown clinical significance.'"
+Q1 orders:     [[0, 1], [0, 1], [0, 1], [0, 1], [0, 1]]  (Condorcet winner: index 0, 5-0)
+Stage 2:       verify_relation_claim (GENEVARIANT guidelines) -&gt; votes [True] (kept, 1 call)
+Stage 3:       classify_facticity (search 'doubtful' stripped) -&gt; uncommitted (3 votes)
+Final label:   GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION, uncommitted | Gold: exact match</code></pre><p>Full 1,767-pair scores and per-relation counts: <a href="sources/verified-bilateral-q2-results.json" target="_blank" rel="noopener">summary</a>.</p></div></div>
+    <div class="wt-grid">
+      <div class="wt-card wt-sent">
+        <div class="wt-head"><strong>Example 1 · Negative gold</strong><small>Gold: NO_RELATION · EMBASE:L636199642</small></div>
+        <div class="wt-quote">“Background: Estrogen unopposed by <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">progestin</span><code class="tag">&lt;/H&gt;</code> <span class="semantic-mark role-predicate">increases</span> <code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">endometrial cancer</span><code class="tag">&lt;/T&gt;</code> (EC) risk.”</div>
+      </div>
+      <div class="wt-card wt-sent">
+        <div class="wt-head"><strong>Example 2 · Positive gold</strong><small>Gold: ASSOCIATION, <span class="facticity">uncommitted</span> · L634936689</small></div>
+        <div class="wt-quote">“The <code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">PTC</span><code class="tag">&lt;/T&gt;</code> also had two variants of <span class="semantic-mark role-predicate">unknown clinical significance</span>: XPC <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">p.Ala483Thr</span><code class="tag">&lt;/H&gt;</code> and KPNB1 p.Lys211Glu.”</div>
+      </div>
+
+      <div class="wt-card wt-step fragment" data-fragment-index="1">
+        <div class="wt-head"><strong><span class="wt-step-badge">1</span>Search + read_back_proof</strong><small>2 options · cue cost 1</small></div>
+        Offered <code>[0]</code> DRUG : DISEASE - CAUSAL_EFFECT (<span class="facticity">fact</span>) from “<span class="semantic-mark role-predicate">increases</span>”, plus <code>[1]</code> NO_RELATION. Reading: “Progestin increases endometrial cancer.”
+      </div>
+      <div class="wt-card wt-step fragment" data-fragment-index="1">
+        <div class="wt-head"><strong><span class="wt-step-badge">1</span>Search + read_back_proof</strong><small>2 options · cue cost 3</small></div>
+        Offered <code>[0]</code> GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION (<span class="facticity">doubtful</span>) from “<span class="semantic-mark role-predicate">unknown clinical significance</span>”, plus <code>[1]</code> NO_RELATION. Reading: “The p.Ala483Thr variant in PTC has a doubtful association…”
+      </div>
+
+      <div class="wt-card wt-step fragment" data-fragment-index="2">
+        <div class="wt-head"><strong><span class="wt-step-badge">2</span>Q1 Bilateral Ranker + Condorcet</strong><small>5 shuffles · 3-2</small></div>
+        Orders <code>[[1,0], [0,1], [0,1], [0,1], [1,0]]</code> → Condorcet picks <code>[0]</code> CAUSAL_EFFECT (misses that <em>estrogen</em> increases risk when unopposed by progestin).
+      </div>
+      <div class="wt-card wt-step fragment" data-fragment-index="2">
+        <div class="wt-head"><strong><span class="wt-step-badge">2</span>Q1 Bilateral Ranker + Condorcet</strong><small>5 shuffles · 5-0</small></div>
+        Orders <code>[[0,1], [0,1], [0,1], [0,1], [0,1]]</code> → Condorcet picks <code>[0]</code> ASSOCIATION unanimously, still carrying search's wrong <span class="facticity">doubtful</span>.
+      </div>
+
+      <div class="wt-card wt-reject fragment" data-fragment-index="3">
+        <div class="wt-head"><strong><span class="wt-step-badge">3</span>Uniform verify_relation_claim</strong><small>DRUG : DISEASE guidelines</small></div>
+        Votes <code>[False, False, False]</code> (<strong>0/3</strong>): estrogen, not progestin, causes the risk. Rejected straight to NO_RELATION; Q2 skipped.
+      </div>
+      <div class="wt-card wt-keep fragment" data-fragment-index="3">
+        <div class="wt-head"><strong><span class="wt-step-badge">3</span>Uniform verify_relation_claim</strong><small>GENEVARIANT guidelines</small></div>
+        Votes <code>[True]</code> (<strong>kept on vote 1</strong>, short-circuits in 1 call): sentence discusses a variant-disease association for p.Ala483Thr and PTC.
+      </div>
+
+      <div class="wt-card wt-skip fragment" data-fragment-index="4">
+        <div class="wt-head"><strong><span class="wt-step-badge">4</span>Q2 skipped → Final PairLabel</strong><span class="wt-match">Matches gold</span></div>
+        <strong>NO_RELATION</strong> (0 Q2 calls). Stage 2 catches a false positive that slipped past Q1 by a 3-2 margin.
+      </div>
+      <div class="wt-card wt-q2 fragment" data-fragment-index="4">
+        <div class="wt-head"><strong><span class="wt-step-badge">4</span>Q2 classify_facticity → Final PairLabel</strong><span class="wt-match">Matches gold</span></div>
+        Strips search's <span class="facticity">doubtful</span>; 3-vote majority returns <span class="facticity">uncommitted</span> (“unknown clinical significance”) → <strong>ASSOCIATION</strong>, <span class="facticity">uncommitted</span>.
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Two real BioRelFact pairs traced step by step through the uniform all-9-label verified bilateral Q1/Q2 pipeline on gpt-5.4-mini. Left (EMBASE:L636199642:0:83:0:1, gold NO_RELATION): search cited "increases" (cost 1) to propose DRUG : DISEASE - CAUSAL_EFFECT, fact, and Q1 picked it 3-2 across the 5 shuffles (missing that estrogen, unopposed by progestin, increases risk). Stage 2 checked the claim under the official DRUG : DISEASE guidelines and rejected it 0/3 ([False, False, False]), skipping Q2 and recovering exact gold NO_RELATION. Right (EMBASE:L634936689:1589:1691:6:10, gold GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION, uncommitted): search cited "unknown clinical significance" (cost 3) but only offered the wrong facticity (doubtful). Q1 picked ASSOCIATION 5-0, Stage 2 short-circuited on the first True vote (1 call), and Stage 3 stripped search's doubtful label and classified the clause as uncommitted across 3 votes, recovering the exact joint gold label.</aside>
 </section>
 
 <section id="verified-bilateral-q2" class="no-marks" data-date="2026-12-06" data-prs="61">
