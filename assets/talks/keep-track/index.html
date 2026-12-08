@@ -2775,6 +2775,41 @@ HPAI-BSC/Qwen2.5-Aloe-Beta-7B         43.9  27.9   34.11   29.11   85.4   953   
   <aside class="notes">Complete 7-of-7 full 1,767-pair benchmark of zero-search native effectful joint-support-k3 on the BioRelFact Table 6 open-weight checkpoints, served on H100 80GB (vLLM 0.34.0 for gpt-oss-20b, Qwen3-8B, Qwen2.5-7B-Instruct with xgrammar disable_any_whitespace=true, and Aloe-7B; vLLM 0.11.0 + transformers 4.57.1 + bitsandbytes for the two 4-bit Gemma 3 27B models). Every KeepTrack decision is backed by a verbatim certified span proof. openai/gpt-oss-20b reaches 75.31 Rel F1 / 63.48 Joint F1 with 0 failures (+3.55 [+1.56,+5.49] Rel and +4.08 [+1.48,+6.65] Joint over paper 2-shot; +3.51 / +6.56 over paper 0-shot; beating Table 6's 63.2 Joint F1); Qwen3-8B Thinking reaches 72.68 / 62.94 with 0 failures (+4.48 [+1.88,+7.15] Joint over 0-shot, +0.99 over 2-shot, +6.44 over Table 6 56.5); Qwen2.5-7B-Instruct reaches 59.97 / 50.82 with 4 failures (+4.30 [+1.73,+6.97] Joint over 2-shot, beating Table 6 49.7). Limitations on non-reasoning and medically SFT'd models: Aloe-7B fails strict Ranking.order permutation validation on 953/1,767 pairs (mirroring its 414 failures on paper 0-shot); MedGemma-27B achieves the highest conditional facticity accuracy of any open model (88.98%) and beats paper 0-shot precision (61.5% vs 53.0%) but loses recall (56.5%) from DRUG:GENE MODULATES sibling swaps and conservative Q1; and effectful's ~12.5k-token skill harness prompt overhead remains a bottleneck for smaller models.</aside>
 </section>
 
+<section id="future-typed-boundaries" class="no-marks walk-slide" data-date="2026-12-08">
+  <p class="eyebrow">Future direction · tighter representation</p>
+  <h2>Folding boundary checks into the program type</h2>
+  <p class="definitions">Right now, syntactic and cross-sentence checks run after Q2 as post-hoc refutation. Moving them into <code>Relation</code> and <code>KeepTrackHandler</code> makes boundary validity part of the provenance itself.</p>
+  <div class="code-example">
+    <pre><code class="language-python">type Connectivity = SameClause | RepeatedEntity | CrossClauseBridge(referent: Span, bridge: Span)
+
+# make_relation(...) enforces Connectivity + local scope inside KeepTrackHandler
+# Sentence-level output (list[Relation] / SentenceGraph) enforces cross-pair invariants (#2B, #1C/#1D)</code></pre>
+    <table class="study-cases">
+      <thead><tr><th>Current post-hoc check</th><th>Folded into output type &amp; provenance</th><th>What it buys</th></tr></thead>
+      <tbody>
+        <tr class="fragment" data-fragment-index="1">
+          <td><code>#4A / #4C</code> sentence break<br><span class="muted">separate skill after Q2</span></td>
+          <td><code>connectivity: Connectivity</code> field on <code>Relation</code> / <code>RelationProof</code></td>
+          <td>Unbridged cross-sentence programs fail at synthesis; <code>read_back_proof</code> reads bridge spans to Q1 and Stage 2.</td>
+        </tr>
+        <tr class="fragment" data-fragment-index="2">
+          <td><code>#1A</code> modifier capture<br><span class="muted">post-Q2 regex check</span></td>
+          <td><code>"syntactic"</code> stage in <code>validate_answer</code> (already reserved in <code>CheckStage</code>)</td>
+          <td>Modifier-list violations become typed handler refusals before candidates enter Condorcet voting.</td>
+        </tr>
+        <tr class="fragment" data-fragment-index="3">
+          <td><code>#2B</code> appositive capture<br><span class="muted">peer scan after Q2</span></td>
+          <td>Lift program output from per-pair <code>Relation</code> to sentence-level <code>list[Relation]</code></td>
+          <td>Appositive exclusion and coordination invariants live on the graph output and amortize calls across shared sentences.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note fragment" data-fragment-index="4">This collapses the pipeline from four stages to three: scope-certified synthesis, proof-driven selection and verification, and factored facticity.</p>
+  <p class="nav"><a href="#/research-map">Research map</a></p>
+  <aside class="notes">Future direction: fold Subtheme 4 (syntactic and discourse boundary checks from Draft PR #68) directly into the extraction program's output type and provenance. keeptrack/validation.py already reserves "syntactic" in CheckStage and validate_answer already accepts list[Relation]. First, add a typed Connectivity witness (SameClause | RepeatedEntity | CrossClauseBridge(referent, bridge)) to Relation and RelationProof so KeepTrackHandler enforces the cross-sentence interval-crossing invariant at make_relation time and read_back_proof surfaces bridge spans to Q1 and Stage 2. Second, wire #1A modifier capture into the syntactic stage of validate_answer so invalid programs fail inside synthesis rather than after Q2. Third, lift synthesis from one program per pair to one sentence-level list[Relation] graph so cross-pair constraints like #2B appositive exclusion and #1C/#1D coordination alignment become graph-level type invariants.</aside>
+</section>
+
 <section id="search-objective" data-date="2026-10-01" data-prs="13">
   <p class="eyebrow">October 1, 2026</p>
   <h2>Maximize coverage minus edit cost</h2>
