@@ -78,6 +78,42 @@
         "fn": 181,
         "extra_calls": 8,
         "triggers": {"total": 7, "fixed": 6, "broke": 1, "precision": 85.7}
+      },
+      "unified_joint_support_k3_zero_search": {
+        "precision": 81.55,
+        "recall": 80.76,
+        "relation_f1": 81.15,
+        "joint_f1": 74.9,
+        "facticity_accuracy": 92.3,
+        "tp": 831,
+        "fp": 188,
+        "fn": 198,
+        "jtp": 767,
+        "failures": 0,
+        "calls": 18196,
+        "calls_per_pair": 10.3,
+        "prompt_tokens": 251185465,
+        "cached_tokens": 209954304,
+        "completion_tokens": 3959168,
+        "ceiling_hits": 945,
+        "ceiling_pct": 91.84,
+        "with_formal_l1_zero_llm": {
+          "precision": 81.85,
+          "recall": 80.66,
+          "relation_f1": 81.25,
+          "joint_f1": 74.99,
+          "facticity_accuracy": 92.29,
+          "triggers": {"total": 5, "fixed": 4, "broke": 1, "precision": 80.0}
+        },
+        "with_formal_l1_l2_4c": {
+          "precision": 81.92,
+          "recall": 80.56,
+          "relation_f1": 81.23,
+          "joint_f1": 74.96,
+          "facticity_accuracy": 92.28,
+          "extra_calls": 4,
+          "triggers": {"total": 7, "fixed": 5, "broke": 2, "precision": 71.4}
+        }
       }
     },
     "fn_decomposition_abcd": {
