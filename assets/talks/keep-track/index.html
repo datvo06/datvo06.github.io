@@ -98,16 +98,16 @@
     #joint-f1 .facticity { background: #fdf0c4; border-radius: 3px; padding: 0 0.2em; font-weight: 600; }
     #biorelfact-models .result-table { font-size: 0.56em; }
     #biorelfact-models .result-table td { padding: 0.14em 0.5em; }
-    #two-shot .source-panel, #sol-model .source-panel, #open-models .source-panel, #verified-bilateral-q2 .source-panel, #abcd-formal-results .source-panel, .mod-slide .source-panel { width: 1120px; }
-    #two-shot .source-panel code.language-text, #sol-model .source-panel code.language-text, #open-models .source-panel code.language-text, #abcd-formal-results .source-panel code.language-text, .mod-slide .source-panel code.language-text { white-space: pre-wrap; }
+    #two-shot .source-panel, #sol-model .source-panel, #open-models .source-panel, #open-models-flagship .source-panel, #verified-bilateral-q2 .source-panel, #abcd-formal-results .source-panel { width: 1120px; }
+    #two-shot .source-panel code.language-text, #sol-model .source-panel code.language-text, #open-models .source-panel code.language-text, #open-models-flagship .source-panel code.language-text, #abcd-formal-results .source-panel code.language-text { white-space: pre-wrap; }
     #sol-model .source-panel code.language-json, #open-models .source-panel code.language-json { white-space: pre-wrap; overflow-wrap: anywhere; }
-    #open-models table td:first-child { width: auto; }
-    #open-models td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
-    #two-shot h2, #sol-model h2, #open-models h2, #verified-bilateral-q2 h2, #abcd-formal-results h2, .mod-slide h2 { margin-bottom: 0.42em; }
+    #open-models table td:first-child, #open-models-flagship table td:first-child { width: auto; }
+    #open-models td.num, #open-models-flagship td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    #two-shot h2, #sol-model h2, #open-models h2, #open-models-flagship h2, #verified-bilateral-q2 h2, #abcd-formal-results h2 { margin-bottom: 0.42em; }
     /* A model name in a title wraps as a whole, never at its hyphens. */
     .model-name { white-space: nowrap; }
-    #open-models table { font-size: 0.6em; margin: 0.4em 0; }
-    #open-models table td, #open-models table th { padding: 0.32em 0.5em; }
+    #open-models table, #open-models-flagship table { font-size: 0.6em; margin: 0.4em 0; }
+    #open-models table td, #open-models table th, #open-models-flagship table td, #open-models-flagship table th { padding: 0.32em 0.5em; }
     #paper-prompt .source-panel code.language-text { white-space: pre-wrap; }
     /* This slide is short and centred, so the panel is capped to end above the frame's bottom edge. */
     #llm-price .code-reference .source-panel { max-height: 360px; }
@@ -292,33 +292,10 @@
     .vq-tip .semantic-mark.role-relation { color: #e9d5ff; background: #6b338a66; border-bottom-color: #c084fc; }
     .vq-term:hover .vq-tip, .vq-term:focus .vq-tip, .vq-term:focus-within .vq-tip { visibility: visible; opacity: 1; pointer-events: auto; }
     @media print { .vq-tip { display: none; } }
-    /* Step-by-step worked examples slide immediately following the block diagram. */
-    #verified-bilateral-q2-walkthrough h2 { margin-bottom: 0.42em; }
-    #verified-bilateral-q2-walkthrough .code-reference { top: -38px; }
-    #verified-bilateral-q2-walkthrough .source-panel { width: 1120px; }
-    #verified-bilateral-q2-walkthrough .source-panel code.language-text { white-space: pre-wrap; }
-    .wt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px 24px; font-size: 14.5px; line-height: 1.38; }
-    .wt-card { position: relative; box-sizing: border-box; padding: 8px 12px; border: 1px solid #aebcd5; border-radius: 8px; background: #f4f6fa; }
-    .wt-card.wt-sent { background: white; border: 1.5px solid #aebcd5; }
-    .wt-card.wt-step { border-color: #93b0df; background: #f4f7fc; }
-    .wt-card.wt-reject { border: 1.5px solid var(--failure); background: #fff5f5; }
-    .wt-card.wt-keep { border: 1.5px solid #176b2c; background: #f2fbf4; }
-    .wt-card.wt-q2 { border: 1.5px solid var(--blue); background: #eaf1fb; }
-    .wt-card.wt-skip { border: 1.5px dashed #aebcd5; background: white; color: var(--muted); }
-    .wt-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
-    .wt-head strong { font-size: 15px; color: var(--ink); }
-    .wt-head small { font-size: 12.5px; color: var(--muted); font-weight: 400; }
-    .wt-step-badge { display: inline-block; width: 19px; height: 19px; margin-right: 6px; border-radius: 50%; background: var(--blue); color: white; font-size: 12px; font-weight: 600; line-height: 19px; text-align: center; vertical-align: 1px; }
-    .wt-reject .wt-step-badge { background: var(--failure); }
-    .wt-keep .wt-step-badge { background: #176b2c; }
-    .wt-skip .wt-step-badge { background: #8c96a6; }
-    .wt-quote { margin: 2px 0 0; font-size: 15px; line-height: 1.42; color: var(--ink); }
-    .wt-grid code.tag { font-size: 12.5px; color: var(--blue); }
-    .wt-grid .facticity { background: #fdf0c4; border-radius: 3px; padding: 0 0.2em; font-weight: 600; }
-    .wt-grid .semantic-mark { white-space: normal; }
-    .wt-match { display: inline-block; padding: 1px 6px; border-radius: 4px; background: #e4f8df; color: #176b2c; font-size: 12.5px; font-weight: 600; }
-    .wt-card.wt-step::before, .wt-card.wt-reject::before, .wt-card.wt-keep::before, .wt-card.wt-q2::before, .wt-card.wt-skip::before { content: ""; position: absolute; left: 50%; top: -11px; height: 10px; border-left: 2px solid var(--blue); }
-    .wt-card.wt-skip::before { border-left-style: dashed; border-left-color: #9aa5b8; }
+    #verified-bilateral-q2-walkthrough table.study-cases td:first-child { width: 18%; }
+    #verified-bilateral-q2-walkthrough table.study-cases td:nth-child(2) { width: 41%; }
+    #target-d-facticity table.study-cases td:first-child { width: 22%; }
+    #target-d-facticity table.study-cases td:nth-child(2) { width: 44%; }
     #formal-boundary-proofs table.study-cases td:first-child { width: 22%; }
     #formal-boundary-proofs table.study-cases td:nth-child(2) { width: 46%; }
     .walk-slide h2 { margin-bottom: 0.4em; }
@@ -331,32 +308,17 @@
     .walk-slide ol.walk-steps li { margin-bottom: 0.55em; }
     .walk-slide ol.walk-steps pre { font-size: 0.86em; margin: 0.35em 0 0.35em; line-height: 1.4; }
     .walk-slide ol.walk-steps pre code { padding: 0.55em 0.8em; }
+    .walk-slide > .code-example > pre { font-size: 0.56em; margin: 0.3em 0 0.5em; line-height: 1.42; }
+    .walk-slide > .code-example > pre code { padding: 0.6em 0.85em; }
     .walk-slide code.tag { font-size: 0.84em; color: var(--blue); }
+    .walk-slide .facticity { background: #fdf0c4; border-radius: 3px; padding: 0 0.2em; font-weight: 600; }
     .walk-slide .semantic-mark { white-space: normal; }
     .walk-slide .note { margin-top: 0.55em; }
     /* The failure slide sets the error counts beside what the rankers argue; search errors and ranker errors take the first two palette slots. */
     #failure-modes h2, #verified-bilateral-q2-failures h2, #latest-pr-breakdown h2 { margin-bottom: 0.45em; }
-    #verified-bilateral-q2-failures .code-reference, #latest-pr-breakdown .code-reference, .mod-slide .code-reference { top: -38px; }
+    #verified-bilateral-q2-failures .code-reference, #latest-pr-breakdown .code-reference { top: -38px; }
     #verified-bilateral-q2-failures .source-panel, #latest-pr-breakdown .source-panel { width: 1120px; }
     #verified-bilateral-q2-failures .source-panel code.language-text, #latest-pr-breakdown .source-panel code.language-text { white-space: pre-wrap; }
-    .mod-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 22px; font-size: 16px; line-height: 1.44; }
-    .mod-box { box-sizing: border-box; padding: 14px 16px; border: 1.5px solid #93b0df; border-radius: 8px; background: #f4f7fc; }
-    .mod-box.mod-ex { border-color: #aebcd5; background: white; }
-    .mod-box h3 { margin: 0 0 8px; font-family: "IBM Plex Sans", sans-serif; font-size: 16.5px; font-weight: 600; color: var(--ink); text-transform: none; letter-spacing: 0; }
-    .mod-box p { margin: 0 0 8px; }
-    .mod-box p:last-child { margin: 0; }
-    .mod-box ul { margin: 0 0 8px 1.1em; }
-    .mod-box li { margin-bottom: 6px; }
-    .mod-quote { margin: 6px 0 10px; padding: 8px 11px; border-left: 3px solid var(--blue); background: #f4f6fa; font-size: 15px; line-height: 1.42; color: var(--ink); }
-    .mod-quote code.tag { font-size: 12.5px; color: var(--blue); }
-    .mod-step { margin: 0 0 7px; font-size: 14.5px; line-height: 1.4; }
-    .mod-badge { display: inline-block; padding: 1px 7px; border-radius: 4px; font-size: 12.5px; font-weight: 600; margin-right: 6px; }
-    .mod-badge.before { background: #ffe1e0; color: var(--failure); }
-    .mod-badge.after { background: #e4f8df; color: #176b2c; }
-    .mod-badge.rule { background: #eaf1fb; color: var(--blue); border: 1px solid #aebcd5; }
-    .mod-stat { margin-top: 14px; padding: 9px 14px; border: 1.5px solid #93b0df; border-radius: 6px; background: #eaf1fb; font-size: 15px; line-height: 1.4; }
-    .mod-slide .facticity { background: #fdf0c4; border-radius: 3px; padding: 0 0.2em; font-weight: 600; }
-    .mod-slide .semantic-mark { white-space: normal; }
     .failure-grid { display: grid; grid-template-columns: 540px 1fr; gap: 40px; font-size: 16px; line-height: 1.4; }
     .failure-head { margin: 0 0 10px; font-weight: 600; }
     .failure-head small { color: var(--muted); font-size: 14px; font-weight: 400; }
@@ -2388,10 +2350,10 @@ Sentence: Methods: In this case-control retrospective study which was conducted 
 </section>
 
 <section id="verified-bilateral-q2-flow" class="no-marks" data-date="2026-12-06" data-prs="61">
-  <p class="eyebrow">December 6, 2026 · uniform verified bilateral Q1/Q2 · PR #61</p>
-  <h2>How verified bilateral Q1/Q2 decides a pair</h2>
+  <p class="eyebrow">December 6, 2026 · PR #61</p>
+  <h2>Splitting relation, verification, and facticity</h2>
   <div class="code-example">
-    <div class="code-reference"><button type="button">Pipeline hook &amp; examples · source</button><div class="source-panel" role="region" aria-label="Uniform all-9-label guideline verifier and two worked examples"><p><strong>Uniform post-Q1 verifier (isolated module, all 9 labels).</strong> Every positive Q1 winner passes through the same <code>verify_relation_claim</code> skill parameterized by its claimed relation, receiving BioRelFact's official general instructions (1, 4, 5, 6, 7), its entity-pair sibling definitions (with clarified <code>GENE : DISEASE - MODULATES</code> wording), and its official worked examples. Up to 3 votes short-circuit on the first True; unanimous 0/3 False rejects to <code>NO_RELATION</code> and skips Q2.</p><pre><code class="language-python">@Skill.define
+    <div class="code-reference"><button type="button">Pipeline hook &amp; examples · source</button><div class="source-panel" role="region" aria-label="Uniform all-9-label guideline verifier and two worked examples"><p><strong>Post-Q1 verifier (isolated module, all 9 labels).</strong> Every positive Q1 winner passes through <code>verify_relation_claim</code> with BioRelFact's general instructions (1, 4, 5, 6, 7), sibling definitions (with clarified <code>GENE : DISEASE - MODULATES</code> wording), and worked examples. Up to 3 votes short-circuit on the first True; 0/3 False rejects to <code>NO_RELATION</code> and skips Q2.</p><pre><code class="language-python">@Skill.define
 def verify_relation_claim(
     sentence: str,
     relation: str,
@@ -2404,13 +2366,13 @@ def verify_relation_claim(
     """Decide strictly whether this biomedical sentence discusses {relation}
     between &lt;H&gt; and &lt;T&gt;, following BioRelFact's official annotation guidelines
     and worked examples below."""
-    raise NotHandled</code></pre><p><strong>Example 1 (negative gold, rejected at Stage 2): EMBASE:L636199642:0:83:0:1, gold NO_RELATION.</strong> On <code>gpt-5.4-mini</code>, search cited <code>source[44:53]: 'increases'</code> (cost 1) as <code>DRUG : DISEASE - CAUSAL_EFFECT</code>, and Q1 narrowly picked option 0 (3-2 across the 5 shuffles) even though estrogen increases risk when <em>unopposed</em> by progestin. The uniform verifier checked the claim under the <code>DRUG : DISEASE</code> guidelines and voted 0/3 False, rejecting straight to <code>NO_RELATION</code> and skipping Q2.</p><pre><code class="language-text">Sentence:   Background: Estrogen unopposed by &lt;H&gt;progestin&lt;/H&gt; increases &lt;T&gt;endometrial cancer&lt;/T&gt; (EC) risk.
+    raise NotHandled</code></pre><p><strong>Example 1 (negative gold, rejected at Stage 2): EMBASE:L636199642:0:83:0:1, gold NO_RELATION.</strong> On <code>gpt-5.4-mini</code>, search cited <code>source[44:53]: 'increases'</code> (cost 1) as <code>DRUG : DISEASE - CAUSAL_EFFECT</code>, and Q1 picked option 0 (3-2 across 5 shuffles) even though estrogen increases risk when unopposed by progestin. The verifier voted 0/3 False, rejecting to <code>NO_RELATION</code> and skipping Q2.</p><pre><code class="language-text">Sentence:   Background: Estrogen unopposed by &lt;H&gt;progestin&lt;/H&gt; increases &lt;T&gt;endometrial cancer&lt;/T&gt; (EC) risk.
 Offered:    [0] DRUG : DISEASE - CAUSAL_EFFECT (fact) | [1] NO_RELATION
 Proof cue:  source[44:53]: 'increases' -&gt; DRUG : DISEASE - CAUSAL_EFFECT (cost 1)
 Reading:    "Progestin increases endometrial cancer."
 Q1 orders:  [[1,0], [0,1], [0,1], [0,1], [1,0]] -&gt; Condorcet winner [0] (3-2)
 Stage 2:    verify_relation_claim(DRUG : DISEASE guidelines) -&gt; [False, False, False] (0/3)
-Final:      NO_RELATION (Q2 skipped)  |  Gold: NO_RELATION</code></pre><p><strong>Example 2 (positive gold, facticity fixed at Stage 3): EMBASE:L634936689:1589:1691:6:10, gold GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION, uncommitted.</strong> Search offered <code>ASSOCIATION</code> only with the wrong facticity (<code>doubtful</code>). Q1 picked option 0 unanimously (5-0), Stage 2 short-circuited on the first positive vote (<code>[True]</code>, 1 call), and Stage 3 stripped search's <code>doubtful</code> label and classified <code>"unknown clinical significance"</code> as <code>uncommitted</code>, matching gold exactly.</p><pre><code class="language-text">Sentence:   The &lt;T&gt;PTC&lt;/T&gt; also had two variants of unknown clinical significance: XPC &lt;H&gt;p.Ala483Thr&lt;/H&gt; and KPNB1 p.Lys211Glu.
+Final:      NO_RELATION (Q2 skipped)  |  Gold: NO_RELATION</code></pre><p><strong>Example 2 (positive gold, facticity fixed at Stage 3): EMBASE:L634936689:1589:1691:6:10, gold GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION, uncommitted.</strong> Search offered <code>ASSOCIATION</code> only with <code>doubtful</code>. Q1 picked option 0 (5-0), Stage 2 short-circuited on the first True vote (1 call), and Stage 3 stripped <code>doubtful</code> and returned <code>uncommitted</code>.</p><pre><code class="language-text">Sentence:   The &lt;T&gt;PTC&lt;/T&gt; also had two variants of unknown clinical significance: XPC &lt;H&gt;p.Ala483Thr&lt;/H&gt; and KPNB1 p.Lys211Glu.
 Offered:    [0] GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION (doubtful) | [1] NO_RELATION
 Proof cue:  source[33:62]: 'unknown clinical significance' -&gt; ASSOCIATION (cost 3)
 Reading:    "The p.Ala483Thr variant in PTC has a doubtful association with a disease or phenotype, as indicated by the words 'unknown clinical significance.'"
@@ -2442,41 +2404,41 @@ Final:      GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION, uncommitted  |  Gold:
       <div class="block vq-search"><strong>Search candidates <small>· cited_first</small></strong>Up to 8 proved programs per pair. Keeps 1 <code>Claim</code> per distinct <code>(relation, facticity)</code>, plus <code>NO_RELATION</code>.</div>
       <span class="arrow-label vq-label-read">per claim</span>
       <div class="block vq-read"><strong>read_back_proof <small>· LLM, once/claim</small></strong>Reads each claim's subject, predicate, and object proofs into plain English without seeing the sentence.</div>
-      <div class="block vq-sentence"><strong>Tagged sentence <small>· real pair</small></strong>“Background: Estrogen unopposed by <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">progestin</span><code class="tag">&lt;/H&gt;</code> increases <code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">endometrial cancer</span><code class="tag">&lt;/T&gt;</code> (EC) risk.”<div class="vq-meta">Gold: <strong>NO_RELATION</strong> · Q1 picked <code>CAUSAL_EFFECT</code> (mini); uniform verifier votes 0/3 False.</div></div>
+      <div class="block vq-sentence"><strong>Tagged sentence <small>· real pair</small></strong>“Background: Estrogen unopposed by <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">progestin</span><code class="tag">&lt;/H&gt;</code> increases <code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">endometrial cancer</span><code class="tag">&lt;/T&gt;</code> (EC) risk.”<div class="vq-meta">Gold: NO_RELATION. Q1 picked <code>CAUSAL_EFFECT</code> (mini); verifier voted 0/3 False.</div></div>
       <div class="block inject vq-q1 fragment" data-fragment-index="1"><strong>rank_bilateral_proved_readings <small>Q1 · 5 shuffles</small></strong>
         <dl>
-          <dt><span class="vq-term" tabindex="0">1. Attachment<span class="vq-tip" role="tooltip"><b>Attachment check (precision guard)</b><span class="vq-tip-p">Verifies that the sentence's syntax and clause structure actually link <code>&lt;H&gt;</code> specifically to <code>&lt;T&gt;</code> under the claimed relation, rather than mere co-occurrence.</span><span class="vq-tip-p">Rejects wrong grammatical agents, parallel or "respectively" lists pairing <code>&lt;H&gt;</code> with another item, cohort mentions, and world-knowledge <code>DRUG : GENE</code> inference (e.g. drug <code>&lt;H&gt;</code> used in <code>&lt;T&gt;</code>-positive/mutated patients, or <code>&lt;H&gt;</code> as a <code>&lt;T&gt;</code> concentrate, without stating <code>&lt;H&gt;</code> acts on <code>&lt;T&gt;</code>).</span></span></span></dt><dd>checks clause linkage; rejects cohort or drug-product inference</dd>
-          <dt><span class="vq-term" tabindex="0">2. Coverage<span class="vq-tip" role="tooltip"><b>Coverage &amp; relation-boundary check (recall guard)</b><span class="vq-tip-p">When <code>&lt;H&gt;</code> and <code>&lt;T&gt;</code> are linked, picks the task relation that fits explicitly or implicitly, keeping negated, hedged, doubtful, study-aim, and clinical-trial discussions instead of over-rejecting them to <code>NO_RELATION</code>.</span><span class="vq-tip-p"><code>GENE : DISEASE</code>: separates <code>BIOMARKER</code> (diagnostic/prognostic/severity marker, not mere tissue expression or cell phenotype), <code>MODULATES</code> (targeting <code>&lt;H&gt;</code> alters disease course), and <code>CAUSAL_EFFECT</code> (<code>&lt;H&gt;</code> drives/induces <code>&lt;T&gt;</code>). <code>DRUG : GENE</code>: <code>ANTAGONIST</code> (inhibits/reduces), <code>AGONIST</code> (activates/increases), <code>MODULATES</code> (nondirectional).</span></span></span></dt><dd>keeps negated, hedged, and study-aim claims; separates <code>BIOMARKER</code>, <code>MODULATES</code>, and <code>AGONIST</code></dd>
+          <dt><span class="vq-term" tabindex="0">1. Attachment<span class="vq-tip" role="tooltip"><b>Attachment check</b><span class="vq-tip-p">Checks that the sentence syntax actually links <code>&lt;H&gt;</code> to <code>&lt;T&gt;</code> under the claimed relation, rather than mere co-occurrence.</span><span class="vq-tip-p">Rejects wrong agents, parallel or "respectively" lists pairing <code>&lt;H&gt;</code> with another item, cohort mentions, and world-knowledge <code>DRUG : GENE</code> guesses.</span></span></span></dt><dd>checks clause linkage; rejects cohort or drug-product guesses</dd>
+          <dt><span class="vq-term" tabindex="0">2. Coverage<span class="vq-tip" role="tooltip"><b>Coverage check</b><span class="vq-tip-p">When <code>&lt;H&gt;</code> and <code>&lt;T&gt;</code> are linked, picks the matching relation and keeps negated, hedged, doubtful, and study-aim discussions.</span><span class="vq-tip-p">Separates <code>BIOMARKER</code>, <code>MODULATES</code>, and <code>CAUSAL_EFFECT</code> for genes, and <code>ANTAGONIST</code>, <code>AGONIST</code>, and <code>MODULATES</code> for drugs.</span></span></span></dt><dd>keeps negated, hedged, and study-aim claims; separates sibling labels</dd>
         </dl>
       </div>
       <span class="arrow-label vq-label-orders fragment" data-fragment-index="1">5 shuffled orders</span>
-      <div class="block inject vq-condorcet fragment" data-fragment-index="1"><strong><span class="vq-term" tabindex="0">Condorcet<span class="vq-tip vq-tip-up" role="tooltip"><b>Condorcet pairwise majority (clone-proof)</b><span class="vq-tip-p">An option wins if it beats every other option head-to-head in strictly more than half of the 5 shuffles (&gt; 2.5/5, i.e. at least 3-2). Cycles or even ties fall back to mean rank (Borda), then offered order.</span><span class="vq-tip-p">Why it replaces Borda: when search offers 3 facticity clones of one relation (<code>fact</code>, <code>possible</code>, <code>uncommitted</code>), the 2 shuffles where positive wins push <code>NO_RELATION</code> to rank 3, letting a clone beat <code>NO_RELATION</code> on mean rank even when <code>NO_RELATION</code> wins 3/5 shuffles. Under Condorcet, <code>NO_RELATION</code> beats every clone 3-2.</span></span></span> select_winner <small>· clone-proof</small></strong>Strict pairwise majority (&gt; 2.5/5), Borda fallback on cycles. Stops facticity clones from outvoting 3/5 <code>NO_RELATION</code>.</div>
+      <div class="block inject vq-condorcet fragment" data-fragment-index="1"><strong><span class="vq-term" tabindex="0">Condorcet<span class="vq-tip vq-tip-up" role="tooltip"><b>Condorcet pairwise majority</b><span class="vq-tip-p">An option wins if it beats every other option head-to-head in more than half of the 5 shuffles (at least 3-2). Cycles or ties fall back to mean rank (Borda), then offered order.</span><span class="vq-tip-p">Why it replaces Borda: when search offers 3 facticity clones of one relation, the 2 shuffles where positive wins push <code>NO_RELATION</code> to rank 3, letting a clone win on mean rank even when <code>NO_RELATION</code> won 3/5 shuffles.</span></span></span> select_winner</strong>Pairwise majority (&gt; 2.5/5), Borda fallback on cycles. Stops facticity clones from outvoting 3/5 <code>NO_RELATION</code>.</div>
       <span class="arrow-label vq-label-norel fragment" data-fragment-index="1">NO_RELATION</span>
-      <div class="block unread vq-norel fragment" data-fragment-index="1"><strong>NO_RELATION <small>· stops here</small></strong>Skips guideline verification and Q2 facticity (0 extra calls).</div>
+      <div class="block unread vq-norel fragment" data-fragment-index="1"><strong>NO_RELATION <small>· stops here</small></strong>Skips verification and Q2 facticity (0 extra calls).</div>
       <span class="arrow-label vq-label-pos fragment" data-fragment-index="2">positive<br>winner</span>
-      <div class="block group vq-verify-group fragment" data-fragment-index="2"><strong>Isolated verifier <small>· <span class="vq-term" tabindex="0">all 9 labels<span class="vq-tip vq-tip-right" role="tooltip"><b>Uniform per-label guideline verification</b><span class="vq-tip-p">Every positive Q1 winner passes through the same <code>verify_relation_claim</code> skill in an isolated module, receiving BioRelFact's official general instructions (1, 4, 5, 6, 7), its entity-pair sibling definitions, and its official worked examples (13 DRUG:DISEASE, 15 GENE:DISEASE, 9 GENEVARIANT, 23 DRUG:GENE).</span><span class="vq-tip-p">Ablation note: a targeted <code>BIOMARKER</code>-only gate with extra negative-case criteria reaches 80.8 / 72.7 on mini and 83.8 / 77.3 on sol.</span></span></span></small></strong></div>
-      <div class="block inject vq-verify fragment" data-fragment-index="2"><strong>verify_relation_claim <small>· ≤ 3 votes, short-circuit</small></strong>Parameterized by claimed relation with entity-pair official guidelines + worked examples (fixed <code>MODULATES</code> wording). Rejects to <code>NO_RELATION</code> only on 0/3 False.</div>
+      <div class="block group vq-verify-group fragment" data-fragment-index="2"><strong>Verifier <small>· <span class="vq-term" tabindex="0">all 9 labels<span class="vq-tip vq-tip-right" role="tooltip"><b>Per-label guideline check</b><span class="vq-tip-p">Every positive Q1 winner goes to <code>verify_relation_claim</code> in a separate module, with BioRelFact's general instructions (1, 4, 5, 6, 7), sibling definitions, and worked examples.</span><span class="vq-tip-p">A narrower <code>BIOMARKER</code>-only check reaches 80.8 / 72.7 on mini and 83.8 / 77.3 on sol.</span></span></span></small></strong></div>
+      <div class="block inject vq-verify fragment" data-fragment-index="2"><strong>verify_relation_claim <small>· ≤ 3 votes, short-circuit</small></strong>Given the claimed relation's guidelines and examples (with clarified <code>MODULATES</code> wording). Rejects to <code>NO_RELATION</code> only on 0/3 False.</div>
       <span class="arrow-label vq-label-kept fragment" data-fragment-index="3">≥ 1/3 True</span>
-      <div class="block inject vq-q2 fragment" data-fragment-index="3"><strong><span class="vq-term" tabindex="0">classify_facticity<span class="vq-tip vq-tip-up vq-tip-right vq-tip-wide" role="tooltip"><b>Q2 facticity classifier (decoupled from search)</b><span class="vq-tip-p">Why decoupled: on PR #40, 92 of 124 facticity errors never even had the gold facticity proposed by search. Stripping search's facticity removes anchoring: Q2 sees only the tagged sentence, confirmed relation, and subject/predicate/object proofs, then chooses <code>fact</code>, <code>counterfact</code>, <code>possible</code>, <code>doubtful</code>, or <code>uncommitted</code>.</span><span class="vq-tip-p">Clause-scoping rule: presupposed background relations stay <code>fact</code> even inside a study aim or hedged sentence (e.g. <code>&lt;H&gt;, a &lt;T&gt; inhibitor</code>, <code>&lt;H&gt;-induced &lt;T&gt;</code>, safety/outcomes of <code>&lt;H&gt;</code> in <code>&lt;T&gt;</code> patients, or observed findings). <code>uncommitted</code> applies only when the sentence tests whether <code>&lt;H&gt;</code> holds the relation to <code>&lt;T&gt;</code>; <code>possible</code> only when hedging directly qualifies that link.</span><span class="vq-tip-p">Voting &amp; impact: 3 votes with strict majority (&gt; 1.5/3), falling back to the Q1 winner on a 1-1-1 tie. Lifts facticity accuracy from 85.5% to 90.4% on mini (+3.6 joint F1 before verification) and 89.6% to 92.5% on sol.</span></span></span> <small>· Q2, all 9 labels</small></strong>Strips search's <span class="facticity">facticity</span>. Presupposed background stays <span class="facticity">fact</span>; 3 votes, strict majority (&gt; 1.5/3), ties fall back to Q1 winner.</div>
+      <div class="block inject vq-q2 fragment" data-fragment-index="3"><strong><span class="vq-term" tabindex="0">classify_facticity<span class="vq-tip vq-tip-up vq-tip-right vq-tip-wide" role="tooltip"><b>Q2 facticity (decoupled from search)</b><span class="vq-tip-p">On PR #40, 92 of 124 facticity errors never even had the gold facticity offered by search. Dropping search's facticity avoids anchoring: Q2 sees the tagged sentence, confirmed relation, and role proofs, then picks one of the 5 facticity labels.</span><span class="vq-tip-p">Presupposed background stays <code>fact</code> even inside a study aim or hedged sentence; <code>uncommitted</code> is for open study questions, and <code>possible</code> is for hedging directly on the link.</span></span></span> <small>· Q2, all 9 labels</small></strong>Drops search's <span class="facticity">facticity</span>. Presupposed background stays <span class="facticity">fact</span>; 3 votes, majority wins, ties fall back to Q1.</div>
       <span class="arrow-label vq-label-fact fragment" data-fragment-index="4">majority facticity</span>
       <span class="arrow-label vq-label-reject fragment" data-fragment-index="4">0/3<br>False<br>(skip<br>Q2)</span>
-      <div class="block vq-out fragment" data-fragment-index="4"><strong>Final PairLabel <small>· 6.5 to 7.6 calls/pair</small></strong>Q1 relation + Q2 <span class="facticity">facticity</span>, or <code>NO_RELATION</code> on 0/3 guideline rejection.</div>
+      <div class="block vq-out fragment" data-fragment-index="4"><strong>Final PairLabel <small>· 6.5 to 7.6 calls/pair</small></strong>Q1 relation + Q2 <span class="facticity">facticity</span>, or <code>NO_RELATION</code> on 0/3 rejection.</div>
     </div>
   </div>
-  <aside class="notes">Architecture of uniform verified bilateral Q1/Q2 (keep-track PR #61 plus the all-9-label guideline verifier ablation). Search candidates and read_back_proof reuse the proved-readings pipeline (cited_first). Stage 1 (Q1) runs rank_bilateral_proved_readings across 5 shuffled orders with balanced Attachment and Coverage checks, followed by clone-proof Condorcet select_winner (&gt; 2.5/5). If NO_RELATION wins, processing stops immediately. Stage 2 runs one uniform verify_relation_claim skill across all 9 positive labels in an isolated module (keeping effectful's ## Module system prompt compact and outside Q1). Each claimed relation receives BioRelFact's official general instructions (1, 4, 5, 6, 7), its entity-pair sibling definitions (with clarified GENE : DISEASE - MODULATES wording covering functional/regulatory roles and study-aim investigations, which cut false TP rejections from 20 to 5 on gpt-5.4-mini and 6 to 0 on gpt-5.6-sol), and its official worked examples. Up to 3 votes short-circuit on the first True; unanimous 0/3 False rejects to NO_RELATION and skips Q2 (+0.77 calls/pair on mini, +0.60 on sol). Stage 3 (Q2) runs classify_facticity for 3 votes on any surviving positive claim with search's facticity stripped, applying a clause-scoped presupposition rule and strict majority (ties fall back to the Q1 winner's facticity).</aside>
+  <aside class="notes">Three-stage pipeline (keep-track PR #61 plus the all-9-label verifier). Search candidates and read_back_proof reuse the proved-readings pipeline (cited_first). Stage 1 (Q1) runs rank_bilateral_proved_readings across 5 shuffled orders with Attachment and Coverage checks, followed by Condorcet select_winner (&gt; 2.5/5). If NO_RELATION wins, we stop. Stage 2 runs verify_relation_claim across all 9 positive labels in a separate module so effectful's module prompt stays out of Q1. Each claim gets BioRelFact's general instructions (1, 4, 5, 6, 7), sibling definitions (with clarified GENE : DISEASE - MODULATES wording, which cut false TP rejections from 20 to 5 on gpt-5.4-mini and 6 to 0 on gpt-5.6-sol), and worked examples. Up to 3 votes short-circuit on the first True; 0/3 False rejects to NO_RELATION and skips Q2 (+0.77 calls/pair on mini, +0.60 on sol). Stage 3 (Q2) runs classify_facticity for 3 votes with search's facticity stripped, taking majority and falling back to Q1 on a tie.</aside>
 </section>
 
-<section id="verified-bilateral-q2-walkthrough" class="no-marks" data-date="2026-12-06" data-prs="61">
-  <p class="eyebrow">December 6, 2026 · step-by-step walkthrough · gpt-5.4-mini</p>
-  <h2>Two real pairs, stage by stage</h2>
+<section id="verified-bilateral-q2-walkthrough" class="no-marks walk-slide" data-date="2026-12-06" data-prs="61">
+  <p class="eyebrow">December 6, 2026 · PR #61 · gpt-5.4-mini</p>
+  <h2>Two real pairs through the three stages</h2>
   <div class="code-example">
-    <div class="code-reference"><button type="button">Verbatim trace fields · source</button><div class="source-panel" role="region" aria-label="Verbatim proof chains and selection traces for both walkthrough pairs"><p><strong>Pair 1: EMBASE:L636199642:0:83:0:1 (Drugs -&gt; Indications, gold NO_RELATION).</strong> Verbatim selection and uniform verifier record on <code>gpt-5.4-mini</code>:</p><pre><code class="language-text">Original text: Background: Estrogen unopposed by progestin increases endometrial cancer (EC) risk.
+    <div class="code-reference"><button type="button">Verbatim trace fields · source</button><div class="source-panel" role="region" aria-label="Verbatim proof chains and selection traces for both walkthrough pairs"><p><strong>Pair 1: EMBASE:L636199642:0:83:0:1 (Drugs -&gt; Indications, gold NO_RELATION).</strong> Verbatim selection and verifier record on <code>gpt-5.4-mini</code>:</p><pre><code class="language-text">Original text: Background: Estrogen unopposed by progestin increases endometrial cancer (EC) risk.
 Head / Tail:   source[34:43] 'progestin' / source[54:72] 'endometrial cancer'
 Predicate:     source[44:53] 'increases' -&gt; 'DRUG : DISEASE - CAUSAL_EFFECT'; undeclared mapping; cost=1
 Reading:       "Progestin increases endometrial cancer."
 Q1 orders:     [[1, 0], [0, 1], [0, 1], [0, 1], [1, 0]]  (Condorcet winner: index 0, 3-2)
 Stage 2:       verify_relation_claim (DRUG : DISEASE guidelines) -&gt; votes [False, False, False] (3 calls)
-Final label:   NO_RELATION (Q2 skipped) | Gold: NO_RELATION</code></pre><p><strong>Pair 2: EMBASE:L634936689:1589:1691:6:10 (Gene Variant -&gt; Indications, gold GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION, uncommitted).</strong> Verbatim selection and uniform verifier record on <code>gpt-5.4-mini</code>:</p><pre><code class="language-text">Original text: The PTC also had two variants of unknown clinical significance: XPC p.Ala483Thr and KPNB1 p.Lys211Glu.
+Final label:   NO_RELATION (Q2 skipped) | Gold: NO_RELATION</code></pre><p><strong>Pair 2: EMBASE:L634936689:1589:1691:6:10 (Gene Variant -&gt; Indications, gold GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION, uncommitted).</strong> Verbatim selection and verifier record on <code>gpt-5.4-mini</code>:</p><pre><code class="language-text">Original text: The PTC also had two variants of unknown clinical significance: XPC p.Ala483Thr and KPNB1 p.Lys211Glu.
 Head / Tail:   source[68:79] 'p.Ala483Thr' / source[4:7] 'PTC'
 Predicate:     source[33:62] 'unknown clinical significance' -&gt; 'GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION'; cost=3
 Reading:       "The p.Ala483Thr variant in PTC has a doubtful association with a disease or phenotype, as indicated by the words 'unknown clinical significance.'"
@@ -2484,59 +2446,43 @@ Q1 orders:     [[0, 1], [0, 1], [0, 1], [0, 1], [0, 1]]  (Condorcet winner: inde
 Stage 2:       verify_relation_claim (GENEVARIANT guidelines) -&gt; votes [True] (kept, 1 call)
 Stage 3:       classify_facticity (search 'doubtful' stripped) -&gt; uncommitted (3 votes)
 Final label:   GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION, uncommitted | Gold: exact match</code></pre><p>Full 1,767-pair scores and per-relation counts: <a href="sources/verified-bilateral-q2-results.json" target="_blank" rel="noopener">summary</a>.</p></div></div>
-    <div class="wt-grid">
-      <div class="wt-card wt-sent">
-        <div class="wt-head"><strong>Example 1 · Negative gold</strong><small>Gold: NO_RELATION · EMBASE:L636199642</small></div>
-        <div class="wt-quote">“Background: Estrogen unopposed by <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">progestin</span><code class="tag">&lt;/H&gt;</code> <span class="semantic-mark role-predicate">increases</span> <code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">endometrial cancer</span><code class="tag">&lt;/T&gt;</code> (EC) risk.”</div>
-      </div>
-      <div class="wt-card wt-sent">
-        <div class="wt-head"><strong>Example 2 · Positive gold</strong><small>Gold: ASSOCIATION, <span class="facticity">uncommitted</span> · L634936689</small></div>
-        <div class="wt-quote">“The <code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">PTC</span><code class="tag">&lt;/T&gt;</code> also had two variants of <span class="semantic-mark role-predicate">unknown clinical significance</span>: XPC <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">p.Ala483Thr</span><code class="tag">&lt;/H&gt;</code> and KPNB1 p.Lys211Glu.”</div>
-      </div>
-
-      <div class="wt-card wt-step fragment" data-fragment-index="1">
-        <div class="wt-head"><strong><span class="wt-step-badge">1</span>Search + read_back_proof</strong><small>2 options · cue cost 1</small></div>
-        Offered <code>[0]</code> DRUG : DISEASE - CAUSAL_EFFECT (<span class="facticity">fact</span>) from “<span class="semantic-mark role-predicate">increases</span>”, plus <code>[1]</code> NO_RELATION. Reading: “Progestin increases endometrial cancer.”
-      </div>
-      <div class="wt-card wt-step fragment" data-fragment-index="1">
-        <div class="wt-head"><strong><span class="wt-step-badge">1</span>Search + read_back_proof</strong><small>2 options · cue cost 3</small></div>
-        Offered <code>[0]</code> GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION (<span class="facticity">doubtful</span>) from “<span class="semantic-mark role-predicate">unknown clinical significance</span>”, plus <code>[1]</code> NO_RELATION. Reading: “The p.Ala483Thr variant in PTC has a doubtful association…”
-      </div>
-
-      <div class="wt-card wt-step fragment" data-fragment-index="2">
-        <div class="wt-head"><strong><span class="wt-step-badge">2</span>Q1 Bilateral Ranker + Condorcet</strong><small>5 shuffles · 3-2</small></div>
-        Orders <code>[[1,0], [0,1], [0,1], [0,1], [1,0]]</code> → Condorcet picks <code>[0]</code> CAUSAL_EFFECT (misses that <em>estrogen</em> increases risk when unopposed by progestin).
-      </div>
-      <div class="wt-card wt-step fragment" data-fragment-index="2">
-        <div class="wt-head"><strong><span class="wt-step-badge">2</span>Q1 Bilateral Ranker + Condorcet</strong><small>5 shuffles · 5-0</small></div>
-        Orders <code>[[0,1], [0,1], [0,1], [0,1], [0,1]]</code> → Condorcet picks <code>[0]</code> ASSOCIATION unanimously, still carrying search's wrong <span class="facticity">doubtful</span>.
-      </div>
-
-      <div class="wt-card wt-reject fragment" data-fragment-index="3">
-        <div class="wt-head"><strong><span class="wt-step-badge">3</span>Uniform verify_relation_claim</strong><small>DRUG : DISEASE guidelines</small></div>
-        Votes <code>[False, False, False]</code> (<strong>0/3</strong>): estrogen, not progestin, causes the risk. Rejected straight to NO_RELATION; Q2 skipped.
-      </div>
-      <div class="wt-card wt-keep fragment" data-fragment-index="3">
-        <div class="wt-head"><strong><span class="wt-step-badge">3</span>Uniform verify_relation_claim</strong><small>GENEVARIANT guidelines</small></div>
-        Votes <code>[True]</code> (<strong>kept on vote 1</strong>, short-circuits in 1 call): sentence discusses a variant-disease association for p.Ala483Thr and PTC.
-      </div>
-
-      <div class="wt-card wt-skip fragment" data-fragment-index="4">
-        <div class="wt-head"><strong><span class="wt-step-badge">4</span>Q2 skipped → Final PairLabel</strong><span class="wt-match">Matches gold</span></div>
-        <strong>NO_RELATION</strong> (0 Q2 calls). Stage 2 catches a false positive that slipped past Q1 by a 3-2 margin.
-      </div>
-      <div class="wt-card wt-q2 fragment" data-fragment-index="4">
-        <div class="wt-head"><strong><span class="wt-step-badge">4</span>Q2 classify_facticity → Final PairLabel</strong><span class="wt-match">Matches gold</span></div>
-        Strips search's <span class="facticity">doubtful</span>; 3-vote majority returns <span class="facticity">uncommitted</span> (“unknown clinical significance”) → <strong>ASSOCIATION</strong>, <span class="facticity">uncommitted</span>.
-      </div>
-    </div>
+    <table class="study-cases">
+      <thead><tr><th>Stage</th><th>Negative gold (L636199642)</th><th>Positive gold (L634936689)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Sentence</td>
+          <td>“Background: Estrogen unopposed by <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">progestin</span><code class="tag">&lt;/H&gt;</code> <span class="semantic-mark role-predicate">increases</span> <code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">endometrial cancer</span><code class="tag">&lt;/T&gt;</code> (EC) risk.”</td>
+          <td>“The <code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">PTC</span><code class="tag">&lt;/T&gt;</code> also had two variants of <span class="semantic-mark role-predicate">unknown clinical significance</span>: XPC <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">p.Ala483Thr</span><code class="tag">&lt;/H&gt;</code> and KPNB1 p.Lys211Glu.”</td>
+        </tr>
+        <tr class="fragment" data-fragment-index="1">
+          <td>1. Search + read back</td>
+          <td>Offers <code>CAUSAL_EFFECT</code> (<span class="facticity">fact</span>) from “increases” (cost 1) and <code>NO_RELATION</code>. Reading: “Progestin increases endometrial cancer.”</td>
+          <td>Offers <code>ASSOCIATION</code> (<span class="facticity">doubtful</span>) from “unknown clinical significance” (cost 3) and <code>NO_RELATION</code>.</td>
+        </tr>
+        <tr class="fragment" data-fragment-index="2">
+          <td>2. Q1 ranker (5 shuffles)</td>
+          <td><code>[[1,0], [0,1], [0,1], [0,1], [1,0]]</code> → Condorcet picks <code>CAUSAL_EFFECT</code> 3-2 (misses that estrogen is the cause).</td>
+          <td><code>[[0,1]] × 5</code> → picks <code>ASSOCIATION</code> 5-0, still carrying search's wrong <span class="facticity">doubtful</span>.</td>
+        </tr>
+        <tr class="fragment" data-fragment-index="3">
+          <td>3. Stage 2 verifier</td>
+          <td><code>[False, False, False]</code> (0/3): estrogen, not progestin, raises risk. Flips to <code>NO_RELATION</code> and skips Q2.</td>
+          <td><code>[True]</code> (1 call, short-circuits): sentence discusses a variant-disease association.</td>
+        </tr>
+        <tr class="fragment" data-fragment-index="4">
+          <td>4. Q2 → output</td>
+          <td><code>NO_RELATION</code> (Q2 skipped). Gold: <code>NO_RELATION</code>.</td>
+          <td>Drops <span class="facticity">doubtful</span>; 3-vote majority returns <span class="facticity">uncommitted</span> → <code>ASSOCIATION</code>, <span class="facticity">uncommitted</span>. Gold: exact match.</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
-  <aside class="notes">Two real BioRelFact pairs traced step by step through the uniform all-9-label verified bilateral Q1/Q2 pipeline on gpt-5.4-mini. Left (EMBASE:L636199642:0:83:0:1, gold NO_RELATION): search cited "increases" (cost 1) to propose DRUG : DISEASE - CAUSAL_EFFECT, fact, and Q1 picked it 3-2 across the 5 shuffles (missing that estrogen, unopposed by progestin, increases risk). Stage 2 checked the claim under the official DRUG : DISEASE guidelines and rejected it 0/3 ([False, False, False]), skipping Q2 and recovering exact gold NO_RELATION. Right (EMBASE:L634936689:1589:1691:6:10, gold GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION, uncommitted): search cited "unknown clinical significance" (cost 3) but only offered the wrong facticity (doubtful). Q1 picked ASSOCIATION 5-0, Stage 2 short-circuited on the first True vote (1 call), and Stage 3 stripped search's doubtful label and classified the clause as uncommitted across 3 votes, recovering the exact joint gold label.</aside>
+  <aside class="notes">Two real BioRelFact pairs traced through the three-stage pipeline on gpt-5.4-mini. Left (EMBASE:L636199642:0:83:0:1, gold NO_RELATION): search cited "increases" (cost 1) for DRUG : DISEASE - CAUSAL_EFFECT, fact, and Q1 picked it 3-2 across the 5 shuffles (missing that estrogen, unopposed by progestin, increases risk). Stage 2 checked the claim under DRUG : DISEASE guidelines, voted 0/3 False, skipped Q2, and matched gold NO_RELATION. Right (EMBASE:L634936689:1589:1691:6:10, gold GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION, uncommitted): search cited "unknown clinical significance" (cost 3) but only offered doubtful. Q1 picked ASSOCIATION 5-0, Stage 2 kept it on the first True vote (1 call), and Stage 3 dropped doubtful and returned uncommitted across 3 votes, matching gold.</aside>
 </section>
 
 <section id="verified-bilateral-q2" class="no-marks" data-date="2026-12-06" data-prs="61">
-  <p class="eyebrow">December 6, 2026 · Condorcet Q1, uniform verifier &amp; Q2 facticity · all 1,767 pairs</p>
-  <h2>Decoupling facticity and uniform guideline checks</h2>
+  <p class="eyebrow">December 6, 2026 · PR #61 · all 1,767 pairs</p>
+  <h2>Separating facticity and adding a verifier</h2>
   <div class="code-example">
     <div class="code-reference"><button type="button">Uniform verified Q1/Q2 · source</button><div class="source-panel" role="region" aria-label="Condorcet selection, uniform all-9-label guideline verifier, and Q2 facticity classification"><p><strong>Uniform all-9-label guideline verifier (fixed <code>GENE : DISEASE - MODULATES</code> wording).</strong> Every positive Q1 winner passes through one isolated <code>verify_relation_claim</code> skill receiving BioRelFact's official general instructions (1, 4, 5, 6, 7), entity-pair sibling definitions, and official worked examples, with up to 3 votes short-circuiting on the first True (unanimous 0/3 False rejects to <code>NO_RELATION</code> and skips Q2).</p><pre><code class="language-python">def select_winner(orders: Sequence[Sequence[int]], count: int) -&gt; int:
     """Condorcet winner (strict pairwise majority over every other option),
@@ -2596,13 +2542,13 @@ Final label:   GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION, uncommitted | Gold
       </div>
     </figure>
   </div>
-  <p class="note fragment">Uniform all-9-label verification (with clarified GENE : DISEASE - MODULATES wording) reaches 80.2 / 72.5 on gpt-5.4-mini (+0.7 / +4.6 over typed claims) and 83.4 / 77.2 on gpt-5.6-sol (+1.9 / +4.3 over plain 2-shot); a targeted BIOMARKER-only check reaches 80.8 / 72.7 and 83.8 / 77.3.</p>
+  <p class="note fragment">On gpt-5.4-mini this reaches 80.2 / 72.5 (+0.7 rel, +4.6 joint over typed claims); on gpt-5.6-sol it reaches 83.4 / 77.2 (+1.9 / +4.3 over plain 2-shot). A narrower BIOMARKER-only check scores 80.8 / 72.7 and 83.8 / 77.3.</p>
   <p class="nav"><a href="#/research-map">Research map</a></p>
   <aside class="notes">Source: keep-track Draft PR #61 (commit b63fb19) plus the uniform all-9-label guideline verifier ablation. All scores on all 1,767 BioRelFact pairs, one trial per arm, paired bootstrap with 2,000 resamples and seed 20261103. Bold marks each model's highest relation F1 and joint F1 within plain prompting and within keeptrack. Main uniform pipeline: Stage 1 (Condorcet + balanced Attachment/Coverage Q1 ranker), Stage 2 (isolated verify_relation_claim parameterized by claimed relation across all 9 labels with BioRelFact's official general instructions, entity-pair sibling definitions using clarified GENE : DISEASE - MODULATES wording, and official worked examples; 3-vote short-circuiting with 0/3 unanimous False rejection), and Stage 3 (3-vote clause-scoped Q2 facticity). On gpt-5.4-mini (ranking the PR #40 2-shot search trace two-b8-all): bilateral Q1/Q2 alone scores 77.01 / 82.02 / 79.44 relation F1 and 71.53 joint F1 (90.05% facticity accuracy, 12,127 calls); adding the uniform all-9 verifier (+1,364 calls = +0.77/pair) lifts it to 81.03 / 79.30 / 80.16 relation F1 and 72.50 joint F1 (+0.72 [-0.13, +1.56] rel and +0.97 [+0.17, +1.75] joint over bilateral Q1/Q2; +0.70 rel and +4.59 joint over PR #40 typed claims; 90.44% facticity accuracy). Before fixing the GENE : DISEASE - MODULATES wording, raw official guidelines falsely rejected 20 MODULATES TPs (79.35 / 71.72); fixing it cut MODULATES TP rejections to 5. On gpt-5.6-sol (ranking the PR #39 zero-shot search trace all-sol-joined, zero retuning): bilateral Q1/Q2 alone already reaches 85.47 / 81.73 / 83.56 relation F1 and 77.10 joint F1 (92.27% facticity accuracy); adding the uniform all-9 verifier (+1,056 calls = +0.60/pair; 0/87 MODULATES TPs rejected of 98 tested after wording fix vs 6/87 raw) scores 86.37 / 80.66 / 83.42 relation F1 and 77.19 joint F1 (92.53% facticity accuracy; +1.92 rel / +4.29 joint over plain 2-shot; +1.58 / +3.87 over typed claims #39). For comparison, the targeted BIOMARKER-only verifier with explicit negative criteria (PR #61) reaches 80.79 / 72.68 on gpt-5.4-mini and 83.84 / 77.30 on gpt-5.6-sol. All arms and per-relation counts are in sources/verified-bilateral-q2-results.json.</aside>
 </section>
 
 <section id="verified-bilateral-q2-failures" class="no-marks" data-date="2026-12-06" data-prs="61">
-  <p class="eyebrow">December 6, 2026 · error analysis · uniform verified bilateral Q1/Q2</p>
+  <p class="eyebrow">December 6, 2026 · PR #61 · error analysis</p>
   <h2>Where the remaining errors come from</h2>
   <div class="code-example">
     <div class="code-reference"><button type="button">Mini vs. Sol counts &amp; examples · source</button><div class="source-panel" role="region" aria-label="Mutually exclusive remaining failure counts and sample sentences for gpt-5.4-mini and gpt-5.6-sol"><p><strong>Mutually exclusive non-exact pair breakdown across all 1,767 pairs (uniform all-9-label verified bilateral Q1/Q2):</strong></p><pre><code class="language-text">Bucket                                              gpt-5.4-mini (430)    gpt-5.6-sol (349)
@@ -2633,7 +2579,7 @@ Stage 3 Q2 wrong facticity (right relation)               78  (18.1%)          6
   "The development of novel 5-HT2C agonists for weight loss represents a potentially important approach for addressing antipsychotic-associated weight gain."</code></pre></div></div>
     <div class="failure-grid">
       <figure class="failure-chart" data-caption="Where the 349 non-exact pairs went wrong under uniform all-9-label verified bilateral Q1/Q2 on gpt-5.6-sol (83.4 relation F1, 77.2 joint F1).">
-        <p class="failure-head">Where the 349 wrong pairs went wrong <small class="failure-run">uniform verified bilateral Q1/Q2, gpt-5.6-sol, 83.4 rel / 77.2 joint F1</small></p>
+        <p class="failure-head">Where the 349 wrong pairs went wrong <small class="failure-run">PR #61, gpt-5.6-sol, 83.4 rel / 77.2 joint F1</small></p>
         <div class="failure-group search"><span>Search (122 · 35.0%)</span>
           <div class="failure-row" data-n="80"><span>missed gold rel (pred NO_REL)</span></div>
           <div class="failure-row" data-n="42"><span>missed gold rel (pred wrong rel)</span></div>
@@ -2643,7 +2589,7 @@ Stage 3 Q2 wrong facticity (right relation)               78  (18.1%)          6
           <div class="failure-row" data-n="65"><span>rejected offered gold relation</span></div>
           <div class="failure-row" data-n="1"><span>chose wrong rel (gold offered)</span></div>
         </div>
-        <div class="failure-group verifier"><span>Stage 2 uniform verifier (11 · 3.2%)</span>
+        <div class="failure-group verifier"><span>Stage 2 verifier (11 · 3.2%)</span>
           <div class="failure-row" data-n="11"><span>rejected gold relation (0/3)</span></div>
         </div>
         <div class="failure-group facticity"><span>Stage 3 Q2 facticity (62 · 17.8%)</span>
@@ -2651,15 +2597,14 @@ Stage 3 Q2 wrong facticity (right relation)               78  (18.1%)          6
         </div>
       </figure>
       <div class="failure-notes">
-        <p class="failure-head fragment" data-fragment-index="1">Search recall is now the #1 ceiling on gpt-5.6-sol</p>
-        <p class="fragment" data-fragment-index="1">Once search offers the gold label, Q1 picks the wrong subtype on only <strong>1 pair</strong> (9 on mini); 42 of 43 wrong-relation errors come from search misses. Across all 122 search misses, most are <code>GENE : DISEASE - MODULATES</code> (66), <code>CAUSAL_EFFECT</code> (23), or <code>DRUG : GENE - MODULATES</code> (18).</p>
-        <p class="failure-head fragment" data-fragment-index="2">Three concrete patterns drive the remaining gaps</p>
+        <p class="failure-head fragment" data-fragment-index="1">Search misses set the recall ceiling</p>
+        <p class="fragment" data-fragment-index="1">When search offers the gold label, Q1 picks the wrong subtype on only 1 pair (9 on mini); 42 of 43 wrong-relation errors start as search misses. Most of the 122 search misses are <code>GENE : DISEASE - MODULATES</code> (66), <code>CAUSAL_EFFECT</code> (23), or <code>DRUG : GENE - MODULATES</code> (18).</p>
+        <p class="failure-head fragment" data-fragment-index="2">Three patterns account for most remaining errors</p>
         <ul>
-          <li class="fragment" data-fragment-index="2"><strong>Variant-disease cohort FPs (35 sol, 51 mini):</strong> case reports and gene-expression effects inside diseased cohorts (“a patient with CMT4F and a D651N mutation”) are now ~40% of all <code>NO_RELATION</code> FPs.</li>
-          <li class="fragment" data-fragment-index="3"><strong>Implicit <code>GENE : DISEASE</code> search misses (89 sol, 77 mini):</strong> target/ADC phrasing (“DUSP1 may be a potential target”) and “pro-inflammatory” tagged as a disease entity.</li>
-          <li class="fragment" data-fragment-index="4"><strong>Q2 <code>Objectives</code> vs. modal edge (45/62 sol, 51/78 mini):</strong> <code>uncommitted -&gt; fact</code> (25 sol, 23 mini on study aims) and <code>fact -&gt; possible</code> (20 sol, 28 mini on outer “may”/“potentially”).</li>
+          <li class="fragment" data-fragment-index="2">Case reports and gene-expression effects inside diseased cohorts (“a patient with CMT4F and a D651N mutation”) make up ~40% of <code>NO_RELATION</code> false positives (35 sol, 51 mini).</li>
+          <li class="fragment" data-fragment-index="3">Implicit <code>GENE : DISEASE</code> target phrasing (“DUSP1 may be a potential target”) and “pro-inflammatory” tagged as a disease account for 89 search misses on sol (77 on mini).</li>
+          <li class="fragment" data-fragment-index="4">Two facticity flips account for 45 of 62 Q2 errors on sol (51 of 78 on mini): study aims called <code>fact</code> instead of <code>uncommitted</code>, and cautious conclusions called <code>possible</code> instead of <code>fact</code>.</li>
         </ul>
-        <p class="fragment" data-fragment-index="5"><strong>Next levers:</strong> subtype-diverse search across the 8 attempts, tighter <code>GENEVARIANT</code> cohort/case-report rules, and Q2 recalibration on <code>Objectives</code>/<code>Methods</code>.</p>
       </div>
     </div>
   </div>
@@ -2667,11 +2612,11 @@ Stage 3 Q2 wrong facticity (right relation)               78  (18.1%)          6
   <aside class="notes">Mutually exclusive breakdown of all non-exact pairs on the full 1,767 BioRelFact corpus under the uniform all-9-label verified bilateral Q1/Q2 pipeline (349 non-exact on gpt-5.6-sol at 83.42 rel / 77.19 joint F1; 430 non-exact on gpt-5.4-mini at 80.16 rel / 72.50 joint F1, down from 512 on the earlier readings baseline). Search misses total 122 on both models (80 NO_RELATION + 42 wrong relation on sol; 79 + 43 on mini), dominated by GENE : DISEASE - MODULATES (66 sol, 48 mini), GENE : DISEASE - CAUSAL_EFFECT (23 sol, 29 mini), and DRUG : GENE - MODULATES (18 sol, 8 mini). Wrong-relation selection when gold is offered is nearly solved (1 pair on sol, 9 on mini). Remaining NO_RELATION FPs (88 sol, 139 mini) are led by GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION (35 sol, 51 mini), followed by THERAPEUTIC_USE (19 sol, 20 mini) and BIOMARKER (13 sol, 40 mini). Stage 2 uniform verifier false rejections are small on sol (11 pairs, 3.2%; 28 on mini, 6.5%), mostly multi-drug regimen toxicity attribution or vague outcome aims. Stage 3 Q2 facticity errors (62 sol, 78 mini) concentrate in uncommitted -&gt; fact (25 sol, 23 mini) and fact -&gt; possible (20 sol, 28 mini), together accounting for 73% (sol) and 65% (mini) of all remaining facticity errors.</aside>
 </section>
 
-<section id="target-a-recovery" class="no-marks mod-slide" data-date="2026-12-07" data-prs="67">
-  <p class="eyebrow">December 7, 2026 · Target A · PR #67 (merged into #62)</p>
-  <h2>Target A: Certified missing-relation recovery</h2>
+<section id="target-a-recovery" class="no-marks walk-slide" data-date="2026-12-07" data-prs="67">
+  <p class="eyebrow">December 7, 2026 · PR #67 (merged into #62)</p>
+  <h2>Recovering relations search missed</h2>
   <div class="code-example">
-    <div class="code-reference"><button type="button">Recovery skill &amp; trace · source</button><div class="source-panel" role="region" aria-label="Target A certified missing-relation recovery skill and verbatim trace"><p><strong>Isolated KeepTrack-certified recovery skill (<code>experiments/biorelfact_recover.py</code>):</strong> invoked only when base Q1 + Stage 2 predicts <code>NO_RELATION</code>. Every proposed predicate is quoted verbatim via <code>SentenceCited</code> under <code>KeepTrackHandler</code>, compiled through <code>evaluate_program(..., edit_budget=8)</code>, read back, and re-scored by Q1 + Stage 2 + Q2.</p><pre><code class="language-python">@Skill.define
+    <div class="code-reference"><button type="button">Recovery skill &amp; trace · source</button><div class="source-panel" role="region" aria-label="Target A certified missing-relation recovery skill and verbatim trace"><p><strong>Recovery skill (<code>experiments/biorelfact_recover.py</code>):</strong> runs only when base Q1 + Stage 2 returns <code>NO_RELATION</code>. Proposed predicates are quoted verbatim via <code>SentenceCited</code> under <code>KeepTrackHandler</code>, compiled through <code>evaluate_program(..., edit_budget=8)</code>, read back, and re-scored by Q1 + Stage 2 + Q2.</p><pre><code class="language-python">@Skill.define
 def propose_missing_claims(
     sentence: str,
     already_offered: list[str],
@@ -2688,34 +2633,24 @@ Before #62:  offered=[NO_RELATION] -&gt; NO_RELATION  (search missed gold)
 Target A:    propose_missing_claims -&gt; quote "may be a new target" -&gt; GENE : DISEASE - MODULATES
 Reading:     "TIPE2 may be a new target for breast cancer."
 Re-ranked:   Q1 + Stage 2 + Q2 -&gt; GENE : DISEASE - MODULATES, possible  |  Gold: exact match</code></pre><p>Full 1,767-pair scores: <a href="sources/abcd-formal-results.json" target="_blank" rel="noopener">summary</a>.</p></div></div>
-    <div class="mod-grid">
-      <div class="mod-box fragment" data-fragment-index="1">
-        <h3>How Target A closes search recall gaps</h3>
-        <ul>
-          <li><strong>Why needed:</strong> initial 8-attempt search missed <strong>122 gold positives</strong> (88.1% ceiling), concentrated in implicit <code>GENE : DISEASE</code> target/role phrasing.</li>
-          <li><strong>Gated trigger:</strong> fires only when base Q1 + Stage 2 returns <code>NO_RELATION</code>, keeping all already-positive predictions untouched and cutting recovery calls by &gt;2x.</li>
-          <li><strong>KeepTrack certification:</strong> <code>propose_missing_claims</code> quotes verbatim <code>SentenceCited</code> spans under <code>KeepTrackHandler</code>, compiles each through <code>evaluate_program</code> (edit budget 8) + <code>read_back_proof</code>, then re-runs existing Q1, Stage 2, and Q2.</li>
-        </ul>
-      </div>
-      <div class="mod-box mod-ex fragment" data-fragment-index="2">
-        <h3>Real pair recovered (gpt-5.4-mini · L2022201909)</h3>
-        <div class="mod-quote">“Thus, <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">TIPE2</span><code class="tag">&lt;/H&gt;</code> <span class="semantic-mark role-predicate">may be a new target</span> for <code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">breast cancer</span><code class="tag">&lt;/T&gt;</code> chemotherapy.”</div>
-        <p class="mod-step"><span class="mod-badge before">Before (#62)</span>Search offered only <code>NO_RELATION</code> → predicted <strong>NO_RELATION</strong>.</p>
-        <p class="mod-step"><span class="mod-badge rule">Target A</span>Quoted “<span class="semantic-mark role-predicate">may be a new target</span>” verbatim → certified claim → reading “TIPE2 may be a new target for breast cancer.”</p>
-        <p class="mod-step"><span class="mod-badge after">After (A)</span>Q1 + Stage 2 + Q2 → <strong>GENE : DISEASE - MODULATES</strong>, <span class="facticity">possible</span> (exact gold match).</p>
-      </div>
-    </div>
-    <div class="mod-stat fragment" data-fragment-index="3"><strong>Impact:</strong> isolated 480 gain <strong>+0.47</strong> (mini: dev +0.65, val +0.28) / <strong>+1.43</strong> (sol: dev +1.32, val +1.55); across all 1,767 pairs in A+B+D, lifts GENE : DISEASE - MODULATES by <strong>+6.0 F1</strong> on mini (TP 98→114) and <strong>+6.2 F1</strong> on sol (TP 87→102).</div>
+    <blockquote class="compact">“Thus, <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">TIPE2</span><code class="tag">&lt;/H&gt;</code> <span class="semantic-mark role-predicate">may be a new target</span> for <code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">breast cancer</span><code class="tag">&lt;/T&gt;</code> chemotherapy.”</blockquote>
+    <p class="definitions">Initial 8-attempt search missed 122 gold positives (an 88.1% ceiling), mostly implicit <code>GENE : DISEASE</code> target phrasing like this pair (L2022201909).</p>
+    <ol class="walk-steps">
+      <li class="fragment" data-fragment-index="1">Wait until base Q1 + Stage 2 returns <code>NO_RELATION</code>. Already-positive pairs are left untouched, which cuts recovery calls by more than half.</li>
+      <li class="fragment" data-fragment-index="2">Call <code>propose_missing_claims</code> under <code>KeepTrackHandler</code> to quote up to 2 missing relations as verbatim <code>SentenceCited</code> spans. Here it quotes <code>"may be a new target"</code> for <code>GENE : DISEASE - MODULATES</code>.</li>
+      <li class="fragment" data-fragment-index="3">Compile each quote through <code>evaluate_program</code> (edit budget 8) and <code>read_back_proof</code>, then re-run Q1, Stage 2, and Q2. This pair moves from <code>NO_RELATION</code> to <code>MODULATES</code>, <span class="facticity">possible</span>, matching gold.</li>
+    </ol>
   </div>
+  <p class="note fragment" data-fragment-index="4">In isolation on 480 pairs: +0.47 rel F1 on gpt-5.4-mini (+0.65 dev, +0.28 val) and +1.43 on gpt-5.6-sol (+1.32 dev, +1.55 val). In A+B+D on all 1,767 pairs, <code>GENE : DISEASE - MODULATES</code> rises +6.0 F1 on mini (TP 98 to 114) and +6.2 on sol (TP 87 to 102).</p>
   <p class="nav"><a href="#/research-map">Research map</a></p>
-  <aside class="notes">Target A (PR #67, merged into #62 as an additive --arm flag) addresses the 122 gold positives missed by initial 8-attempt search. Whenever the base Q1 + Stage 2 pipeline predicts NO_RELATION, propose_missing_claims runs inside KeepTrackHandler to quote verbatim SentenceCited predicate spans for missing entity-pair relations, compiles each through evaluate_program with edit_budget=8 and read_back_proof, and re-runs the standard bilateral Q1, uniform Stage 2, and Q2 pipeline on the expanded menu. On EMBASE:L2022201909:1142:1205:15:17, search offered only NO_RELATION; Target A quoted "may be a new target" verbatim and recovered exact gold GENE : DISEASE - MODULATES, possible. In isolation on 480 pairs (dev-240 + unseen val-240), Target A gained +0.47 on gpt-5.4-mini (+0.65 dev, +0.28 val) and +1.43 on gpt-5.6-sol (+1.32 dev, +1.55 val) with 100% span certification; across all 1,767 pairs in combined A+B+D, it lifted GENE : DISEASE - MODULATES by +5.97 F1 on mini and +6.17 F1 on sol.</aside>
+  <aside class="notes">Target A (PR #67, merged into #62) addresses the 122 gold positives missed by initial 8-attempt search. Whenever base Q1 + Stage 2 predicts NO_RELATION, propose_missing_claims runs inside KeepTrackHandler to quote verbatim SentenceCited predicate spans for missing entity-pair relations, compiles each through evaluate_program with edit_budget=8 and read_back_proof, and re-runs Q1, Stage 2, and Q2 on the expanded menu. On EMBASE:L2022201909:1142:1205:15:17, search offered only NO_RELATION; Target A quoted "may be a new target" verbatim and recovered exact gold GENE : DISEASE - MODULATES, possible. In isolation on 480 pairs (dev-240 + unseen val-240), Target A gained +0.47 on gpt-5.4-mini (+0.65 dev, +0.28 val) and +1.43 on gpt-5.6-sol (+1.32 dev, +1.55 val) with 100% span certification; across all 1,767 pairs in combined A+B+D, it lifted GENE : DISEASE - MODULATES by +5.97 F1 on mini and +6.17 F1 on sol.</aside>
 </section>
 
-<section id="target-b-surgical" class="no-marks mod-slide" data-date="2026-12-07" data-prs="64">
-  <p class="eyebrow">December 7, 2026 · Target B · PR #64 (merged into #62)</p>
-  <h2>Target B: Surgical guideline boundary slices</h2>
+<section id="target-b-surgical" class="no-marks walk-slide" data-date="2026-12-07" data-prs="64">
+  <p class="eyebrow">December 7, 2026 · PR #64 (merged into #62)</p>
+  <h2>Tightening BIOMARKER and variant boundaries</h2>
   <div class="code-example">
-    <div class="code-reference"><button type="button">Surgical slices &amp; trace · source</button><div class="source-panel" role="region" aria-label="Target B surgical guideline slices and verbatim BIOMARKER rejection trace"><p><strong>Precision-surgical boundary notes (<code>SURGICAL_GUIDELINE_SLICES</code> in <code>experiments/biorelfact_verify_uniform.py</code>):</strong> appended only to <code>GENE : DISEASE</code> and <code>GENEVARIANT : DISEASE/PHENOTYPE</code> inside Stage 2 <code>verify_relation_claim</code>, preserving clinical case reports and explicit biomarker mentions.</p><pre><code class="language-text">[GENE : DISEASE - BIOMARKER boundary note]
+    <div class="code-reference"><button type="button">Boundary notes &amp; trace · source</button><div class="source-panel" role="region" aria-label="Target B boundary notes and verbatim BIOMARKER rejection trace"><p><strong>Extra negative notes (<code>SURGICAL_GUIDELINE_SLICES</code> in <code>experiments/biorelfact_verify_uniform.py</code>):</strong> appended only to <code>GENE : DISEASE</code> and <code>GENEVARIANT : DISEASE/PHENOTYPE</code> inside Stage 2 <code>verify_relation_claim</code>.</p><pre><code class="language-text">[GENE : DISEASE - BIOMARKER boundary note]
 Do NOT select BIOMARKER when the sentence only reports gene expression,
 mutation prevalence, or sequencing findings in a tumor/tissue/cell line,
 an effect of a third drug/toxin on the gene in diseased cells, or a link
@@ -2727,35 +2662,25 @@ multi-variant lists where &lt;H&gt; modifies a different phenotype or engineered
 mouse/cell-line background mentions unrelated to clinical association.</code></pre><p><strong>Verbatim trace (gpt-5.4-mini, EMBASE:L2027963890:1255:1384:20:28):</strong></p><pre><code class="language-text">Sentence:    We sequenced 8 paired &lt;T&gt;tumors&lt;/T&gt; and identified a series of mutant genes specially in transformed SCLC such as &lt;H&gt;SMAD4&lt;/H&gt;, RICTOR and RET.
 Q1 winner:   [0] GENE : DISEASE - BIOMARKER (fact)
 Before #62:  Stage 2 kept -&gt; GENE : DISEASE - BIOMARKER (FP)
-Target B:    Stage 2 (surgical BIOMARKER slice) -&gt; 0/3 False -&gt; NO_RELATION  |  Gold: NO_RELATION</code></pre><p>Full 1,767-pair scores: <a href="sources/abcd-formal-results.json" target="_blank" rel="noopener">summary</a>.</p></div></div>
-    <div class="mod-grid">
-      <div class="mod-box fragment" data-fragment-index="1">
-        <h3>Targeted negative criteria in Stage 2</h3>
-        <ul>
-          <li><strong>Why needed:</strong> raw official guidelines left <code>BIOMARKER</code> precision low on mini (<code>59.6%</code> F1, 61 FPs) because sequencing prevalence and tissue expression looked like markers.</li>
-          <li><strong>GENE : DISEASE - BIOMARKER slice:</strong> explicitly excludes mere tissue/cell-line expression or sequencing prevalence, third-drug effects, and links mediated only via a third disease, while keeping genuine diagnostic/prognostic markers.</li>
-          <li><strong>GENEVARIANT slice:</strong> rejects wrong-phenotype multi-variant lists and engineered mouse/cell backgrounds while preserving clinical case reports.</li>
-        </ul>
-      </div>
-      <div class="mod-box mod-ex fragment" data-fragment-index="2">
-        <h3>Real FP rejected (gpt-5.4-mini · L2027963890)</h3>
-        <div class="mod-quote">“We sequenced 8 paired <code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">tumors</span><code class="tag">&lt;/T&gt;</code> and identified a series of mutant genes specially in transformed SCLC such as <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">SMAD4</span><code class="tag">&lt;/H&gt;</code>, RICTOR and RET.”</div>
-        <p class="mod-step"><span class="mod-badge before">Before (#62)</span>Q1 chose <code>BIOMARKER</code> and Stage 2 accepted it → <strong>FP</strong> (gold <code>NO_RELATION</code>).</p>
-        <p class="mod-step"><span class="mod-badge rule">Target B</span>Surgical <code>BIOMARKER</code> slice flags sequencing prevalence of mutant genes as non-biomarker.</p>
-        <p class="mod-step"><span class="mod-badge after">After (B)</span>Stage 2 votes 0/3 False → <strong>NO_RELATION</strong> (Q2 skipped, exact gold match).</p>
-      </div>
-    </div>
-    <div class="mod-stat fragment" data-fragment-index="3"><strong>Impact:</strong> isolated 480 gain <strong>+0.38</strong> (mini, unseen val +0.87, 0 TPs lost) / <strong>+0.30</strong> (sol, dev +0.76); across all 1,767 pairs in A+B+D, lifts mini GENE : DISEASE - BIOMARKER by <strong>+5.2 F1</strong> (59.6→64.9, FP 61→48, 0 TPs lost) and cuts sol BIOMARKER FPs 30→24.</div>
+Target B:    Stage 2 (BIOMARKER note) -&gt; 0/3 False -&gt; NO_RELATION  |  Gold: NO_RELATION</code></pre><p>Full 1,767-pair scores: <a href="sources/abcd-formal-results.json" target="_blank" rel="noopener">summary</a>.</p></div></div>
+    <blockquote class="compact">“We sequenced 8 paired <code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">tumors</span><code class="tag">&lt;/T&gt;</code> and identified a series of mutant genes specially in transformed SCLC such as <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">SMAD4</span><code class="tag">&lt;/H&gt;</code>, RICTOR and RET.”</blockquote>
+    <p class="definitions">With raw official guidelines, <code>BIOMARKER</code> stayed at 59.6 F1 on gpt-5.4-mini (61 false positives) because sequencing prevalence and tissue expression looked like markers. We added two short exclusion notes to Stage 2.</p>
+    <ol class="walk-steps">
+      <li class="fragment" data-fragment-index="1">For <code>GENE : DISEASE - BIOMARKER</code>, exclude plain expression or mutation prevalence in tumors or cell lines, third-drug effects on the gene, and links mediated only through a third disease. On L2027963890 above, Stage 2 flips from kept to 0/3 False (<code>NO_RELATION</code>).</li>
+      <li class="fragment" data-fragment-index="2">For <code>GENEVARIANT - ASSOCIATION</code>, keep single-patient clinical case reports, but reject multi-variant lists where <code>&lt;H&gt;</code> modifies a different phenotype or engineered mouse/cell-line backgrounds.</li>
+    </ol>
   </div>
+  <p class="note fragment" data-fragment-index="3">In isolation on 480 pairs: +0.38 rel F1 on mini (unseen val +0.87, 0 TPs lost) and +0.30 on sol (dev +0.76). Across all 1,767 pairs in A+B+D, mini <code>BIOMARKER</code> rises +5.2 F1 (FP 61 to 48, 0 TPs lost) and sol <code>BIOMARKER</code> FPs drop from 30 to 24.</p>
   <p class="nav"><a href="#/research-map">Research map</a></p>
-  <aside class="notes">Target B (PR #64, merged into #62 as SURGICAL_GUIDELINE_SLICES) adds narrow negative-boundary notes to only two entity-pair slices inside Stage 2 verify_relation_claim: GENE : DISEASE (excluding mere tissue/cell-line expression, mutation prevalence in sequencing cohorts, third-drug effects, and links through a separate disease from BIOMARKER) and GENEVARIANT (excluding wrong-phenotype multi-variant lists and engineered mouse/cell backgrounds while preserving clinical case reports). On EMBASE:L2027963890:1255:1384:20:28, both runs picked BIOMARKER at Q1, and Target B's surgical slice rejected it 0/3 False to NO_RELATION. In isolation on 480 pairs, Target B gained +0.38 on mini (unseen val +0.87, 0 TPs lost) and +0.30 on sol (dev +0.76); across all 1,767 pairs in combined A+B+D, mini BIOMARKER F1 jumped +5.24 (FP 61 to 48, 0 TPs lost) and sol BIOMARKER FPs dropped from 30 to 24.</aside>
+  <aside class="notes">Target B (PR #64, merged into #62 as SURGICAL_GUIDELINE_SLICES) adds narrow negative-boundary notes to only two entity-pair slices inside Stage 2 verify_relation_claim: GENE : DISEASE (excluding mere tissue/cell-line expression, mutation prevalence in sequencing cohorts, third-drug effects, and links through a separate disease from BIOMARKER) and GENEVARIANT (excluding wrong-phenotype multi-variant lists and engineered mouse/cell backgrounds while preserving clinical case reports). On EMBASE:L2027963890:1255:1384:20:28, both runs picked BIOMARKER at Q1, and Target B's note rejected it 0/3 False to NO_RELATION. In isolation on 480 pairs, Target B gained +0.38 on mini (unseen val +0.87, 0 TPs lost) and +0.30 on sol (dev +0.76); across all 1,767 pairs in combined A+B+D, mini BIOMARKER F1 jumped +5.24 (FP 61 to 48, 0 TPs lost) and sol BIOMARKER FPs dropped from 30 to 24.</aside>
 </section>
 
-<section id="target-d-facticity" class="no-marks mod-slide" data-date="2026-12-07" data-prs="63">
-  <p class="eyebrow">December 7, 2026 · Target D · PR #63 (merged into #62)</p>
-  <h2>Target D: Calibrated Q2 facticity</h2>
+<section id="target-d-facticity" class="no-marks walk-slide" data-date="2026-12-07" data-prs="63">
+  <p class="eyebrow">December 7, 2026 · PR #63 (merged into #62)</p>
+  <h2>Fixing the two main facticity errors</h2>
+  <p class="definitions">65 to 73% of remaining Q2 errors went in just two directions. We keep 3-vote majority with search's facticity stripped and add two explicit anchors in <code>classify_facticity_calibrated</code>.</p>
   <div class="code-example">
-    <div class="code-reference"><button type="button">Calibrated Q2 rules &amp; traces · source</button><div class="source-panel" role="region" aria-label="Target D calibrated Q2 facticity skill and two verbatim examples"><p><strong>Calibrated Q2 skill (<code>classify_facticity_calibrated</code> in <code>experiments/biorelfact_facticity.py</code>):</strong> still strips search's facticity and runs 3-vote strict majority, adding two targeted calibration anchors for the top 70% of remaining Q2 errors (<code>uncommitted -&gt; fact</code> and <code>fact -&gt; possible</code>).</p><pre><code class="language-text">1. Study aims / trial protocols -&gt; uncommitted (not fact):
+    <div class="code-reference"><button type="button">Calibrated Q2 rules &amp; traces · source</button><div class="source-panel" role="region" aria-label="Target D calibrated Q2 facticity skill and two verbatim examples"><p><strong>Calibrated Q2 skill (<code>classify_facticity_calibrated</code> in <code>experiments/biorelfact_facticity.py</code>):</strong> still strips search's facticity and runs 3-vote majority, adding two anchors for the top 70% of remaining Q2 errors (<code>uncommitted -&gt; fact</code> and <code>fact -&gt; possible</code>).</p><pre><code class="language-text">1. Study aims / trial protocols -&gt; uncommitted (not fact):
    Sentences stating a study objective, trial evaluation, or open question
    ("evaluated the efficacy and safety of &lt;H&gt; in treating &lt;T&gt;", "to assess...")
    score uncommitted, while established-treatment cohorts ("&lt;T&gt; patients
@@ -2769,27 +2694,25 @@ Target B:    Stage 2 (surgical BIOMARKER slice) -&gt; 0/3 False -&gt; NO_RELATIO
 
 EMBASE:L2022634726:1320:1447:0:2  |  #62: possible -&gt; Target D: fact (gold fact)
   "Furthermore, the findings suggest that &lt;H&gt;miltefosine&lt;/H&gt; could be used to treat &lt;T&gt;infections&lt;/T&gt; caused by azole-resistant Aspergillus spp."</code></pre><p>Full 1,767-pair scores: <a href="sources/abcd-formal-results.json" target="_blank" rel="noopener">summary</a>.</p></div></div>
-    <div class="mod-grid">
-      <div class="mod-box fragment" data-fragment-index="1">
-        <h3>Fixing the two dominant Q2 confusions</h3>
-        <ul>
-          <li><strong>Why needed:</strong> 65-73% of remaining Q2 errors on #62 came from just two directions: <code>uncommitted → fact</code> on study aims and <code>fact → possible</code> on hedged conclusions.</li>
-          <li><strong>Study aims → <span class="facticity">uncommitted</span>:</strong> clinical-trial evaluation aims (“evaluated efficacy and safety”) score <span class="facticity">uncommitted</span>, while anchoring established cohorts (“patients receiving &lt;H&gt;”) and appositives as <span class="facticity">fact</span>.</li>
-          <li><strong>Cautious conclusions → <span class="facticity">fact</span>:</strong> demonstrated findings phrased with standard biomedical hedging (“findings suggest ... could be used”) stay <span class="facticity">fact</span>; <span class="facticity">possible</span> is reserved for unverified hypotheses.</li>
-        </ul>
-      </div>
-      <div class="mod-box mod-ex fragment" data-fragment-index="2">
-        <h3>Two real Q2 fixes (gpt-5.4-mini)</h3>
-        <div class="mod-quote">“This Phase 3 study (ONSET-2) <span class="semantic-mark role-predicate">evaluated the efficacy</span> and safety of <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">OC-01</span><code class="tag">&lt;/H&gt;</code> in treating <code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">dry eye disease</span><code class="tag">&lt;/T&gt;</code> (DED).”</div>
-        <p class="mod-step"><span class="mod-badge before">Before (#62)</span><span class="facticity">fact</span> → <span class="mod-badge after">After (D)</span><span class="facticity">uncommitted</span> (exact gold · L635835247)</p>
-        <div class="mod-quote">“Furthermore, the <span class="semantic-mark role-predicate">findings suggest</span> that <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">miltefosine</span><code class="tag">&lt;/H&gt;</code> could be used to treat <code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">infections</span><code class="tag">&lt;/T&gt;</code>…”</div>
-        <p class="mod-step"><span class="mod-badge before">Before (#62)</span><span class="facticity">possible</span> → <span class="mod-badge after">After (D)</span><span class="facticity">fact</span> (exact gold · L2022634726)</p>
-      </div>
-    </div>
-    <div class="mod-stat fragment" data-fragment-index="3"><strong>Impact:</strong> isolated 480 Joint F1 gain <strong>+3.97</strong> on mini (FactAcc 89.4→94.3%) and <strong>+4.48</strong> on sol (FactAcc 90.0→95.4%, unseen val +5.93); combined A+B+D lifts full 1,767 Joint F1 by <strong>+2.52</strong> (mini, p=0.007) and <strong>+0.18</strong> (sol).</div>
+    <table class="study-cases">
+      <thead><tr><th>Error direction</th><th>Real sentence (gpt-5.4-mini)</th><th>Anchor added</th></tr></thead>
+      <tbody>
+        <tr class="fragment" data-fragment-index="1">
+          <td><span class="facticity">fact</span> → <span class="facticity">uncommitted</span><br><span class="muted">L635835247</span></td>
+          <td>“This Phase 3 study (ONSET-2) <span class="semantic-mark role-predicate">evaluated the efficacy</span> and safety of <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">OC-01</span><code class="tag">&lt;/H&gt;</code> in treating <code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">dry eye disease</span><code class="tag">&lt;/T&gt;</code> (DED).”</td>
+          <td>Trial evaluation aims score <span class="facticity">uncommitted</span>; established cohorts (“patients receiving &lt;H&gt;”) and appositives stay <span class="facticity">fact</span>.</td>
+        </tr>
+        <tr class="fragment" data-fragment-index="2">
+          <td><span class="facticity">possible</span> → <span class="facticity">fact</span><br><span class="muted">L2022634726</span></td>
+          <td>“Furthermore, the <span class="semantic-mark role-predicate">findings suggest</span> that <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">miltefosine</span><code class="tag">&lt;/H&gt;</code> could be used to treat <code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">infections</span><code class="tag">&lt;/T&gt;</code>…”</td>
+          <td>Demonstrated conclusions with standard cautious hedging (“findings suggest ... could be used”) stay <span class="facticity">fact</span>; <span class="facticity">possible</span> is for unverified hypotheses.</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
+  <p class="note fragment" data-fragment-index="3">In isolation on 480 pairs: +3.97 joint F1 on mini (facticity accuracy 89.4 to 94.3%) and +4.48 on sol (90.0 to 95.4%, unseen val +5.93). In A+B+D across all 1,767 pairs, joint F1 rises +2.52 on mini (p = 0.007) and +0.18 on sol.</p>
   <p class="nav"><a href="#/research-map">Research map</a></p>
-  <aside class="notes">Target D (PR #63, merged into #62 as classify_facticity_calibrated) targets the two error directions that accounted for 65% (mini) to 73% (sol) of all remaining Q2 facticity errors: uncommitted misclassified as fact on clinical trial aims, and fact misclassified as possible on cautiously hedged study conclusions. It classifies explicit trial-evaluation objectives as uncommitted while keeping established-treatment cohorts and appositives anchored at fact, and keeps demonstrated conclusions using standard cautious biomedical wording ("findings suggest ... could be used") as fact rather than possible. On 480 pairs in isolation, Target D lifted Joint F1 by +3.97 on mini (dev +3.65, unseen val +4.29; FactAcc 89.4 to 94.3%) and +4.48 on sol (dev +3.01, unseen val +5.93; FactAcc 90.0 to 95.4%). Combined with A and B across all 1,767 pairs, mini Joint F1 rises +2.52 (72.50 to 75.01, p=0.007) and sol Joint F1 rises +0.18 (77.19 to 77.37, +4.31 on 480).</aside>
+  <aside class="notes">Target D (PR #63, merged into #62 as classify_facticity_calibrated) addresses the two error directions that made up 65% (mini) to 73% (sol) of all remaining Q2 facticity errors: uncommitted called fact on clinical trial aims, and fact called possible on cautiously hedged study conclusions. It scores explicit trial-evaluation objectives as uncommitted while keeping established-treatment cohorts and appositives anchored at fact, and keeps demonstrated conclusions using standard cautious biomedical wording ("findings suggest ... could be used") as fact rather than possible. On 480 pairs in isolation, Target D lifted Joint F1 by +3.97 on mini (dev +3.65, unseen val +4.29; FactAcc 89.4 to 94.3%) and +4.48 on sol (dev +3.01, unseen val +5.93; FactAcc 90.0 to 95.4%). Combined with A and B across all 1,767 pairs, mini Joint F1 rises +2.52 (72.50 to 75.01, p=0.007) and sol Joint F1 rises +0.18 (77.19 to 77.37, +4.31 on 480).</aside>
 </section>
 
 <section id="formal-boundary-proofs" class="no-marks walk-slide" data-date="2026-12-07" data-prs="68">
@@ -2948,8 +2871,8 @@ Pair 2:4 (gold NO_RELATION):
 </section>
 
 <section id="abcd-formal-results" class="no-marks" data-date="2026-12-07" data-prs="62,63,64,67,68">
-  <p class="eyebrow">December 7, 2026 · A + B + D + formal checks · all 1,767 pairs</p>
-  <h2>Full-corpus results: A+B+D and formal checks</h2>
+  <p class="eyebrow">December 7, 2026 · PRs #62 to #68 · all 1,767 pairs</p>
+  <h2>A+B+D and boundary checks on all 1,767 pairs</h2>
   <div class="code-example">
     <div class="code-reference"><button type="button">Full 1,767 breakdown &amp; CIs · source</button><div class="source-panel" role="region" aria-label="Full 1,767-pair precision, recall, F1, bootstrap CIs, and per-relation gains for A+B+D and formal checks"><p><strong>Full 1,767-pair progression (paired bootstrap 2,000 resamples, seed 20261103):</strong></p><pre><code class="language-text">gpt-5.4-mini (1,767 pairs)    Rel P   Rel R   Rel F1   Joint F1   FactAcc   TP / FP / FN    Calls
 PR #62 uniform verifier       81.03   79.30   80.16    72.50      90.4%     816 / 191 / 213  13,491
@@ -3011,14 +2934,14 @@ DRUG : DISEASE - THERAPEUTIC_USE  mini +2.18 (88.3 -&gt; 90.5, TP 211-&gt;223) |
       </div>
     </figure>
   </div>
-  <p class="note fragment">On gpt-5.4-mini, A+B+D + formal checks lifts Recall +3.1pp and Precision +0.4pp to 81.9 / 75.2 (+1.8 rel / +2.7 joint over uniform #62; +3.7 / +8.0 over paper 0-shot). On gpt-5.6-sol, it reaches 83.7 / 77.5 (+2.2 / +4.6 over plain 2-shot) at 86.2% precision.</p>
+  <p class="note fragment">On gpt-5.4-mini, A+B+D plus boundary checks lifts recall 3.1 points and precision 0.4 points to 81.9 / 75.2 (+1.8 rel, +2.7 joint over #62). On gpt-5.6-sol it reaches 83.7 / 77.5 (+2.2 / +4.6 over plain 2-shot) at 86.2% precision.</p>
   <p class="nav"><a href="#/research-map">Research map</a></p>
   <aside class="notes">Full 1,767-pair results for the merged A+B+D pipeline (PRs #63, #64, #67 at commit a7da615) and Draft PR #68 formal boundary checks (commit 46cf373). On gpt-5.4-mini, A+B+D alone gives a statistically significant +1.60 rel F1 [+0.29, +2.94] (p=0.009) and +2.52 joint F1 [+0.49, +4.59] (p=0.007) over uniform #62 (80.16 / 72.50 to 81.75 / 75.01; Recall jumps 79.30 to 82.51 while Precision holds at 81.01), with unseen rest-1287 gaining +1.75 rel / +1.66 joint; adding formal checks (#68, 8 extra calls across 1,767 pairs, 6 fixed / 1 broke, 85.7% precision) lifts Precision to 81.46 and F1 to 81.93 / 75.17. On gpt-5.6-sol (all 24/24 shards = 1,767 pairs complete), A+B+D reaches 83.55 / 77.37 (+0.13 / +0.18 over #62, +0.61 / +4.31 on 480, GENE : DISEASE - MODULATES +6.17 F1), and formal checks (#68, 0 calls Layer 1 or 9 calls L1+L2, 5 fixed / 1 broke, 83.3% precision) lift Precision from 85.77 to 86.20 and F1 to 83.70 / 77.50 (+2.2 rel / +4.6 joint over plain 2-shot, beating PR #61 targeted BIOMARKER Joint F1 of 77.30).</aside>
 </section>
 
 <section id="latest-pr-breakdown" class="no-marks" data-date="2026-12-07" data-prs="67,68">
-  <p class="eyebrow">December 7, 2026 · latest precision &amp; recall diagnosis · all 1,767 pairs</p>
-  <h2>Why recall (81-82%) and precision (81-86%) still cap out</h2>
+  <p class="eyebrow">December 7, 2026 · PRs #67, #68 · error analysis</p>
+  <h2>Remaining errors after A+B+D</h2>
   <div class="code-example">
     <div class="code-reference"><button type="button">Full FN &amp; FP tables (mini vs. sol) · source</button><div class="source-panel" role="region" aria-label="Full 1,767-pair false negative and false positive breakdowns by stage and relation"><p><strong>Recall breakdown on 1,029 gold positives (A+B+D, 1,767 pairs; pre-A search ceiling = 88.1% on both):</strong></p><pre><code class="language-text">FN Bucket                                         gpt-5.4-mini (180)    gpt-5.6-sol (191)
 1. Gold in Q1, lost to NO_RELATION (search + A)     66 (36.7%) [50+16]   108 (56.5%) [71+37]
@@ -3042,35 +2965,34 @@ Top FP relations (NO_REL + sibling):
   GENE : DISEASE - CAUSAL_EFFECT    mini P=52.2% ( 2+ 9)  |  sol P=65.5% ( 2+ 8)</code></pre><p>Full JSON record: <a href="sources/abcd-formal-results.json" target="_blank" rel="noopener">summary</a>.</p></div></div>
     <div class="failure-grid">
       <figure class="failure-chart" data-caption="Latest recall and precision error decomposition on gpt-5.6-sol across all 1,767 pairs (191 false negatives and 139 false positives under A+B+D).">
-        <p class="failure-head">Latest FN (191) &amp; FP (139) bottlenecks <small class="failure-run">A+B+D, gpt-5.6-sol, 85.8% P / 81.4% R (post-#68: 86.2% / 81.3%)</small></p>
+        <p class="failure-head">Remaining FN (191) and FP (139) counts <small class="failure-run">A+B+D, gpt-5.6-sol, 85.8% P / 81.4% R (post-#68: 86.2% / 81.3%)</small></p>
         <div class="failure-group ranker"><span>Recall: gold in Q1, lost to NO_RELATION (108 · 56.5% of FNs)</span>
           <div class="failure-row" data-n="71"><span>search found gold, Q1 picked none</span></div>
-          <div class="failure-row" data-n="37"><span>Target A recovered gold, Q1 picked none</span></div>
+          <div class="failure-row" data-n="37"><span>recovery found gold, Q1 picked none</span></div>
         </div>
-        <div class="failure-group search"><span>Both P &amp; R: wrong positive sibling (39 · 20% FN / 28% FP)</span>
-          <div class="failure-row" data-n="39"><span>wrong sibling (38 Target A skipped)</span></div>
+        <div class="failure-group search"><span>Both P and R: wrong positive sibling (39 · 20% FN / 28% FP)</span>
+          <div class="failure-row" data-n="39"><span>wrong sibling (38 skipped recovery)</span></div>
         </div>
-        <div class="failure-group verifier"><span>Recall: verifier &amp; hard misses (44 · 23.0% of FNs)</span>
+        <div class="failure-group verifier"><span>Recall: verifier and hard misses (44 · 23.0% of FNs)</span>
           <div class="failure-row" data-n="22"><span>Stage 2 rejected gold (0/3)</span></div>
-          <div class="failure-row" data-n="22"><span>both search &amp; Target A missed gold</span></div>
+          <div class="failure-row" data-n="22"><span>both search and recovery missed gold</span></div>
         </div>
-        <div class="failure-group facticity"><span>Precision: NO_RELATION FPs (100 · 71.9% of FPs, 8 from A)</span>
+        <div class="failure-group facticity"><span>Precision: NO_RELATION FPs (100 · 71.9% of FPs, 8 from recovery)</span>
           <div class="failure-row" data-n="77"><span>Q1 5/5 unanimous (40 GENEVARIANT)</span></div>
-          <div class="failure-row" data-n="23"><span>Q1 4/5 or 3/5 (incl. 3 from A)</span></div>
+          <div class="failure-row" data-n="23"><span>Q1 4/5 or 3/5 (3 from recovery)</span></div>
         </div>
       </figure>
       <div class="failure-notes">
-        <p class="failure-head fragment" data-fragment-index="1">Why recall stalls at 81.3% (sol) / 82.4% (mini)</p>
+        <p class="failure-head fragment" data-fragment-index="1">Where recall stops (81.3% sol, 82.4% mini)</p>
         <ul>
-          <li class="fragment" data-fragment-index="1"><strong>Q1 conservatism is now #1 on sol (108/191 FNs, 56.5%):</strong> over half of sol's missed positives (71 from search + 37 recovered by Target A) already sat in Q1's option list, yet Q1 ranked NO_RELATION first.</li>
-          <li class="fragment" data-fragment-index="2"><strong>Three relations drive ~60% of FNs:</strong> GENE : DISEASE - MODULATES, GENE : DISEASE - CAUSAL_EFFECT, and DRUG : GENE - MODULATES account for 105/180 FNs (mini) and 114/191 (sol); the other 6 relations already average ~90% recall.</li>
+          <li class="fragment" data-fragment-index="1">On sol, more than half of missed positives (108 of 191: 71 from search, 37 from recovery) were already in Q1's option list, and Q1 still ranked <code>NO_RELATION</code> first.</li>
+          <li class="fragment" data-fragment-index="2">Three relations account for ~60% of all false negatives: <code>GENE : DISEASE - MODULATES</code>, <code>GENE : DISEASE - CAUSAL_EFFECT</code>, and <code>DRUG : GENE - MODULATES</code> (105 of 180 on mini, 114 of 191 on sol). The other six already sit near 90% recall.</li>
         </ul>
-        <p class="failure-head fragment" data-fragment-index="3">Why precision caps at 81.5% (mini) / 86.2% (sol)</p>
+        <p class="failure-head fragment" data-fragment-index="3">Where precision stops (81.5% mini, 86.2% sol)</p>
         <ul>
-          <li class="fragment" data-fragment-index="3"><strong>Wrong siblings hit both P and R (52 mini, 39 sol):</strong> 26-28% of all FPs are sibling swaps (BIOMARKER 50%/62% P, GENE : CAUSAL_EFFECT 52%/66% P) where Target A never ran because base Q1 was positive.</li>
-          <li class="fragment" data-fragment-index="4"><strong>Confident NO_RELATION FPs:</strong> 51-55% of all FPs win Q1 5/5 unanimously and pass Stage 2, led by GENEVARIANT (60 mini, 40 sol) and mini's BIOMARKER expression FPs (31 vs. 10 on sol).</li>
+          <li class="fragment" data-fragment-index="3">Wrong sibling labels double-count as both FP and FN (52 mini, 39 sol), and recovery never runs on them because Q1 already returned a positive label.</li>
+          <li class="fragment" data-fragment-index="4">Over half of all false positives win Q1 5/5 and pass Stage 2, mostly <code>GENEVARIANT</code> (60 mini, 40 sol) and mini's <code>BIOMARKER</code> expression pairs (31 vs 10 on sol).</li>
         </ul>
-        <p class="fragment" data-fragment-index="5"><strong>Next levers:</strong> sibling arbitration on <code>GENE : DISEASE</code> &amp; <code>DRUG : GENE</code> (lifts P and R together) and loosening sol's narrow Q1 <code>NO_RELATION</code> margin while Stage 2 guards precision.</p>
       </div>
     </div>
   </div>
@@ -3078,9 +3000,10 @@ Top FP relations (NO_REL + sibling):
   <aside class="notes">Latest precision and recall forensic decomposition on all 1,767 BioRelFact pairs under A+B+D (1,029 gold positives). On Recall: both models share an 88.14% pre-A search ceiling (122 missed by search). After Target A recovery, the #1 recall bottleneck on gpt-5.6-sol is Q1 ranking NO_RELATION above an already-present gold option (108 of 191 FNs = 56.5%: 71 search-found + 37 recovered by Target A; 66 of 180 = 36.7% on mini). Just three relations (GENE : DISEASE - MODULATES, GENE : DISEASE - CAUSAL_EFFECT, and DRUG : GENE - MODULATES) drive ~60% of all FNs on both models (105/180 mini, 114/191 sol), whereas the other 6 relations already average ~90% recall. On Precision: 26.1% of mini's FPs (52/199) and 28.1% of sol's FPs (39/139) are wrong positive siblings, which double-count as both FPs and FNs because Target A recovery is gated on base == NO_RELATION (leaving BIOMARKER at 50.0% / 61.9% precision and GENE : DISEASE - CAUSAL_EFFECT at 52.2% / 65.5% precision). Over half of all FPs (101/199 mini, 77/139 sol) pass Q1 unanimously 5/5 and pass Stage 2, with Target A contributing only 10 (mini) and 8 (sol) NO_RELATION FPs. GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION alone represents 40 to 41% of all NO_RELATION FPs (60 mini, 40 sol). The cleanest joint P+R lever is sibling arbitration on GENE : DISEASE and DRUG : GENE, paired with relaxing sol's conservative Q1 NO_RELATION preference.</aside>
 </section>
 
-<section id="joint-support-formula" class="no-marks mod-slide" data-date="2026-12-08" data-prs="69,70">
-  <p class="eyebrow">December 8, 2026 · Formalized effectful pipeline · agy/colab-open-models &amp; PR #70</p>
-  <h2>Zero-search certified extraction in native effectful</h2>
+<section id="joint-support-formula" class="no-marks walk-slide" data-date="2026-12-08" data-prs="69,70">
+  <p class="eyebrow">December 8, 2026 · PRs #69, #70</p>
+  <h2>Dropping the search loop with effectful handlers</h2>
+  <p class="definitions">Open models lost recall inside the 8-attempt search loop. We tested four external reasoning engines first, then replaced the loop with two native <code>effectful</code> handlers and a joint support gate.</p>
   <div class="code-example">
     <div class="code-reference"><button type="button">Handlers, formula &amp; ablations · source</button><div class="source-panel" role="region" aria-label="Native effectful GroundedSpanHandler, SupportLedger, PR #70 bilateral Stage 2, and gpt-oss-20b ablation"><p><strong>Formula (zero search traces, 100% verbatim span certification):</strong></p><pre><code class="language-text">y_hat(x) = Maj_3^Q2(Gate_{n0 + n2 &gt;= tau}(Condorcet_5^Q1(
     Read(Union_{k=1..3} [[extract_certified_claims(x)]]_(H_KT o H_ground)) U {NO_RELATION}
@@ -3109,33 +3032,24 @@ Native effectful progression (gpt-oss-20b):
   F9 joint-support (dev-240)  : Rel 76.81 | Joint 68.12 | Ceil 89.3%
   F9 joint-support (val-240)  : Rel 75.00 | Joint 65.97 | Ceil 88.7%  (unseen)
   F9 joint-support (full 1767): Rel 75.31 | Joint 63.48 | Ceil 90.3%  (0 fails)</code></pre><p>Full JSON record: <a href="sources/open-models-joint-support-results.json" target="_blank" rel="noopener">summary</a>.</p></div></div>
-    <div class="mod-grid">
-      <div class="mod-box fragment" data-fragment-index="1">
-        <h3>Three native effectful constructs</h3>
-        <ul>
-          <li><strong><code>GroundedSpanHandler</code> (<code>H_KT o H_ground</code>):</strong> intercepts <code>find_span</code> via <code>fwd()</code> to disambiguate repeated quotes, trim &gt;8-word clauses along non-mention runs, and project minor edits to verbatim <code>span_at</code> proofs. Cuts Qwen2.5-7B decode errors from 77% to 2.1% and lifts ceiling 46.3% to 88.9%.</li>
-          <li><strong><code>SupportLedger</code> + joint gate (<code>n0 + n2 &gt;= 4</code>):</strong> carries Stage-0 draw count <code>n0</code> via <code>@defop</code> so unanimous 3/3 extractions need 1/3 Stage-2 vote, 2/3 need 2/3, and 1/3 need 3/3.</li>
-          <li><strong>PR #70 bilateral Stage 2 (<code>n0 + n2 &gt;= 5</code>):</strong> weighs <code>prosecution_case</code> vs <code>defense_case</code> into <code>SUPPORTED | NO_RELATION | WRONG_SIBLING</code>, pruning <code>n0=1</code> at 0 calls and re-certifying majority siblings on the exact verbatim span.</li>
-        </ul>
-      </div>
-      <div class="mod-box mod-ex fragment" data-fragment-index="2">
-        <h3>Beats 4 external reasoning engines cleanly</h3>
-        <div class="mod-quote"><code>y_hat(x) = Maj_3^Q2(Gate_{n0+n2&gt;=tau}(Condorcet_5^Q1(Read(U_{k=1..3} [[extract(x)]]_(H_KT o H_ground)) U {bot})))</code></div>
-        <p class="mod-step"><span class="mod-badge before">External (480)</span>Clingo ASP <strong>71.8 / 63.6</strong> · miniKanren CEGIS <strong>72.3 / 64.5</strong> · ProbLog <strong>73.0 / 63.4</strong> · Z3 MaxSAT <strong>71.1 / 63.5</strong> (gpt-oss-20b).</p>
-        <p class="mod-step"><span class="mod-badge rule">F9 effectful</span>gpt-oss-20b: <strong>76.8 / 68.1</strong> (dev-240), <strong>75.0 / 66.0</strong> (unseen val-240), <strong>75.3 / 63.5</strong> (full 1,767, 0 fails, 90.3% ceiling).</p>
-        <p class="mod-step"><span class="mod-badge after">PR #70 S2</span>Qwen3-8B Thinking (480): F9 <strong>71.7 / 63.2</strong> → PR #70 <strong>74.3 / 66.6</strong> (unseen val-240: <strong>75.3 / 65.8</strong> vs Paper 2-shot 74.8 / 59.8) at fewer calls (12.3 vs 13.2).</p>
-      </div>
-    </div>
-    <div class="mod-stat fragment" data-fragment-index="3"><strong>Takeaway:</strong> composing two algebraic handlers (<code>GroundedSpanHandler</code> + <code>SupportLedger</code>) outperforms Clingo, miniKanren CEGIS, ProbLog, and Z3 while eliminating legacy 8-attempt search traces and preserving 100% verbatim span proofs.</div>
+    <pre><code class="language-text">y_hat(x) = Maj_3^Q2( Gate_{n0 + n2 &gt;= tau}( Condorcet_5^Q1(
+    Read( Union_{k=1..3} [[extract(x)]]_(H_KT o H_ground) ) U {NO_RELATION}
+)))</code></pre>
+    <ol class="walk-steps">
+      <li class="fragment" data-fragment-index="1"><code>GroundedSpanHandler</code> layers over <code>KeepTrackHandler</code> via <code>fwd()</code> to intercept <code>find_span</code>: it resolves repeated quotes, trims spans over 8 words along non-mention runs, and projects minor edits back to verbatim <code>span_at</code> proofs. On Qwen2.5-7B, decode failures drop from 77% to 2.1% and ceiling rises from 46.3% to 88.9%.</li>
+      <li class="fragment" data-fragment-index="2"><code>SupportLedger</code> records how many of the 3 upfront draws proposed each relation (<code>n0</code>) via <code>@defop</code>. Stage 2 checks <code>n0 + n2 &gt;= 4</code>: unanimous 3/3 draws need 1/3 Stage-2 vote, 2/3 need 2/3, and 1/3 need 3/3.</li>
+      <li class="fragment" data-fragment-index="3">PR #70 tightens the gate to <code>n0 + n2 &gt;= 5</code> (pruning <code>n0 = 1</code> at 0 calls) and has Stage 2 weigh prosecution vs defense into <code>SUPPORTED</code>, <code>NO_RELATION</code>, or <code>WRONG_SIBLING</code>, re-certifying majority siblings on the exact verbatim span.</li>
+    </ol>
   </div>
+  <p class="note fragment" data-fragment-index="4">On gpt-oss-20b (480 pairs), four external engines score 71.1 to 73.0 rel F1 (Clingo 71.8, miniKanren CEGIS 72.3, ProbLog 73.0, Z3 71.1). Native F9 reaches 76.8 / 68.1 on dev-240, 75.0 / 66.0 on unseen val-240, and 75.3 / 63.5 on all 1,767 pairs; PR #70 lifts Qwen3-8B Thinking to 75.3 / 65.8 on unseen val-240.</p>
   <p class="nav"><a href="#/research-map">Research map</a></p>
-  <aside class="notes">To recover open-model recall and precision in a concise, formalized way using KeepTrack's own programming constructs, we first benchmarked four external reasoning engines on gpt-oss-20b split-480 (Clingo ASP 71.79/63.59, miniKanren CEGIS 72.33/64.52, ProbLog semiring 72.95/63.35, Z3 MaxSAT 71.05/63.49) and then ran a strict dev-240 to unseen val-240 ablation (F0 to F9) in native effectful. The winning formula composes GroundedSpanHandler over KeepTrackHandler via fwd() for K=3 upfront certified draws, passes per-relation draw support n0 through a SupportLedger @defop handler, and gates Stage-2 verification by n0 + n2 &gt;= 4 (F9). On gpt-oss-20b, F9 reaches 76.81/68.12 on dev-240, 75.00/65.97 on unseen val-240, and 75.31/63.48 on full 1,767 with 0 failures and 90.3% certified ceiling. Draft PR #70 adds strict n0 + n2 &gt;= 5 gating (zero-call pruning for n0=1) and bilateral prosecution-vs-defense Stage-2 adjudication (SUPPORTED | NO_RELATION | WRONG_SIBLING with certified sibling re-routing), lifting Qwen3-8B Thinking on 480 pairs from 71.72/63.19 to 74.31/66.56 (and beating Paper 2-shot on unseen val-240 on both Rel F1 75.32 vs 74.84 and Joint F1 65.82 vs 59.75) at 12.26 vs 13.21 calls/pair.</aside>
+  <aside class="notes">To recover open-model recall and precision using KeepTrack's own constructs, we first tested four external reasoning engines on gpt-oss-20b split-480 (Clingo ASP 71.79/63.59, miniKanren CEGIS 72.33/64.52, ProbLog semiring 72.95/63.35, Z3 MaxSAT 71.05/63.49) and then ran a dev-240 to unseen val-240 ablation (F0 to F9) in native effectful. The winning pipeline composes GroundedSpanHandler over KeepTrackHandler via fwd() for K=3 upfront certified draws, passes per-relation draw support n0 through a SupportLedger @defop handler, and gates Stage-2 verification by n0 + n2 &gt;= 4 (F9). On gpt-oss-20b, F9 reaches 76.81/68.12 on dev-240, 75.00/65.97 on unseen val-240, and 75.31/63.48 on full 1,767 with 0 failures and 90.3% certified ceiling. Draft PR #70 adds strict n0 + n2 &gt;= 5 gating (zero-call pruning for n0=1) and bilateral prosecution-vs-defense Stage-2 checking (SUPPORTED | NO_RELATION | WRONG_SIBLING with certified sibling re-routing), lifting Qwen3-8B Thinking on 480 pairs from 71.72/63.19 to 74.31/66.56 (and beating Paper 2-shot on unseen val-240 on both Rel F1 75.32 vs 74.84 and Joint F1 65.82 vs 59.75) at 12.26 vs 13.21 calls/pair.</aside>
 </section>
 
 <section id="open-models-flagship" class="no-marks" data-date="2026-12-08" data-prs="69,70">
-  <p class="eyebrow">December 8, 2026 · Flagship KeepTrack vs. Table 6 open models · all 1,767 pairs</p>
-  <h2>Zero-search KeepTrack across all 7 Table 6 open models</h2>
-  <p class="definitions">Full 1,767-pair benchmark of <code>joint-support-k3</code> (zero search traces, 100% certified spans) against the paper's zero-shot and 2-shot prompts on the exact Table 6 checkpoints. Parentheses show BioRelFact Table 6 means; asterisks mark significant positive 95% paired bootstrap CIs (2,000 resamples, seed 20261103).</p>
+  <p class="eyebrow">December 8, 2026 · PRs #69, #70 · all 1,767 pairs</p>
+  <h2>KeepTrack on the paper's seven open models</h2>
+  <p class="definitions"><code>joint-support-k3</code> (no search loop, certified spans) against the paper's zero-shot and 2-shot prompts on the Table 6 checkpoints. Parentheses show BioRelFact Table 6 means; asterisks mark positive 95% paired bootstrap CIs (2,000 resamples, seed 20261103).</p>
   <div class="code-example">
     <div class="code-reference"><button type="button">Full 1,767 metrics, CIs &amp; error notes · source</button><div class="source-panel" role="region" aria-label="All 7 open-weight models full 1,767-pair KeepTrack joint-support metrics and paired bootstrap CIs"><p><strong>Full 1,767-pair KeepTrack <code>joint-support-k3</code> vs. paper prompts (paired bootstrap 2,000 resamples, seed 20261103):</strong></p><pre><code class="language-text">Model (exact Table 6 checkpoint)        P     R    RelF1  JointF1  Fact%  Fails  Ceil%   dRel vs 2-shot       dJoint vs 2-shot
 openai/gpt-oss-20b                    73.4  77.4   75.31   63.48   84.3     0    90.3   +3.55 [+1.56,+5.49]* +4.08 [+1.48,+6.65]*
@@ -3147,7 +3061,7 @@ unsloth/gemma-3-27b-it (4-bit)        50.2  62.0   55.48   46.43   83.7   138   
 HPAI-BSC/Qwen2.5-Aloe-Beta-7B         43.9  27.9   34.11   29.11   85.4   953    40.5  -30.22 [-33.84,-26.94] -21.72 [-25.18,-18.45]</code></pre><p><strong>PR #70 bilateral Stage-2 validation on Qwen/Qwen3-8B:thinking (dev-240 / unseen val-240 / combined 480):</strong></p><pre><code class="language-text">dev-240       : F9 70.78 / 64.29 -&gt; PR #70 73.27 / 67.33 (Fact 91.9%, 0 fails; vs Paper 2-shot 78.86 / 65.62)
 unseen val-240: F9 72.62 / 62.15 -&gt; PR #70 75.32 / 65.82 (Fact 87.4%, 0 fails; vs Paper 2-shot 74.84 / 59.75, +6.07 Joint)
 combined 480  : F9 71.72 / 63.19 -&gt; PR #70 74.31 / 66.56 (Fact 89.6%, 0 fails; 12.26 vs 13.21 calls/pair)
-compact-t13 ablation (dev-240): replacing surgical guidelines with Table-13 defs drops P 68.1 -&gt; 61.7 (69.38 / 63.75), while prompt stays 13.1k tok/call due to effectful's ~12.5k skill harness boilerplate.</code></pre><p>Full JSON record: <a href="sources/open-models-joint-support-results.json" target="_blank" rel="noopener">summary</a>.</p></div></div>
+compact-t13 ablation (dev-240): replacing extra guidelines with Table-13 defs drops P 68.1 -&gt; 61.7 (69.38 / 63.75), while prompt stays 13.1k tok/call due to effectful's ~12.5k skill harness boilerplate.</code></pre><p>Full JSON record: <a href="sources/open-models-joint-support-results.json" target="_blank" rel="noopener">summary</a>.</p></div></div>
     <table class="study-cases">
       <thead><tr><th>Model (all 1,767 pairs)</th><th>0-shot Rel / Joint</th><th>2-shot Rel / Joint</th><th>KeepTrack Rel / Joint</th><th>Fails</th><th>dJoint vs 2-shot</th></tr></thead>
       <tbody>
@@ -3161,9 +3075,9 @@ compact-t13 ablation (dev-240): replacing surgical guidelines with Table-13 defs
       </tbody>
     </table>
   </div>
-  <p class="note fragment">Reasoning open models gain strongly: <strong>gpt-oss-20b</strong> beats plain 2-shot by +3.6 Rel / +4.1 Joint (p&lt;0.01, beating Table 6's 63.2 Joint F1), and <strong>Qwen3-8B Thinking</strong> / <strong>Qwen2.5-7B</strong> beat 2-shot and Table 6 on Joint F1 (PR #70 lifts Qwen3-8B to 75.3 / 65.8 on unseen val-240). Non-reasoning Gemma/Aloe models lag due to structured-output schema compliance (Aloe 953 fails), generic <code>MODULATES</code> sibling swaps, and effectful's ~12.5k-token skill prompt overhead.</p>
+  <p class="note fragment">Reasoning open models benefit most: gpt-oss-20b beats plain 2-shot by +3.6 rel and +4.1 joint (p &lt; 0.01, passing Table 6's 63.2), and Qwen3-8B Thinking and Qwen2.5-7B beat 2-shot on joint F1 (PR #70 lifts Qwen3-8B to 75.3 / 65.8 on unseen val-240). Gemma and Aloe still lag due to schema failures (953 on Aloe), <code>MODULATES</code> sibling swaps, and effectful's ~12.5k-token skill prompt.</p>
   <p class="nav"><a href="#/research-map">Research map</a></p>
-  <aside class="notes">Complete 7-of-7 full 1,767-pair benchmark of our zero-search native effectful joint-support-k3 pipeline on the exact BioRelFact Table 6 open-weight checkpoints, served on H100 80GB (vLLM 0.34.0 for gpt-oss-20b, Qwen3-8B, Qwen2.5-7B-Instruct with xgrammar disable_any_whitespace=true, and Aloe-7B; vLLM 0.11.0 + transformers 4.57.1 + bitsandbytes for the two 4-bit Gemma 3 27B models). Every KeepTrack decision is backed by a verbatim certified span proof. Headline wins: openai/gpt-oss-20b reaches 75.31 Rel F1 / 63.48 Joint F1 with 0 failures (+3.55 [+1.56,+5.49] Rel and +4.08 [+1.48,+6.65] Joint over paper 2-shot; +3.51 / +6.56 over paper 0-shot; beating Table 6's 63.2 Joint F1); Qwen3-8B Thinking reaches 72.68 / 62.94 with 0 failures (+4.48 [+1.88,+7.15] Joint over 0-shot, +0.99 over 2-shot, +6.44 over Table 6 56.5); Qwen2.5-7B-Instruct reaches 59.97 / 50.82 with only 4 failures (+4.30 [+1.73,+6.97] Joint over 2-shot, beating Table 6 49.7). Honest limitations on non-reasoning and medically SFT'd models: Aloe-7B fails strict Ranking.order permutation validation on 953/1,767 pairs (mirroring its 414 failures on paper 0-shot); MedGemma-27B achieves the highest conditional facticity accuracy of any open model (88.98%) and beats paper 0-shot precision (61.5% vs 53.0%) but loses recall (56.5%) from DRUG:GENE MODULATES sibling swaps and conservative Q1; and a controlled dev-240 ablation on Qwen3-8B Thinking showed surgical guidelines are essential for precision (+6.4 P over bare Table 13 definitions), while effectful's ~12.5k-token skill harness boilerplate dominates prompt length (~13.1k tok/call even with 350-token definitions).</aside>
+  <aside class="notes">Complete 7-of-7 full 1,767-pair benchmark of zero-search native effectful joint-support-k3 on the BioRelFact Table 6 open-weight checkpoints, served on H100 80GB (vLLM 0.34.0 for gpt-oss-20b, Qwen3-8B, Qwen2.5-7B-Instruct with xgrammar disable_any_whitespace=true, and Aloe-7B; vLLM 0.11.0 + transformers 4.57.1 + bitsandbytes for the two 4-bit Gemma 3 27B models). Every KeepTrack decision is backed by a verbatim certified span proof. openai/gpt-oss-20b reaches 75.31 Rel F1 / 63.48 Joint F1 with 0 failures (+3.55 [+1.56,+5.49] Rel and +4.08 [+1.48,+6.65] Joint over paper 2-shot; +3.51 / +6.56 over paper 0-shot; beating Table 6's 63.2 Joint F1); Qwen3-8B Thinking reaches 72.68 / 62.94 with 0 failures (+4.48 [+1.88,+7.15] Joint over 0-shot, +0.99 over 2-shot, +6.44 over Table 6 56.5); Qwen2.5-7B-Instruct reaches 59.97 / 50.82 with 4 failures (+4.30 [+1.73,+6.97] Joint over 2-shot, beating Table 6 49.7). Limitations on non-reasoning and medically SFT'd models: Aloe-7B fails strict Ranking.order permutation validation on 953/1,767 pairs (mirroring its 414 failures on paper 0-shot); MedGemma-27B achieves the highest conditional facticity accuracy of any open model (88.98%) and beats paper 0-shot precision (61.5% vs 53.0%) but loses recall (56.5%) from DRUG:GENE MODULATES sibling swaps and conservative Q1; and a dev-240 ablation on Qwen3-8B Thinking showed extra guidelines are needed for precision (+6.4 P over bare Table 13 definitions), while effectful's ~12.5k-token skill harness boilerplate dominates prompt length (~13.1k tok/call even with 350-token definitions).</aside>
 </section>
 
 <section id="search-objective" data-date="2026-10-01" data-prs="13">
