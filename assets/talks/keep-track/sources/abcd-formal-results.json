@@ -1,10 +1,12 @@
 {
-  "date": "2026-12-07",
-  "prs": [62, 63, 64, 67, 68],
+  "date": "2026-12-08",
+  "prs": [62, 63, 64, 67, 68, 69, 70],
   "commits": {
     "abcd_merged": "a7da615",
     "formal_draft_pr68_run": "46cf373",
-    "formal_draft_pr68_plain_python": "27585a6"
+    "formal_draft_pr68_plain_python": "27585a6",
+    "unified_grounded_pr69": "141429c",
+    "audit_effect_pr70": "ec4d732"
   },
   "pairs": 1767,
   "gold_positives": 1029,
@@ -80,6 +82,7 @@
         "triggers": {"total": 7, "fixed": 6, "broke": 1, "precision": 85.7}
       },
       "unified_joint_support_k3_zero_search": {
+        "frontend": "zero-search 3-draw GroundedSpanHandler + SupportLedger (PR #69, 141429c)",
         "precision": 81.55,
         "recall": 80.76,
         "relation_f1": 81.15,
@@ -96,24 +99,27 @@
         "cached_tokens": 209954304,
         "completion_tokens": 3959168,
         "ceiling_hits": 945,
-        "ceiling_pct": 91.84,
-        "with_formal_l1_zero_llm": {
-          "precision": 81.85,
-          "recall": 80.66,
-          "relation_f1": 81.25,
-          "joint_f1": 74.99,
-          "facticity_accuracy": 92.29,
-          "triggers": {"total": 5, "fixed": 4, "broke": 1, "precision": 80.0}
-        },
-        "with_formal_l1_l2_4c": {
-          "precision": 81.92,
-          "recall": 80.56,
-          "relation_f1": 81.23,
-          "joint_f1": 74.96,
-          "facticity_accuracy": 92.28,
-          "extra_calls": 4,
-          "triggers": {"total": 7, "fixed": 5, "broke": 2, "precision": 71.4}
-        }
+        "ceiling_pct": 91.84
+      },
+      "unified_joint_support_k3_plus_formal_l1_zero_llm": {
+        "frontend": "zero-search 3-draw GroundedSpanHandler + SupportLedger + Formal L1 (#68, 27585a6)",
+        "precision": 81.85,
+        "recall": 80.66,
+        "relation_f1": 81.25,
+        "joint_f1": 74.99,
+        "facticity_accuracy": 92.29,
+        "extra_calls": 0,
+        "triggers": {"total": 5, "fixed": 4, "broke": 1, "precision": 80.0}
+      },
+      "unified_joint_support_k3_plus_formal_l1_l2_4c": {
+        "frontend": "zero-search 3-draw GroundedSpanHandler + SupportLedger + Formal L1+L2 (#68, 27585a6)",
+        "precision": 81.92,
+        "recall": 80.56,
+        "relation_f1": 81.23,
+        "joint_f1": 74.96,
+        "facticity_accuracy": 92.28,
+        "extra_calls": 4,
+        "triggers": {"total": 7, "fixed": 5, "broke": 2, "precision": 71.4}
       }
     },
     "fn_decomposition_abcd": {
