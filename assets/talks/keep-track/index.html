@@ -2382,6 +2382,7 @@ def propose_missing_claims(
           <path class="arrow" d="M320 340 H344 V228 H366"/>
           <path class="arrow" d="M535 248 V286"/>
           <path class="arrow" d="M535 410 V450"/>
+          <path class="arrow" stroke-dasharray="5 4" d="M702 494 H724 V178 H704"/>
         </g>
         <g class="fragment" data-fragment-index="2">
           <path class="arrow" d="M702 346 H744 V134 H790"/>
@@ -2415,7 +2416,7 @@ def propose_missing_claims(
       <div class="block inject vq-q2 fragment" data-fragment-index="3"><strong><span class="vq-term" tabindex="0">classify_facticity_calibrated<span class="vq-tip vq-tip-up vq-tip-right vq-tip-wide" role="tooltip"><b>Calibrated Q2 facticity (PR #63)</b><span class="vq-tip-p">Drops search's facticity to avoid anchoring. Trial evaluation aims score <code>uncommitted</code> while established cohorts and appositives stay <code>fact</code>; demonstrated conclusions with cautious biomedical wording stay <code>fact</code> rather than <code>possible</code>.</span></span></span> <small>· PR #63</small></strong>Drops search's <span class="facticity">facticity</span>. Trial aims → <span class="facticity">uncommitted</span>, cautious conclusions → <span class="facticity">fact</span>; 3-vote majority.</div>
       <span class="arrow-label vq-label-fact fragment" data-fragment-index="4">majority facticity</span>
       <span class="arrow-label vq-label-reject fragment" data-fragment-index="4">0/3<br>False<br>(skip<br>Q2)</span>
-      <div class="block vq-out fragment" data-fragment-index="4"><strong>Boundary checks (#68) → PairLabel</strong>Runs <code>#1A</code>, <code>#2B</code> miniKanren, and <code>#4A/#4C</code> on positives (7.5-8.5 calls).</div>
+      <div class="block vq-out fragment" data-fragment-index="4"><strong>Boundary checks (#68) → PairLabel</strong>Positives pass <code>#1A</code>/<code>#2B</code>/<code>#4C</code>; 0/3 False gives <code>NO_RELATION</code> (after recovery).</div>
     </div>
   </div>
   <aside class="notes">Consolidated pipeline across keep-track PRs #61, #62, #63, #64, #67, and Draft PR #68. Stage 1 (Q1) ranks proved readings across 5 shuffled orders with Attachment and Coverage checks and Condorcet selection. When base Q1 + Stage 2 returns NO_RELATION, Target A (PR #67) runs propose_missing_claims under KeepTrackHandler to quote missed relations verbatim via SentenceCited, compiles them with evaluate_program, and re-runs Q1-Q2. Stage 2 runs verify_relation_claim across all 9 positive labels with BioRelFact's instructions, clarified MODULATES wording, worked examples, and Target B's BIOMARKER/GENEVARIANT exclusion notes (PR #64); up to 3 votes short-circuit on the first True and 0/3 False rejects to NO_RELATION. Stage 3 (Q2) runs classify_facticity_calibrated (PR #63) with search's facticity stripped, anchoring trial aims at uncommitted and cautious biomedical conclusions at fact. Finally, Draft PR #68 runs syntactic boundary checks (#1A, #2B miniKanren, #4A/#4C certified bridge) over surviving positives.</aside>
@@ -2423,7 +2424,7 @@ def propose_missing_claims(
 
 <section id="verified-bilateral-q2-walkthrough" class="no-marks walk-slide" data-date="2026-12-07" data-prs="62,63,64,67">
   <p class="eyebrow">December 7, 2026 · PRs #62 to #67 · gpt-5.4-mini</p>
-  <h2>Four real pairs through the pipeline</h2>
+  <h2>Four stages on real pairs</h2>
   <div class="code-example">
     <div class="code-reference"><button type="button">Verbatim traces · source</button><div class="source-panel" role="region" aria-label="Verbatim traces for Stage 2 verifier, Target A recovery, Target B boundary notes, and Target D calibrated Q2"><p><strong>1. Stage 2 verifier (EMBASE:L636199642:0:83:0:1, gold NO_RELATION):</strong></p><pre><code class="language-text">Sentence:  Background: Estrogen unopposed by &lt;H&gt;progestin&lt;/H&gt; increases &lt;T&gt;endometrial cancer&lt;/T&gt; (EC) risk.
 Q1 orders: [[1,0], [0,1], [0,1], [0,1], [1,0]] -&gt; Condorcet picks CAUSAL_EFFECT (3-2)
@@ -2464,7 +2465,7 @@ EMBASE:L2022634726:1320:1447:0:2  |  #62: possible -&gt; Target D: fact (gold fa
   </div>
   <p class="note fragment" data-fragment-index="5">Across all 1,767 pairs, these changes lift <code>GENE : DISEASE - MODULATES</code> +6.0 F1 on mini (+6.2 sol), <code>BIOMARKER</code> +5.2 F1 on mini (FP 61 to 48, 0 TPs lost), and joint F1 +2.52 on mini (p = 0.007).</p>
   <p class="nav"><a href="#/research-map">Research map</a></p>
-  <aside class="notes">Four concrete BioRelFact pairs illustrating each part of the consolidated A+B+D pipeline on gpt-5.4-mini. Row 1 (EMBASE:L636199642:0:83:0:1, gold NO_RELATION): Q1 picked CAUSAL_EFFECT 3-2, and Stage 2 rejected it 0/3 False because estrogen, unopposed by progestin, raises risk. Row 2 (EMBASE:L2022201909:1142:1205:15:17, gold GENE : DISEASE - MODULATES, possible): search missed gold, and Target A (PR #67) quoted "may be a new target" verbatim under KeepTrackHandler and recovered the exact label; across 1,767 pairs MODULATES rises +6.0 F1 on mini (TP 98 to 114) and +6.2 on sol (TP 87 to 102). Row 3 (EMBASE:L2027963890:1255:1384:20:28, gold NO_RELATION): Target B's BIOMARKER exclusion note (PR #64) rejects sequencing mutation prevalence 0/3 False, cutting mini BIOMARKER FPs from 61 to 48 (+5.2 F1, 0 TPs lost) and sol FPs from 30 to 24. Row 4 (EMBASE:L635835247 and EMBASE:L2022634726): Target D's calibrated Q2 anchors (PR #63) score clinical trial aims as uncommitted while keeping cautiously hedged conclusions as fact, lifting full 1,767 joint F1 by +2.52 on mini (p=0.007).</aside>
+  <aside class="notes">Real BioRelFact pairs illustrating all four stages of the consolidated A+B+D pipeline on gpt-5.4-mini. Row 1 (EMBASE:L636199642:0:83:0:1, gold NO_RELATION): Q1 picked CAUSAL_EFFECT 3-2, and Stage 2 rejected it 0/3 False because estrogen, unopposed by progestin, raises risk. Row 2 (EMBASE:L2022201909:1142:1205:15:17, gold GENE : DISEASE - MODULATES, possible): search missed gold, and Target A (PR #67) quoted "may be a new target" verbatim under KeepTrackHandler and recovered the exact label; across 1,767 pairs MODULATES rises +6.0 F1 on mini (TP 98 to 114) and +6.2 on sol (TP 87 to 102). Row 3 (EMBASE:L2027963890:1255:1384:20:28, gold NO_RELATION): Target B's BIOMARKER exclusion note (PR #64) rejects sequencing mutation prevalence 0/3 False, cutting mini BIOMARKER FPs from 61 to 48 (+5.2 F1, 0 TPs lost) and sol FPs from 30 to 24. Row 4 (EMBASE:L635835247 and EMBASE:L2022634726): Target D's calibrated Q2 anchors (PR #63) score clinical trial aims as uncommitted while keeping cautiously hedged conclusions as fact, lifting full 1,767 joint F1 by +2.52 on mini (p=0.007).</aside>
 </section>
 
 <section id="formal-boundary-proofs" class="no-marks walk-slide" data-date="2026-12-07" data-prs="68">
