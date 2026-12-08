@@ -319,6 +319,13 @@
     .wt-match { display: inline-block; padding: 1px 6px; border-radius: 4px; background: #e4f8df; color: #176b2c; font-size: 12.5px; font-weight: 600; }
     .wt-card.wt-step::before, .wt-card.wt-reject::before, .wt-card.wt-keep::before, .wt-card.wt-q2::before, .wt-card.wt-skip::before { content: ""; position: absolute; left: 50%; top: -11px; height: 10px; border-left: 2px solid var(--blue); }
     .wt-card.wt-skip::before { border-left-style: dashed; border-left-color: #9aa5b8; }
+    #formal-boundary-walkthrough .wt-grid { font-size: 13.5px; line-height: 1.35; gap: 11px 22px; }
+    #formal-boundary-walkthrough .wt-quote { font-size: 13.8px; line-height: 1.42; }
+    .mech-idx { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--muted); vertical-align: -1px; margin-left: 1px; }
+    .mech-steps { margin: 4px 0 0; padding: 0; list-style: none; }
+    .mech-steps li { margin: 3px 0 0; padding-left: 10px; border-left: 2px solid #cbd7ea; }
+    .wt-reject .mech-steps li { border-left-color: #e8b4b4; }
+    .mech-steps code { font-size: 12px; }
     /* The failure slide sets the error counts beside what the rankers argue; search errors and ranker errors take the first two palette slots. */
     #failure-modes h2, #verified-bilateral-q2-failures h2, #latest-pr-breakdown h2 { margin-bottom: 0.45em; }
     #verified-bilateral-q2-failures .code-reference, #latest-pr-breakdown .code-reference, .mod-slide .code-reference { top: -38px; }
@@ -2829,93 +2836,128 @@ def certify_cross_clause_bridge(
 </section>
 
 <section id="formal-boundary-walkthrough" class="no-marks mod-slide" data-date="2026-12-07" data-prs="68">
-  <p class="eyebrow">December 7, 2026 · step-by-step formal proof walkthrough · Draft PR #68</p>
-  <h2>Two boundary proofs, step by step</h2>
+  <p class="eyebrow">December 7, 2026 · mechanical algorithm trace · Draft PR #68</p>
+  <h2>Inside the solver: mechanical execution trace</h2>
   <div class="code-example">
-    <div class="code-reference"><button type="button">Exact miniKanren &amp; certified bridge trace · source</button><div class="source-panel" role="region" aria-label="Verbatim miniKanren facts and KeepTrack certified bridge trace for both formal boundary examples"><p><strong>Example 1: Layer 1 miniKanren <code>#2B</code> on shared sentence <code>EMBASE:L2014441914:868:1036</code> (0 LLM calls, <code>gpt-5.6-sol</code>):</strong></p><pre><code class="language-text">Sentence:   Levels of phosphorylated CREB were also elevated in IL-1β treated cells and this effect
-            was blocked by co-treatment of cells with IL-1β and the NMDAR antagonist MK-801.
-Peer 0:7:   H='MK-801' [161:167] (DR:BAYPHTH0003837), T='NMDAR' [144:149] (GH:BAYPHTHFAM0059)
-            A+B+D pred = DRUG : GENE - ANTAGONIST (fact) | Gold = DRUG : GENE - ANTAGONIST (TP)
-Peer 0:6:   H='MK-801' [161:167] (DR:BAYPHTH0003837), T='IL-1β' [52:57]   (GH:BAYPHTH3553)
-            A+B+D pred = DRUG : GENE - ANTAGONIST (fact) | Gold = NO_RELATION (FP)
+    <div class="code-reference"><button type="button">Full mechanical trace (#1A, #2B, #4A/#4C) · source</button><div class="source-panel" role="region" aria-label="Full mechanical execution traces for #1A modifier capture, #2B miniKanren unification, and #4A/#4C KeepTrack certified bridge"><p><strong>1. Layer 1 miniKanren <code>#2B</code> (<code>solve_sentence_appositive_kanren</code> on <code>EMBASE:L2014441914:868:1036</code>, 0 LLM calls):</strong></p><pre><code class="language-text">Input sentence (len=168):
+  "Levels of phosphorylated CREB were also elevated in IL-1β treated cells and this effect was blocked
+   by co-treatment of cells with IL-1β and the NMDAR antagonist MK-801."
+Span offsets:
+  pair 0:7 (TP): H='MK-801' [161:167] (DR:BAYPHTH0003837), T='NMDAR' [144:149] (GH:BAYPHTHFAM0059)
+  pair 0:6 (FP): H='MK-801' [161:167] (DR:BAYPHTH0003837), T='IL-1β' [52:57]   (GH:BAYPHTH3553)
 
-Facts:      sentence[149:161] == " antagonist " matches _APPOSITIVE_ROLE -&gt;
-            appos_cap("...:0:7", (161,167), (144,149), "DRUG : GENE - ANTAGONIST")
-            pair("...:0:6", (161,167), (52,57)), pos("...:0:6", "DRUG : GENE - ANTAGONIST")
-            same_ent((161,167), (161,167)); coord_pairs = {} (" and the " is not direct coord)
-Goal:       kanren.run(0, (c_app, c_other, t_app, t_oth, rel),
-              lall(appos_cap(c_app, h_app, t_app, rel), pair(c_other, h_oth, t_oth),
-                   same_ent(h_app, h_oth), pos(c_other, rel)))
-            -&gt; binds c_app="...:0:7", c_other="...:0:6"; (t_app, t_oth) not in same_set | coord_pairs
-Verdict:    FormalRejection(case_id="...:0:6", rule="2B:appositive_capture_conflict",
-              reason="DRUG : GENE - ANTAGONIST appositive captured by EMBASE:L2014441914:868:1036:0:7")</code></pre><p><strong>Example 2: Layer 1 <code>#4A</code> + Layer 2 <code>#4C</code> certified bridge on <code>EMBASE:L2010053705:866:1158:2:4</code> (<code>gpt-5.4-mini</code> &amp; <code>gpt-5.6-sol</code>):</strong></p><pre><code class="language-text">Sentence:   Key findings: OXL-treated mice presented behavioral signs of sensory neuropathy, such as
-            mechanical allodynia and thermal hyperalgesia, which were completely reverted by a single
-            administration of MSC. | Repeated oral treatment with gabapentin (70 mg/kg) induced only
-            transient antinociception.
-Pair 2:4:   H='gabapentin' [231:241], T='mechanical allodynia' [89:109]
-            A+B+D pred = DRUG : DISEASE - THERAPEUTIC_USE (fact) | Gold = NO_RELATION (FP)
+Step 1 (ground relations + closure):
+  pair("0:7", (161,167), (144,149))    pos("0:7", "DRUG : GENE - ANTAGONIST")
+  pair("0:6", (161,167), (52,57))      pos("0:6", "DRUG : GENE - ANTAGONIST")
+  same_ent: reflexive (r,r) + shared entity_id pairs
+  direct_coord: for each (r1,r2), test _DIRECT_COORD.match(s[lo.end:hi.start])
+    regex = ^\s*(?:,?\s*and\s+|,\s*|/\s*|\s+or\s+)$
+    between IL-1β and NMDAR: " and the " fails regex -&gt; ((144,149), (52,57)) not in coord_pairs
+  appos_cap: check 0 &lt; hs - te &lt;= 30 and _APPOSITIVE_ROLE.match(s[149:161])
+    s[149:161] == " antagonist " matches -&gt; appos_cap("0:7", (161,167), (144,149), ANTAGONIST)
 
-Gate:       _find_sentence_breaks(sentence, 109, 231) == (201,)
-            No repeated mention of 'gabapentin' in S1 or 'mechanical allodynia' in S2;
-            no anaphor in S2 -&gt; #4A rejects at 0 calls; requires_cross_clause_bridge == True.
-Layer 2:    KeepTrackHandler(corpus) -&gt; certify_cross_clause_bridge(...)
-            -&gt; UnlinkedBridge(links_head_and_tail=False,
-                 reasoning="...gabapentin appears in a separate sentence and is said only to induce
-                 transient antinociception. No explicit coreference or predicate links gabapentin to
-                 mechanical allodynia...")
-Verdict:    FormalRejection(case_id="...:2:4", rule="4C:missing_cross_clause_bridge")
-Contrast:   "Mice developed mechanical allodynia. This phenotype was reversed by gabapentin."
-            -&gt; LinkedBridge(bridge_span="This phenotype", referent_span="mechanical allodynia")
-            spans cross break -&gt; FormalAccepted() (TP preserved).</code></pre><p>Source: <code>experiments/biorelfact_formal.py</code> &amp; <code>biorelfact_formal_skills.py</code> (Draft PR #68, commit <code>46cf373</code>). Full summary: <a href="sources/abcd-formal-results.json" target="_blank" rel="noopener">JSON</a>.</p></div></div>
+Step 2 (kanren.run substitution trace for lall(appos_cap, pair, same_ent, pos)):
+  goal 1 appos_cap(c_a, h_a, t_a, r) -&gt; {c_a:"0:7", h_a:(161,167), t_a:(144,149), r:ANTAGONIST}
+  goal 2 pair(c_o, h_o, t_o)         -&gt; branch A: {c_o:"0:7", h_o:(161,167), t_o:(144,149)}
+                                     -&gt; branch B: {c_o:"0:6", h_o:(161,167), t_o:(52,57)}
+  goal 3 same_ent(h_a, h_o)          -&gt; (161,167) unifies with (161,167) on both branches
+  goal 4 pos(c_o, r)                 -&gt; confirms pos("0:7", ANTAGONIST) and pos("0:6", ANTAGONIST)
+
+Step 3 (post-unification guard):
+  branch A: src == dst ("0:7" == "0:7") -&gt; skipped (TP preserved)
+  branch B: dst not in appos_ids and ((144,149), (52,57)) not in (same_set | coord_pairs)
+            -&gt; FormalRejection("0:6", "2B:appositive_capture_conflict")</code></pre><p><strong>2. Layer 1 <code>#4A</code> + Layer 2 <code>#4C</code> (<code>verify_cross_clause_bridge</code> on <code>EMBASE:L2010053705:866:1158:2:4</code>):</strong></p><pre><code class="language-text">Input sentence (len=292):
+  T='mechanical allodynia' [89:109], hard break at 202 ("MSC. | Repeated"), H='gabapentin' [231:241]
+
+Step 1 (deterministic boundary + repeat/anaphor gate):
+  _find_sentence_breaks(s, 109, 231) -&gt; (202,)   # lookbehinds skip p., vs., e.g., Fig., et al.
+  S1 = s[:202], S2 = s[202:]
+  _has_repeated_mention splits letter/digit boundaries (CA125 &lt;-&gt; Ca 125) -&gt; False in both S1 and S2
+  Layer 1 #4A: _BRIDGE_ANAPHOR.search(S2) -&gt; False -&gt; rejects at 0 calls
+  Layer 2 gate: requires_cross_clause_bridge(case) == True (8 calls on mini, 9 on sol / 1,767 pairs)
+
+Step 2 (effectful KeepTrackHandler span resolution + Pydantic invariant):
+  with handler(KeepTrackHandler(corpus, context)):
+      bridge = certify_cross_clause_bridge(sentence=marked, relation=..., predicate_words=..., reading=...)
+  - If model outputs LinkedBridge: every SentenceCited(document="sentence", phrase=...) is resolved by
+    unique verbatim find_span -&gt; ExtractedSpan(start, end); missing/ambiguous phrase raises DecodingError
+    -&gt; FormalRejection("4C:missing_cross_clause_bridge").
+  - Pydantic @model_validator distinct_spans enforces non-overlap: not (b.start &lt; r.end and r.start &lt; b.end).
+
+Step 3 (interval-crossing proof):
+  - L2010053705 returns UnlinkedBridge(links_head_and_tail=False) -&gt; FormalRejection("4C:missing_cross_clause_bridge").
+  - LinkedBridge passes iff all((b.end &lt;= k &lt;= r.start) or (r.end &lt;= k &lt;= b.start) for k in breaks).
+    Example TP ("Mice developed mechanical allodynia after injury. This phenotype was reversed by gabapentin."):
+    breaks=(50,), referent_span=[15:35], bridge_span=[50:64] -&gt; 35 &lt;= 50 &lt;= 50 -&gt; FormalAccepted().</code></pre><p><strong>3. Layer 1 <code>#1A</code> (<code>check_modifier_capture</code> on <code>EMBASE:L2017252280:1223:1456:1:4</code>, 0 LLM calls):</strong></p><pre><code class="language-text">H='K27M' [159:163], T='glioblastomas' [205:218]
+s[163:205] == "-mutant DMG, IDH-wildtype, and IDH-mutant "
+  1. _MODIFIER_CAPTURE matches "-mutant" at start of slice
+  2. First comma/semicolon at index 4 gives local_head="DMG" (1 word &lt;= 6)
+  3. Competing scope check: _COMPETING_MODIFIER matches "-wildtype"/"-mutant" in tail_chunk
+     (and "respectively" appears in s[218:]) -&gt; FormalRejection("1A:modifier_capture")</code></pre><p>Implementation: <code>experiments/biorelfact_formal.py</code> &amp; <code>biorelfact_formal_skills.py</code> (Draft PR #68, commit <code>46cf373</code>).</p></div></div>
     <div class="wt-grid">
       <div class="wt-card wt-sent">
-        <div class="wt-head"><strong>Example 1 · Layer 1 miniKanren #2B</strong><small>0 LLM calls · L2014441914 (2 peers)</small></div>
-        <div class="wt-quote">“…elevated in <code class="tag">&lt;T₂&gt;</code><span class="semantic-mark role-object">IL-1β</span><code class="tag">&lt;/T₂&gt;</code> treated cells and this effect was blocked by co-treatment with IL-1β and the <code class="tag">&lt;T₁&gt;</code><span class="semantic-mark role-object">NMDAR</span><code class="tag">&lt;/T₁&gt;</code> <span class="semantic-mark role-predicate">antagonist</span> <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">MK-801</span><code class="tag">&lt;/H&gt;</code>.”</div>
+        <div class="wt-head"><strong>Layer 1 · <code>miniKanren</code> #2B solver</strong><small>0 LLM calls · L2014441914</small></div>
+        <div class="wt-quote">“…in <code class="tag">&lt;T₂&gt;</code><span class="semantic-mark role-object">IL-1β</span><code class="tag">&lt;/T₂&gt;</code><span class="mech-idx">[52:57]</span>… with IL-1β<span class="mech-idx">[130:135]</span> and the <code class="tag">&lt;T₁&gt;</code><span class="semantic-mark role-object">NMDAR</span><code class="tag">&lt;/T₁&gt;</code><span class="mech-idx">[144:149]</span> <span class="semantic-mark role-predicate">antagonist</span><span class="mech-idx">[149:161]</span> <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">MK-801</span><code class="tag">&lt;/H&gt;</code><span class="mech-idx">[161:167]</span>.”</div>
       </div>
       <div class="wt-card wt-sent">
-        <div class="wt-head"><strong>Example 2 · Layer 1 #4A + Layer 2 #4C</strong><small>1 call (gated) · L2010053705 · Gold: NO_RELATION</small></div>
-        <div class="wt-quote">“…<code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">mechanical allodynia</span><code class="tag">&lt;/T&gt;</code>…, reverted by MSC. <strong>|</strong> Repeated oral <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">gabapentin</span><code class="tag">&lt;/H&gt;</code> induced only transient antinociception.”</div>
+        <div class="wt-head"><strong>Layer 2 · KeepTrack <code>#4C</code> bridge verifier</strong><small>8-9 calls / 1,767 · L2010053705</small></div>
+        <div class="wt-quote">“…<code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">mechanical allodynia</span><code class="tag">&lt;/T&gt;</code><span class="mech-idx">[89:109]</span>…, reverted by MSC.<strong>|</strong><span class="mech-idx">k=202</span> Repeated oral <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">gabapentin</span><code class="tag">&lt;/H&gt;</code><span class="mech-idx">[231:241]</span> induced only transient antinociception.”</div>
       </div>
 
       <div class="wt-card wt-step fragment" data-fragment-index="1">
-        <div class="wt-head"><strong><span class="wt-step-badge">1</span>A+B+D predictions on shared sentence</strong><small>2 positive peers</small></div>
-        Peer <code>0:7</code> (MK-801, NMDAR) → <code>ANTAGONIST</code> (TP). Peer <code>0:6</code> (MK-801, IL-1β) → <code>ANTAGONIST</code> (FP, gold NO_RELATION).
+        <div class="wt-head"><strong><span class="wt-step-badge">1</span>Build ground fact tables &amp; closure</strong><small><code>kanren.facts</code></small></div>
+        <ul class="mech-steps">
+          <li><code>pair</code> / <code>pos</code>: load both peer positives sharing <code>(doc_id, sent_start)</code>: <code>0:7</code> <code>(MK-801, NMDAR)</code> and <code>0:6</code> <code>(MK-801, IL-1β)</code>, both <code>ANTAG</code>.</li>
+          <li><code>appos_cap</code>: <code>0 &lt; 161-149 &lt;= 30</code> and <code>s[149:161] == " antagonist "</code> matches <code>_APPOSITIVE_ROLE</code> → <code>appos_cap("0:7", [161:167], [144:149], ANTAG)</code>.</li>
+          <li><code>coord_pairs</code>: transitive closure of <code>same_ent ∪ direct_coord</code>; <code>" and the "</code> fails <code>_DIRECT_COORD</code> → <code>([144:149], [52:57]) ∉ coord_pairs</code>.</li>
+        </ul>
       </div>
       <div class="wt-card wt-step fragment" data-fragment-index="1">
-        <div class="wt-head"><strong><span class="wt-step-badge">1</span>A+B+D positive slips past Q1 &amp; verifier</strong><small>cross-sentence FP</small></div>
-        Predicted <code>THERAPEUTIC_USE</code> (<span class="facticity">fact</span>) on (gabapentin, mechanical allodynia) from world knowledge, even though MSC reverted allodynia.
+        <div class="wt-head"><strong><span class="wt-step-badge">1</span>Deterministic boundary &amp; repeat gate</strong><small><code>_unbridged_second_sentence</code></small></div>
+        <ul class="mech-steps">
+          <li><code>_SENT_BREAK</code> (lookbehinds skip <code>p.</code>, <code>vs.</code>, <code>Fig.</code>, <code>et al.</code>) scans <code>s[109:231]</code> → <code>breaks = (202,)</code>, splitting <code>S1 = s[:202]</code> and <code>S2 = s[202:]</code>.</li>
+          <li><code>_has_repeated_mention</code> splits letter/digit bounds (<code>CA125</code> ↔ <code>Ca 125</code>) and checks both sides → <code>False</code>.</li>
+          <li><code>_BRIDGE_ANAPHOR.search(S2)</code> is <code>False</code> (Layer 1 <code>#4A</code> already rejects at 0 calls); <code>requires_cross_clause_bridge == True</code> gates Layer 2.</li>
+        </ul>
       </div>
 
       <div class="wt-card wt-step fragment" data-fragment-index="2">
-        <div class="wt-head"><strong><span class="wt-step-badge">2</span>Emit symbolic facts &amp; appositive capture</strong><small>0 LLM calls</small></div>
-        <code>sentence[149:161] == " antagonist "</code> matches <code>_APPOSITIVE_ROLE</code> → <code>appos_cap(0:7, MK-801, NMDAR, ANTAGONIST)</code>. <code>same_ent</code> links MK-801; <code>coord_pairs</code> excludes <code>" and the "</code>.
+        <div class="wt-head"><strong><span class="wt-step-badge">2</span><code>lall(...)</code> goal unification trace</strong><small><code>kanren.run(0, ...)</code></small></div>
+        <ul class="mech-steps">
+          <li><code>appos_cap(c_a, h_a, t_a, r)</code> → <code>{c_a:"0:7", h_a:[161:167], t_a:[144:149], r:ANTAG}</code>.</li>
+          <li><code>pair(c_o, h_o, t_o)</code> → branches <code>c_o="0:7"</code> and <code>c_o="0:6"</code>; <code>same_ent(h_a, h_o)</code> unifies <code>[161:167] == [161:167]</code> on both.</li>
+          <li><code>pos(c_o, r)</code> checks relation equality → stream yields <code>("0:7", "0:6", [144:149], [52:57], ANTAG)</code>.</li>
+        </ul>
       </div>
       <div class="wt-card wt-step fragment" data-fragment-index="2">
-        <div class="wt-head"><strong><span class="wt-step-badge">2</span>Sentence-boundary gate</strong><small>hard break at char 201</small></div>
-        <code>_find_sentence_breaks</code> splits at <code>. Repeated</code> (ignoring HGVS <code>p. A171S</code>). No repeated entity or anaphor in S2 → <code>#4A</code> fires at 0 calls; <code>#4C</code> gates all unrepeated breaks (8-9 calls / 1,767).
+        <div class="wt-head"><strong><span class="wt-step-badge">2</span><code>KeepTrackHandler</code> span certification</strong><small><code>effectful</code> skill decode</small></div>
+        <ul class="mech-steps">
+          <li>Runs <code>certify_cross_clause_bridge</code> inside <code>with handler(KeepTrackHandler(corpus, ctx)):</code> returning <code>LinkedBridge | UnlinkedBridge</code>.</li>
+          <li>Any <code>SentenceCited(phrase)</code> resolves via unique verbatim <code>find_span</code> → <code>(start, end)</code>; fabricated or ambiguous quote raises <code>DecodingError</code> → reject.</li>
+          <li>Pydantic <code>distinct_spans</code> rejects overlapping quotes (<code>b.start &lt; r.end and r.start &lt; b.end</code>).</li>
+        </ul>
       </div>
 
-      <div class="wt-card wt-step fragment" data-fragment-index="3">
-        <div class="wt-head"><strong><span class="wt-step-badge">3</span><code>miniKanren</code> <code>lall(...)</code> conflict proof</strong><small>solve_sentence_appositive_kanren</small></div>
-        <code>lall(appos_cap, pair, same_ent, pos)</code> binds <code>c_app=0:7</code>, <code>c_other=0:6</code>; <code>(NMDAR, IL-1β)</code> is neither same-entity nor directly coordinated → <code>2B:appositive_capture_conflict</code>.
+      <div class="wt-card wt-reject fragment" data-fragment-index="3">
+        <div class="wt-head"><strong><span class="wt-step-badge">3</span>Post-unification guard → proof</strong><span class="wt-match">TP kept · FP rejected</span></div>
+        <ul class="mech-steps">
+          <li>Branch <code>0:7</code>: <code>src == dst</code> → skipped (keeps TP <code>MK-801 → NMDAR</code>).</li>
+          <li>Branch <code>0:6</code>: <code>dst ∉ appos_ids</code> and <code>(t_a, t_o) ∉ same_set ∪ coord_pairs</code> → <code>FormalRejection("2B:appositive_capture_conflict")</code>.</li>
+          <li>Direct lists (<code>"JAK1, JAK2, and STAT3 inhibitor ruxolitinib"</code>) link transitively in <code>coord_pairs</code> → exempt.</li>
+        </ul>
       </div>
-      <div class="wt-card wt-step fragment" data-fragment-index="3">
-        <div class="wt-head"><strong><span class="wt-step-badge">3</span>KeepTrack-certified bridge check</strong><small>certify_cross_clause_bridge</small></div>
-        <code>LinkedBridge</code> requires two non-overlapping verbatim <code>SentenceCited</code> spans crossing break <code>201</code>. Skill returns <code>UnlinkedBridge(False)</code> → <code>4C:missing_cross_clause_bridge</code>.
-      </div>
-
-      <div class="wt-card wt-reject fragment" data-fragment-index="4">
-        <div class="wt-head"><strong><span class="wt-step-badge">4</span>TP kept, FP proved NO_RELATION</strong><span class="wt-match">Matches gold</span></div>
-        Keeps <code>0:7</code> (MK-801, NMDAR); rejects <code>0:6</code> (MK-801, IL-1β) at 0 calls. Direct lists (<code>"JAK1, JAK2, and STAT3 inhibitor ruxolitinib"</code>) stay exempt via <code>coord_pairs</code>.
-      </div>
-      <div class="wt-card wt-reject fragment" data-fragment-index="4">
-        <div class="wt-head"><strong><span class="wt-step-badge">4</span>Unbridged FP proved NO_RELATION</strong><span class="wt-match">Matches gold</span></div>
-        Rejects <code>2:4</code> to <strong>NO_RELATION</strong>. True bridged TPs (<code>"mechanical allodynia. This phenotype was reversed by gabapentin"</code>) certify both spans across the break and pass.
+      <div class="wt-card wt-reject fragment" data-fragment-index="3">
+        <div class="wt-head"><strong><span class="wt-step-badge">3</span>Interval-crossing check → proof</strong><span class="wt-match">FP rejected · TP passes</span></div>
+        <ul class="mech-steps">
+          <li>On <code>L2010053705</code>: model emits <code>UnlinkedBridge(False)</code> → <code>FormalRejection("4C:missing_cross_clause_bridge")</code>.</li>
+          <li>On <code>LinkedBridge(b, r)</code>: checks <code>∀k ∈ breaks: (b.end ≤ k ≤ r.start) ∨ (r.end ≤ k ≤ b.start)</code> (rejects same-side quotes).</li>
+          <li>Bridged TP (<code>[15:35]="mechanical allodynia"</code>, <code>[50:64]="This phenotype"</code>) straddles <code>k=50</code> → <code>FormalAccepted()</code>.</li>
+        </ul>
       </div>
     </div>
   </div>
   <p class="nav"><a href="#/research-map">Research map</a></p>
-  <aside class="notes">Two real BioRelFact pairs traced step by step through Draft PR #68's formal boundary checks. Left (Layer 1 miniKanren #2B, 0 LLM calls, EMBASE:L2014441914 on gpt-5.6-sol): two peer pairs share the sentence and both receive DRUG : GENE - ANTAGONIST from A+B+D, true positive 0:7 (MK-801, NMDAR) and false positive 0:6 (MK-801, IL-1beta). Because sentence[149:161] is the tight appositive " antagonist ", solver emits appos_cap(0:7, MK-801, NMDAR, ANTAGONIST). miniKanren joins appos_cap, pair, same_ent, and pos over the shared drug MK-801, checks that NMDAR and IL-1beta are neither the same entity nor directly coordinated (unlike "JAK1, JAK2, and STAT3 inhibitor ruxolitinib", which stays exempt via transitive coord_pairs), and proves 2B:appositive_capture_conflict on 0:6 while keeping 0:7. Right (Layer 1 #4A + Layer 2 #4C certified bridge, EMBASE:L2010053705 on gpt-5.4-mini and gpt-5.6-sol): A+B+D predicts DRUG : DISEASE - THERAPEUTIC_USE on (gabapentin, mechanical allodynia) across a hard sentence break at character 201 where MSC reverted allodynia and gabapentin only induced transient antinociception. Neither entity repeats across the break, and sentence 2 lacks an anaphor (so Layer 1 #4A already rejects at 0 calls). In Layer 2 #4C (which gates all unrepeated cross-sentence positives, just 8-9 calls across all 1,767 pairs), certify_cross_clause_bridge runs inside KeepTrackHandler and requires LinkedBridge with two non-overlapping verbatim SentenceCited spans crossing every separating break. It returns UnlinkedBridge(links_head_and_tail=False), proving 4C:missing_cross_clause_bridge while allowing genuinely bridged pairs like "mechanical allodynia. This phenotype was reversed by gabapentin." to pass.</aside>
+  <aside class="notes">Mechanical execution trace of Draft PR #68's two verification layers. Left: Layer 1 miniKanren solver (solve_sentence_appositive_kanren) on EMBASE:L2014441914 at zero LLM cost. Step 1 builds ground kanren.facts over all peers sharing (document_id, sentence_start), matching sentence[149:161] == " antagonist " against _APPOSITIVE_ROLE to emit appos_cap("0:7", (161,167), (144,149), ANTAGONIST) and computing coord_pairs as the transitive closure of direct_coord and same_ent (where " and the " fails _DIRECT_COORD). Step 2 executes kanren.run(0, ..., lall(appos_cap, pair, same_ent, pos)), binding c_a="0:7" and unifying h_a and h_o on MK-801 [161:167] across both peers. Step 3 applies the post-unification guard: 0:7 skips on src == dst (TP preserved), while 0:6 fails all exemptions (not in appos_ids, same_set, or coord_pairs) and emits FormalRejection("2B:appositive_capture_conflict"), whereas directly coordinated target lists like "JAK1, JAK2, and STAT3 inhibitor ruxolitinib" link transitively in coord_pairs and stay exempt. Right: Layer 2 KeepTrack-certified bridge verifier (verify_cross_clause_bridge) on EMBASE:L2010053705. Step 1 runs _find_sentence_breaks (with negative lookbehinds skipping p., vs., Fig., et al.) to locate break k=202, checks token-normalized repeated mentions across S1 and S2, and gates Layer 2 strictly on unrepeated hard breaks (8-9 calls per 1,767 pairs; Layer 1 #4A also rejects when S2 has no anaphor). Step 2 invokes certify_cross_clause_bridge inside effectful's KeepTrackHandler(corpus, context): any LinkedBridge must decode two non-overlapping verbatim SentenceCited spans via unique find_span (else DecodingError triggers rejection, and Pydantic distinct_spans blocks overlaps). Step 3 checks the returned union: L2010053705 returns UnlinkedBridge(False) -> 4C:missing_cross_clause_bridge, while any LinkedBridge must satisfy the interval-crossing invariant (b.end <= k <= r.start or r.end <= k <= b.start) for every break k, rejecting same-side quotes and passing bridged TPs like "mechanical allodynia" [15:35] + "This phenotype" [50:64] across k=50.</aside>
 </section>
 
 <section id="abcd-formal-results" class="no-marks" data-date="2026-12-07" data-prs="62,63,64,67,68">
