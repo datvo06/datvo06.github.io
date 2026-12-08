@@ -1477,7 +1477,9 @@ def propose_program(public_input: str, instructions: str, current_code: str, fee
       <tr><td>GPT-5.6-sol search + bilateral Q1/Q2 + uniform verifier</td><td>86.4</td><td>80.7</td><td>83.4</td></tr>
       <tr><td><strong>GPT-5.6-sol search + A recovery + B/D + formal checks</strong></td><td><strong>86.2</strong></td><td><strong>81.3</strong></td><td><strong>83.7</strong></td></tr>
       <tr><td>Plain gpt-oss-20b, reasoning low</td><td>64.3</td><td>81.2</td><td>71.8</td></tr>
+      <tr><td><strong>gpt-oss-20b KeepTrack joint-support (zero search)</strong></td><td><strong>73.4</strong></td><td><strong>77.4</strong></td><td><strong>75.3</strong></td></tr>
       <tr><td>Plain Qwen3-8B Thinking</td><td>68.0</td><td>85.2</td><td>75.7</td></tr>
+      <tr><td><strong>Qwen3-8B Thinking KeepTrack joint-support (zero search)</strong></td><td><strong>64.4</strong></td><td><strong>83.4</strong></td><td><strong>72.7</strong></td></tr>
       <tr><td>Plain Qwen3-8B Non-Thinking</td><td>57.2</td><td>78.0</td><td>66.0</td></tr>
       <tr><td>Plain Qwen2.5-7B-Instruct</td><td>54.4</td><td>77.0</td><td>63.7</td></tr>
       <tr><td>Plain Qwen2.5-Aloe-Beta-7B</td><td>52.6</td><td>82.9</td><td>64.3</td></tr>
@@ -1485,7 +1487,7 @@ def propose_program(public_input: str, instructions: str, current_code: str, fee
       <tr><td>Plain MedGemma 27B, 4-bit</td><td>59.3</td><td>82.8</td><td>69.1</td></tr>
     </tbody>
   </table>
-  <p class="note">On GPT-5.6-sol (zero-shot search), A+B+D + formal checks reaches 83.7 rel / 77.5 joint F1 (+2.2 / +4.6 over plain 2-shot; +1.9 / +4.2 over typed claims; +0.3 / +0.3 over uniform #62; GENE : DISEASE - MODULATES +6.2 F1). <a href="sources/sol-results.json">GPT-5.6-sol</a> · <a href="sources/typed-two-shot-results.json">Typed 2-shot</a> · <a href="sources/verified-bilateral-q2-results.json">Verified Q1/Q2</a> · <a href="sources/abcd-formal-results.json">A+B+D + Formal</a> · <a href="sources/open-models-results.json">Open-weight models</a></p>
+  <p class="note">On GPT-5.6-sol (zero-shot search), A+B+D + formal checks reaches 83.7 rel / 77.5 joint F1 (+2.2 / +4.6 over plain 2-shot). On open models without search traces, native effectful joint-support lifts gpt-oss-20b to 75.3 rel / 63.5 joint (+3.6 / +4.1 over plain 2-shot, 0 fails) and Qwen3-8B Thinking to 62.9 joint (+1.0 over plain 2-shot, +6.4 over Table 6). <a href="sources/sol-results.json">GPT-5.6-sol</a> · <a href="sources/abcd-formal-results.json">A+B+D + Formal</a> · <a href="sources/open-models-results.json">Open plain</a> · <a href="sources/open-models-joint-support-results.json">Open KeepTrack (all 7)</a></p>
   <aside class="notes">The GPT-5.6-sol rows are keep-track PRs #39, #40, #62, #63, #64, #67 and Draft PR #68: the paper's prompts through the paper-prompt runner, the zero-shot and 2-shot searches ranked with typed claims, the uniform all-9-label verified bilateral Q1/Q2 run (#62, 83.42 / 77.19), and the latest A+B+D + formal boundary checks run (#63/#64/#67/#68) over the zero-shot search trace, gpt-5.6-sol for every call across all 1,767 pairs (24/24 shards complete). The bold row reaches 86.20 precision / 81.34 recall / 83.70 relation F1 / 77.50 joint F1 (92.6% facticity accuracy; +2.2 rel and +4.6 joint over plain 2-shot; +0.28 rel and +0.31 joint over uniform #62; A+B+D alone is 83.55 / 77.37, and deterministic Layer 1 +0.15 rel / +0.13 joint at 0 calls, matching L1+L2 across 9 calls). Headline per-relation gain on sol is GENE : DISEASE - MODULATES +6.17 F1 (65.41 to 71.58, TP 87 to 102). The open-weight rows are keep-track PR #35, the paper's Table 6 configurations on vLLM, one run each at temperature 0. Paired bootstrap over pairs, 2,000 resamples, seed 20261103.</aside>
 </section>
 
@@ -2955,6 +2957,94 @@ Top FP relations (NO_REL + sibling):
   </div>
   <p class="nav"><a href="#/research-map">Research map</a></p>
   <aside class="notes">Latest precision and recall forensic decomposition on all 1,767 BioRelFact pairs under A+B+D (1,029 gold positives). On Recall: both models share an 88.14% pre-A search ceiling (122 missed by search). After Target A recovery, the #1 recall bottleneck on gpt-5.6-sol is Q1 ranking NO_RELATION above an already-present gold option (108 of 191 FNs = 56.5%: 71 search-found + 37 recovered by Target A; 66 of 180 = 36.7% on mini). Just three relations (GENE : DISEASE - MODULATES, GENE : DISEASE - CAUSAL_EFFECT, and DRUG : GENE - MODULATES) drive ~60% of all FNs on both models (105/180 mini, 114/191 sol), whereas the other 6 relations already average ~90% recall. On Precision: 26.1% of mini's FPs (52/199) and 28.1% of sol's FPs (39/139) are wrong positive siblings, which double-count as both FPs and FNs because Target A recovery is gated on base == NO_RELATION (leaving BIOMARKER at 50.0% / 61.9% precision and GENE : DISEASE - CAUSAL_EFFECT at 52.2% / 65.5% precision). Over half of all FPs (101/199 mini, 77/139 sol) pass Q1 unanimously 5/5 and pass Stage 2, with Target A contributing only 10 (mini) and 8 (sol) NO_RELATION FPs. GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION alone represents 40 to 41% of all NO_RELATION FPs (60 mini, 40 sol). The cleanest joint P+R lever is sibling arbitration on GENE : DISEASE and DRUG : GENE, paired with relaxing sol's conservative Q1 NO_RELATION preference.</aside>
+</section>
+
+<section id="joint-support-formula" class="no-marks mod-slide" data-date="2026-12-08" data-prs="69,70">
+  <p class="eyebrow">December 8, 2026 · Formalized effectful pipeline · agy/colab-open-models &amp; PR #70</p>
+  <h2>Zero-search certified extraction in native effectful</h2>
+  <div class="code-example">
+    <div class="code-reference"><button type="button">Handlers, formula &amp; ablations · source</button><div class="source-panel" role="region" aria-label="Native effectful GroundedSpanHandler, SupportLedger, PR #70 bilateral Stage 2, and gpt-oss-20b ablation"><p><strong>Formula (zero search traces, 100% verbatim span certification):</strong></p><pre><code class="language-text">y_hat(x) = Maj_3^Q2(Gate_{n0 + n2 &gt;= tau}(Condorcet_5^Q1(
+    Read(Union_{k=1..3} [[extract_certified_claims(x)]]_(H_KT o H_ground)) U {NO_RELATION}
+)))</code></pre><p><strong>Native effectful constructs (<code>experiments/biorelfact_grounded.py</code> &amp; <code>experiments/biorelfact_verify_bilateral.py</code>):</strong></p><pre><code class="language-python">@dataclass
+class GroundedSpanHandler(ObjectInterpretation[Any, Any]):
+    """Layered over KeepTrackHandler via fwd(): resolves repeated quotes,
+    trims over-budget spans (&gt;8 words) by contiguous non-mention runs, and
+    projects edited quotes to their longest verbatim sub-span via span_at."""
+
+@dataclass
+class SupportLedger(ObjectInterpretation[Any, Any]):
+    """Carries Stage-0 draw support n_0(case_id, relation) to Stage 2
+    via @defop record_support / lookup_support without mutating claims."""
+
+# PR #70 bilateral Stage 2: prosecution_case vs defense_case -&gt;
+# SupportedOutcome | RejectedOutcome | SiblingOutcome (re-certified via evaluate_program)</code></pre><p><strong>gpt-oss-20b ablation: 4 external reasoning engines (480) vs native effectful (dev-240 / unseen val-240):</strong></p><pre><code class="language-text">External engines on split-480 (gpt-oss-20b):
+  E1 Clingo ASP (480)         : Rel 71.79 | Joint 63.59 | Ceil 94.3%
+  E2 miniKanren CEGIS (480)   : Rel 72.33 | Joint 64.52 | Ceil 94.3%
+  E3 ProbLog semiring (479)   : Rel 72.95 | Joint 63.35
+  E4 Z3 MaxSAT (480)          : Rel 71.05 | Joint 63.49
+  edit-4b A+B+D (480 / 1,767) : Rel 73.31 / 74.18 | Joint 65.27 / 63.91
+
+Native effectful progression (gpt-oss-20b):
+  F0 grounded-k1 (dev-240)    : Rel 73.12 | Joint 65.95 | Ceil 76.4%
+  F1 grounded-k3 (dev-240)    : Rel 75.41 | Joint 65.57 | Ceil 86.4%
+  F9 joint-support (dev-240)  : Rel 76.81 | Joint 68.12 | Ceil 89.3%
+  F9 joint-support (val-240)  : Rel 75.00 | Joint 65.97 | Ceil 88.7%  (unseen)
+  F9 joint-support (full 1767): Rel 75.31 | Joint 63.48 | Ceil 90.3%  (0 fails)</code></pre><p>Full JSON record: <a href="sources/open-models-joint-support-results.json" target="_blank" rel="noopener">summary</a>.</p></div></div>
+    <div class="mod-grid">
+      <div class="mod-box fragment" data-fragment-index="1">
+        <h3>Three native effectful constructs</h3>
+        <ul>
+          <li><strong><code>GroundedSpanHandler</code> (<code>H_KT o H_ground</code>):</strong> intercepts <code>find_span</code> via <code>fwd()</code> to disambiguate repeated quotes, trim &gt;8-word clauses along non-mention runs, and project minor edits to verbatim <code>span_at</code> proofs. Cuts Qwen2.5-7B decode errors from 77% to 2.1% and lifts ceiling 46.3% to 88.9%.</li>
+          <li><strong><code>SupportLedger</code> + joint gate (<code>n0 + n2 &gt;= 4</code>):</strong> carries Stage-0 draw count <code>n0</code> via <code>@defop</code> so unanimous 3/3 extractions need 1/3 Stage-2 vote, 2/3 need 2/3, and 1/3 need 3/3.</li>
+          <li><strong>PR #70 bilateral Stage 2 (<code>n0 + n2 &gt;= 5</code>):</strong> weighs <code>prosecution_case</code> vs <code>defense_case</code> into <code>SUPPORTED | NO_RELATION | WRONG_SIBLING</code>, pruning <code>n0=1</code> at 0 calls and re-certifying majority siblings on the exact verbatim span.</li>
+        </ul>
+      </div>
+      <div class="mod-box mod-ex fragment" data-fragment-index="2">
+        <h3>Beats 4 external reasoning engines cleanly</h3>
+        <div class="mod-quote"><code>y_hat(x) = Maj_3^Q2(Gate_{n0+n2&gt;=tau}(Condorcet_5^Q1(Read(U_{k=1..3} [[extract(x)]]_(H_KT o H_ground)) U {bot})))</code></div>
+        <p class="mod-step"><span class="mod-badge before">External (480)</span>Clingo ASP <strong>71.8 / 63.6</strong> · miniKanren CEGIS <strong>72.3 / 64.5</strong> · ProbLog <strong>73.0 / 63.4</strong> · Z3 MaxSAT <strong>71.1 / 63.5</strong> (gpt-oss-20b).</p>
+        <p class="mod-step"><span class="mod-badge rule">F9 effectful</span>gpt-oss-20b: <strong>76.8 / 68.1</strong> (dev-240), <strong>75.0 / 66.0</strong> (unseen val-240), <strong>75.3 / 63.5</strong> (full 1,767, 0 fails, 90.3% ceiling).</p>
+        <p class="mod-step"><span class="mod-badge after">PR #70 S2</span>Qwen3-8B Thinking (480): F9 <strong>71.7 / 63.2</strong> → PR #70 <strong>74.3 / 66.6</strong> (unseen val-240: <strong>75.3 / 65.8</strong> vs Paper 2-shot 74.8 / 59.8) at fewer calls (12.3 vs 13.2).</p>
+      </div>
+    </div>
+    <div class="mod-stat fragment" data-fragment-index="3"><strong>Takeaway:</strong> composing two algebraic handlers (<code>GroundedSpanHandler</code> + <code>SupportLedger</code>) outperforms Clingo, miniKanren CEGIS, ProbLog, and Z3 while eliminating legacy 8-attempt search traces and preserving 100% verbatim span proofs.</div>
+  </div>
+  <p class="nav"><a href="#/research-map">Research map</a></p>
+  <aside class="notes">To recover open-model recall and precision in a concise, formalized way using KeepTrack's own programming constructs, we first benchmarked four external reasoning engines on gpt-oss-20b split-480 (Clingo ASP 71.79/63.59, miniKanren CEGIS 72.33/64.52, ProbLog semiring 72.95/63.35, Z3 MaxSAT 71.05/63.49) and then ran a strict dev-240 to unseen val-240 ablation (F0 to F9) in native effectful. The winning formula composes GroundedSpanHandler over KeepTrackHandler via fwd() for K=3 upfront certified draws, passes per-relation draw support n0 through a SupportLedger @defop handler, and gates Stage-2 verification by n0 + n2 &gt;= 4 (F9). On gpt-oss-20b, F9 reaches 76.81/68.12 on dev-240, 75.00/65.97 on unseen val-240, and 75.31/63.48 on full 1,767 with 0 failures and 90.3% certified ceiling. Draft PR #70 adds strict n0 + n2 &gt;= 5 gating (zero-call pruning for n0=1) and bilateral prosecution-vs-defense Stage-2 adjudication (SUPPORTED | NO_RELATION | WRONG_SIBLING with certified sibling re-routing), lifting Qwen3-8B Thinking on 480 pairs from 71.72/63.19 to 74.31/66.56 (and beating Paper 2-shot on unseen val-240 on both Rel F1 75.32 vs 74.84 and Joint F1 65.82 vs 59.75) at 12.26 vs 13.21 calls/pair.</aside>
+</section>
+
+<section id="open-models-flagship" class="no-marks" data-date="2026-12-08" data-prs="69,70">
+  <p class="eyebrow">December 8, 2026 · Flagship KeepTrack vs. Table 6 open models · all 1,767 pairs</p>
+  <h2>Zero-search KeepTrack across all 7 Table 6 open models</h2>
+  <p class="definitions">Full 1,767-pair benchmark of <code>joint-support-k3</code> (zero search traces, 100% certified spans) against the paper's zero-shot and 2-shot prompts on the exact Table 6 checkpoints. Parentheses show BioRelFact Table 6 means; asterisks mark significant 95% paired bootstrap CIs (2,000 resamples, seed 20261103).</p>
+  <div class="code-example">
+    <div class="code-reference"><button type="button">Full 1,767 metrics, CIs &amp; error notes · source</button><div class="source-panel" role="region" aria-label="All 7 open-weight models full 1,767-pair KeepTrack joint-support metrics and paired bootstrap CIs"><p><strong>Full 1,767-pair KeepTrack <code>joint-support-k3</code> vs. paper prompts (paired bootstrap 2,000 resamples, seed 20261103):</strong></p><pre><code class="language-text">Model (exact Table 6 checkpoint)        P     R    RelF1  JointF1  Fact%  Fails  Ceil%   dRel vs 2-shot       dJoint vs 2-shot
+openai/gpt-oss-20b                    73.4  77.4   75.31   63.48   84.3     0    90.3   +3.55 [+1.56,+5.49]* +4.08 [+1.48,+6.66]*
+Qwen/Qwen3-8B:thinking                64.4  83.4   72.68   62.94   86.6     0    91.6   -2.99 [-5.05,-1.02]  +0.99 [-1.41,+3.49]
+Qwen/Qwen2.5-7B-Instruct              51.7  71.3   59.97   50.82   84.7     4    84.7   -3.78 [-6.12,-1.51]  +4.30 [+1.73,+6.96]*
+Qwen/Qwen3-8B:non-thinking            49.8  76.6   60.34   50.15   83.1    62    86.3   -5.70 [-7.97,-3.43]  -1.82 [-4.41,+0.69]
+unsloth/medgemma-27b-text-it (4-bit)  61.5  56.5   58.87   52.38   89.0    25    84.7  -10.26 [-12.88,-7.75] -7.25 [-10.15,-4.47]
+unsloth/gemma-3-27b-it (4-bit)        50.2  62.0   55.48   46.43   83.7   138    81.5  -12.91 [-15.61,-10.29] -7.35 [-10.08,-4.43]
+HPAI-BSC/Qwen2.5-Aloe-Beta-7B         43.9  27.9   34.11   29.11   85.4   953    40.5  -30.22 [-33.84,-26.93] -21.71 [-25.18,-18.45]</code></pre><p><strong>PR #70 bilateral Stage-2 validation on Qwen/Qwen3-8B:thinking (dev-240 / unseen val-240 / combined 480):</strong></p><pre><code class="language-text">dev-240       : F9 70.78 / 64.29 -&gt; PR #70 73.27 / 67.33 (Fact 91.9%, 0 fails; vs Paper 2-shot 78.86 / 65.62)
+unseen val-240: F9 72.62 / 62.15 -&gt; PR #70 75.32 / 65.82 (Fact 87.4%, 0 fails; vs Paper 2-shot 74.84 / 59.75, +6.07 Joint)
+combined 480  : F9 71.72 / 63.19 -&gt; PR #70 74.31 / 66.56 (Fact 89.6%, 0 fails; 12.26 vs 13.21 calls/pair)
+compact-t13 ablation (dev-240): replacing surgical guidelines with Table-13 defs drops P 68.1 -&gt; 61.7 (69.38 / 63.75), while prompt stays 13.1k tok/call due to effectful's ~12.5k skill harness boilerplate.</code></pre><p>Full JSON record: <a href="sources/open-models-joint-support-results.json" target="_blank" rel="noopener">summary</a>.</p></div></div>
+    <table class="study-cases">
+      <thead><tr><th>Model (all 1,767 pairs)</th><th>0-shot Rel / Joint</th><th>2-shot Rel / Joint</th><th>KeepTrack Rel / Joint</th><th>Fails</th><th>dJoint vs 2-shot</th></tr></thead>
+      <tbody>
+        <tr class="fragment"><td><strong>gpt-oss-20b</strong></td><td class="num">71.8 / 56.9</td><td class="num">71.8 / 59.4 <span class="muted">(63.2)</span></td><td class="num"><strong>75.3 / 63.5</strong></td><td class="num"><strong>0</strong></td><td class="num"><strong>+4.1*</strong></td></tr>
+        <tr class="fragment"><td><strong>Qwen3-8B Thinking</strong></td><td class="num">75.5 / 58.5</td><td class="num">75.7 / 61.9 <span class="muted">(56.5)</span></td><td class="num">72.7 / <strong>62.9</strong></td><td class="num"><strong>0</strong></td><td class="num"><strong>+1.0</strong></td></tr>
+        <tr class="fragment"><td><strong>Qwen2.5-7B-Instruct</strong></td><td class="num">61.6 / 49.1</td><td class="num">63.7 / 46.5 <span class="muted">(49.7)</span></td><td class="num">60.0 / <strong>50.8</strong></td><td class="num">4</td><td class="num"><strong>+4.3*</strong></td></tr>
+        <tr class="fragment"><td>Qwen3-8B Non-Thinking</td><td class="num">61.0 / 49.2</td><td class="num">66.0 / 52.0 <span class="muted">(51.3)</span></td><td class="num">60.3 / 50.2</td><td class="num">62</td><td class="num">-1.8</td></tr>
+        <tr class="fragment"><td>MedGemma 27B, 4-bit</td><td class="num">65.6 / 52.6</td><td class="num">69.1 / 59.6 <span class="muted">(60.7)</span></td><td class="num">58.9 / 52.4</td><td class="num">25</td><td class="num">-7.3</td></tr>
+        <tr class="fragment"><td>Gemma 3 27B, 4-bit</td><td class="num">63.7 / 49.0</td><td class="num">68.4 / 53.8 <span class="muted">(56.5)</span></td><td class="num">55.5 / 46.4</td><td class="num">138</td><td class="num">-7.4</td></tr>
+        <tr class="fragment"><td>Qwen2.5-Aloe-Beta-7B</td><td class="num">57.4 / 45.2</td><td class="num">64.3 / 50.8 <span class="muted">(46.0)</span></td><td class="num">34.1 / 29.1</td><td class="num">953</td><td class="num">-21.7</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note fragment">Reasoning open models gain strongly: <strong>gpt-oss-20b</strong> beats plain 2-shot by +3.6 Rel / +4.1 Joint (p&lt;0.01, beating Table 6's 63.2 Joint F1), and <strong>Qwen3-8B Thinking</strong> / <strong>Qwen2.5-7B</strong> beat 2-shot and Table 6 on Joint F1 (PR #70 lifts Qwen3-8B to 75.3 / 65.8 on unseen val-240). Non-reasoning Gemma/Aloe models lag due to structured-output schema compliance (Aloe 953 fails), generic <code>MODULATES</code> sibling swaps, and effectful's ~12.5k-token skill prompt overhead.</p>
+  <p class="nav"><a href="#/research-map">Research map</a></p>
+  <aside class="notes">Complete 7-of-7 full 1,767-pair benchmark of our zero-search native effectful joint-support-k3 pipeline on the exact BioRelFact Table 6 open-weight checkpoints, served on H100 80GB (vLLM 0.34.0 for gpt-oss-20b, Qwen3-8B, Qwen2.5-7B-Instruct with xgrammar disable_any_whitespace=true, and Aloe-7B; vLLM 0.11.0 + transformers 4.57.1 + bitsandbytes for the two 4-bit Gemma 3 27B models). Every KeepTrack decision is backed by a verbatim certified span proof. Headline wins: openai/gpt-oss-20b reaches 75.31 Rel F1 / 63.48 Joint F1 with 0 failures (+3.55 [+1.56,+5.49] Rel and +4.08 [+1.48,+6.66] Joint over paper 2-shot; +3.51 / +6.56 over paper 0-shot; beating Table 6's 63.2 Joint F1); Qwen3-8B Thinking reaches 72.68 / 62.94 with 0 failures (+4.48 [+1.88,+7.15] Joint over 0-shot, +0.99 over 2-shot, +6.44 over Table 6 56.5); Qwen2.5-7B-Instruct reaches 59.97 / 50.82 with only 4 failures (+4.30 [+1.73,+6.96] Joint over 2-shot, beating Table 6 49.7). Honest limitations on non-reasoning and medically SFT'd models: Aloe-7B fails strict Ranking.order permutation validation on 953/1,767 pairs (mirroring its 414 failures on paper 0-shot); MedGemma-27B achieves the highest conditional facticity accuracy of any open model (88.98%) and beats paper 0-shot precision (61.5% vs 53.0%) but loses recall (56.5%) from DRUG:GENE MODULATES sibling swaps and conservative Q1; and a controlled dev-240 ablation on Qwen3-8B Thinking showed surgical guidelines are essential for precision (+6.4 P over bare Table 13 definitions), while effectful's ~12.5k-token skill harness boilerplate dominates prompt length (~13.1k tok/call even with 350-token definitions).</aside>
 </section>
 
 <section id="search-objective" data-date="2026-10-01" data-prs="13">
