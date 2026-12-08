@@ -16,6 +16,8 @@
   },
   "gpt_5_4_mini": {
     "search_trace": "two-b8-all (2-shot search, word price, edit budget 8, 8 submissions)",
+    "search_trace_calls": 14988,
+    "search_trace_calls_per_pair": 8.48,
     "arms": {
       "uniform_verified_pr62": {
         "precision": 81.03,
@@ -108,6 +110,10 @@
         "relation_f1": 81.25,
         "joint_f1": 74.99,
         "facticity_accuracy": 92.29,
+        "tp": 830,
+        "fp": 184,
+        "fn": 199,
+        "jtp": 766,
         "extra_calls": 0,
         "triggers": {"total": 5, "fixed": 4, "broke": 1, "precision": 80.0}
       },
@@ -118,9 +124,21 @@
         "relation_f1": 81.23,
         "joint_f1": 74.96,
         "facticity_accuracy": 92.28,
+        "tp": 829,
+        "fp": 183,
+        "fn": 200,
+        "jtp": 765,
         "extra_calls": 4,
         "triggers": {"total": 7, "fixed": 5, "broke": 2, "precision": 71.4}
       }
+    },
+    "fn_decomposition_unified_k3": {
+      "total_fn": 198,
+      "ceiling_pct": 91.84,
+      "seed_missed_gold": 84,
+      "q1_picked_no_relation": 50,
+      "s2_joint_support_rejected": 50,
+      "wrong_sibling": 14
     },
     "fn_decomposition_abcd": {
       "total_fn": 180,
@@ -138,6 +156,8 @@
   },
   "gpt_5_6_sol": {
     "search_trace": "all-sol-joined (zero-shot search, word price, edit budget 8, 8 submissions)",
+    "search_trace_calls": 26477,
+    "search_trace_calls_per_pair": 14.98,
     "arms": {
       "uniform_verified_pr62": {
         "precision": 86.37,

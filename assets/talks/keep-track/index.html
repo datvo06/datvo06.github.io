@@ -182,6 +182,7 @@
     #sol-model .metric-plot.upper, #abcd-formal-results .metric-plot.upper { margin-bottom: 4px; }
     #sol-model .metric-plot.upper .metric-name, #abcd-formal-results .metric-plot.upper .metric-name { display: none; }
     #sol-model .metric-family { width: 190px; }
+    #abcd-formal-results .metric-family { width: auto; }
     #sol-model .metric-sub > span, #abcd-formal-results .metric-sub > span { width: 28px; }
     #sol-model .metric-bars b, #abcd-formal-results .metric-bars b { font-size: 12px; }
     #sol-model .metric-name, #two-shot .metric-name, #abcd-formal-results .metric-name { top: calc(100% + 30px); }
@@ -443,6 +444,17 @@
     .context-components { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
     .context-components .proof-node { padding: 10px 14px; }
     .context-components .proof-node:last-child { background: #fff0f3; border-color: #b56d7d; }
+    #negation-scope h2 { margin-bottom: 0.22em; }
+    #negation-scope blockquote { margin: 0.22em 0; padding: 0.22em 0.7em; font-size: 0.82em; }
+    #negation-scope .definitions { margin: 0.2em 0; font-size: 0.62em; line-height: 1.36; }
+    #negation-scope .context-stack { margin: 8px 0; padding: 10px 16px; }
+    #negation-scope .nested-scope { margin: 7px 0 0 22px; padding: 9px 14px; }
+    #negation-scope .nested-extraction { margin: 7px 0 0 22px; padding: 9px 14px; }
+    #negation-scope .extraction-fields { margin: 6px 0; font-size: 0.58em; }
+    #negation-scope .extraction-context { margin: 5px 0 0; font-size: 0.58em; }
+    #negation-scope .context-components { margin-top: 6px; gap: 10px; }
+    #negation-scope .context-components .proof-node { padding: 6px 12px; font-size: 0.6em; }
+    #negation-scope .tuple { margin: 0.3em 0 0; font-size: 0.68em; }
     .coverage-tree { display: grid; grid-template-columns: repeat(5, 1fr); gap: 30px 12px; margin: 18px 0; }
     .coverage-root { grid-column: 1 / -1; padding: 14px; border: 2px solid var(--blue); border-radius: 8px; background: #eaf1fb; text-align: center; font-size: 0.7em; }
     .coverage-tree .proof-node { padding: 12px; text-align: center; }
@@ -2630,58 +2642,88 @@ HPAI-BSC/Qwen2.5-Aloe-Beta-7B         43.9  27.9   34.11   29.11   85.4   953   
 </section>
 
 <section id="ablations" class="no-marks walk-slide" data-date="2026-12-08" data-prs="68,69,70">
-  <p class="eyebrow">Ablations · Synthesis frontend, boundary layers, and open-weight grounding</p>
-  <h2>Ablations: why we keep the single quote-lowering frontend</h2>
-  <p class="definitions">Direct 1,767-pair head-to-head on <code>gpt-5.4-mini</code> comparing canonical 3-draw <code>GroundedSpanHandler</code> against historical 8-attempt Python code synthesis + gated recovery.</p>
+  <p class="eyebrow">Ablations · Synthesis frontend total calls and accuracy · all 1,767 pairs</p>
+  <h2>Ablations: Frontend 2 vs. historical Frontend 1</h2>
+  <p class="definitions">Exact metered total LLM calls across all 1,767 pairs (synthesis + Q1 + Stage 2 + Q2 + boundary checks), comparing canonical 3-draw <code>GroundedSpanHandler</code> against historical 8-attempt Python search.</p>
   <div class="code-example">
+    <svg viewBox="0 0 920 205" style="width: 100%; max-height: 215px; display: block; margin: 0.15em 0 0.35em;" role="img" aria-label="Total LLM calls across all 1,767 pairs: Canonical Frontend 2 (18,196 calls) vs Historical Frontend 1 (30,006 on mini, 39,685 on sol)">
+      <rect x="20" y="6" width="12" height="12" rx="2" fill="#1e3a8a"/>
+      <text x="38" y="16" style="font-size: 12px; fill: #475569;">Synthesis (Frontend 2: 3 grounded draws; Frontend 1: 8-attempt Python search)</text>
+      <rect x="520" y="6" width="12" height="12" rx="2" fill="#93c5fd"/>
+      <text x="538" y="16" style="font-size: 12px; fill: #475569;">Downstream (read-back, Q1, Stage 2, Q2, recovery)</text>
+
+      <line x1="230" y1="30" x2="230" y2="174" stroke="#cbd5e1" stroke-width="1"/>
+      <line x1="340" y1="30" x2="340" y2="174" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="450" y1="30" x2="450" y2="174" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="560" y1="30" x2="560" y2="174" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="670" y1="30" x2="670" y2="174" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+
+      <g class="fragment" data-fragment-index="1">
+        <text x="20" y="54" style="font-size: 13px; font-weight: 600; fill: #0f172a;">gpt-5.4-mini · Frontend 2</text>
+        <text x="20" y="69" style="font-size: 11px; fill: #64748b;">Canonical 3-draw + L1 (91.8% ceil)</text>
+        <rect x="230" y="40" width="58.3" height="28" rx="2" fill="#1e3a8a"/>
+        <rect x="288.3" y="40" width="141.9" height="28" rx="2" fill="#93c5fd"/>
+        <text x="259" y="58" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #ffffff;">5.3k</text>
+        <text x="359" y="58" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #1e293b;">12.9k</text>
+        <text x="440" y="54" style="font-size: 13px; font-weight: 700; fill: #1e3a8a;">18,196 calls (10.30/pair)</text>
+        <text x="440" y="69" style="font-size: 11px; fill: #475569;">-39.4% (-11,810) vs Frontend 1 · 81.3 / 75.0 F1</text>
+      </g>
+
+      <g class="fragment" data-fragment-index="2">
+        <text x="20" y="102" style="font-size: 13px; font-weight: 600; fill: #0f172a;">gpt-5.4-mini · Frontend 1</text>
+        <text x="20" y="117" style="font-size: 11px; fill: #64748b;">8-attempt search + A+B+D + L1+L2</text>
+        <rect x="230" y="88" width="164.9" height="28" rx="2" fill="#475569"/>
+        <rect x="394.9" y="88" width="165.2" height="28" rx="2" fill="#cbd5e1"/>
+        <text x="312" y="106" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #ffffff;">15.0k search</text>
+        <text x="477" y="106" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #1e293b;">15.0k downstream</text>
+        <text x="570" y="102" style="font-size: 13px; font-weight: 600; fill: #0f172a;">30,006 calls (16.98/pair)</text>
+        <text x="570" y="117" style="font-size: 11px; fill: #64748b;">88.1% ceil · 81.9 / 75.2 F1</text>
+      </g>
+
+      <g class="fragment" data-fragment-index="3">
+        <text x="20" y="150" style="font-size: 13px; font-weight: 600; fill: #0f172a;">gpt-5.6-sol · Frontend 1</text>
+        <text x="20" y="165" style="font-size: 11px; fill: #64748b;">8-attempt search + A+B+D + L1+L2</text>
+        <rect x="230" y="136" width="291.2" height="28" rx="2" fill="#475569"/>
+        <rect x="521.2" y="136" width="145.3" height="28" rx="2" fill="#cbd5e1"/>
+        <text x="375" y="154" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #ffffff;">26.5k search</text>
+        <text x="594" y="154" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #1e293b;">13.2k</text>
+        <text x="676" y="150" style="font-size: 13px; font-weight: 600; fill: #0f172a;">39,685 calls (22.46/pair)</text>
+        <text x="676" y="165" style="font-size: 11px; fill: #64748b;">88.1% ceil · 83.7 / 77.5 F1</text>
+      </g>
+
+      <text x="230" y="192" text-anchor="middle" style="font-size: 11px; fill: #64748b;">0</text>
+      <text x="340" y="192" text-anchor="middle" style="font-size: 11px; fill: #64748b;">10k</text>
+      <text x="450" y="192" text-anchor="middle" style="font-size: 11px; fill: #64748b;">20k</text>
+      <text x="560" y="192" text-anchor="middle" style="font-size: 11px; fill: #64748b;">30k</text>
+      <text x="670" y="192" text-anchor="middle" style="font-size: 11px; fill: #64748b;">40k total calls</text>
+    </svg>
     <table class="study-cases">
-      <thead><tr><th><code>gpt-5.4-mini</code> Frontend (all 1,767 pairs)</th><th>Ceiling</th><th>P / R</th><th>Rel / Joint F1</th><th>FactAcc</th><th>Wrong-Sib FN</th><th>Total calls/pair</th></tr></thead>
+      <thead><tr><th><code>gpt-5.4-mini</code> Frontend (1,767 pairs)</th><th>Ceiling</th><th>P / R</th><th>Rel / Joint F1</th><th>FactAcc</th><th>Wrong-Sib FN</th><th>Total calls (per pair)</th></tr></thead>
       <tbody>
-        <tr class="fragment" data-fragment-index="1">
-          <td><strong>Canonical: 3-draw <code>GroundedSpanHandler</code> + L1</strong></td>
+        <tr class="fragment" data-fragment-index="4">
+          <td><strong>Canonical Frontend 2 + L1</strong></td>
           <td class="num"><strong>91.8%</strong></td>
           <td class="num"><strong>81.9</strong> / 80.7</td>
           <td class="num">81.3 / <strong>75.0</strong></td>
           <td class="num"><strong>92.3%</strong></td>
           <td class="num"><strong>14</strong></td>
-          <td class="num"><strong>10.3</strong></td>
-        </tr>
-        <tr class="fragment" data-fragment-index="2">
-          <td>Canonical: 3-draw <code>GroundedSpanHandler</code> + L1+L2</td>
-          <td class="num">91.8%</td>
-          <td class="num">81.9 / 80.6</td>
-          <td class="num">81.2 / 75.0</td>
-          <td class="num">92.3%</td>
-          <td class="num">14</td>
-          <td class="num">10.3 <span class="muted">(+4)</span></td>
-        </tr>
-        <tr class="fragment" data-fragment-index="3">
-          <td>Ablation: 8-attempt Python search + A+B+D (<code>n2 ≥ 1</code>)</td>
-          <td class="num">88.1%</td>
-          <td class="num">81.0 / 82.5</td>
-          <td class="num">81.8 / 75.0</td>
-          <td class="num">91.8%</td>
-          <td class="num">52</td>
-          <td class="num">~16.5</td>
+          <td class="num"><strong>18,196 (10.30)</strong></td>
         </tr>
         <tr class="fragment" data-fragment-index="4">
-          <td>Ablation: 8-attempt Python search + A+B+D + L1+L2</td>
+          <td>Historical Frontend 1 + L1+L2</td>
           <td class="num">88.1%</td>
           <td class="num">81.5 / 82.4</td>
           <td class="num">81.9 / 75.2</td>
           <td class="num">91.8%</td>
           <td class="num">52</td>
-          <td class="num">~16.5 <span class="muted">(+8)</span></td>
+          <td class="num">30,006 (16.98)</td>
         </tr>
       </tbody>
     </table>
-    <ul class="walk-steps" style="margin-top: 0.7em;">
-      <li class="fragment" data-fragment-index="5"><strong>Frontend trade-off:</strong> 3-draw quote lowering cuts total calls 38% (10.3 vs ~16.5), raises ceiling +3.7pp (91.8% vs 88.1%), cuts wrong-sibling FNs nearly 4x (52 to 14), and lifts precision and facticity while matching joint F1 within 0.18 points. The recall gap comes from Stage 2's stricter <code>n0 + n2 ≥ 4</code> gate (50 rejections vs 36 under <code>n2 ≥ 1</code>).</li>
-      <li class="fragment" data-fragment-index="6"><strong>Open-weight grounding &amp; decoding:</strong> on <code>Qwen2.5-7B</code>, <code>GroundedSpanHandler</code> cuts decode fails from 77% to 2.1% (ceiling 46.3% to 88.9%), and vLLM <code>xgrammar</code> <code>disable_any_whitespace</code> cuts full-corpus fails from 345 to 4.</li>
-    </ul>
+    <p class="note fragment" data-fragment-index="5">Frontend 2 cuts 11,810 calls (-39.4% vs 30,006), lifts recall ceiling +3.7pp and wrong-sibling accuracy 4x (52 to 14), and matches joint F1 within 0.18 points. On open weights (<code>Qwen2.5-7B</code>), <code>GroundedSpanHandler</code> drops decode fails from 77% to 2.1% and <code>xgrammar</code> <code>disable_any_whitespace</code> drops fails from 345 to 4.</p>
   </div>
   <p class="nav"><a href="#/research-map">Research map</a></p>
-  <aside class="notes">Ablation summary justifying the single canonical quote-lowering frontend. On gpt-5.4-mini across all 1,767 pairs, canonical 3-draw GroundedSpanHandler + SupportLedger + Layer 1 boundary checks matches historical 8-attempt Python search's joint F1 within 0.18 points (74.99 vs 75.17) while using 38% fewer total calls (10.30 vs ~16.5), lifting recall ceiling from 88.14% to 91.84%, cutting wrong-sibling FNs from 52 to 14, and lifting precision (81.85 vs 81.46) and facticity accuracy (92.29% vs 91.75%). Layer 1 boundary checks (0 calls) fix 4 and break 1 on unified mini (80.0% precision) and fix 5 / break 1 on search mini and sol (83.3% precision); Layer 2 #4C adds +1 net fix on search mini and breaks even on unified mini (+4 calls) and sol (+9 calls). On open weights, GroundedSpanHandler and xgrammar disable_any_whitespace eliminate the decode bottlenecks on Qwen2.5-7B.</aside>
+  <aside class="notes">Exact metered total-call ablation comparing canonical Frontend 2 against historical Frontend 1 across all 1,767 BioRelFact pairs. On gpt-5.4-mini, historical Frontend 1 used 14,988 search calls (two-b8-all, 8.48/pair) plus 15,010 A+B+D downstream calls and 8 Layer-2 bridge calls = 30,006 total calls (16.98/pair; 29,998 for L1). Canonical Frontend 2 (joint-support-k3 + L1) uses 18,196 total calls (10.30/pair, ~5,301 synthesis + ~12,895 downstream, 18,200 with +4 L2), cutting total calls by 39.4% (-11,810 calls vs 30,006) while raising recall ceiling from 88.14% to 91.84%, cutting wrong-sibling FNs from 52 to 14, lifting precision (81.85 vs 81.46) and facticity accuracy (92.29% vs 91.75%), and matching joint F1 within 0.18 points (74.99 vs 75.17). On gpt-5.6-sol, historical Frontend 1 used 26,477 search calls (14.98/pair) plus 13,199 A+B+D and 9 L2 calls = 39,685 total calls (22.46/pair).</aside>
 </section>
 
 <section id="abcd-formal-results" class="no-marks" data-date="2026-12-07" data-prs="62,63,64,67,68">
