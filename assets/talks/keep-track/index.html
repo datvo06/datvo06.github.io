@@ -2780,10 +2780,14 @@ HPAI-BSC/Qwen2.5-Aloe-Beta-7B         43.9  27.9   34.11   29.11   85.4   953   
   <h2>Folding boundary checks into the program type</h2>
   <p class="definitions">Right now, syntactic and cross-sentence checks run after Q2 as post-hoc refutation. Moving them into <code>Relation</code> and <code>KeepTrackHandler</code> makes boundary validity part of the provenance itself.</p>
   <div class="code-example">
-    <pre><code class="language-python">type Connectivity = SameClause | RepeatedEntity | CrossClauseBridge(referent: Span, bridge: Span)
+    <pre><code class="language-python">@dataclass(frozen=True)
+class CrossClauseBridge:
+    referent: Span
+    bridge: Span
 
-# make_relation(...) enforces Connectivity + local scope inside KeepTrackHandler
-# Sentence-level output (list[Relation] / SentenceGraph) enforces cross-pair invariants (#2B, #1C/#1D)</code></pre>
+type Connectivity = SameClause | RepeatedEntity | CrossClauseBridge
+# make_relation(...) enforces Connectivity + local scope inside KeepTrackHandler;
+# sentence-level list[Relation] enforces cross-pair invariants (#2B, #1C/#1D).</code></pre>
     <table class="study-cases">
       <thead><tr><th>Current post-hoc check</th><th>Folded into output type &amp; provenance</th><th>What it buys</th></tr></thead>
       <tbody>
