@@ -546,6 +546,61 @@ Even with **100.0%** post-contact accuracy, the standard MLP certifies only **68
   <figcaption>Case 4 MuJoCo blind peg-in-hole trajectories (left) and certified worst-case bounds for pre-contact prior preservation (middle) and post-contact evidence sensitivity (right).</figcaption>
 </figure>
 
+### Case 5: Infinite-horizon recurrent filter and repeated occlusion-recovery
+
+<div class="vai-spec-card">
+  <ul>
+    <li><strong>Input spec:</strong> 6D one-step verification box $u = (e_h, e_v, h_{\text{pred}}, v_{\text{pred}}, w_t, \nu_{t+1})$ for a discrete-time 1D kinematics plant ($\Delta t = 0.1\,\text{s}$) with known shared control acceleration $u_t$, operating state envelope $h_{\text{pred}} \in [0, 4]\,\text{m}$, $v_{\text{pred}} \in [-5, 5]\,\text{m/s}$, bounded acceleration disturbance $\lvert w_t \rvert \le 0.20\,\text{m/s}^2$, bounded sensor noise $\lvert \nu_{t+1} \rvert \le 0.05\,\text{m}$, and weighted $\ell_\infty$ Lyapunov error shell $V(e_t) = \max(\lvert e_h \rvert, 0.06 \lvert e_v \rvert) \le r_{\text{in}}$ across nested radii $r_{\text{in}} \in [R_{\text{vis}}, R_{\text{occ}}] = [0.120, 0.729]$.</li>
+    <li><strong>Output spec:</strong> (1) <strong>one-step forward invariance</strong> at the steady-state ball $V(e_{t+1}) \le R_{\text{vis}} = 0.120$; (2) <strong>nested-shell contraction</strong> from the exact 3-step open-loop occlusion bound $R_{\text{occ}} = 0.729$ back down to $R_{\text{vis}}$ in $K$ visible frames ($R_0 = R_{\text{occ}} > R_1 > \dots > R_K \le R_{\text{vis}}$); (3) <strong>infinite-horizon switched-system safety and recovery</strong> formalized in Lean 4 (<code>lean/InfiniteHorizonISS.lean</code>, zero <code>sorry</code>, pending <code>lake build</code>): whenever every occlusion burst has length $L \le 3$ and every visible window has dwell time $T_{\text{vis}} \ge K$, induction over all cycles $n \in \mathbb{N}$ lifts the 1-step neural certificates to global safety $\mathbf{G}(V(e_t) \le R_{\text{occ}})$ and timed recovery to $R_{\text{vis}}$ within $K$ frames after every occlusion.</li>
+    <li><strong>Model architecture:</strong> KalmanNet-style residual filter $\hat{x}_{t+1} = F\hat{x}_t + b + G u_t + g_\phi(h_{\text{pred}}, v_{\text{pred}}, r_{t+1})$ where $r_{t+1} = y_{t+1} - h_{\text{pred}}$ is the innovation and $g_\phi$ is a <code>PointMLP</code> ReLU MLP <code>Linear(3, 24) -&gt; ReLU -&gt; Linear(24, 24) -&gt; ReLU -&gt; Linear(24, 2)</code>.</li>
+  </ul>
+</div>
+
+<div class="vai-table-wrap">
+  <table class="vai-table">
+    <thead>
+      <tr>
+        <th>Training regime (Recurrent Filter, $R_{\text{vis}}=0.120$, $R_{\text{occ}}=0.729$)</th>
+        <th class="vai-num">Clean RMSE $h$</th>
+        <th class="vai-num">$R_{\text{vis}}$ MILP</th>
+        <th class="vai-num">$R_{\text{vis}}$ CROWN</th>
+        <th class="vai-num">$R_{\text{occ}}$ MILP</th>
+        <th class="vai-num">$R_{\text{occ}}$ CROWN</th>
+        <th class="vai-num">Certified dwell $K$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Standard 1-step MSE</td>
+        <td class="vai-num">0.0667 m</td>
+        <td class="vai-num">0.2060</td>
+        <td class="vai-num">2.3733</td>
+        <td class="vai-num">0.5260</td>
+        <td class="vai-num">4.7114</td>
+        <td class="vai-num">Fails invariance</td>
+      </tr>
+      <tr class="vai-highlight">
+        <td><strong>CROWN 1-step ISS certified</strong></td>
+        <td class="vai-num"><strong>0.0299 m</strong></td>
+        <td class="vai-num"><strong>0.1038</strong></td>
+        <td class="vai-num"><strong>0.1038</strong></td>
+        <td class="vai-num"><strong>0.4842</strong></td>
+        <td class="vai-num"><strong>0.4977</strong></td>
+        <td class="vai-num"><strong>6 frames</strong></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Even when trained on the same 1-step distribution, the standard MSE recurrent filter fails steady-state invariance on a single visible step (**exact $\text{MILP} = 0.2060 > 0.1200$**, with **$\text{CROWN} = 2.3733$**). Training with CROWN 1-step ISS shell contraction cuts clean position RMSE more than in half (**0.0667 m** to **0.0299 m**), certifies steady-state invariance to four decimals (**$\text{CROWN} = \text{MILP} = 0.1038 \le 0.1200$**), and certifies a **6-step** nested contraction chain (`0.7290 -> 0.4977 -> 0.3398 -> 0.2411 -> 0.1794 -> 0.1409 -> 0.1168`, ending below $0.1200$), satisfying the dwell-time hypotheses of `lean/InfiniteHorizonISS.lean` for $t \to \infty$ without multi-step neural unrolling.
+
+<figure class="vai-fig">
+  <div class="vai-img-frame">
+    <img src="{{ '/assets/img/verified-amortized-inference/m5_infinite_horizon_iss.svg' | relative_url }}" alt="One-step ISS Lyapunov contraction certificates and 200-step repeated-occlusion rollout for standard vs CROWN-certified recurrent filters">
+  </div>
+  <figcaption>Case 5 infinite-horizon recurrent filter: (A) 1-step Lyapunov contraction curve showing the standard MSE filter violating $R_{\text{vis}}$ (MILP = 0.206) while the CROWN-certified filter contracts from $R_{\text{occ}} = 0.729$ back to $R_{\text{vis}} = 0.120$ in $K = 6$ certified steps; (B) 200-step repeated-occlusion rollout ($L = 3$ blind, $T_{\text{vis}} = 6$ visible) inside the Lean-formalized stepwise envelope (pending <code>lake build</code>).</figcaption>
+</figure>
+
 ## Progress tracker
 
 This is an active build. Below is where each milestone currently stands:
@@ -584,13 +639,22 @@ This is an active build. Below is where each milestone currently stands:
       <span class="vai-milestone-title">Milestone 4: Blind peg-in-hole proprioceptive robotics in MuJoCo</span>
     </div>
     <p>
-      Implemented the 2-DOF blind peg-in-hole task in MuJoCo starting above the plate and formalized pre-contact non-interference, decisive probe elimination, and actuated work-energy passivity in Lean 4 (without <code>sorry</code>, pending <code>lake build</code>). CROWN-IBP certifies <strong>100%</strong> of pre-contact prior-preservation checks (<code>CROWN = 0.0000</code>, vs. standard <code>68.8%</code>) and <strong>100%</strong> of decisive post-contact windows (<code>CROWN min P = 0.9883</code>, vs. standard <code>18.8%</code>) at <strong>100%</strong> post-contact accuracy.
+      Implemented the 2-DOF blind peg-in-hole task in MuJoCo starting above the plate and formalized pre-contact non-interference, decisive probe elimination, and actuated work-energy passivity in Lean 4 (without <code>sorry</code>, pending <code>lake build</code>). CROWN-IBP certifies <strong>100%</strong> of pre-contact prior-preservation checks vs. standard <strong>68.8%</strong> (<code>CROWN = 0.0000</code> vs. <code>0.0455</code>) and <strong>100%</strong> of decisive post-contact windows vs. standard <strong>18.8%</strong> (<code>CROWN min P = 0.9883</code> vs. <code>0.9302</code>) at <strong>100%</strong> post-contact accuracy.
+    </p>
+  </li>
+  <li class="vai-milestone">
+    <div class="vai-milestone-head">
+      <span class="vai-badge vai-badge-done">Done</span>
+      <span class="vai-milestone-title">Milestone 5a: Infinite-horizon 1-step ISS contraction and repeated-occlusion dwell time</span>
+    </div>
+    <p>
+      Implemented the KalmanNet-style recurrent neural filter with CROWN and HiGHS MILP 1-step weighted $\ell_\infty$ Lyapunov shell verification and formalized infinite-horizon ISS induction and switched-system repeated occlusion-recovery dwell time in <code>lean/InfiniteHorizonISS.lean</code> (without <code>sorry</code>, pending <code>lake build</code>). CROWN-certified training verifies steady-state invariance ($\text{CROWN} = \text{MILP} = 0.1038 \le 0.1200$ vs. standard $\text{MILP} = 0.2060$) and 6-frame nested-shell recovery from 3-step occlusion ($R_{\text{occ}} = 0.7290$) while cutting clean position RMSE from <strong>0.0667 m</strong> to <strong>0.0299 m</strong>.
     </p>
   </li>
   <li class="vai-milestone">
     <div class="vai-milestone-head">
       <span class="vai-badge vai-badge-planned">Planned</span>
-      <span class="vai-milestone-title">Milestone 5: Solver scalability, ONNX/vnnlib artifacts, and manuscript</span>
+      <span class="vai-milestone-title">Milestone 5b: Solver scalability, ONNX/vnnlib artifacts, and manuscript</span>
     </div>
     <p>
       Run solver scalability and tightness sweeps (<code>Gurobi</code> MILP/MIQCP vs. <code>alpha-beta-CROWN</code> with and without branch-and-bound across width, depth, and tangent halfspace count), export reproducible <code>ONNX</code> and <code>vnnlib</code> verification benchmarks, and draft the paper.
