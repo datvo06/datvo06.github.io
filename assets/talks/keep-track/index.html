@@ -443,6 +443,21 @@
     #joint-support-formula .vq-tip-ground { width: 680px; font-size: 13px; line-height: 1.4; }
     #joint-support-formula .vq-tip-ground .vq-tip-step { display: block; margin: 0 0 5px; padding-left: 1.25em; text-indent: -1.25em; }
     #joint-support-formula .vq-tip-ground .vq-tip-step:last-child { margin-bottom: 0; }
+    #joint-support-formula .stage-trigger { cursor: pointer; }
+    #joint-support-formula .stage-trigger rect { transition: stroke 0.15s ease, fill 0.15s ease; }
+    #joint-support-formula .stage-trigger:hover rect, #joint-support-formula .stage-trigger:focus-visible rect, #joint-support-formula .stage-trigger[aria-expanded="true"] rect { stroke: var(--blue); stroke-width: 2.2; fill: #eef4fc; }
+    #joint-support-formula .stage-trigger:focus-visible { outline: none; }
+    #joint-support-formula .stage-detail-card { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); z-index: 70; width: 920px; max-width: 96%; box-sizing: border-box; padding: 14px 18px; border-radius: 8px; background: #ffffff; border: 2px solid var(--blue); box-shadow: 0 12px 32px #0f172a33; text-align: left; font-size: 14px; line-height: 1.42; color: var(--ink); }
+    #joint-support-formula .stage-detail-card[hidden] { display: none; }
+    #joint-support-formula .stage-detail-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid #cbd5e1; }
+    #joint-support-formula .stage-detail-head strong { font-size: 15.5px; color: var(--blue); }
+    #joint-support-formula .stage-detail-close { cursor: pointer; font: inherit; font-size: 13px; color: var(--muted); background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 5px; padding: 2px 9px; }
+    #joint-support-formula .stage-detail-close:hover, #joint-support-formula .stage-detail-close:focus-visible { color: var(--blue); border-color: var(--blue); background: #eaf1fb; }
+    #joint-support-formula .stage-detail-card p { margin: 0 0 7px; font-size: 13.5px; }
+    #joint-support-formula .stage-detail-card ol { margin: 4px 0 0 1.25em; font-size: 13.5px; }
+    #joint-support-formula .stage-detail-card li { margin: 0 0 5px; }
+    #joint-support-formula .stage-detail-card li:last-child { margin-bottom: 0; }
+    #joint-support-formula .stage-detail-card code { font-size: 12.5px; }
     #joint-support-formula .note { margin: 0.2em 0 0; font-size: 0.56em; }
     #joint-support-formula .nav { margin-top: 0.35em; font-size: 0.58em; }
     .reveal .objective-terms { font-size: 0.66em; line-height: 1.5; }
@@ -2645,7 +2660,7 @@ def audit_claim(
         <msub><mi>ℋ</mi><mtext>ledger</mtext></msub>
       </math>
     </div>
-    <svg class="arch-diagram" viewBox="0 0 1160 226" role="img" aria-label="Block diagram of the canonical Keep Track handler stack from tagged input through H_KT, H_ground, H_ledger side-channel, Condorcet_5^Q1, H_audit, Maj_3^Q2, and Phi_bound">
+    <svg class="arch-diagram" viewBox="0 0 1160 226" role="group" aria-label="Block diagram of the canonical Keep Track handler stack from tagged input through H_KT, H_ground, H_ledger side-channel, Condorcet_5^Q1, H_audit, Maj_3^Q2, and Phi_bound">
       <defs>
         <marker id="kt-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
@@ -2666,9 +2681,12 @@ def audit_claim(
 
       <!-- Stage 0: H_KT o H_ground + H_ledger -->
       <g class="fragment" data-fragment-index="1">
-        <rect x="126" y="8" width="280" height="152" rx="8" fill="#eaf1fb" stroke="#174ea6" stroke-width="2"/>
-        <text x="266" y="27" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #174ea6;">ℋ<tspan dy="3" font-size="8.5">KT</tspan><tspan dy="-3"> · KeepTrackHandler</tspan></text>
-        <text x="266" y="42" text-anchor="middle" style="font-size: 10px; fill: #334155;">find_span + evaluate_program → SpanProof</text>
+        <g>
+          <title>KeepTrackHandler(corpus: CertifiedCorpus, ctx: ValidationContext) certifies retrieve, find_span, span_at, edits, refine_relation, and make_relation. Hover KeepTrackHandler in the table below for types and steps.</title>
+          <rect x="126" y="8" width="280" height="152" rx="8" fill="#eaf1fb" stroke="#174ea6" stroke-width="2"/>
+          <text x="266" y="27" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #174ea6;">ℋ<tspan dy="3" font-size="8.5">KT</tspan><tspan dy="-3"> · KeepTrackHandler</tspan></text>
+          <text x="266" y="42" text-anchor="middle" style="font-size: 10px; fill: #334155;">find_span + evaluate_program → SpanProof</text>
+        </g>
 
         <g>
           <title>GroundedSpanHandler(case: PairInput, max_words: int = 8) intercepts find_span(doc: CertifiedDoc, phrase: str, *, occurrence: int | None = None) -&gt; ExtractedSpan. Hover GroundedSpanHandler in the table below for the step-by-step trace.</title>
@@ -2678,8 +2696,11 @@ def audit_claim(
           <text x="266" y="101" text-anchor="middle" style="font-size: 10px; font-weight: 600; fill: #174ea6;">compiles directly to 𝒞(x) · 0 code synthesis</text>
         </g>
 
-        <rect x="138" y="119" width="256" height="32" rx="5" fill="#f5effb" stroke="#6b338a" stroke-width="1.4" stroke-dasharray="4 2"/>
-        <text x="266" y="139" text-anchor="middle" style="font-size: 10.8px; font-weight: 700; fill: #6b338a;">ℋ<tspan dy="3" font-size="8">ledger</tspan><tspan dy="-3"> · SupportLedger: records n</tspan><tspan dy="3" font-size="8">0</tspan><tspan dy="-3"> ∈ {1..3}</tspan></text>
+        <g>
+          <title>SupportLedger records per-relation Stage-0 draw count n0 via record_support and serves lookup_support to Stage 2. Hover SupportLedger in the table below for details.</title>
+          <rect x="138" y="119" width="256" height="32" rx="5" fill="#f5effb" stroke="#6b338a" stroke-width="1.4" stroke-dasharray="4 2"/>
+          <text x="266" y="139" text-anchor="middle" style="font-size: 10.8px; font-weight: 700; fill: #6b338a;">ℋ<tspan dy="3" font-size="8">ledger</tspan><tspan dy="-3"> · SupportLedger: records n</tspan><tspan dy="3" font-size="8">0</tspan><tspan dy="-3"> ∈ {1..3}</tspan></text>
+        </g>
 
         <line x1="406" y1="83" x2="440" y2="83" stroke="#334155" stroke-width="1.8" marker-end="url(#kt-arr)"/>
         <text x="424" y="75" text-anchor="middle" style="font-size: 10.5px; font-weight: 600; fill: #334155;">𝒞(x)</text>
@@ -2687,14 +2708,18 @@ def audit_claim(
 
       <!-- Stage 1: Condorcet_5^Q1 -->
       <g class="fragment" data-fragment-index="2">
-        <rect x="444" y="24" width="172" height="118" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>
-        <text x="530" y="45" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #0f172a;">Stage 1 · Condorcet<tspan dy="3" font-size="8.5">5</tspan><tspan dy="-7" font-size="8.5">Q1</tspan></text>
-        <text x="530" y="65" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #1e293b;">Read(𝒞(x)) ∪ {⊥}</text>
-        <text x="530" y="84" text-anchor="middle" style="font-size: 10.2px; fill: #475569;">Blind proof readings</text>
-        <text x="530" y="100" text-anchor="middle" style="font-size: 10.2px; fill: #475569;">5 shuffled orders</text>
-        <text x="530" y="117" text-anchor="middle" style="font-size: 9.8px; fill: #64748b;">Pairwise maj. (Borda tie)</text>
+        <g id="stage1-trigger" class="stage-trigger" role="button" tabindex="0" aria-expanded="false" aria-controls="stage1-card">
+          <title>Click to expand Stage 1 (Condorcet_5^Q1): blind proof read-back, 5 shuffled rankings, pairwise majority, and Borda tiebreak.</title>
+          <rect x="444" y="20" width="172" height="124" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>
+          <text x="530" y="40" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #0f172a;">Stage 1 · Condorcet<tspan dy="3" font-size="8.5">5</tspan><tspan dy="-7" font-size="8.5">Q1</tspan></text>
+          <text x="530" y="59" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #1e293b;">Read(𝒞(x)) ∪ {⊥}</text>
+          <text x="530" y="77" text-anchor="middle" style="font-size: 10.2px; fill: #475569;">Blind proof readings</text>
+          <text x="530" y="93" text-anchor="middle" style="font-size: 10.2px; fill: #475569;">5 shuffled orders</text>
+          <text x="530" y="109" text-anchor="middle" style="font-size: 9.8px; fill: #64748b;">Pairwise maj. (Borda tie)</text>
+          <text x="530" y="133" text-anchor="middle" style="font-size: 9.4px; font-weight: 600; fill: #174ea6;">click to expand ▾</text>
+        </g>
 
-        <line x1="530" y1="142" x2="530" y2="170" stroke="#b42318" stroke-width="1.4" stroke-dasharray="3 2" marker-end="url(#kt-arr-reject)"/>
+        <line x1="530" y1="144" x2="530" y2="170" stroke="#b42318" stroke-width="1.4" stroke-dasharray="3 2" marker-end="url(#kt-arr-reject)"/>
         <text x="530" y="185" text-anchor="middle" style="font-size: 10px; font-weight: 600; fill: #b42318;">⊥ → NO_RELATION</text>
 
         <line x1="616" y1="83" x2="648" y2="83" stroke="#334155" stroke-width="1.8" marker-end="url(#kt-arr)"/>
@@ -2703,18 +2728,21 @@ def audit_claim(
 
       <!-- Stage 2: H_audit + SupportLedger side-channel -->
       <g class="fragment" data-fragment-index="3">
-        <rect x="652" y="8" width="236" height="152" rx="8" fill="#eef7f2" stroke="#00654c" stroke-width="2"/>
-        <text x="770" y="27" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #00654c;">ℋ<tspan dy="3" font-size="8.5">audit</tspan><tspan dy="-3"> · @defop audit_claim</tspan></text>
-        <text x="770" y="42" text-anchor="middle" style="font-size: 10px; fill: #334155;">CheckStage = "semantic" (isolated prompt)</text>
+        <g>
+          <title>@defop audit_claim(case: PairInput, read: ReadClaim, *, needed: int = 1) -&gt; Claim | Literal["NO_RELATION"]. JointSupportAuditHandler reads n0 from SupportLedger, enforces n0 + n2 &gt;= tau (0 LLM calls if n0 + 3 &lt; tau), and forwards via fwd() to isolated UniformAuditHandler or BilateralAuditHandler. Hover @defop audit_claim in the table below for full step-by-step details.</title>
+          <rect x="652" y="8" width="236" height="152" rx="8" fill="#eef7f2" stroke="#00654c" stroke-width="2"/>
+          <text x="770" y="27" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #00654c;">ℋ<tspan dy="3" font-size="8.5">audit</tspan><tspan dy="-3"> · @defop audit_claim</tspan></text>
+          <text x="770" y="42" text-anchor="middle" style="font-size: 10px; fill: #334155;">CheckStage = "semantic" (isolated prompt)</text>
 
-        <rect x="664" y="51" width="212" height="44" rx="5" fill="#f5effb" stroke="#6b338a" stroke-width="1.4"/>
-        <text x="770" y="68" text-anchor="middle" style="font-size: 11px; font-weight: 700; fill: #6b338a;">JointSupportAuditHandler</text>
-        <text x="770" y="84" text-anchor="middle" style="font-size: 10px; fill: #334155;">reads n<tspan dy="2.5" font-size="7.5">0</tspan><tspan dy="-2.5">; enforces n</tspan><tspan dy="2.5" font-size="7.5">0</tspan><tspan dy="-2.5"> + n</tspan><tspan dy="2.5" font-size="7.5">2</tspan><tspan dy="-2.5"> ≥ τ</tspan></text>
+          <rect x="664" y="51" width="212" height="44" rx="5" fill="#f5effb" stroke="#6b338a" stroke-width="1.4"/>
+          <text x="770" y="68" text-anchor="middle" style="font-size: 11px; font-weight: 700; fill: #6b338a;">JointSupportAuditHandler</text>
+          <text x="770" y="84" text-anchor="middle" style="font-size: 10px; fill: #334155;">reads n<tspan dy="2.5" font-size="7.5">0</tspan><tspan dy="-2.5">; enforces n</tspan><tspan dy="2.5" font-size="7.5">0</tspan><tspan dy="-2.5"> + n</tspan><tspan dy="2.5" font-size="7.5">2</tspan><tspan dy="-2.5"> ≥ τ</tspan></text>
 
-        <rect x="664" y="102" width="212" height="49" rx="5" fill="#ffffff" stroke="#00654c" stroke-width="1.4"/>
-        <text x="770" y="119" text-anchor="middle" style="font-size: 10.8px; font-weight: 700; fill: #0f172a;">fwd() → Uniform / Bilateral</text>
-        <text x="770" y="134" text-anchor="middle" style="font-size: 10px; fill: #475569;">guideline check, 3 votes → n<tspan dy="2.5" font-size="7.5">2</tspan></text>
-        <text x="770" y="146" text-anchor="middle" style="font-size: 9.4px; fill: #64748b;">(0 LLM calls if n<tspan dy="2" font-size="7.5">0</tspan><tspan dy="-2"> + 3 &lt; τ)</tspan></text>
+          <rect x="664" y="102" width="212" height="49" rx="5" fill="#ffffff" stroke="#00654c" stroke-width="1.4"/>
+          <text x="770" y="119" text-anchor="middle" style="font-size: 10.8px; font-weight: 700; fill: #0f172a;">fwd() → Uniform / Bilateral</text>
+          <text x="770" y="134" text-anchor="middle" style="font-size: 10px; fill: #475569;">guideline check, 3 votes → n<tspan dy="2.5" font-size="7.5">2</tspan></text>
+          <text x="770" y="146" text-anchor="middle" style="font-size: 9.4px; fill: #64748b;">(0 LLM calls if n<tspan dy="2" font-size="7.5">0</tspan><tspan dy="-2"> + 3 &lt; τ)</tspan></text>
+        </g>
 
         <!-- Purple SupportLedger side-channel bypassing Q1 -->
         <path d="M 266 151 L 266 212 L 722 212 L 722 164" fill="none" stroke="#6b338a" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#kt-arr-ledger)"/>
@@ -2744,14 +2772,27 @@ def audit_claim(
         <text x="1101" y="113" text-anchor="middle" style="font-size: 11px; font-weight: 700; fill: #0f172a;">→ PairLabel</text>
       </g>
     </svg>
+    <div id="stage1-card" class="stage-detail-card" role="region" aria-label="Stage 1 Condorcet_5^Q1 step-by-step details" hidden>
+      <div class="stage-detail-head">
+        <strong>Stage 1 · Condorcet<sub>5</sub><sup>Q1</sup> (Blind proof reading &amp; pairwise majority)</strong>
+        <button type="button" class="stage-detail-close" aria-label="Close Stage 1 card">Close ×</button>
+      </div>
+      <p><strong>Input:</strong> unique certified claims <code>𝒞(x) : list[Claim]</code> from Stage 0 plus <code>⊥ = PairLabel("NO_RELATION")</code> and tagged sentence <code>x = (s, &lt;H&gt;, &lt;T&gt;)</code>.<br><strong>Output:</strong> winning <code>ReadClaim</code> (<code>r*</code> → Stage 2 ℋ<sub>audit</sub>) or <code>⊥ = NO_RELATION</code> (short-circuits immediately; 0 Stage-2 / Q2 calls).</p>
+      <ol>
+        <li><strong>Blind proof read-back (<code>read_back_proof</code>, 1 call/claim):</strong> takes <code>(label: PositiveLabel, subject: SpanProof, predicate: SpanProof, object: SpanProof) -&gt; str</code> <em>without seeing the sentence</em>. Produces <code>ReadClaim(claim, reading)</code> stating only what the verbatim spans support.</li>
+        <li><strong>5 shuffled orders (<code>rank_bilateral_proved_readings</code>):</strong> shows <code>sentence</code> and <code>readings: dict[int, ReadClaim | PairLabel]</code> in 5 shuffled permutations, returning 5 complete <code>Ranking</code> orders. Each pass runs (a) <em>Attachment check</em> (syntax links <code>&lt;H&gt;</code> to <code>&lt;T&gt;</code>; rejects wrong agents, parallel/"respectively" lists, cohort co-occurrence, and world-knowledge <code>DRUG : GENE</code> guesses) and (b) <em>Coverage &amp; sibling check</em> (keeps negated, hedged, doubtful, and study-aim discussions; separates sibling labels).</li>
+        <li><strong>Condorcet pairwise majority (<code>select_winner</code>):</strong> option <code>i</code> wins iff it beats every other option <code>j</code> head-to-head in <code>&gt; 2.5 / 5</code> orders (at least 3-2). This stops facticity or predicate clones of one relation from outvoting a 3/5 <code>NO_RELATION</code> majority.</li>
+        <li><strong>Borda fallback &amp; exit:</strong> on a Condorcet cycle or tie, picks the lowest mean rank across the 5 orders (then offered order). If <code>⊥</code> wins, Stage 1 returns <code>NO_RELATION</code> immediately.</li>
+      </ol>
+    </div>
     <table class="handler-map">
       <thead><tr><th>Handler / operator</th><th>Composition role</th><th>Hard check &amp; signal</th></tr></thead>
       <tbody>
-        <tr><td><strong>ℋ<sub>KT</sub></strong> (<code>KeepTrackHandler</code>)</td><td>Core effect handler wrapping extraction</td><td>Verifies verbatim <code>find_span</code> offsets via <code>evaluate_program</code>; emits certified <code>SpanProof</code> trees</td></tr>
-        <tr><td><strong>ℋ<sub>ground</sub></strong> (<span class="vq-term" tabindex="0"><code>GroundedSpanHandler</code><span class="vq-tip vq-tip-up vq-tip-ground" role="tooltip"><b>GroundedSpanHandler(case: PairInput, max_words: int = 8)</b><span class="vq-tip-p">Intercepts <code>@implements(find_span)</code> over <code>KeepTrackHandler</code> via <code>fwd()</code> (<code>experiments/biorelfact_grounded.py</code>).</span><span class="vq-tip-p"><strong>Input:</strong> <code>(doc: CertifiedDoc, phrase: str, *, occurrence: int | None = None)</code><br><strong>Output:</strong> <code>ExtractedSpan</code> (certified via <code>span_at(doc_id, 0, start, end)</code>) or raises <code>SpanNotFound</code> / <code>AmbiguousSpan</code>.</span><span class="vq-tip-step"><strong>1. Forward via <code>fwd()</code>:</strong> calls inner <code>KeepTrackHandler.find_span</code>. If it matches <code>case.sentence</code> (<code>occurrence is None</code>), trims quotes over <code>max_words</code> (<code>_fit_budget</code>) to the non-mention window (up to <code>max_words - 2</code> words) nearest the <code>&lt;H&gt;</code>/<code>&lt;T&gt;</code> inner midpoint.</span><span class="vq-tip-step"><strong>2. On <code>AmbiguousSpan</code> (repeated phrase):</strong> finds all verbatim offsets of <code>phrase</code> in <code>case.sentence</code>, picks the non-mention match closest to the <code>&lt;H&gt;</code>/<code>&lt;T&gt;</code> midpoint (<code>_pick_closest</code> → <code>span_at</code>), and runs <code>_fit_budget</code>.</span><span class="vq-tip-step"><strong>3. On <code>SpanNotFound</code> (punctuation, case, or minor edit):</strong> strips outer punctuation/whitespace and retries case-insensitive verbatim regex search. If still missing, <code>_project_subclause</code> scans word n-grams (<code>n = min(len, max_words)..1</code>, skipping &lt;4-char unigrams) for the longest contiguous verbatim non-mention sub-span and returns <code>_pick_closest</code> → <code>span_at</code>.</span><span class="vq-tip-step"><strong>4. Zero-fabrication check:</strong> verifies <code>doc == retrieve(doc.doc_id)</code>; if no verbatim sub-span exists, re-raises <code>SpanNotFound</code> and rejects the claim.</span></span></span>)</td><td>Layered over ℋ<sub>KT</sub> via <code>fwd()</code></td><td>Disambiguates repeats, trims over-budget clauses, and projects minor edits to verbatim <code>span_at</code> sub-spans (91.8% mini / 90.3% oss ceiling)</td></tr>
-        <tr><td><strong>ℋ<sub>ledger</sub></strong> (<code>SupportLedger</code>)</td><td>Side-channel <code>@defop</code> across the 3 draws</td><td>Counts per-relation draw multiplicity n<sub>0</sub> ∈ {1..3} and forwards it past Q1 to Stage 2</td></tr>
-        <tr><td><strong>ℋ<sub>audit</sub></strong> (<code>@defop audit_claim</code>)</td><td>Semantic stage (<code>CheckStage="semantic"</code>)</td><td>Isolated guideline audit; <code>JointSupportAuditHandler</code> (n<sub>0</sub> + n<sub>2</sub> ≥ τ) wraps <code>Uniform</code>/<code>Bilateral</code> via <code>fwd()</code></td></tr>
-        <tr><td><strong>Condorcet<sub>5</sub><sup>Q1</sup></strong>, <strong>Maj<sub>3</sub><sup>Q2</sup></strong>, <strong>Φ<sub>bound</sub></strong></td><td>Selection, facticity, and syntactic gate</td><td>5-shuffle blind reading vs. ⊥, calibrated 3-vote facticity, and 0-call boundary rules (<code>#1A/#2B/#4A</code>)</td></tr>
+        <tr><td><strong>ℋ<sub>KT</sub></strong> (<span class="vq-term" tabindex="0"><code>KeepTrackHandler</code><span class="vq-tip vq-tip-up vq-tip-ground" role="tooltip"><b>KeepTrackHandler(corpus: CertifiedCorpus, ctx: ValidationContext)</b><span class="vq-tip-p">Base <code>effectful</code> <code>ObjectInterpretation</code> implementing the core provenance ops (<code>keeptrack/ops.py</code>).</span><span class="vq-tip-p"><strong>Ops &amp; types:</strong> <code>retrieve(key: str) -&gt; CertifiedDoc</code> · <code>find_span(doc, phrase, *, occurrence=None) -&gt; ExtractedSpan</code> · <code>span_at(key, loc, start, end) -&gt; ExtractedSpan</code> · <code>refine_relation(pred: Span, keyword: str) -&gt; RefinedSpan</code> · <code>make_relation(subj, pred: RefinedSpan, obj, evidence, ...) -&gt; Relation</code>.</span><span class="vq-tip-step"><strong>1. Corpus &amp; verbatim span lookup:</strong> <code>retrieve</code> fetches a <code>CertifiedDoc</code> from <code>corpus</code>; <code>find_span</code> scans exact substring matches (raising <code>SpanNotFound</code> on 0 matches or <code>AmbiguousSpan</code> on &gt;1 when <code>occurrence=None</code>) and delegates to <code>span_at</code>.</span><span class="vq-tip-step"><strong>2. Certified span minting (<code>span_at</code>):</strong> checks <code>0 &lt;= start &lt; end &lt;= len(source)</code> on the corpus string and mints <code>ExtractedSpan</code>; direct construction outside a handler fails <code>ExtractedSpan</code>'s Pydantic <code>@model_validator</code>.</span><span class="vq-tip-step"><strong>3. Budgeted edits &amp; schema refinement:</strong> <code>replace</code>/<code>add</code>/<code>delete</code> wrap spans in costed <code>EditedSpan</code>s; <code>refine_relation</code> checks <code>keyword</code> against <code>ctx.schema.validate_keyword</code> and returns <code>RefinedSpan</code>.</span><span class="vq-tip-step"><strong>4. Proof-carrying relation:</strong> <code>make_relation</code> requires <code>type(predicate) is RefinedSpan</code> and emits a <code>Relation</code> carrying full <code>SpanProof</code> provenance trees.</span></span></span>)</td><td>Core effect handler wrapping extraction</td><td>Verifies verbatim <code>find_span</code> offsets via <code>evaluate_program</code>; emits certified <code>SpanProof</code> trees</td></tr>
+        <tr><td><strong>ℋ<sub>ground</sub></strong> (<span class="vq-term" tabindex="0"><code>GroundedSpanHandler</code><span class="vq-tip vq-tip-up vq-tip-ground" role="tooltip"><b>GroundedSpanHandler(case: PairInput, max_words: int = 8)</b><span class="vq-tip-p">Intercepts <code>@implements(find_span)</code> over <code>KeepTrackHandler</code> via <code>fwd()</code> (<code>experiments/biorelfact_grounded.py</code>).</span><span class="vq-tip-p"><strong>Input:</strong> <code>(doc: CertifiedDoc, phrase: str, *, occurrence: int | None = None)</code><br><strong>Output:</strong> <code>ExtractedSpan</code> (certified via <code>span_at(doc_id, 0, start, end)</code>) or raises <code>SpanNotFound</code> / <code>AmbiguousSpan</code>.</span><span class="vq-tip-step"><strong>1. Forward via <code>fwd()</code>:</strong> calls inner <code>KeepTrackHandler.find_span</code>. If it matches <code>case.sentence</code> (<code>occurrence is None</code>), trims quotes over <code>max_words</code> (<code>_fit_budget</code>) to the non-mention window (up to <code>max_words - 2</code> words) nearest the <code>&lt;H&gt;</code>/<code>&lt;T&gt;</code> inner midpoint.</span><span class="vq-tip-step"><strong>2. On <code>AmbiguousSpan</code> (repeated phrase):</strong> finds all verbatim offsets of <code>phrase</code> in <code>case.sentence</code>, picks the non-mention match closest to the <code>&lt;H&gt;</code>/<code>&lt;T&gt;</code> midpoint (<code>_pick_closest</code> → <code>span_at</code>), and runs <code>_fit_budget</code>.</span><span class="vq-tip-step"><strong>3. On <code>SpanNotFound</code> (punctuation, case, or minor edit):</strong> strips outer punctuation/whitespace and retries case-insensitive verbatim regex search. If still missing, <code>_project_subclause</code> scans word n-grams (<code>n = min(len, max_words)..1</code>, skipping &lt;4-char unigrams) for the longest contiguous verbatim non-mention sub-span and returns <code>_pick_closest</code> → <code>span_at</code>.</span><span class="vq-tip-step"><strong>4. Certified output &amp; rejection:</strong> every returned <code>ExtractedSpan</code> is minted via <code>span_at</code> (validated against the corpus at construction); if no verbatim sub-span exists, <code>SpanNotFound</code> is re-raised and rejects the claim.</span></span></span>)</td><td>Layered over ℋ<sub>KT</sub> via <code>fwd()</code></td><td>Disambiguates repeats, trims over-budget clauses, and projects minor edits to verbatim <code>span_at</code> sub-spans (91.8% mini / 90.3% oss ceiling)</td></tr>
+        <tr><td><strong>ℋ<sub>ledger</sub></strong> (<span class="vq-term" tabindex="0"><code>SupportLedger</code><span class="vq-tip vq-tip-up vq-tip-ground" role="tooltip"><b>SupportLedger(counts: dict[tuple[str, PositiveRelation], int])</b><span class="vq-tip-p">Thread-local side-channel handler carrying Stage-0 draw support to Stage 2 without mutating <code>Claim</code> objects or leaking <code>n0</code> into Q1 (<code>experiments/biorelfact_grounded.py</code>).</span><span class="vq-tip-p"><strong>Ops &amp; types:</strong> <code>record_support(case_id: str, relation: PositiveRelation, count: int) -&gt; None</code> · <code>lookup_support(case_id: str, relation: PositiveRelation) -&gt; int</code>.</span><span class="vq-tip-step"><strong>1. Stage 0 writes:</strong> across the <code>K = 3</code> draws of <code>extract_certified_claims</code>, tallies how many draws certified each relation (<code>n0 ∈ {1, 2, 3}</code>) and calls <code>record_support(case_id, relation, n0)</code>.</span><span class="vq-tip-step"><strong>2. Bypasses Stage 1 (Q1):</strong> <code>Condorcet₅^Q1</code> never reads <code>SupportLedger</code>, keeping blind proof ranking independent of draw count.</span><span class="vq-tip-step"><strong>3. Stage 2 reads:</strong> <code>JointSupportAuditHandler</code> / <code>StrictJointSupportAuditHandler</code> calls <code>lookup_support(case_id, relation)</code> (0 if unrecorded) to set the Stage-2 vote threshold.</span></span></span>)</td><td>Side-channel <code>@defop</code> across the 3 draws</td><td>Counts per-relation draw multiplicity n<sub>0</sub> ∈ {1..3} and forwards it past Q1 to Stage 2</td></tr>
+        <tr><td><strong>ℋ<sub>audit</sub></strong> (<span class="vq-term" tabindex="0"><code>@defop audit_claim</code><span class="vq-tip vq-tip-up vq-tip-ground" role="tooltip"><b>@defop audit_claim · CheckStage = "semantic" (isolated prompt)</b><span class="vq-tip-p">Composable Stage-2 semantic audit in <code>experiments/biorelfact_audit.py</code> (PR #70) keeping guideline prompts isolated from Q1.</span><span class="vq-tip-p"><strong>Input:</strong> <code>(case: PairInput, read: ReadClaim, *, needed: int = 1)</code><br><strong>Output:</strong> <code>Claim | Literal["NO_RELATION"]</code> (surviving claim, certified re-compiled sibling, or rejection).</span><span class="vq-tip-step"><strong>1. Outer joint-support wrapper:</strong> <code>JointSupportAuditHandler(threshold=4)</code> or <code>StrictJointSupportAuditHandler(threshold=5)</code> reads <code>n0 = lookup_support(case.case_id, relation)</code> from <code>SupportLedger</code>, computes required Stage-2 votes for <code>n0 + n2 ≥ τ</code> (clamped <code>max(1, min(3, τ - n0))</code> or strict <code>max(1, τ - n0)</code>), and calls <code>fwd(case, read, needed=max(needed, req))</code>.</span><span class="vq-tip-step"><strong>2. Zero-call short-circuit:</strong> inner handler checks <code>if needed &gt; verify_samples</code> (i.e. <code>n0 + 3 &lt; τ</code>, such as <code>n0 = 1</code> at <code>τ = 5</code>) and immediately returns <code>NO_RELATION</code> at <strong>0 LLM calls</strong>.</span><span class="vq-tip-step"><strong>3. Isolated guideline audit (<code>verify_samples = 3</code>):</strong> loads the entity-family <code>GuidelineSlice</code> (general rules, sibling definitions, boundary notes) with tagged sentence, predicate quote, and blind reading:</span><span class="vq-tip-step"><strong>4a. <code>UniformAuditHandler</code>:</strong> runs <code>verify_relation_claim</code> up to 3 times (<code>n2</code> valid votes) with two-sided early exit (accepts when <code>yes &gt;= needed</code>; rejects as soon as <code>yes + remaining &lt; needed</code>).</span><span class="vq-tip-step"><strong>4b. <code>BilateralAuditHandler</code>:</strong> runs prosecution-vs-defense (<code>verify_relation_bilateral</code> → <code>SupportedOutcome | SiblingOutcome | RejectedOutcome</code>); if support fails but a sibling wins majority (<code>≥ 2/3</code>), re-compiles it through <code>certify_sibling</code> under <code>KeepTrackHandler</code>.</span></span></span>)</td><td>Semantic stage (<code>CheckStage="semantic"</code>)</td><td>Isolated guideline audit; <code>JointSupportAuditHandler</code> (n<sub>0</sub> + n<sub>2</sub> ≥ τ) wraps <code>Uniform</code>/<code>Bilateral</code> via <code>fwd()</code></td></tr>
+        <tr><td><strong>Condorcet<sub>5</sub><sup>Q1</sup></strong>, <strong>Maj<sub>3</sub><sup>Q2</sup></strong>, <strong>Φ<sub>bound</sub></strong></td><td>Selection, facticity, and syntactic gate</td><td>5-shuffle blind reading vs. ⊥ (click Stage 1 box), calibrated 3-vote facticity, and 0-call boundary rules (<code>#1A/#2B/#4A</code>)</td></tr>
       </tbody>
     </table>
   </div>
@@ -3200,12 +3241,45 @@ Sentence: Results Present study revealed that TF rs3917615 and rs958587 and APOH
     relations.forEach(relation => relation.addEventListener('mouseleave', () => relation.classList.remove('dismissed')));
     const shownRelation = () => relations.find(relation => relation === document.activeElement || relation.matches(':hover:not(.dismissed)'));
     const previewedPrompt = () => document.querySelector('.prompt-ref.previewing:not(.dismissed)');
+    const stage1Trigger = document.getElementById('stage1-trigger');
+    const stage1Card = document.getElementById('stage1-card');
+    const setStage1Open = open => {
+      if (!stage1Trigger || !stage1Card) return;
+      stage1Card.hidden = !open;
+      stage1Trigger.setAttribute('aria-expanded', String(open));
+    };
+    if (stage1Trigger && stage1Card) {
+      stage1Trigger.addEventListener('click', event => {
+        event.stopPropagation();
+        setStage1Open(stage1Card.hidden);
+      });
+      stage1Trigger.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          setStage1Open(stage1Card.hidden);
+        }
+      });
+      stage1Card.addEventListener('click', event => event.stopPropagation());
+      stage1Card.querySelector('.stage-detail-close')?.addEventListener('click', () => {
+        setStage1Open(false);
+        stage1Trigger.focus();
+      });
+      document.addEventListener('click', () => {
+        if (!stage1Card.hidden) setStage1Open(false);
+      });
+    }
     // A focused verbatim request scrolls natively, so these keys never reach Reveal as navigation.
     const scrollKeys = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End', ' ']);
     window.addEventListener('keydown', event => {
       const open = references.filter(reference => reference.classList.contains('open'));
       const previewed = previewedPrompt();
-      if (event.key === 'Escape' && open.length) {
+      if (event.key === 'Escape' && stage1Card && !stage1Card.hidden) {
+        setStage1Open(false);
+        stage1Trigger?.focus();
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      } else if (event.key === 'Escape' && open.length) {
         for (const reference of open) {
           const focusInside = reference.contains(document.activeElement);
           setOpen(reference, false);
@@ -3228,13 +3302,17 @@ Sentence: Results Present study revealed that TF rs3917615 and rs958587 and APOH
         relation.classList.add('dismissed');
         event.preventDefault();
         event.stopImmediatePropagation();
-      } else if ((event.key === ' ' || event.key === 'Enter') && document.activeElement?.closest('.code-reference, .prompt-ref, .metric-table')) {
+      } else if ((event.key === ' ' || event.key === 'Enter') && document.activeElement?.closest('.code-reference, .prompt-ref, .metric-table, .stage-detail-card')) {
         event.stopImmediatePropagation();
       } else if (scrollKeys.has(event.key) && document.activeElement?.closest('.raw-request')) {
         event.stopImmediatePropagation();
       }
     }, true);
-    Reveal.on('slidechanged', () => references.forEach(reference => setOpen(reference, false)));
+    Reveal.on('slidechanged', () => {
+      references.forEach(reference => setOpen(reference, false));
+      setStage1Open(false);
+    });
+    Reveal.on('fragmenthidden', () => setStage1Open(false));
     // Text nodes under the slides, except those inside an element matching `skip`.
     function textNodes(skip) {
       const walker = document.createTreeWalker(document.querySelector('.slides'), NodeFilter.SHOW_TEXT);
