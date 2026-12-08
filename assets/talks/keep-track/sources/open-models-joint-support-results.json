@@ -8,69 +8,6 @@
     "resamples": 2000,
     "seed": 20261103
   },
-  "gpt_oss_20b_dev_ablation": {
-    "split_480_external_engines": {
-      "unified_certified": {
-        "relation_f1": 71.46,
-        "joint_f1": 60.46,
-        "note": "full 1,767 baseline"
-      },
-      "E1_clingo_asp_480": {
-        "relation_f1": 71.79,
-        "joint_f1": 63.59,
-        "ceiling_pct": 94.3
-      },
-      "E2_kanren_cegis_480": {
-        "relation_f1": 72.33,
-        "joint_f1": 64.52,
-        "ceiling_pct": 94.3
-      },
-      "E3_problog_semiring_480": {
-        "relation_f1": 72.95,
-        "joint_f1": 63.35
-      },
-      "E4_z3_maxsat_480": {
-        "relation_f1": 71.05,
-        "joint_f1": 63.49
-      },
-      "abcd_480": {
-        "relation_f1": 73.31,
-        "joint_f1": 65.27,
-        "ceiling_pct": 88.3
-      }
-    },
-    "dev_240_effectful_progression": {
-      "F0_grounded_k1": {
-        "relation_f1": 73.12,
-        "joint_f1": 65.95,
-        "ceiling_pct": 76.4
-      },
-      "F1_grounded_k3": {
-        "relation_f1": 75.41,
-        "joint_f1": 65.57,
-        "ceiling_pct": 86.4
-      },
-      "F5_lattice_k3_close": {
-        "relation_f1": 74.75,
-        "joint_f1": 65.57,
-        "ceiling_pct": 92.1
-      },
-      "F7_lattice_k3_maj2": {
-        "relation_f1": 76.87,
-        "joint_f1": 68.33
-      },
-      "F9_joint_support_k3_dev240": {
-        "relation_f1": 76.81,
-        "joint_f1": 68.12,
-        "ceiling_pct": 89.3
-      },
-      "F9_joint_support_k3_val240_unseen": {
-        "relation_f1": 75.0,
-        "joint_f1": 65.97,
-        "ceiling_pct": 88.65
-      }
-    }
-  },
   "models_1767": {
     "openai/gpt-oss-20b": {
       "joint_support_k3": {

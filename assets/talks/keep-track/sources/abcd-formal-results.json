@@ -3,7 +3,8 @@
   "prs": [62, 63, 64, 67, 68],
   "commits": {
     "abcd_merged": "a7da615",
-    "formal_draft_pr68": "46cf373"
+    "formal_draft_pr68_run": "46cf373",
+    "formal_draft_pr68_plain_python": "27585a6"
   },
   "pairs": 1767,
   "gold_positives": 1029,
@@ -41,11 +42,6 @@
         "jtp": 779,
         "calls": 15010,
         "calls_per_pair": 8.49,
-        "splits": {
-          "dev_240": {"relation_f1": 84.06, "joint_f1": 79.71, "facticity_accuracy": 94.8},
-          "val_240": {"relation_f1": 82.27, "joint_f1": 76.6, "facticity_accuracy": 93.1},
-          "rest_1287": {"relation_f1": 81.24, "joint_f1": 73.86, "facticity_accuracy": 90.9}
-        },
         "bootstrap_vs_pr62": {
           "delta_relation_f1": 1.6,
           "relation_ci95": [0.29, 2.94],
@@ -81,12 +77,7 @@
         "fp": 193,
         "fn": 181,
         "extra_calls": 8,
-        "triggers": {"total": 7, "fixed": 6, "broke": 1, "precision": 85.7},
-        "splits": {
-          "dev_240": {"relation_f1": 84.67, "joint_f1": 80.29},
-          "val_240": {"relation_f1": 82.27, "joint_f1": 76.6},
-          "rest_1287": {"relation_f1": 81.37, "joint_f1": 73.98}
-        }
+        "triggers": {"total": 7, "fixed": 6, "broke": 1, "precision": 85.7}
       }
     },
     "fn_decomposition_abcd": {
@@ -133,11 +124,6 @@
         "jtp": 776,
         "calls": 13199,
         "calls_per_pair": 7.47,
-        "splits": {
-          "dev_240": {"relation_f1": 82.89, "joint_f1": 78.33, "facticity_accuracy": 94.5},
-          "val_240": {"relation_f1": 81.78, "joint_f1": 77.32, "facticity_accuracy": 94.5},
-          "rest_1287": {"relation_f1": 83.99, "joint_f1": 77.2, "facticity_accuracy": 91.9}
-        },
         "bootstrap_vs_pr62": {
           "delta_relation_f1": 0.13,
           "relation_ci95": [-0.79, 1.11],
@@ -173,12 +159,7 @@
         "fp": 134,
         "fn": 192,
         "extra_calls": 9,
-        "triggers": {"total": 6, "fixed": 5, "broke": 1, "precision": 83.3},
-        "splits": {
-          "dev_240": {"relation_f1": 83.52, "joint_f1": 78.93},
-          "val_240": {"relation_f1": 81.78, "joint_f1": 77.32},
-          "rest_1287": {"relation_f1": 84.08, "joint_f1": 77.28}
-        }
+        "triggers": {"total": 6, "fixed": 5, "broke": 1, "precision": 83.3}
       }
     },
     "fn_decomposition_abcd": {

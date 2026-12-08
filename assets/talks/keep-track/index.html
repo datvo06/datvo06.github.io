@@ -1434,7 +1434,7 @@ def propose_program(public_input: str, instructions: str, current_code: str, fee
     </tbody>
   </table>
   <p class="note">The latest row adds missing-relation recovery (A), BIOMARKER/variant boundary notes (B), calibrated Q2 (D), and boundary checks (#68), reaching 81.9 rel / 75.2 joint F1 (+1.8 / +2.7 over #62; +3.7 over paper 0-shot; +5.0 over paper 2-shot). <a href="sources/fullrun-results.json">Interpretation</a> · <a href="sources/reading-ranking-examples.json">Ranking</a> · <a href="sources/two-shot-results.json">2-shot</a> · <a href="sources/sol-results.json">Typed claims</a> · <a href="sources/typed-two-shot-results.json">Typed 2-shot</a> · <a href="sources/verified-bilateral-q2-results.json">Verified Q1/Q2</a> · <a href="sources/abcd-formal-results.json">A+B+D + Formal</a> · <a href="https://github.com/datvo06/keep-track/blob/b3bc8f9/experiments/LEXICON_RESULTS.md">Lexicon report</a></p>
-  <aside class="notes">All 1,767 pairs come from 1,408 documents, with 1,029 positive relations. The reviewed pipeline uses 5,301 model completions. The 75.9 mentioned in the lexicon report is the paper's GPT-4o 2-shot definition baseline, not a verified result of this pipeline. Do not substitute it for 75.116883 without a new run artifact; our own reproduction of that prompt gives 74.4 (see the paper-prompt slide). The LLM-priced search and the reading ranker rows are from keep-track PR #30: the LLM-priced search alone, and the November 19 budget-8 search's programs selected by ranking LLM-written readings with gpt-5.4-mini, both one trial on these 1,767 pairs. The paper's zero-shot row is gpt-5.4-mini with the paper's prompt through OpenAI (PR #31). The 2-shot search + LLM-written readings row is a fresh budget-8 search shown the paper's 2-shot demonstrations, gold labels of other documents, and ranked zero-shot (PR #32); it is +0.8 (-0.8 to 2.5) over the paper's zero-shot row. The paper's 2-shot row is the same runner with the paper's 2-shot prompt (PR #31). The two typed-claims rows on the November 20 zero-shot search are keep-track PRs #36 and #38, ranked by our rules and by the annotation guidelines' rules; the 2-shot typed-claims row (PR #40) ranks the November 20 2-shot search with typed claims and is +1.0 (-0.4 to 2.4) over the zero-shot search. The uniform verifier row (PR #62) reaches 80.2 relation F1 / 72.5 joint F1. The bold final row adds Target A gated KeepTrack-certified missing-relation recovery (#67), Target B surgical BIOMARKER/GENEVARIANT verifier slices (#64), Target D calibrated Q2 facticity (#63), and formal boundary checks (#68: modifier capture, kanren appositive capture, cross-sentence LinkedBridge, 8 extra calls across 1,767 pairs), reaching 81.46 precision / 82.41 recall / 81.93 relation F1 / 75.17 joint F1 (+1.77 rel / +2.67 joint over PR #62; A+B+D alone is 81.75 / 75.01, p=0.009 / 0.007). All earlier arms remain independently reproducible via explicit --arm flags. The GPT-5.6-sol rows are on the next slide. Rows without a model name use gpt-5.4-mini. The plain GPT-5.4-mini row is our prompt through OpenRouter; through OpenAI it scores 73.4.</aside>
+  <aside class="notes">All 1,767 pairs come from 1,408 documents, with 1,029 positive relations. The reviewed pipeline uses 5,301 model completions. The 75.9 mentioned in the lexicon report is the paper's GPT-4o 2-shot definition baseline, not a verified result of this pipeline. Do not substitute it for 75.116883 without a new run artifact; our own reproduction of that prompt gives 74.4 (see the paper-prompt slide). The LLM-priced search and the reading ranker rows are from keep-track PR #30: the LLM-priced search alone, and the November 19 budget-8 search's programs selected by ranking LLM-written readings with gpt-5.4-mini, both one trial on these 1,767 pairs. The paper's zero-shot row is gpt-5.4-mini with the paper's prompt through OpenAI (PR #31). The 2-shot search + LLM-written readings row is a fresh budget-8 search shown the paper's 2-shot demonstrations, gold labels of other documents, and ranked zero-shot (PR #32); it is +0.8 (-0.8 to 2.5) over the paper's zero-shot row. The paper's 2-shot row is the same runner with the paper's 2-shot prompt (PR #31). The two typed-claims rows on the November 20 zero-shot search are keep-track PRs #36 and #38, ranked by our rules and by the annotation guidelines' rules; the 2-shot typed-claims row (PR #40) ranks the November 20 2-shot search with typed claims and is +1.0 (-0.4 to 2.4) over the zero-shot search. The uniform verifier row (PR #62) reaches 80.2 relation F1 / 72.5 joint F1. The bold final row adds Target A gated KeepTrack-certified missing-relation recovery (#67), Target B surgical BIOMARKER/GENEVARIANT verifier slices (#64), Target D calibrated Q2 facticity (#63), and formal boundary checks (#68: modifier capture, appositive capture, cross-sentence LinkedBridge, 8 extra calls across 1,767 pairs), reaching 81.46 precision / 82.41 recall / 81.93 relation F1 / 75.17 joint F1 (+1.77 rel / +2.67 joint over PR #62; A+B+D alone is 81.75 / 75.01, p=0.009 / 0.007). All earlier arms remain independently reproducible via explicit --arm flags. The GPT-5.6-sol rows are on the next slide. Rows without a model name use gpt-5.4-mini. The plain GPT-5.4-mini row is our prompt through OpenRouter; through OpenAI it scores 73.4.</aside>
 </section>
 
 <section id="biorelfact-models" class="no-marks">
@@ -2419,7 +2419,7 @@ def propose_missing_claims(
       <div class="block vq-out fragment" data-fragment-index="4"><strong>Boundary checks (#68) → PairLabel</strong>Positives pass <code>#1A</code>/<code>#2B</code>/<code>#4C</code>; 0/3 False gives <code>NO_RELATION</code> (after recovery).</div>
     </div>
   </div>
-  <aside class="notes">Consolidated pipeline across keep-track PRs #61, #62, #63, #64, #67, and Draft PR #68. Stage 1 (Q1) ranks proved readings across 5 shuffled orders with Attachment and Coverage checks and Condorcet selection. When base Q1 + Stage 2 returns NO_RELATION, Target A (PR #67) runs propose_missing_claims under KeepTrackHandler to quote missed relations verbatim via SentenceCited, compiles them with evaluate_program, and re-runs Q1-Q2. Stage 2 runs verify_relation_claim across all 9 positive labels with BioRelFact's instructions, clarified MODULATES wording, worked examples, and Target B's BIOMARKER/GENEVARIANT exclusion notes (PR #64); up to 3 votes short-circuit on the first True and 0/3 False rejects to NO_RELATION. Stage 3 (Q2) runs classify_facticity_calibrated (PR #63) with search's facticity stripped, anchoring trial aims at uncommitted and cautious biomedical conclusions at fact. Finally, Draft PR #68 runs syntactic boundary checks (#1A, #2B miniKanren, #4A/#4C certified bridge) over surviving positives.</aside>
+  <aside class="notes">Consolidated pipeline across keep-track PRs #61, #62, #63, #64, #67, and Draft PR #68. Stage 1 (Q1) ranks proved readings across 5 shuffled orders with Attachment and Coverage checks and Condorcet selection. When base Q1 + Stage 2 returns NO_RELATION, Target A (PR #67) runs propose_missing_claims under KeepTrackHandler to quote missed relations verbatim via SentenceCited, compiles them with evaluate_program, and re-runs Q1-Q2. Stage 2 runs verify_relation_claim across all 9 positive labels with BioRelFact's instructions, clarified MODULATES wording, worked examples, and Target B's BIOMARKER/GENEVARIANT exclusion notes (PR #64); up to 3 votes short-circuit on the first True and 0/3 False rejects to NO_RELATION. Stage 3 (Q2) runs classify_facticity_calibrated (PR #63) with search's facticity stripped, anchoring trial aims at uncommitted and cautious biomedical conclusions at fact. Finally, Draft PR #68 runs syntactic boundary checks (#1A, #2B appositive capture, #4A/#4C certified bridge) over surviving positives.</aside>
 </section>
 
 <section id="verified-bilateral-q2-walkthrough" class="no-marks walk-slide" data-date="2026-12-07" data-prs="62,63,64,67">
@@ -2473,14 +2473,19 @@ EMBASE:L2022634726:1320:1447:0:2  |  #62: possible -&gt; Target D: fact (gold fa
   <h2>Checking syntactic boundaries</h2>
   <p class="definitions">A few false positives come from syntax the verifier keeps letting through: modifiers, appositives, and sentence breaks. We run three small checks on top of A+B+D, mostly at zero LLM calls.</p>
   <div class="code-example">
-    <div class="code-reference"><button type="button">Formal rules &amp; skill API · source</button><div class="source-panel" role="region" aria-label="Formal boundary check modules in Draft PR #68"><p><strong>Two layers in Draft PR #68 (commit <code>46cf373</code>, <code>experiments/biorelfact_formal.py</code> and <code>biorelfact_formal_skills.py</code>):</strong></p><pre><code class="language-python">def apply_deterministic_formal_checks(
+    <div class="code-reference"><button type="button">Formal rules &amp; skill API · source</button><div class="source-panel" role="region" aria-label="Formal boundary check modules in Draft PR #68"><p><strong>Two layers in Draft PR #68 (commit <code>27585a6</code>, <code>experiments/biorelfact_formal.py</code> and <code>biorelfact_formal_skills.py</code>):</strong></p><pre><code class="language-python">def apply_deterministic_formal_checks(
     cases: Sequence[PairInput],
     predictions: Mapping[str, PairLabel],
 ) -&gt; dict[str, FormalRejection]:
     """Layer 1 (0 LLM calls):
     - #1A check_modifier_capture: hyphen-bound modifier across coordination boundary
-    - #2B solve_sentence_appositive_kanren: miniKanren DRUG:GENE appositive capture
+    - #2B check_sentence_appositive_capture: peer check over same-sentence DRUG:GENE pairs
     - #4A check_cross_sentence_unbridged: hard sentence break without repeat/anaphor"""
+
+# #2B peer check (plain Python, 0 LLM calls):
+# If pair src binds "T &lt;role&gt; H" (e.g. "NMDAR antagonist MK-801"), reject any
+# non-appositive peer dst sharing H and relation whose tail is not in
+# exempt = same_entity | transitive_closure(direct_coord | same_entity).
 
 @Skill.define
 def certify_cross_clause_bridge(
@@ -2488,7 +2493,14 @@ def certify_cross_clause_bridge(
 ) -&gt; LinkedBridge | UnlinkedBridge:
     """Layer 2 (8-9 calls across 1,767 pairs): gated strictly on unrepeated
     hard sentence breaks. LinkedBridge requires non-overlapping verbatim
-    bridge_span and referent_span crossing every separating sentence boundary."""</code></pre><p><strong>Full 1,767-pair triggers (commit <code>46cf373</code>):</strong> mini 6 fixed / 1 broke (85.7% precision, +0.18 rel, +0.16 joint, 8 calls); sol 5 fixed / 1 broke (83.3% precision, +0.15 rel, +0.13 joint, 9 calls; Layer 1 alone matches sol at 0 calls). Full record: <a href="sources/abcd-formal-results.json" target="_blank" rel="noopener">summary</a>.</p></div></div>
+    bridge_span and referent_span crossing every separating sentence boundary."""</code></pre><p><strong>Verbatim Layer 1 traces (0 LLM calls):</strong></p><pre><code class="language-text">#1A (L2017252280:1223:1456:1:4): H='K27M' [159:163], T='glioblastomas' [205:218]
+  s[163:205] == "-mutant DMG, IDH-wildtype, and IDH-mutant " -&gt; FormalRejection("1A:modifier_capture")
+
+#2B (L2014441914:868:1036):
+  Peer 0:7 (gold TP): H='MK-801' [161:167], T='NMDAR' [144:149], s[149:161] == " antagonist " -&gt; appositive
+  Peer 0:6 (gold FP): H='MK-801' [161:167], T='IL-1β' [52:57], s[57:144] fails _DIRECT_COORD
+  -&gt; (NMDAR, IL-1β) not in exempt -&gt; FormalRejection("0:6", "2B:appositive_capture_conflict")
+  (Coordinated lists like "JAK1, JAK2, and STAT3 inhibitor ruxolitinib" link in exempt and stay kept.)</code></pre><p><strong>Full 1,767-pair triggers (PR #68):</strong> mini 6 fixed / 1 broke (85.7% precision, +0.18 rel, +0.16 joint, 8 calls); sol 5 fixed / 1 broke (83.3% precision, +0.15 rel, +0.13 joint, 9 calls; Layer 1 alone matches sol at 0 calls). Full record: <a href="sources/abcd-formal-results.json" target="_blank" rel="noopener">summary</a>.</p></div></div>
     <table class="study-cases">
       <thead><tr><th>Check</th><th>Real false positive</th><th>Why it rejects</th></tr></thead>
       <tbody>
@@ -2498,9 +2510,9 @@ def certify_cross_clause_bridge(
           <td><code>K27M-mutant</code> binds <code>DMG</code> before the comma, not <code>glioblastomas</code> (L2017252280).</td>
         </tr>
         <tr class="fragment" data-fragment-index="2">
-          <td><code>#2B</code> miniKanren appositive<br><span class="muted">Layer 1 · 0 calls</span></td>
+          <td><code>#2B</code> appositive capture<br><span class="muted">Layer 1 · 0 calls</span></td>
           <td>“…blocked by co-treatment with <code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">IL-1β</span><code class="tag">&lt;/T&gt;</code> and the NMDAR antagonist <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">MK-801</span><code class="tag">&lt;/H&gt;</code>.”</td>
-          <td><code>NMDAR antagonist MK-801</code> already takes <code>ANTAGONIST</code>, and <code>IL-1β</code> is not coordinated with <code>NMDAR</code> (L2014441914).</td>
+          <td><code>NMDAR antagonist MK-801</code> already binds <code>ANTAGONIST</code>; reject any same-sentence peer sharing <code>MK-801</code> whose target is not coordinated with <code>NMDAR</code> (L2014441914).</td>
         </tr>
         <tr class="fragment" data-fragment-index="3">
           <td><code>#4A / #4C</code> sentence break<br><span class="muted">Layer 1 (0) / Layer 2 (1 call)</span></td>
@@ -2512,64 +2524,7 @@ def certify_cross_clause_bridge(
   </div>
   <p class="note fragment" data-fragment-index="4">On all 1,767 pairs, Layer 1 (0 calls) fixes 5 and breaks 1 on both models. Adding Layer 2 <code>#4C</code> (8 calls on mini, 9 on sol) fixes one more on gpt-5.4-mini, reaching 81.9 / 75.2 (+0.18 rel, +0.16 joint) on mini and 83.7 / 77.5 (+0.15 / +0.13) on sol.</p>
   <p class="nav"><a href="#/research-map">Research map</a></p>
-  <aside class="notes">Draft PR #68 (commit 46cf373) adds three small boundary checks on top of A+B+D. Layer 1 runs at zero LLM calls: #1A catches hyphen-bound modifiers like K27M-mutant DMG across a coordinated list boundary (L2017252280), #2B runs miniKanren over all peer pairs in a sentence to catch appositive capture like NMDAR antagonist MK-801 vs IL-1beta (L2014441914), and #4A catches hard cross-sentence breaks without a repeated mention or anaphor while ignoring HGVS single-letter dots like p. A171S and normalizing spacing/hyphens like CA125 and Ca 125. Layer 2 runs certify_cross_clause_bridge only on positive predictions crossing a hard sentence break without a repeated mention (8 calls on mini, 9 on sol across 1,767 pairs), requiring two non-overlapping verbatim spans that straddle every separating sentence break. Combined precision is 85.7% on mini (6 fixed, 1 broke) and 83.3% on sol (5 fixed, 1 broke).</aside>
-</section>
-
-<section id="formal-boundary-walkthrough" class="no-marks walk-slide" data-date="2026-12-07" data-prs="68">
-  <p class="eyebrow">December 7, 2026 · Draft PR #68</p>
-  <h2>How #2B runs in miniKanren</h2>
-  <div class="code-example">
-    <div class="code-reference"><button type="button">Full #1A and #2B traces · source</button><div class="source-panel" role="region" aria-label="Verbatim #2B miniKanren unification trace and #1A modifier capture trace"><p><strong>Layer 1 <code>#2B</code> (<code>solve_sentence_appositive_kanren</code> on <code>EMBASE:L2014441914:868:1036</code>, 0 LLM calls):</strong></p><pre><code class="language-text">Sentence (len=168):
-  "Levels of phosphorylated CREB were also elevated in IL-1β treated cells and this effect was blocked
-   by co-treatment of cells with IL-1β and the NMDAR antagonist MK-801."
-
-Peer 0:7 (gold TP): H='MK-801' [161:167] (DR:BAYPHTH0003837), T='NMDAR' [144:149] (GH:BAYPHTHFAM0059)
-Peer 0:6 (gold FP): H='MK-801' [161:167] (DR:BAYPHTH0003837), T='IL-1β' [52:57]   (GH:BAYPHTH3553)
-
-1. Ground facts (kanren.facts):
-   pair("0:7", (161,167), (144,149))    pos("0:7", "DRUG : GENE - ANTAGONIST")
-   pair("0:6", (161,167), (52,57))      pos("0:6", "DRUG : GENE - ANTAGONIST")
-   same_ent: reflexive (r,r) + shared entity_id pairs
-   coord_pairs: transitive closure of direct_coord | same_ent
-     _DIRECT_COORD = ^\s*(?:,?\s*and\s+|,\s*|/\s*|\s+or\s+)$
-     between IL-1β and NMDAR: " and the " does not match -&gt; ((144,149), (52,57)) not in coord_pairs
-   appos_cap: 0 &lt; 161 - 149 &lt;= 30 and _APPOSITIVE_ROLE.match(s[149:161]) (" antagonist ")
-     -&gt; appos_cap("0:7", (161,167), (144,149), "DRUG : GENE - ANTAGONIST")
-
-2. Substitution trace for lall(appos_cap, pair, same_ent, pos):
-   appos_cap -&gt; {c_app:"0:7", h_app:(161,167), t_app:(144,149), rel:ANTAGONIST}
-   pair      -&gt; branch A: c_other="0:7", h_oth=(161,167), t_oth=(144,149)
-                branch B: c_other="0:6", h_oth=(161,167), t_oth=(52,57)
-   same_ent  -&gt; (161,167) unifies with (161,167) on both branches
-   pos       -&gt; confirms ANTAGONIST on both
-
-3. Guard:
-   branch A: src == dst -&gt; skip (keeps 0:7)
-   branch B: dst not in appos_ids and (t_app, t_oth) not in (same_set | coord_pairs)
-             -&gt; FormalRejection("0:6", "2B:appositive_capture_conflict")</code></pre><p><strong>Layer 1 <code>#1A</code> (<code>check_modifier_capture</code> on <code>EMBASE:L2017252280:1223:1456:1:4</code>, 0 LLM calls):</strong></p><pre><code class="language-text">H='K27M' [159:163], T='glioblastomas' [205:218]
-s[163:205] == "-mutant DMG, IDH-wildtype, and IDH-mutant "
-  - _MODIFIER_CAPTURE matches "-mutant"
-  - first comma gives local_head="DMG" (1 word &lt;= 6)
-  - _COMPETING_MODIFIER matches "-wildtype"/"-mutant" (and "respectively" follows T)
-  -&gt; FormalRejection("1A:modifier_capture")</code></pre><p>Source: <code>experiments/biorelfact_formal.py</code> (Draft PR #68, commit <code>46cf373</code>).</p></div></div>
-    <blockquote class="compact">“…elevated in <code class="tag">&lt;T₂&gt;</code><span class="semantic-mark role-object">IL-1β</span><code class="tag">&lt;/T₂&gt;</code> treated cells and this effect was blocked by co-treatment with IL-1β and the <code class="tag">&lt;T₁&gt;</code><span class="semantic-mark role-object">NMDAR</span><code class="tag">&lt;/T₁&gt;</code> <span class="semantic-mark role-predicate">antagonist</span> <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">MK-801</span><code class="tag">&lt;/H&gt;</code>.”</blockquote>
-    <p class="definitions">Two pairs share this sentence and A+B+D calls both <code>ANTAGONIST</code>: pair <code>0:7</code> (MK-801, NMDAR) is gold, pair <code>0:6</code> (MK-801, IL-1β) is not.</p>
-    <ol class="walk-steps">
-      <li class="fragment" data-fragment-index="1">Turn the sentence's pairs into ground facts with <code>kanren.facts</code>. Because <code>s[149:161]</code> is <code>" antagonist "</code> (matching <code>_APPOSITIVE_ROLE</code>), pair <code>0:7</code> emits <code>appos_cap("0:7", [161:167], [144:149], ANTAGONIST)</code>. We also compute <code>coord_pairs</code> as the transitive closure of <code>same_ent</code> and direct list separators (<code>and</code>, <code>,</code>, <code>/</code>, <code>or</code>); <code>" and the "</code> does not match, so <code>NMDAR</code> and <code>IL-1β</code> stay unconnected.</li>
-      <li class="fragment" data-fragment-index="2">Join the relations in one <code>kanren.run</code> query:
-        <pre><code class="language-python">run(0, (c_app, c_other, t_app, t_oth, rel),
-    lall(appos_cap(c_app, h_app, t_app, rel),
-         pair(c_other, h_oth, t_oth),
-         same_ent(h_app, h_oth),
-         pos(c_other, rel)))</code></pre>
-        <code>c_app</code> binds to <code>"0:7"</code> and <code>h_app</code> unifies with <code>h_oth</code> on <code>MK-801 [161:167]</code>, yielding two branches: <code>c_other = "0:7"</code> and <code>c_other = "0:6"</code>.
-      </li>
-      <li class="fragment" data-fragment-index="3">Filter the matches. Branch <code>0:7</code> is skipped (<code>src == dst</code>), keeping the true positive. For <code>0:6</code>, it is not an appositive itself and <code>(NMDAR, IL-1β)</code> is not in <code>same_set</code> or <code>coord_pairs</code>, so it flips to <code>NO_RELATION</code>.</li>
-    </ol>
-  </div>
-  <p class="note fragment" data-fragment-index="4">For a coordinated target list like “JAK1, JAK2, and STAT3 inhibitor ruxolitinib”, all three targets link transitively in <code>coord_pairs</code>, so the guard leaves them alone.</p>
-  <p class="nav"><a href="#/research-map">Research map</a></p>
-  <aside class="notes">Mechanical walkthrough of Layer 1 #2B (solve_sentence_appositive_kanren in experiments/biorelfact_formal.py) on EMBASE:L2014441914:868:1036. All pairs sharing (document_id, sentence_start) are loaded into four miniKanren relations: pair, pos, same_ent (reflexive plus shared entity IDs), and appos_cap (when a DRUG : GENE prediction has 0 &lt; hs - te &lt;= 30 and sentence[te:hs] matches _APPOSITIVE_ROLE). Separately, coord_pairs computes the transitive closure of same_ent and direct list separators matching _DIRECT_COORD; here " and the " fails _DIRECT_COORD so NMDAR and IL-1beta are not coordinated. kanren.run joins appos_cap, pair, same_ent, and pos over the shared drug span [161:167], yielding 0:7 and 0:6. The post-unification guard skips src == dst (preserving 0:7), skips anything in appos_ids, same_set, or coord_pairs (preserving coordinated target lists like "JAK1, JAK2, and STAT3 inhibitor ruxolitinib"), and rejects 0:6 with 2B:appositive_capture_conflict at zero LLM calls.</aside>
+  <aside class="notes">Draft PR #68 (commit 27585a6) adds three small boundary checks on top of A+B+D. Layer 1 runs at zero LLM calls in plain Python: #1A catches hyphen-bound modifiers like K27M-mutant DMG across a coordinated list boundary (L2017252280), #2B scans peer pairs in the same sentence and rejects any non-appositive peer sharing the same drug and relation whose target is not coordinated with the appositive target (like NMDAR antagonist MK-801 vs IL-1beta in L2014441914, while keeping coordinated target lists like JAK1, JAK2, and STAT3 inhibitor ruxolitinib), and #4A catches hard cross-sentence breaks without a repeated mention or anaphor while ignoring HGVS single-letter dots like p. A171S and normalizing spacing/hyphens like CA125 and Ca 125. Layer 2 runs certify_cross_clause_bridge only on positive predictions crossing a hard sentence break without a repeated mention (8 calls on mini, 9 on sol across 1,767 pairs), requiring two non-overlapping verbatim spans that straddle every separating sentence break. Combined precision is 85.7% on mini (6 fixed, 1 broke) and 83.3% on sol (5 fixed, 1 broke).</aside>
 </section>
 
 <section id="formal-bridge-walkthrough" class="no-marks walk-slide" data-date="2026-12-07" data-prs="68">
@@ -2605,7 +2560,7 @@ Pair 2:4 (gold NO_RELATION):
    - L2010053705 returns UnlinkedBridge(links_head_and_tail=False) -&gt; 4C:missing_cross_clause_bridge
    - LinkedBridge(b, r) passes iff all((b.end &lt;= k &lt;= r.start) or (r.end &lt;= k &lt;= b.start) for k in breaks)
    - Bridged TP ("Mice developed mechanical allodynia after injury. This phenotype was reversed by gabapentin."):
-     breaks=(50,), referent_span=[15:35], bridge_span=[50:64] -&gt; 35 &lt;= 50 &lt;= 50 -&gt; FormalAccepted()</code></pre><p>Source: <code>experiments/biorelfact_formal.py</code> and <code>biorelfact_formal_skills.py</code> (Draft PR #68, commit <code>46cf373</code>).</p></div></div>
+     breaks=(50,), referent_span=[15:35], bridge_span=[50:64] -&gt; 35 &lt;= 50 &lt;= 50 -&gt; FormalAccepted()</code></pre><p>Source: <code>experiments/biorelfact_formal.py</code> and <code>biorelfact_formal_skills.py</code> (Draft PR #68, commit <code>27585a6</code>).</p></div></div>
     <blockquote class="compact">“…<code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">mechanical allodynia</span><code class="tag">&lt;/T&gt;</code> and thermal hyperalgesia, which were completely reverted by a single administration of MSC. <strong>|</strong> Repeated oral treatment with <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">gabapentin</span><code class="tag">&lt;/H&gt;</code> (70 mg/kg) induced only transient antinociception.”</blockquote>
     <p class="definitions">A+B+D predicts <code>THERAPEUTIC_USE</code> from world knowledge about gabapentin, even though MSC is what reverted allodynia.</p>
     <ol class="walk-steps">
@@ -2899,6 +2854,7 @@ Sentence: Results Present study revealed that TF rs3917615 and rs958587 and APOH
     'target-a-recovery': 'verified-bilateral-q2-walkthrough',
     'target-b-surgical': 'verified-bilateral-q2-walkthrough',
     'target-d-facticity': 'verified-bilateral-q2-walkthrough',
+    'formal-boundary-walkthrough': 'formal-boundary-proofs',
   };
   const linkedSlide = location.hash.split('/')[1];
   if (Object.hasOwn(mergedSlides, linkedSlide)) history.replaceState(null, '', `#/${mergedSlides[linkedSlide]}`);
