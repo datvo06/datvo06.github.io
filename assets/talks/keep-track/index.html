@@ -431,9 +431,16 @@
     .reveal .research-position { position: absolute; right: 24px; top: 12px; z-index: 25; font-size: 16px; background: white; padding-left: 10px; }
     .reveal .objective { margin: 24px 0; padding: 22px; background: #f4f6fa; border-left: 4px solid var(--blue); }
     .reveal .objective math { font-size: 1.12em; }
-    #joint-support-formula .objective { margin: 0.35em 0 0.55em; padding: 14px 18px; }
-    #joint-support-formula .objective math { font-size: 0.86em; }
-    #joint-support-formula .objective math + math { margin-top: 0.35em; }
+    #joint-support-formula h2 { margin-bottom: 0.16em; }
+    #joint-support-formula .objective { margin: 0.2em 0 0.35em; padding: 10px 16px; }
+    #joint-support-formula .objective math { font-size: 0.84em; }
+    #joint-support-formula .objective math + math { margin-top: 0.28em; }
+    #joint-support-formula .arch-diagram { display: block; width: 100%; height: auto; margin: 0.2em 0 0.35em; }
+    #joint-support-formula table.handler-map { width: 100%; font-size: 0.52em; line-height: 1.32; margin: 0.2em 0 0.25em; }
+    #joint-support-formula table.handler-map th, #joint-support-formula table.handler-map td { padding: 4px 8px; }
+    #joint-support-formula table.handler-map th:first-child, #joint-support-formula table.handler-map td:first-child { white-space: nowrap; }
+    #joint-support-formula .note { margin: 0.2em 0 0; font-size: 0.56em; }
+    #joint-support-formula .nav { margin-top: 0.35em; font-size: 0.58em; }
     .reveal .objective-terms { font-size: 0.66em; line-height: 1.5; }
     .context-stack { margin: 18px 0; padding: 16px 22px; border: 2px solid #aebcd5; border-radius: 8px; background: #f4f6fa; }
     .context-stack .frame-label { font-family: "IBM Plex Mono", monospace; font-size: 0.65em; }
@@ -683,6 +690,7 @@
   </table>
   <p class="compact"><code>Failure</code> means the search ends without an accepted program. For example, all 32 allowed model calls are used without a passing result.</p>
   <p class="note">Illustrative outcomes for the same sentence. Predicate refinement and source-backed negation use no text-edit budget.</p>
+  <p class="nav"><a href="#/joint-support-formula">Skip to canonical Keep Track architecture →</a></p>
   <aside class="notes">This explains the first-accepted synthesis loop shown on the next slide. Accepted and Refusal describe one proposed program's checked execution; Failure describes the search exhausting its request allowance. The later host-search milestone evaluates multiple passing proposals. Policy and result types remain simplified conceptual names. Sources: <a href="https://github.com/datvo06/keep-track/pull/6">#6</a>, <a href="https://github.com/datvo06/keep-track/pull/10">#10</a>.</aside>
 </section>
 
@@ -2581,14 +2589,18 @@ Pair 2:4 (gold NO_RELATION):
   <aside class="notes">Mechanical walkthrough of Layer 1 #4A and Layer 2 #4C (verify_cross_clause_bridge in experiments/biorelfact_formal.py) on EMBASE:L2010053705:866:1158:2:4. First, _find_sentence_breaks locates hard sentence boundaries between head and tail while skipping abbreviations and single-letter HGVS dots (p. A171S). Here it finds k = 202 between mechanical allodynia [89:109] and gabapentin [231:241]. Next, _has_repeated_mention checks whether either entity appears in the other sentence after splitting letter/digit boundaries (matching CA125 with Ca 125). When neither repeats and sentence 2 lacks an anaphor (this, these, such), Layer 1 #4A already rejects at 0 calls; Layer 2 #4C runs on every unrepeated hard break (just 8 calls on mini and 9 on sol across all 1,767 pairs). Inside KeepTrackHandler, certify_cross_clause_bridge returns LinkedBridge or UnlinkedBridge. Any LinkedBridge must supply two non-overlapping verbatim SentenceCited spans resolved by unique find_span (fabrications raise DecodingError and reject), and deterministic Python checks that those two spans lie on opposite sides of every break k. L2010053705 returns UnlinkedBridge(False) and flips to NO_RELATION, while genuinely bridged pairs like "Mice developed mechanical allodynia after injury. This phenotype was reversed by gabapentin." straddle k = 50 and pass.</aside>
 </section>
 
-<section id="joint-support-formula" class="no-marks walk-slide" data-date="2026-12-08" data-prs="69,70">
-  <p class="eyebrow">December 8, 2026 · PRs #69, #70 · canonical unified frontend</p>
-  <h2>One handler pipeline for closed and open models</h2>
-  <p class="definitions">Replacing the 8-attempt Python search loop with 3 upfront draws under <code>GroundedSpanHandler</code>, <code>SupportLedger</code>, and a composable <code>audit_claim</code> effect unifies closed and open models into one pipeline.</p>
+<section id="joint-support-formula" class="no-marks walk-slide" data-date="2026-12-08" data-prs="68,69,70">
+  <p class="eyebrow">Canonical architecture · PRs #68, #69, #70 · one pipeline for closed and open models</p>
+  <h2>Canonical Keep Track: algebraic effect handlers</h2>
   <div class="code-example">
     <div class="code-reference"><button type="button">Handlers &amp; formula · source</button><div class="source-panel" role="region" aria-label="Native effectful GroundedSpanHandler, SupportLedger, audit_claim handlers, and full 1,767 gpt-5.4-mini and gpt-oss-20b comparisons"><p><strong>Unified formula (no search traces, verbatim span certification):</strong></p><pre><code class="language-text">y_hat(x) = Phi_bound(Maj_3^Q2(H_audit(Condorcet_5^Q1(
     Read(Union_{k=1..3} [[extract_certified_claims(x)]]_(H_KT o H_ground)) U {NO_RELATION}
-))))</code></pre><p><strong>Native effectful constructs (<code>experiments/biorelfact_grounded.py</code> &amp; <code>experiments/biorelfact_audit.py</code>, PR #70 commit <code>ec4d732</code>):</strong></p><pre><code class="language-python">@defop
+))))   with n0(r) recorded by H_ledger (SupportLedger)</code></pre><p><strong>Native effectful constructs (<code>experiments/biorelfact_grounded.py</code> &amp; <code>experiments/biorelfact_audit.py</code>, PR #70 commit <code>ec4d732</code>):</strong></p><pre><code class="language-python">with handler(KeepTrackHandler(corpus, context)), \
+     handler(GroundedSpanHandler()), \
+     handler(SupportLedger()) as ledger:
+    claims = extract_certified_claims(case)   # K=3 draws -> C(x), n0(r)
+
+@defop
 def audit_claim(
     case: PairInput, read: ReadClaim, *, needed: int = 1
 ) -&gt; Claim | Literal["NO_RELATION"]:
@@ -2616,7 +2628,7 @@ def audit_claim(
         <mo stretchy="false">)</mo>
         <mo stretchy="false">)</mo>
       </math>
-      <math display="block" aria-label="where C(x) equals the union for k from 1 to 3 of the denotation of extract(x) under H_KT composed with H_ground">
+      <math display="block" aria-label="where C(x) equals the union for k from 1 to 3 of extract(x) under H_KT composed with H_ground, and H_ledger records n0(r)">
         <mi>𝒞</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo>
         <mo>=</mo>
         <munderover><mo>⋃</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mn>3</mn></munderover>
@@ -2624,17 +2636,123 @@ def audit_claim(
           <mrow><mo stretchy="false">⟦</mo><mi mathvariant="normal">extract</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">⟧</mo></mrow>
           <mrow><msub><mi>ℋ</mi><mtext>KT</mtext></msub><mo>∘</mo><msub><mi>ℋ</mi><mtext>ground</mtext></msub></mrow>
         </msub>
+        <mo>,</mo>
+        <mspace width="1.1em"/>
+        <msub><mi>n</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo>
+        <mo>←</mo>
+        <msub><mi>ℋ</mi><mtext>ledger</mtext></msub>
       </math>
     </div>
-    <ol class="walk-steps">
-      <li class="fragment" data-fragment-index="1"><code>GroundedSpanHandler</code> layers over <code>KeepTrackHandler</code> via <code>fwd()</code>: 3 upfront quote draws compile directly through <code>evaluate_program</code>, raising the certified ceiling to 91.8% on <code>gpt-5.4-mini</code> and 90.3% on <code>gpt-oss-20b</code>.</li>
-      <li class="fragment" data-fragment-index="2"><code>SupportLedger</code> records draw multiplicity (<code>n0</code>) via <code>@defop</code>. Stage 2 is formulated as one <code>@defop audit_claim</code> effect (<code>CheckStage = "semantic"</code>), keeping verifier prompts isolated from Q1 while composing <code>JointSupportAuditHandler</code> / <code>StrictJointSupportAuditHandler</code> over <code>UniformAuditHandler</code> or <code>BilateralAuditHandler</code> via <code>fwd()</code>.</li>
-      <li class="fragment" data-fragment-index="3">Every accepted claim passes calibrated 3-vote Q2 facticity and Layer 1 syntactic boundary checks (0 extra LLM calls), backed by verbatim <code>SpanProof</code> trees.</li>
-    </ol>
+    <svg class="arch-diagram" viewBox="0 0 1160 226" role="img" aria-label="Block diagram of the canonical Keep Track handler stack from tagged input through H_KT, H_ground, H_ledger side-channel, Condorcet_5^Q1, H_audit, Maj_3^Q2, and Phi_bound">
+      <defs>
+        <marker id="kt-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+        </marker>
+        <marker id="kt-arr-ledger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b338a"/>
+        </marker>
+        <marker id="kt-arr-reject" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#b42318"/>
+        </marker>
+      </defs>
+
+      <!-- Input -->
+      <rect x="4" y="54" width="100" height="58" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="54" y="79" text-anchor="middle" style="font-size: 11.5px; font-weight: 600; fill: #0f172a;">x = (s, &lt;H&gt;, &lt;T&gt;)</text>
+      <text x="54" y="97" text-anchor="middle" style="font-size: 10px; fill: #64748b;">tagged pair</text>
+      <line x1="104" y1="83" x2="122" y2="83" stroke="#334155" stroke-width="1.8" marker-end="url(#kt-arr)"/>
+
+      <!-- Stage 0: H_KT o H_ground + H_ledger -->
+      <g class="fragment" data-fragment-index="1">
+        <rect x="126" y="8" width="280" height="152" rx="8" fill="#eaf1fb" stroke="#174ea6" stroke-width="2"/>
+        <text x="266" y="27" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #174ea6;">ℋ<tspan dy="3" font-size="8.5">KT</tspan><tspan dy="-3"> · KeepTrackHandler</tspan></text>
+        <text x="266" y="42" text-anchor="middle" style="font-size: 10px; fill: #334155;">find_span + evaluate_program → SpanProof</text>
+
+        <rect x="138" y="51" width="256" height="60" rx="6" fill="#ffffff" stroke="#174ea6" stroke-width="1.4"/>
+        <text x="266" y="69" text-anchor="middle" style="font-size: 11.5px; font-weight: 700; fill: #0f172a;">ℋ<tspan dy="3" font-size="8.5">ground</tspan><tspan dy="-3"> · GroundedSpanHandler</tspan></text>
+        <text x="266" y="85" text-anchor="middle" style="font-size: 10.2px; fill: #475569;">layered via fwd() · 3 structured quote draws</text>
+        <text x="266" y="101" text-anchor="middle" style="font-size: 10px; font-weight: 600; fill: #174ea6;">compiles directly to 𝒞(x) · 0 code synthesis</text>
+
+        <rect x="138" y="119" width="256" height="32" rx="5" fill="#f5effb" stroke="#6b338a" stroke-width="1.4" stroke-dasharray="4 2"/>
+        <text x="266" y="139" text-anchor="middle" style="font-size: 10.8px; font-weight: 700; fill: #6b338a;">ℋ<tspan dy="3" font-size="8">ledger</tspan><tspan dy="-3"> · SupportLedger: records n</tspan><tspan dy="3" font-size="8">0</tspan><tspan dy="-3"> ∈ {1..3}</tspan></text>
+
+        <line x1="406" y1="83" x2="440" y2="83" stroke="#334155" stroke-width="1.8" marker-end="url(#kt-arr)"/>
+        <text x="424" y="75" text-anchor="middle" style="font-size: 10.5px; font-weight: 600; fill: #334155;">𝒞(x)</text>
+      </g>
+
+      <!-- Stage 1: Condorcet_5^Q1 -->
+      <g class="fragment" data-fragment-index="2">
+        <rect x="444" y="24" width="172" height="118" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>
+        <text x="530" y="45" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #0f172a;">Stage 1 · Condorcet<tspan dy="3" font-size="8.5">5</tspan><tspan dy="-7" font-size="8.5">Q1</tspan></text>
+        <text x="530" y="65" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #1e293b;">Read(𝒞(x)) ∪ {⊥}</text>
+        <text x="530" y="84" text-anchor="middle" style="font-size: 10.2px; fill: #475569;">Blind proof readings</text>
+        <text x="530" y="100" text-anchor="middle" style="font-size: 10.2px; fill: #475569;">5 shuffled orders</text>
+        <text x="530" y="117" text-anchor="middle" style="font-size: 9.8px; fill: #64748b;">Pairwise maj. (Borda tie)</text>
+
+        <line x1="530" y1="142" x2="530" y2="170" stroke="#b42318" stroke-width="1.4" stroke-dasharray="3 2" marker-end="url(#kt-arr-reject)"/>
+        <text x="530" y="185" text-anchor="middle" style="font-size: 10px; font-weight: 600; fill: #b42318;">⊥ → NO_RELATION</text>
+
+        <line x1="616" y1="83" x2="648" y2="83" stroke="#334155" stroke-width="1.8" marker-end="url(#kt-arr)"/>
+        <text x="633" y="75" text-anchor="middle" style="font-size: 10.5px; font-weight: 600; fill: #334155;">r*</text>
+      </g>
+
+      <!-- Stage 2: H_audit + SupportLedger side-channel -->
+      <g class="fragment" data-fragment-index="3">
+        <rect x="652" y="8" width="236" height="152" rx="8" fill="#eef7f2" stroke="#00654c" stroke-width="2"/>
+        <text x="770" y="27" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #00654c;">ℋ<tspan dy="3" font-size="8.5">audit</tspan><tspan dy="-3"> · @defop audit_claim</tspan></text>
+        <text x="770" y="42" text-anchor="middle" style="font-size: 10px; fill: #334155;">CheckStage = "semantic" (isolated prompt)</text>
+
+        <rect x="664" y="51" width="212" height="44" rx="5" fill="#f5effb" stroke="#6b338a" stroke-width="1.4"/>
+        <text x="770" y="68" text-anchor="middle" style="font-size: 11px; font-weight: 700; fill: #6b338a;">JointSupportAuditHandler</text>
+        <text x="770" y="84" text-anchor="middle" style="font-size: 10px; fill: #334155;">reads n<tspan dy="2.5" font-size="7.5">0</tspan><tspan dy="-2.5">; enforces n</tspan><tspan dy="2.5" font-size="7.5">0</tspan><tspan dy="-2.5"> + n</tspan><tspan dy="2.5" font-size="7.5">2</tspan><tspan dy="-2.5"> ≥ τ</tspan></text>
+
+        <rect x="664" y="102" width="212" height="49" rx="5" fill="#ffffff" stroke="#00654c" stroke-width="1.4"/>
+        <text x="770" y="119" text-anchor="middle" style="font-size: 10.8px; font-weight: 700; fill: #0f172a;">fwd() → Uniform / Bilateral</text>
+        <text x="770" y="134" text-anchor="middle" style="font-size: 10px; fill: #475569;">guideline check, 3 votes → n<tspan dy="2.5" font-size="7.5">2</tspan></text>
+        <text x="770" y="146" text-anchor="middle" style="font-size: 9.4px; fill: #64748b;">(0 LLM calls if n<tspan dy="2" font-size="7.5">0</tspan><tspan dy="-2"> + 3 &lt; τ)</tspan></text>
+
+        <!-- Purple SupportLedger side-channel bypassing Q1 -->
+        <path d="M 266 151 L 266 212 L 722 212 L 722 164" fill="none" stroke="#6b338a" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#kt-arr-ledger)"/>
+        <rect x="366" y="201" width="256" height="19" rx="4" fill="#ffffff"/>
+        <text x="494" y="214" text-anchor="middle" style="font-size: 10.2px; font-weight: 600; fill: #6b338a;">SupportLedger side-channel: n<tspan dy="2.5" font-size="7.5">0</tspan><tspan dy="-2.5"> (bypasses Q1)</tspan></text>
+
+        <line x1="836" y1="160" x2="836" y2="180" stroke="#b42318" stroke-width="1.4" stroke-dasharray="3 2" marker-end="url(#kt-arr-reject)"/>
+        <text x="836" y="195" text-anchor="middle" style="font-size: 10px; font-weight: 600; fill: #b42318;">reject → NO_RELATION</text>
+
+        <line x1="888" y1="83" x2="910" y2="83" stroke="#334155" stroke-width="1.8" marker-end="url(#kt-arr)"/>
+      </g>
+
+      <!-- Stage 3 & 4: Maj_3^Q2 -> Phi_bound -> PairLabel -->
+      <g class="fragment" data-fragment-index="4">
+        <rect x="914" y="36" width="108" height="94" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>
+        <text x="968" y="57" text-anchor="middle" style="font-size: 11.5px; font-weight: 700; fill: #0f172a;">Stage 3 · Maj<tspan dy="3" font-size="8">3</tspan><tspan dy="-7" font-size="8">Q2</tspan></text>
+        <text x="968" y="77" text-anchor="middle" style="font-size: 10px; fill: #475569;">Calibrated 3-vote</text>
+        <text x="968" y="93" text-anchor="middle" style="font-size: 10px; fill: #475569;">facticity</text>
+        <text x="968" y="111" text-anchor="middle" style="font-size: 9.5px; fill: #64748b;">(drops synthesis)</text>
+
+        <line x1="1022" y1="83" x2="1042" y2="83" stroke="#334155" stroke-width="1.8" marker-end="url(#kt-arr)"/>
+
+        <rect x="1046" y="36" width="110" height="94" rx="8" fill="#fff6ce" stroke="#8a6d00" stroke-width="1.6"/>
+        <text x="1101" y="57" text-anchor="middle" style="font-size: 11.5px; font-weight: 700; fill: #625200;">Stage 4 · Φ<tspan dy="3" font-size="8">bound</tspan></text>
+        <text x="1101" y="77" text-anchor="middle" style="font-size: 10.2px; fill: #334155;">#1A / #2B / #4A</text>
+        <text x="1101" y="93" text-anchor="middle" style="font-size: 10px; fill: #625200;">0 LLM calls</text>
+        <text x="1101" y="113" text-anchor="middle" style="font-size: 11px; font-weight: 700; fill: #0f172a;">→ PairLabel</text>
+      </g>
+    </svg>
+    <table class="handler-map">
+      <thead><tr><th>Handler / operator</th><th>Composition role</th><th>Hard check &amp; signal</th></tr></thead>
+      <tbody>
+        <tr><td><strong>ℋ<sub>KT</sub></strong> (<code>KeepTrackHandler</code>)</td><td>Core effect handler wrapping extraction</td><td>Verifies verbatim <code>find_span</code> offsets via <code>evaluate_program</code>; emits certified <code>SpanProof</code> trees</td></tr>
+        <tr><td><strong>ℋ<sub>ground</sub></strong> (<code>GroundedSpanHandler</code>)</td><td>Layered over ℋ<sub>KT</sub> via <code>fwd()</code></td><td>Lowers 3 structured quote draws into 𝒞(x) with 0 code synthesis (91.8% mini / 90.3% oss ceiling)</td></tr>
+        <tr><td><strong>ℋ<sub>ledger</sub></strong> (<code>SupportLedger</code>)</td><td>Side-channel <code>@defop</code> across the 3 draws</td><td>Counts per-relation draw multiplicity n<sub>0</sub> ∈ {1..3} and forwards it past Q1 to Stage 2</td></tr>
+        <tr><td><strong>ℋ<sub>audit</sub></strong> (<code>@defop audit_claim</code>)</td><td>Semantic stage (<code>CheckStage="semantic"</code>)</td><td>Isolated guideline audit; <code>JointSupportAuditHandler</code> (n<sub>0</sub> + n<sub>2</sub> ≥ τ) wraps <code>Uniform</code>/<code>Bilateral</code> via <code>fwd()</code></td></tr>
+        <tr><td><strong>Condorcet<sub>5</sub><sup>Q1</sup></strong>, <strong>Maj<sub>3</sub><sup>Q2</sup></strong>, <strong>Φ<sub>bound</sub></strong></td><td>Selection, facticity, and syntactic gate</td><td>5-shuffle blind reading vs. ⊥, calibrated 3-vote facticity, and 0-call boundary rules (<code>#1A/#2B/#4A</code>)</td></tr>
+      </tbody>
+    </table>
   </div>
-  <p class="note fragment" data-fragment-index="4">The exact same handler stack runs on closed and open models, without a legacy Python search loop.</p>
-  <p class="nav"><a href="#/research-map">Research map</a></p>
-  <aside class="notes">Unified handler formulation across closed and open models (PR #69 commit 141429c and PR #70 commit ec4d732). GroundedSpanHandler layered over KeepTrackHandler via fwd() lowers 3 upfront quote draws directly into checked PairProgram trees via evaluate_program, replacing the 8-attempt Python search loop. SupportLedger carries per-relation draw multiplicity n0 to Stage 2, where semantic verification is expressed as a single @defop audit_claim effect (experiments/biorelfact_audit.py, mapping to CheckStage='semantic') interpreted by composable UniformAuditHandler, BilateralAuditHandler, JointSupportAuditHandler (tau=4), and StrictJointSupportAuditHandler (tau=5, pruning n0=1 at zero LLM calls).</aside>
+  <p class="note">One self-contained handler stack runs identically on closed and open models, with no legacy Python search loop.</p>
+  <p class="nav"><a href="#/open-models-flagship">Canonical results →</a> <a href="#/research-map">Research map</a></p>
+  <aside class="notes">Self-contained canonical Keep Track architecture slide designed to follow directly after the synthesis introduction. Every symbol in the top MathML formula maps 1-to-1 onto a block in the diagram and a row in the handler reference table. Stage 0 composes KeepTrackHandler (H_KT, verbatim find_span and evaluate_program -> SpanProof) with GroundedSpanHandler (H_ground via fwd(), compiling 3 structured quote draws into C(x) without free-form Python synthesis, achieving 91.8% ceiling on gpt-5.4-mini and 90.3% on gpt-oss-20b). SupportLedger (H_ledger) records draw multiplicity n0 in {1..3} as a side-channel effect bypassing Q1. Stage 1 runs Condorcet_5^Q1 over blind proof readings Read(C(x)) union {bottom}, short-circuiting bottom to NO_RELATION. Stage 2 expresses semantic audit as a single @defop audit_claim effect (CheckStage='semantic', experiments/biorelfact_audit.py, PR #70 commit ec4d732), where JointSupportAuditHandler reads n0 from SupportLedger, enforces n0 + n2 >= tau (short-circuiting at 0 LLM calls if n0 + 3 < tau), and forwards via fwd() to isolated UniformAuditHandler or BilateralAuditHandler. Stage 3 runs calibrated 3-vote Q2 facticity with synthesis facticity stripped, and Stage 4 applies zero-call syntactic boundary rules Phi_bound (#1A, #2B, #4A).</aside>
 </section>
 
 <section id="open-models-flagship" class="no-marks" data-date="2026-12-08" data-prs="69,70">
@@ -3140,7 +3258,7 @@ Sentence: Results Present study revealed that TF rs3917615 and rs958587 and APOH
     }
     // These authored examples use a fixed vocabulary; roles follow each example.
     const words = /\b(?:Drug A|Drug C|Gene [BCD]|Truck T|Road R|subjects?|predicates?|objects?|relations?|blocks?|inhibits?|Accepted|Refusals?|Failures?|NOT|assay [XY])\b|(?<=does )not\b|(?<=[“"'])not(?=[”"'])|\bnever(?= inhibits|[”"'])/gi;
-    for (const node of textNodes('.notes, script, style, math, .no-marks')) {
+    for (const node of textNodes('.notes, script, style, math, svg, .no-marks')) {
       const block = node.parentElement.closest('tr, p, blockquote, li, pre, button, figcaption, h2') || node.parentElement;
       const reversed = /Gene B(?:\s+blocks\s+|,\s*blocks,\s*)Drug A|Gene B as subject/.test(block.textContent);
       const marks = [];
@@ -3269,7 +3387,7 @@ Sentence: Results Present study revealed that TF rs3917615 and rs958587 and APOH
     for (const event of ['fragmentshown', 'fragmenthidden', 'slidechanged']) Reveal.on(event, refreshCharts);
     // BioRelFact relation labels are marked on every slide, outside notes, code blocks and verbatim proof steps.
     const labels = /\b(?:(?:DRUG|GENE|GENEVARIANT) : (?:DISEASE\/PHENOTYPE|DISEASE|GENE) - )?(?:THERAPEUTIC_USE|CAUSAL_EFFECT|ANTAGONIST|AGONIST|MODULATES|BIOMARKER|ASSOCIATION)\b|\bNO_RELATION\b/g;
-    for (const node of textNodes('.notes, script, style, math, pre, .relation-proof code, .semantic-mark')) {
+    for (const node of textNodes('.notes, script, style, math, svg, pre, .relation-proof code, .semantic-mark')) {
       mark(node, Array.from(node.textContent.matchAll(labels), match => ({index: match.index, word: match[0], role: 'relation', title: 'Relation label'})));
     }
     Reveal.layout();
