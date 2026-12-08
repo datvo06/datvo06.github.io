@@ -287,6 +287,7 @@
     .vq-tip::after { content: ""; position: absolute; left: 0; bottom: 100%; width: 100%; height: 12px; }
     .vq-tip-up::after { bottom: auto; top: 100%; }
     .vq-tip b { display: block; margin-bottom: 4px; color: #93c5fd; font-weight: 600; font-size: 14px; }
+    .reveal .vq-tip strong { color: #f8fafc; }
     .vq-tip .vq-tip-p { display: block; margin: 0 0 6px; line-height: 1.42; }
     .vq-tip .vq-tip-p:last-child { margin-bottom: 0; }
     .vq-tip code { background: #ffffff1a; color: #e2e8f0; padding: 0 3px; border-radius: 3px; font-size: 12.5px; }
@@ -439,6 +440,9 @@
     #joint-support-formula table.handler-map { width: 100%; font-size: 0.52em; line-height: 1.32; margin: 0.2em 0 0.25em; }
     #joint-support-formula table.handler-map th, #joint-support-formula table.handler-map td { padding: 4px 8px; }
     #joint-support-formula table.handler-map th:first-child, #joint-support-formula table.handler-map td:first-child { white-space: nowrap; }
+    #joint-support-formula .vq-tip-ground { width: 680px; font-size: 13px; line-height: 1.4; }
+    #joint-support-formula .vq-tip-ground .vq-tip-step { display: block; margin: 0 0 5px; padding-left: 1.25em; text-indent: -1.25em; }
+    #joint-support-formula .vq-tip-ground .vq-tip-step:last-child { margin-bottom: 0; }
     #joint-support-formula .note { margin: 0.2em 0 0; font-size: 0.56em; }
     #joint-support-formula .nav { margin-top: 0.35em; font-size: 0.58em; }
     .reveal .objective-terms { font-size: 0.66em; line-height: 1.5; }
@@ -2593,10 +2597,8 @@ Pair 2:4 (gold NO_RELATION):
   <p class="eyebrow">Canonical architecture · PRs #68, #69, #70 · one pipeline for closed and open models</p>
   <h2>Canonical Keep Track: algebraic effect handlers</h2>
   <div class="code-example">
-    <div class="code-reference"><button type="button">Handlers &amp; formula · source</button><div class="source-panel" role="region" aria-label="Native effectful GroundedSpanHandler, SupportLedger, audit_claim handlers, and full 1,767 gpt-5.4-mini and gpt-oss-20b comparisons"><p><strong>Unified formula (no search traces, verbatim span certification):</strong></p><pre><code class="language-text">y_hat(x) = Phi_bound(Maj_3^Q2(H_audit(Condorcet_5^Q1(
-    Read(Union_{k=1..3} [[extract_certified_claims(x)]]_(H_KT o H_ground)) U {NO_RELATION}
-))))   with n0(r) recorded by H_ledger (SupportLedger)</code></pre><p><strong>Native effectful constructs (<code>experiments/biorelfact_grounded.py</code> &amp; <code>experiments/biorelfact_audit.py</code>, PR #70 commit <code>ec4d732</code>):</strong></p><pre><code class="language-python">with handler(KeepTrackHandler(corpus, context)), \
-     handler(GroundedSpanHandler()), \
+    <div class="code-reference"><button type="button">Handlers · source</button><div class="source-panel" role="region" aria-label="Native effectful GroundedSpanHandler, SupportLedger, audit_claim handlers, and full 1,767 gpt-5.4-mini and gpt-oss-20b comparisons"><p><strong>Native effectful constructs (<code>experiments/biorelfact_grounded.py</code> &amp; <code>experiments/biorelfact_audit.py</code>, PR #70 commit <code>ec4d732</code>):</strong></p><pre><code class="language-python">with handler(KeepTrackHandler(corpus, context)), \
+     handler(GroundedSpanHandler(case, max_words=8)), \
      handler(SupportLedger()) as ledger:
     claims = extract_certified_claims(case)   # K=3 draws -> C(x), n0(r)
 
@@ -2668,10 +2670,13 @@ def audit_claim(
         <text x="266" y="27" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #174ea6;">ℋ<tspan dy="3" font-size="8.5">KT</tspan><tspan dy="-3"> · KeepTrackHandler</tspan></text>
         <text x="266" y="42" text-anchor="middle" style="font-size: 10px; fill: #334155;">find_span + evaluate_program → SpanProof</text>
 
-        <rect x="138" y="51" width="256" height="60" rx="6" fill="#ffffff" stroke="#174ea6" stroke-width="1.4"/>
-        <text x="266" y="69" text-anchor="middle" style="font-size: 11.5px; font-weight: 700; fill: #0f172a;">ℋ<tspan dy="3" font-size="8.5">ground</tspan><tspan dy="-3"> · GroundedSpanHandler</tspan></text>
-        <text x="266" y="85" text-anchor="middle" style="font-size: 10.2px; fill: #475569;">layered via fwd() · 3 structured quote draws</text>
-        <text x="266" y="101" text-anchor="middle" style="font-size: 10px; font-weight: 600; fill: #174ea6;">compiles directly to 𝒞(x) · 0 code synthesis</text>
+        <g>
+          <title>GroundedSpanHandler(case: PairInput, max_words: int = 8) intercepts find_span(doc: CertifiedDoc, phrase: str, *, occurrence: int | None = None) -&gt; ExtractedSpan. Hover GroundedSpanHandler in the table below for the step-by-step trace.</title>
+          <rect x="138" y="51" width="256" height="60" rx="6" fill="#ffffff" stroke="#174ea6" stroke-width="1.4"/>
+          <text x="266" y="69" text-anchor="middle" style="font-size: 11.5px; font-weight: 700; fill: #0f172a;">ℋ<tspan dy="3" font-size="8.5">ground</tspan><tspan dy="-3"> · GroundedSpanHandler</tspan></text>
+          <text x="266" y="85" text-anchor="middle" style="font-size: 10.2px; fill: #475569;">layered via fwd() · 3 structured quote draws</text>
+          <text x="266" y="101" text-anchor="middle" style="font-size: 10px; font-weight: 600; fill: #174ea6;">compiles directly to 𝒞(x) · 0 code synthesis</text>
+        </g>
 
         <rect x="138" y="119" width="256" height="32" rx="5" fill="#f5effb" stroke="#6b338a" stroke-width="1.4" stroke-dasharray="4 2"/>
         <text x="266" y="139" text-anchor="middle" style="font-size: 10.8px; font-weight: 700; fill: #6b338a;">ℋ<tspan dy="3" font-size="8">ledger</tspan><tspan dy="-3"> · SupportLedger: records n</tspan><tspan dy="3" font-size="8">0</tspan><tspan dy="-3"> ∈ {1..3}</tspan></text>
@@ -2743,7 +2748,7 @@ def audit_claim(
       <thead><tr><th>Handler / operator</th><th>Composition role</th><th>Hard check &amp; signal</th></tr></thead>
       <tbody>
         <tr><td><strong>ℋ<sub>KT</sub></strong> (<code>KeepTrackHandler</code>)</td><td>Core effect handler wrapping extraction</td><td>Verifies verbatim <code>find_span</code> offsets via <code>evaluate_program</code>; emits certified <code>SpanProof</code> trees</td></tr>
-        <tr><td><strong>ℋ<sub>ground</sub></strong> (<code>GroundedSpanHandler</code>)</td><td>Layered over ℋ<sub>KT</sub> via <code>fwd()</code></td><td>Lowers 3 structured quote draws into 𝒞(x) with 0 code synthesis (91.8% mini / 90.3% oss ceiling)</td></tr>
+        <tr><td><strong>ℋ<sub>ground</sub></strong> (<span class="vq-term" tabindex="0"><code>GroundedSpanHandler</code><span class="vq-tip vq-tip-up vq-tip-ground" role="tooltip"><b>GroundedSpanHandler(case: PairInput, max_words: int = 8)</b><span class="vq-tip-p">Intercepts <code>@implements(find_span)</code> over <code>KeepTrackHandler</code> via <code>fwd()</code> (<code>experiments/biorelfact_grounded.py</code>).</span><span class="vq-tip-p"><strong>Input:</strong> <code>(doc: CertifiedDoc, phrase: str, *, occurrence: int | None = None)</code><br><strong>Output:</strong> <code>ExtractedSpan</code> (certified via <code>span_at(doc_id, 0, start, end)</code>) or raises <code>SpanNotFound</code> / <code>AmbiguousSpan</code>.</span><span class="vq-tip-step"><strong>1. Forward via <code>fwd()</code>:</strong> calls inner <code>KeepTrackHandler.find_span</code>. If it matches <code>case.sentence</code> (<code>occurrence is None</code>), trims quotes over <code>max_words</code> (<code>_fit_budget</code>) to the non-mention window (up to <code>max_words - 2</code> words) nearest the <code>&lt;H&gt;</code>/<code>&lt;T&gt;</code> inner midpoint.</span><span class="vq-tip-step"><strong>2. On <code>AmbiguousSpan</code> (repeated phrase):</strong> finds all verbatim offsets of <code>phrase</code> in <code>case.sentence</code>, picks the non-mention match closest to the <code>&lt;H&gt;</code>/<code>&lt;T&gt;</code> midpoint (<code>_pick_closest</code> → <code>span_at</code>), and runs <code>_fit_budget</code>.</span><span class="vq-tip-step"><strong>3. On <code>SpanNotFound</code> (punctuation, case, or minor edit):</strong> strips outer punctuation/whitespace and retries case-insensitive verbatim regex search. If still missing, <code>_project_subclause</code> scans word n-grams (<code>n = min(len, max_words)..1</code>, skipping &lt;4-char unigrams) for the longest contiguous verbatim non-mention sub-span and returns <code>_pick_closest</code> → <code>span_at</code>.</span><span class="vq-tip-step"><strong>4. Zero-fabrication check:</strong> verifies <code>doc == retrieve(doc.doc_id)</code>; if no verbatim sub-span exists, re-raises <code>SpanNotFound</code> and rejects the claim.</span></span></span>)</td><td>Layered over ℋ<sub>KT</sub> via <code>fwd()</code></td><td>Disambiguates repeats, trims over-budget clauses, and projects minor edits to verbatim <code>span_at</code> sub-spans (91.8% mini / 90.3% oss ceiling)</td></tr>
         <tr><td><strong>ℋ<sub>ledger</sub></strong> (<code>SupportLedger</code>)</td><td>Side-channel <code>@defop</code> across the 3 draws</td><td>Counts per-relation draw multiplicity n<sub>0</sub> ∈ {1..3} and forwards it past Q1 to Stage 2</td></tr>
         <tr><td><strong>ℋ<sub>audit</sub></strong> (<code>@defop audit_claim</code>)</td><td>Semantic stage (<code>CheckStage="semantic"</code>)</td><td>Isolated guideline audit; <code>JointSupportAuditHandler</code> (n<sub>0</sub> + n<sub>2</sub> ≥ τ) wraps <code>Uniform</code>/<code>Bilateral</code> via <code>fwd()</code></td></tr>
         <tr><td><strong>Condorcet<sub>5</sub><sup>Q1</sup></strong>, <strong>Maj<sub>3</sub><sup>Q2</sup></strong>, <strong>Φ<sub>bound</sub></strong></td><td>Selection, facticity, and syntactic gate</td><td>5-shuffle blind reading vs. ⊥, calibrated 3-vote facticity, and 0-call boundary rules (<code>#1A/#2B/#4A</code>)</td></tr>
