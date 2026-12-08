@@ -468,6 +468,18 @@
     #future-typed-boundaries table.study-cases th, #future-typed-boundaries table.study-cases td { padding: 6px 9px; }
     #future-typed-boundaries .note { margin: 0.3em 0 0; font-size: 0.56em; }
     #future-typed-boundaries .nav { margin-top: 0.45em; font-size: 0.58em; }
+    #open-models-flagship h2 { margin-bottom: 0.14em; }
+    #open-models-flagship .definitions { margin: 0.14em 0 0.28em; font-size: 0.6em; line-height: 1.32; }
+    #open-models-flagship table.study-cases { font-size: 0.53em; line-height: 1.28; margin: 0.18em 0; }
+    #open-models-flagship table.study-cases th, #open-models-flagship table.study-cases td { padding: 4px 8px; }
+    #open-models-flagship .note { margin: 0.25em 0 0; font-size: 0.54em; }
+    #open-models-flagship .nav { margin-top: 0.35em; font-size: 0.56em; }
+    #ablations h2 { margin-bottom: 0.12em; }
+    #ablations .definitions { margin: 0.12em 0 0.22em; font-size: 0.6em; line-height: 1.32; }
+    #ablations table.study-cases { font-size: 0.52em; line-height: 1.28; margin: 0.18em 0; }
+    #ablations table.study-cases th, #ablations table.study-cases td { padding: 4px 7px; }
+    #ablations .note { margin: 0.22em 0 0; font-size: 0.53em; }
+    #ablations .nav { margin-top: 0.3em; font-size: 0.56em; }
     .reveal .objective-terms { font-size: 0.66em; line-height: 1.5; }
     .context-stack { margin: 18px 0; padding: 16px 22px; border: 2px solid #aebcd5; border-radius: 8px; background: #f4f6fa; }
     .context-stack .frame-label { font-family: "IBM Plex Mono", monospace; font-size: 0.65em; }
@@ -1499,7 +1511,8 @@ def propose_program(public_input: str, instructions: str, current_code: str, fee
       <tr><td>GPT-5.6-sol search + ranking typed claims</td><td>79.7</td><td>84.1</td><td>81.8</td></tr>
       <tr><td>GPT-5.6-sol 2-shot search + ranking typed claims</td><td>80.2</td><td>84.1</td><td>82.1</td></tr>
       <tr><td>GPT-5.6-sol search + bilateral Q1/Q2 + uniform verifier</td><td>86.4</td><td>80.7</td><td>83.4</td></tr>
-      <tr><td><strong>GPT-5.6-sol search + A recovery + B/D + formal checks</strong></td><td><strong>86.2</strong></td><td><strong>81.3</strong></td><td><strong>83.7</strong></td></tr>
+      <tr><td>GPT-5.6-sol search + A recovery + B/D + formal checks</td><td>86.2</td><td>81.3</td><td>83.7</td></tr>
+      <tr><td><strong>GPT-5.6-sol KeepTrack joint-support + L1 (zero search)</strong></td><td><strong>87.3</strong></td><td><strong>81.9</strong></td><td><strong>84.5</strong></td></tr>
       <tr><td>Plain gpt-oss-20b, reasoning low</td><td>64.3</td><td>81.2</td><td>71.8</td></tr>
       <tr><td><strong>gpt-oss-20b KeepTrack joint-support (zero search)</strong></td><td><strong>73.4</strong></td><td><strong>77.4</strong></td><td><strong>75.3</strong></td></tr>
       <tr><td>Plain Qwen3-8B Thinking</td><td>68.0</td><td>85.2</td><td>75.7</td></tr>
@@ -1511,8 +1524,8 @@ def propose_program(public_input: str, instructions: str, current_code: str, fee
       <tr><td>Plain MedGemma 27B, 4-bit</td><td>59.3</td><td>82.8</td><td>69.1</td></tr>
     </tbody>
   </table>
-  <p class="note">On GPT-5.6-sol (zero-shot search), A+B+D + formal checks reaches 83.7 rel / 77.5 joint F1 (+2.2 / +4.6 over plain 2-shot). On open models without search traces, native effectful joint-support lifts gpt-oss-20b to 75.3 rel / 63.5 joint (+3.6 / +4.1 over plain 2-shot, 0 fails) and Qwen3-8B Thinking to 62.9 joint (+1.0 over plain 2-shot, +6.4 over Table 6). <a href="sources/sol-results.json">GPT-5.6-sol</a> · <a href="sources/abcd-formal-results.json">A+B+D + Formal</a> · <a href="sources/open-models-results.json">Open plain</a> · <a href="sources/open-models-joint-support-results.json">Open KeepTrack (all 7)</a></p>
-  <aside class="notes">The GPT-5.6-sol rows are keep-track PRs #39, #40, #62, #63, #64, #67 and Draft PR #68: the paper's prompts through the paper-prompt runner, the zero-shot and 2-shot searches ranked with typed claims, the uniform all-9-label verified bilateral Q1/Q2 run (#62, 83.42 / 77.19), and the latest A+B+D + formal boundary checks run (#63/#64/#67/#68) over the zero-shot search trace, gpt-5.6-sol for every call across all 1,767 pairs (24/24 shards complete). The bold row reaches 86.20 precision / 81.34 recall / 83.70 relation F1 / 77.50 joint F1 (92.6% facticity accuracy; +2.2 rel and +4.6 joint over plain 2-shot; +0.28 rel and +0.31 joint over uniform #62; A+B+D alone is 83.55 / 77.37, and deterministic Layer 1 +0.15 rel / +0.13 joint at 0 calls, matching L1+L2 across 9 calls). Headline per-relation gain on sol is GENE : DISEASE - MODULATES +6.17 F1 (65.41 to 71.58, TP 87 to 102). The plain open-weight rows are keep-track PR #35, the paper's Table 6 configurations on vLLM, one run each at temperature 0; the bold open-weight KeepTrack joint-support rows are from agy/colab-open-models (commit 141429c, zero search traces, full 1,767 pairs in sources/open-models-joint-support-results.json). Paired bootstrap over pairs, 2,000 resamples, seed 20261103.</aside>
+  <p class="note">On GPT-5.6-sol, canonical zero-search joint-support + L1 reaches 84.5 rel / 78.3 joint F1 (+3.0 / +5.4 over plain 2-shot; +0.8 / +0.8 over 8-attempt search at 58.2% fewer calls). On open models, the exact same pipeline lifts gpt-oss-20b to 75.3 / 63.5 (+3.6 / +4.1 over 2-shot, 0 fails) and Qwen3-8B Thinking to 62.9 joint (+1.0 over 2-shot, +6.4 over Table 6). <a href="sources/sol-results.json">GPT-5.6-sol</a> · <a href="sources/abcd-formal-results.json">Canonical &amp; Ablations</a> · <a href="sources/open-models-results.json">Open plain</a> · <a href="sources/open-models-joint-support-results.json">Open KeepTrack (all 7)</a></p>
+  <aside class="notes">The GPT-5.6-sol rows cover keep-track PRs #39, #40, #62-#70 across all 1,767 pairs: plain paper prompts, 8-attempt search + typed claims, uniform verified #62 (83.42 / 77.19), 8-attempt search A+B+D + formal checks (83.70 / 77.50, 39,685 calls), and the canonical zero-search joint-support-k3 + L1 row (87.27 precision / 81.92 recall / 84.51 relation F1 / 78.30 joint F1, 92.65% facticity accuracy, 92.61% ceiling, 0 failures, 16,584 total calls = 9.39/pair, -58.2% calls vs 8-attempt search). The plain open-weight rows are keep-track PR #35 on vLLM; the bold open-weight KeepTrack joint-support rows are from agy/colab-open-models (commit 141429c, zero search traces, full 1,767 pairs in sources/open-models-joint-support-results.json).</aside>
 </section>
 
 <section id="interpretation-fullrun" class="no-marks">
@@ -2797,7 +2810,7 @@ def audit_claim(
       <thead><tr><th>Handler / operator</th><th>Composition role</th><th>Hard check &amp; signal</th></tr></thead>
       <tbody>
         <tr><td><strong>ℋ<sub>KT</sub></strong> (<span class="vq-term" tabindex="0"><code>KeepTrackHandler</code><span class="vq-tip vq-tip-up vq-tip-ground" role="tooltip"><b>KeepTrackHandler(corpus: CertifiedCorpus, ctx: ValidationContext)</b><span class="vq-tip-p">Base <code>effectful</code> <code>ObjectInterpretation</code> implementing the core provenance ops (<code>keeptrack/ops.py</code>).</span><span class="vq-tip-p"><strong>Ops &amp; types:</strong> <code>retrieve(key: str) -&gt; CertifiedDoc</code> · <code>find_span(doc, phrase, *, occurrence=None) -&gt; ExtractedSpan</code> · <code>span_at(key, loc, start, end) -&gt; ExtractedSpan</code> · <code>refine_relation(pred: Span, keyword: str) -&gt; RefinedSpan</code> · <code>make_relation(subj, pred: RefinedSpan, obj, evidence, ...) -&gt; Relation</code>.</span><span class="vq-tip-step"><strong>1. Corpus &amp; verbatim span lookup:</strong> <code>retrieve</code> fetches a <code>CertifiedDoc</code> from <code>corpus</code>; <code>find_span</code> scans exact substring matches (raising <code>SpanNotFound</code> on 0 matches or <code>AmbiguousSpan</code> on &gt;1 when <code>occurrence=None</code>) and delegates to <code>span_at</code>.</span><span class="vq-tip-step"><strong>2. Certified span minting (<code>span_at</code>):</strong> checks <code>0 &lt;= start &lt; end &lt;= len(source)</code> on the corpus string and mints <code>ExtractedSpan</code>; direct construction outside a handler fails <code>ExtractedSpan</code>'s Pydantic <code>@model_validator</code>.</span><span class="vq-tip-step"><strong>3. Budgeted edits &amp; schema refinement:</strong> <code>replace</code>/<code>add</code>/<code>delete</code> wrap spans in costed <code>EditedSpan</code>s; <code>refine_relation</code> checks <code>keyword</code> against <code>ctx.schema.validate_keyword</code> and returns <code>RefinedSpan</code>.</span><span class="vq-tip-step"><strong>4. Proof-carrying relation:</strong> <code>make_relation</code> requires <code>type(predicate) is RefinedSpan</code> and emits a <code>Relation</code> carrying full <code>SpanProof</code> provenance trees.</span></span></span>)</td><td>Core effect handler wrapping extraction</td><td>Verifies verbatim <code>find_span</code> offsets via <code>evaluate_program</code>; emits certified <code>SpanProof</code> trees</td></tr>
-        <tr><td><strong>ℋ<sub>ground</sub></strong> (<span class="vq-term" tabindex="0"><code>GroundedSpanHandler</code><span class="vq-tip vq-tip-up vq-tip-ground" role="tooltip"><b>GroundedSpanHandler(case: PairInput, max_words: int = 8)</b><span class="vq-tip-p">Intercepts <code>@implements(find_span)</code> over <code>KeepTrackHandler</code> via <code>fwd()</code> (<code>experiments/biorelfact_grounded.py</code>).</span><span class="vq-tip-p"><strong>Input:</strong> <code>(doc: CertifiedDoc, phrase: str, *, occurrence: int | None = None)</code><br><strong>Output:</strong> <code>ExtractedSpan</code> (certified via <code>span_at(doc_id, 0, start, end)</code>) or raises <code>SpanNotFound</code> / <code>AmbiguousSpan</code>.</span><span class="vq-tip-step"><strong>1. Forward via <code>fwd()</code>:</strong> calls inner <code>KeepTrackHandler.find_span</code>. If it matches <code>case.sentence</code> (<code>occurrence is None</code>), trims quotes over <code>max_words</code> (<code>_fit_budget</code>) to the non-mention window (up to <code>max_words - 2</code> words) nearest the <code>&lt;H&gt;</code>/<code>&lt;T&gt;</code> inner midpoint.</span><span class="vq-tip-step"><strong>2. On <code>AmbiguousSpan</code> (repeated phrase):</strong> finds all verbatim offsets of <code>phrase</code> in <code>case.sentence</code>, picks the non-mention match closest to the <code>&lt;H&gt;</code>/<code>&lt;T&gt;</code> midpoint (<code>_pick_closest</code> → <code>span_at</code>), and runs <code>_fit_budget</code>.</span><span class="vq-tip-step"><strong>3. On <code>SpanNotFound</code> (punctuation, case, or minor edit):</strong> strips outer punctuation/whitespace and retries case-insensitive verbatim regex search. If still missing, <code>_project_subclause</code> scans word n-grams (<code>n = min(len, max_words)..1</code>, skipping &lt;4-char unigrams) for the longest contiguous verbatim non-mention sub-span and returns <code>_pick_closest</code> → <code>span_at</code>.</span><span class="vq-tip-step"><strong>4. Certified output &amp; rejection:</strong> every returned <code>ExtractedSpan</code> is minted via <code>span_at</code> (validated against the corpus at construction); if no verbatim sub-span exists, <code>SpanNotFound</code> is re-raised and rejects the claim.</span></span></span>)</td><td>Layered over ℋ<sub>KT</sub> via <code>fwd()</code></td><td>Disambiguates repeats, trims over-budget clauses, and projects minor edits to verbatim <code>span_at</code> sub-spans (91.8% mini / 90.3% oss ceiling)</td></tr>
+        <tr><td><strong>ℋ<sub>ground</sub></strong> (<span class="vq-term" tabindex="0"><code>GroundedSpanHandler</code><span class="vq-tip vq-tip-up vq-tip-ground" role="tooltip"><b>GroundedSpanHandler(case: PairInput, max_words: int = 8)</b><span class="vq-tip-p">Intercepts <code>@implements(find_span)</code> over <code>KeepTrackHandler</code> via <code>fwd()</code> (<code>experiments/biorelfact_grounded.py</code>).</span><span class="vq-tip-p"><strong>Input:</strong> <code>(doc: CertifiedDoc, phrase: str, *, occurrence: int | None = None)</code><br><strong>Output:</strong> <code>ExtractedSpan</code> (certified via <code>span_at(doc_id, 0, start, end)</code>) or raises <code>SpanNotFound</code> / <code>AmbiguousSpan</code>.</span><span class="vq-tip-step"><strong>1. Forward via <code>fwd()</code>:</strong> calls inner <code>KeepTrackHandler.find_span</code>. If it matches <code>case.sentence</code> (<code>occurrence is None</code>), trims quotes over <code>max_words</code> (<code>_fit_budget</code>) to the non-mention window (up to <code>max_words - 2</code> words) nearest the <code>&lt;H&gt;</code>/<code>&lt;T&gt;</code> inner midpoint.</span><span class="vq-tip-step"><strong>2. On <code>AmbiguousSpan</code> (repeated phrase):</strong> finds all verbatim offsets of <code>phrase</code> in <code>case.sentence</code>, picks the non-mention match closest to the <code>&lt;H&gt;</code>/<code>&lt;T&gt;</code> midpoint (<code>_pick_closest</code> → <code>span_at</code>), and runs <code>_fit_budget</code>.</span><span class="vq-tip-step"><strong>3. On <code>SpanNotFound</code> (punctuation, case, or minor edit):</strong> strips outer punctuation/whitespace and retries case-insensitive verbatim regex search. If still missing, <code>_project_subclause</code> scans word n-grams (<code>n = min(len, max_words)..1</code>, skipping &lt;4-char unigrams) for the longest contiguous verbatim non-mention sub-span and returns <code>_pick_closest</code> → <code>span_at</code>.</span><span class="vq-tip-step"><strong>4. Certified output &amp; rejection:</strong> every returned <code>ExtractedSpan</code> is minted via <code>span_at</code> (validated against the corpus at construction); if no verbatim sub-span exists, <code>SpanNotFound</code> is re-raised and rejects the claim.</span></span></span>)</td><td>Layered over ℋ<sub>KT</sub> via <code>fwd()</code></td><td>Disambiguates repeats, trims over-budget clauses, and projects minor edits to verbatim <code>span_at</code> sub-spans (92.6% sol / 91.8% mini / 90.3% oss ceiling)</td></tr>
         <tr><td><strong>ℋ<sub>ledger</sub></strong> (<span class="vq-term" tabindex="0"><code>SupportLedger</code><span class="vq-tip vq-tip-up vq-tip-ground" role="tooltip"><b>SupportLedger(counts: dict[tuple[str, PositiveRelation], int])</b><span class="vq-tip-p">Thread-local side-channel handler carrying Stage-0 draw support to Stage 2 without mutating <code>Claim</code> objects or leaking <code>n0</code> into Q1 (<code>experiments/biorelfact_grounded.py</code>).</span><span class="vq-tip-p"><strong>Ops &amp; types:</strong> <code>record_support(case_id: str, relation: PositiveRelation, count: int) -&gt; None</code> · <code>lookup_support(case_id: str, relation: PositiveRelation) -&gt; int</code>.</span><span class="vq-tip-step"><strong>1. Stage 0 writes:</strong> across the <code>K = 3</code> draws of <code>extract_certified_claims</code>, tallies how many draws certified each relation (<code>n0 ∈ {1, 2, 3}</code>) and calls <code>record_support(case_id, relation, n0)</code>.</span><span class="vq-tip-step"><strong>2. Bypasses Stage 1 (Q1):</strong> <code>Condorcet₅^Q1</code> never reads <code>SupportLedger</code>, keeping blind proof ranking independent of draw count.</span><span class="vq-tip-step"><strong>3. Stage 2 reads:</strong> <code>JointSupportAuditHandler</code> / <code>StrictJointSupportAuditHandler</code> calls <code>lookup_support(case_id, relation)</code> (0 if unrecorded) to set the Stage-2 vote threshold.</span></span></span>)</td><td>Side-channel <code>@defop</code> across the 3 draws</td><td>Counts per-relation draw multiplicity n<sub>0</sub> ∈ {1..3} and forwards it past Q1 to Stage 2</td></tr>
         <tr><td><strong>ℋ<sub>audit</sub></strong> (<span class="vq-term" tabindex="0"><code>@defop audit_claim</code><span class="vq-tip vq-tip-up vq-tip-ground" role="tooltip"><b>@defop audit_claim · CheckStage = "semantic" (isolated prompt)</b><span class="vq-tip-p">Composable Stage-2 semantic audit in <code>experiments/biorelfact_audit.py</code> (PR #70) keeping guideline prompts isolated from Q1.</span><span class="vq-tip-p"><strong>Input:</strong> <code>(case: PairInput, read: ReadClaim, *, needed: int = 1)</code><br><strong>Output:</strong> <code>Claim | Literal["NO_RELATION"]</code> (surviving claim, certified re-compiled sibling, or rejection).</span><span class="vq-tip-step"><strong>1. Outer joint-support wrapper:</strong> <code>JointSupportAuditHandler(threshold=4)</code> or <code>StrictJointSupportAuditHandler(threshold=5)</code> reads <code>n0 = lookup_support(case.case_id, relation)</code> from <code>SupportLedger</code>, computes required Stage-2 votes for <code>n0 + n2 ≥ τ</code> (clamped <code>max(1, min(3, τ - n0))</code> or strict <code>max(1, τ - n0)</code>), and calls <code>fwd(case, read, needed=max(needed, req))</code>.</span><span class="vq-tip-step"><strong>2. Zero-call short-circuit:</strong> inner handler checks <code>if needed &gt; verify_samples</code> (i.e. <code>n0 + 3 &lt; τ</code>, such as <code>n0 = 1</code> at <code>τ = 5</code>) and immediately returns <code>NO_RELATION</code> at <strong>0 LLM calls</strong>.</span><span class="vq-tip-step"><strong>3. Isolated guideline audit (<code>verify_samples = 3</code>):</strong> loads the entity-family <code>GuidelineSlice</code> (general rules, sibling definitions, boundary notes) with tagged sentence, predicate quote, and blind reading:</span><span class="vq-tip-step"><strong>4a. <code>UniformAuditHandler</code>:</strong> runs <code>verify_relation_claim</code> up to 3 times (<code>n2</code> valid votes) with two-sided early exit (accepts when <code>yes &gt;= needed</code>; rejects as soon as <code>yes + remaining &lt; needed</code>).</span><span class="vq-tip-step"><strong>4b. <code>BilateralAuditHandler</code>:</strong> runs prosecution-vs-defense (<code>verify_relation_bilateral</code> → <code>SupportedOutcome | SiblingOutcome | RejectedOutcome</code>); if support fails but a sibling wins majority (<code>≥ 2/3</code>), re-compiles it through <code>certify_sibling</code> under <code>KeepTrackHandler</code>.</span></span></span>)</td><td>Semantic stage (<code>CheckStage="semantic"</code>)</td><td>Isolated guideline audit; <code>JointSupportAuditHandler</code> (n<sub>0</sub> + n<sub>2</sub> ≥ τ) wraps <code>Uniform</code>/<code>Bilateral</code> via <code>fwd()</code></td></tr>
         <tr><td><strong>Condorcet<sub>5</sub><sup>Q1</sup></strong>, <strong>Maj<sub>3</sub><sup>Q2</sup></strong>, <strong>Φ<sub>bound</sub></strong></td><td>Selection, facticity, and syntactic gate</td><td>5-shuffle blind reading vs. ⊥ (click Stage 1 box), calibrated 3-vote facticity, and 0-call boundary rules (<code>#1A/#2B/#4A</code>)</td></tr>
@@ -2812,9 +2825,11 @@ def audit_claim(
 <section id="open-models-flagship" class="no-marks" data-date="2026-12-08" data-prs="69,70">
   <p class="eyebrow">December 8, 2026 · Canonical unified pipeline · all 1,767 pairs</p>
   <h2>Canonical Keep Track across closed and open models</h2>
-  <p class="definitions">One unified pipeline (<code>joint-support-k3</code>, zero search traces, certified spans) on <code>gpt-5.4-mini</code> (+ Layer 1 boundary checks) and all seven BioRelFact Table 6 open checkpoints. Parentheses show BioRelFact Table 6 means; asterisks mark positive 95% paired bootstrap CIs (2,000 resamples, seed 20261103).</p>
+  <p class="definitions">One unified pipeline (<code>joint-support-k3</code>, zero search traces, certified spans) on closed <code>gpt-5.6-sol</code> and <code>gpt-5.4-mini</code> (+ Layer 1 boundary checks) and all seven BioRelFact Table 6 open checkpoints. Parentheses show Table 6 means; asterisks mark positive 95% paired bootstrap CIs.</p>
   <div class="code-example">
-    <div class="code-reference"><button type="button">Full 1,767 metrics &amp; CIs · source</button><div class="source-panel" role="region" aria-label="Full 1,767-pair canonical KeepTrack joint-support metrics across gpt-5.4-mini and all 7 open-weight checkpoints"><p><strong>Full 1,767-pair canonical <code>joint-support-k3</code> vs. paper prompts (paired bootstrap 2,000 resamples, seed 20261103):</strong></p><pre><code class="language-text">Model (all 1,767 pairs)                 P     R    RelF1  JointF1  Fact%  Fails  Ceil%   Calls
+    <div class="code-reference"><button type="button">Full 1,767 metrics &amp; CIs · source</button><div class="source-panel" role="region" aria-label="Full 1,767-pair canonical KeepTrack joint-support metrics across gpt-5.6-sol, gpt-5.4-mini, and all 7 open-weight checkpoints"><p><strong>Full 1,767-pair canonical <code>joint-support-k3</code> vs. paper prompts (paired bootstrap 2,000 resamples, seed 20261103):</strong></p><pre><code class="language-text">Model (all 1,767 pairs)                 P     R    RelF1  JointF1  Fact%  Fails  Ceil%   Calls
+openai/gpt-5.6-sol (+ Boundary L1)    87.3  81.9   84.51   78.30   92.7     0    92.6    9.4
+openai/gpt-5.6-sol (raw k3)           86.8  82.0   84.36   78.16   92.7     0    92.6    9.4
 openai/gpt-5.4-mini (+ Boundary L1)   81.9  80.7   81.25   74.99   92.3     0    91.8   10.3
 openai/gpt-5.4-mini (raw k3)          81.6  80.8   81.15   74.90   92.3     0    91.8   10.3
 openai/gpt-oss-20b                    73.4  77.4   75.31   63.48   84.3     0    90.3   11.6  (+3.55* / +4.08* vs 2-shot)
@@ -2827,6 +2842,7 @@ HPAI-BSC/Qwen2.5-Aloe-Beta-7B         43.9  27.9   34.11   29.11   85.4   953   
     <table class="study-cases">
       <thead><tr><th>Model (all 1,767 pairs)</th><th>0-shot Rel / Joint</th><th>2-shot Rel / Joint</th><th>KeepTrack Rel / Joint</th><th>Fails</th><th>dJoint vs 2-shot</th></tr></thead>
       <tbody>
+        <tr class="fragment"><td><strong>gpt-5.6-sol (+ L1)</strong></td><td class="num">79.9 / 71.4</td><td class="num">81.5 / 72.9</td><td class="num"><strong>84.5 / 78.3</strong></td><td class="num"><strong>0</strong></td><td class="num"><strong>+5.4</strong></td></tr>
         <tr class="fragment"><td><strong>gpt-5.4-mini (+ L1)</strong></td><td class="num">78.2 / 67.2</td><td class="num">76.9 / 67.6</td><td class="num"><strong>81.3 / 75.0</strong></td><td class="num"><strong>0</strong></td><td class="num"><strong>+7.4</strong></td></tr>
         <tr class="fragment"><td><strong>gpt-oss-20b</strong></td><td class="num">71.8 / 56.9</td><td class="num">71.8 / 59.4 <span class="muted">(63.2)</span></td><td class="num"><strong>75.3 / 63.5</strong></td><td class="num"><strong>0</strong></td><td class="num"><strong>+4.1*</strong></td></tr>
         <tr class="fragment"><td><strong>Qwen3-8B Thinking</strong></td><td class="num">75.5 / 58.5</td><td class="num">75.7 / 61.9 <span class="muted">(56.5)</span></td><td class="num">72.7 / <strong>62.9</strong></td><td class="num"><strong>0</strong></td><td class="num"><strong>+1.0</strong></td></tr>
@@ -2838,72 +2854,101 @@ HPAI-BSC/Qwen2.5-Aloe-Beta-7B         43.9  27.9   34.11   29.11   85.4   953   
       </tbody>
     </table>
   </div>
-  <p class="note fragment">Frontier and reasoning models benefit most: <code>gpt-5.4-mini</code> hits 81.3 / 75.0 (92.3% facticity, 10.3 calls/pair), <code>gpt-oss-20b</code> beats 2-shot by +3.6 / +4.1 (passing Table 6's 63.2), and Qwen3-8B Thinking and Qwen2.5-7B beat 2-shot on joint F1. Gemma and Aloe lag on schema strictness and the ~12.5k-token skill prompt.</p>
+  <p class="note fragment">Frontier and reasoning models gain most: <code>gpt-5.6-sol</code> reaches 84.5 / 78.3 (92.7% facticity, 9.4 calls/pair, +5.4 joint over 2-shot), <code>gpt-5.4-mini</code> hits 81.3 / 75.0 (10.3 calls/pair), <code>gpt-oss-20b</code> beats 2-shot by +3.6 / +4.1 (passing Table 6's 63.2), and Qwen3-8B Thinking and Qwen2.5-7B beat 2-shot on joint F1.</p>
   <p class="nav"><a href="#/research-map">Research map</a></p>
-  <aside class="notes">Full 1,767-pair benchmark of the canonical unified KeepTrack joint-support-k3 pipeline (zero search traces, verbatim certified span proofs) across closed gpt-5.4-mini (OpenAI API, 10.30 total calls/pair, 83.6% cached tokens, 0 failures, 91.84% ceiling, 81.15/74.90 raw and 81.25/74.99 with Layer 1 boundary checks at 0 extra calls) and all seven BioRelFact Table 6 open-weight checkpoints on H100 80GB. openai/gpt-oss-20b reaches 75.31 / 63.48 (0 fails, +3.55 rel and +4.08 joint over 2-shot); Qwen3-8B Thinking reaches 72.68 / 62.94 (0 fails, +6.44 over Table 6); Qwen2.5-7B-Instruct reaches 59.97 / 50.82 (4 fails, +4.30 joint over 2-shot). Smaller non-reasoning models (Aloe-7B, Gemma 3, MedGemma) are limited by schema strictness and effectful's ~12.5k-token harness prompt. gpt-5.6-sol has not yet been re-run on unified joint-support-k3; its 8-attempt search results appear in the Ablations slides next.</aside>
+  <aside class="notes">Full 1,767-pair benchmark of the canonical unified KeepTrack joint-support-k3 pipeline (zero search traces, verbatim certified span proofs) across closed gpt-5.6-sol (OpenAI API, 9.39 total calls/pair = 16,584 calls, 93.9% cached tokens, 0 failures, 92.61% ceiling, 84.36/78.16 raw and 84.51/78.30 with Layer 1 boundary checks at 0 extra calls), closed gpt-5.4-mini (10.30 total calls/pair = 18,196 calls, 83.6% cached, 0 failures, 91.84% ceiling, 81.15/74.90 raw and 81.25/74.99 with Layer 1), and all seven BioRelFact Table 6 open-weight checkpoints on H100 80GB. openai/gpt-oss-20b reaches 75.31 / 63.48 (0 fails, +3.55 rel and +4.08 joint over 2-shot); Qwen3-8B Thinking reaches 72.68 / 62.94 (0 fails, +6.44 over Table 6); Qwen2.5-7B-Instruct reaches 59.97 / 50.82 (4 fails, +4.30 joint over 2-shot). Smaller non-reasoning models (Aloe-7B, Gemma 3, MedGemma) are limited by schema strictness and effectful's ~12.5k-token harness prompt.</aside>
 </section>
 
 <section id="ablations" class="no-marks walk-slide" data-date="2026-12-08" data-prs="68,69,70">
   <p class="eyebrow">Ablations · Synthesis frontend total calls and accuracy · all 1,767 pairs</p>
   <h2>Ablations: Frontend 2 vs. historical Frontend 1</h2>
-  <p class="definitions">Exact metered total LLM calls across all 1,767 pairs (synthesis + Q1 + Stage 2 + Q2 + boundary checks), comparing canonical 3-draw <code>GroundedSpanHandler</code> against historical 8-attempt Python search.</p>
+  <p class="definitions">Exact metered total LLM calls across all 1,767 pairs (synthesis + Q1 + Stage 2 + Q2 + boundary checks), comparing canonical 3-draw <code>GroundedSpanHandler</code> against historical 8-attempt Python search on both closed models.</p>
   <div class="code-example">
-    <svg viewBox="0 0 920 205" style="width: 100%; max-height: 215px; display: block; margin: 0.15em 0 0.35em;" role="img" aria-label="Total LLM calls across all 1,767 pairs: Canonical Frontend 2 (18,196 calls) vs Historical Frontend 1 (30,006 on mini, 39,685 on sol)">
-      <rect x="20" y="6" width="12" height="12" rx="2" fill="#1e3a8a"/>
-      <text x="38" y="16" style="font-size: 12px; fill: #475569;">Synthesis (Frontend 2: 3 grounded draws; Frontend 1: 8-attempt Python search)</text>
-      <rect x="520" y="6" width="12" height="12" rx="2" fill="#93c5fd"/>
-      <text x="538" y="16" style="font-size: 12px; fill: #475569;">Downstream (read-back, Q1, Stage 2, Q2, recovery)</text>
+    <svg viewBox="0 0 920 242" style="width: 100%; max-height: 215px; display: block; margin: 0.1em 0 0.25em;" role="img" aria-label="Total LLM calls across all 1,767 pairs: Canonical Frontend 2 (16,584 on sol, 18,196 on mini) vs Historical Frontend 1 (39,685 on sol, 30,006 on mini)">
+      <rect x="20" y="4" width="12" height="12" rx="2" fill="#1e3a8a"/>
+      <text x="38" y="14" style="font-size: 12px; fill: #475569;">Synthesis (Frontend 2: 3 grounded draws; Frontend 1: 8-attempt Python search)</text>
+      <rect x="520" y="4" width="12" height="12" rx="2" fill="#93c5fd"/>
+      <text x="538" y="14" style="font-size: 12px; fill: #475569;">Downstream (read-back, Q1, Stage 2, Q2, recovery)</text>
 
-      <line x1="230" y1="30" x2="230" y2="174" stroke="#cbd5e1" stroke-width="1"/>
-      <line x1="340" y1="30" x2="340" y2="174" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
-      <line x1="450" y1="30" x2="450" y2="174" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
-      <line x1="560" y1="30" x2="560" y2="174" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
-      <line x1="670" y1="30" x2="670" y2="174" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="230" y1="26" x2="230" y2="216" stroke="#cbd5e1" stroke-width="1"/>
+      <line x1="340" y1="26" x2="340" y2="216" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="450" y1="26" x2="450" y2="216" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="560" y1="26" x2="560" y2="216" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="670" y1="26" x2="670" y2="216" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
 
       <g class="fragment" data-fragment-index="1">
-        <text x="20" y="54" style="font-size: 13px; font-weight: 600; fill: #0f172a;">gpt-5.4-mini · Frontend 2</text>
-        <text x="20" y="69" style="font-size: 11px; fill: #64748b;">Canonical 3-draw + L1 (91.8% ceil)</text>
-        <rect x="230" y="40" width="58.3" height="28" rx="2" fill="#1e3a8a"/>
-        <rect x="288.3" y="40" width="141.9" height="28" rx="2" fill="#93c5fd"/>
-        <text x="259" y="58" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #ffffff;">5.3k</text>
-        <text x="359" y="58" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #1e293b;">12.9k</text>
-        <text x="440" y="54" style="font-size: 13px; font-weight: 700; fill: #1e3a8a;">18,196 calls (10.30/pair)</text>
-        <text x="440" y="69" style="font-size: 11px; fill: #475569;">-39.4% (-11,810) vs Frontend 1 · 81.3 / 75.0 F1</text>
+        <text x="20" y="46" style="font-size: 13px; font-weight: 600; fill: #0f172a;">gpt-5.6-sol · Frontend 2</text>
+        <text x="20" y="60" style="font-size: 11px; fill: #64748b;">Canonical 3-draw + L1 (92.6% ceil)</text>
+        <rect x="230" y="32" width="58.3" height="26" rx="2" fill="#1e3a8a"/>
+        <rect x="288.3" y="32" width="124.1" height="26" rx="2" fill="#93c5fd"/>
+        <text x="259" y="49" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #ffffff;">5.3k</text>
+        <text x="350" y="49" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #1e293b;">11.3k</text>
+        <text x="422" y="46" style="font-size: 13px; font-weight: 700; fill: #1e3a8a;">16,584 calls (9.39/pair)</text>
+        <text x="422" y="60" style="font-size: 11px; fill: #475569;">-58.2% (-23,101) vs Frontend 1 · 84.5 / 78.3 F1</text>
+      </g>
+
+      <g class="fragment" data-fragment-index="1">
+        <text x="20" y="92" style="font-size: 13px; font-weight: 600; fill: #0f172a;">gpt-5.6-sol · Frontend 1</text>
+        <text x="20" y="106" style="font-size: 11px; fill: #64748b;">8-attempt search + A+B+D + L1+L2</text>
+        <rect x="230" y="78" width="291.2" height="26" rx="2" fill="#475569"/>
+        <rect x="521.2" y="78" width="145.3" height="26" rx="2" fill="#cbd5e1"/>
+        <text x="375" y="95" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #ffffff;">26.5k search</text>
+        <text x="594" y="95" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #1e293b;">13.2k</text>
+        <text x="676" y="92" style="font-size: 13px; font-weight: 600; fill: #0f172a;">39,685 calls (22.46/pair)</text>
+        <text x="676" y="106" style="font-size: 11px; fill: #64748b;">88.1% ceil · 83.7 / 77.5 F1</text>
       </g>
 
       <g class="fragment" data-fragment-index="2">
-        <text x="20" y="102" style="font-size: 13px; font-weight: 600; fill: #0f172a;">gpt-5.4-mini · Frontend 1</text>
-        <text x="20" y="117" style="font-size: 11px; fill: #64748b;">8-attempt search + A+B+D + L1+L2</text>
-        <rect x="230" y="88" width="164.9" height="28" rx="2" fill="#475569"/>
-        <rect x="394.9" y="88" width="165.2" height="28" rx="2" fill="#cbd5e1"/>
-        <text x="312" y="106" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #ffffff;">15.0k search</text>
-        <text x="477" y="106" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #1e293b;">15.0k downstream</text>
-        <text x="570" y="102" style="font-size: 13px; font-weight: 600; fill: #0f172a;">30,006 calls (16.98/pair)</text>
-        <text x="570" y="117" style="font-size: 11px; fill: #64748b;">88.1% ceil · 81.9 / 75.2 F1</text>
+        <text x="20" y="142" style="font-size: 13px; font-weight: 600; fill: #0f172a;">gpt-5.4-mini · Frontend 2</text>
+        <text x="20" y="156" style="font-size: 11px; fill: #64748b;">Canonical 3-draw + L1 (91.8% ceil)</text>
+        <rect x="230" y="128" width="58.3" height="26" rx="2" fill="#1e3a8a"/>
+        <rect x="288.3" y="128" width="141.9" height="26" rx="2" fill="#93c5fd"/>
+        <text x="259" y="145" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #ffffff;">5.3k</text>
+        <text x="359" y="145" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #1e293b;">12.9k</text>
+        <text x="440" y="142" style="font-size: 13px; font-weight: 700; fill: #1e3a8a;">18,196 calls (10.30/pair)</text>
+        <text x="440" y="156" style="font-size: 11px; fill: #475569;">-39.4% (-11,810) vs Frontend 1 · 81.3 / 75.0 F1</text>
       </g>
 
-      <g class="fragment" data-fragment-index="3">
-        <text x="20" y="150" style="font-size: 13px; font-weight: 600; fill: #0f172a;">gpt-5.6-sol · Frontend 1</text>
-        <text x="20" y="165" style="font-size: 11px; fill: #64748b;">8-attempt search + A+B+D + L1+L2</text>
-        <rect x="230" y="136" width="291.2" height="28" rx="2" fill="#475569"/>
-        <rect x="521.2" y="136" width="145.3" height="28" rx="2" fill="#cbd5e1"/>
-        <text x="375" y="154" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #ffffff;">26.5k search</text>
-        <text x="594" y="154" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #1e293b;">13.2k</text>
-        <text x="676" y="150" style="font-size: 13px; font-weight: 600; fill: #0f172a;">39,685 calls (22.46/pair)</text>
-        <text x="676" y="165" style="font-size: 11px; fill: #64748b;">88.1% ceil · 83.7 / 77.5 F1</text>
+      <g class="fragment" data-fragment-index="2">
+        <text x="20" y="188" style="font-size: 13px; font-weight: 600; fill: #0f172a;">gpt-5.4-mini · Frontend 1</text>
+        <text x="20" y="202" style="font-size: 11px; fill: #64748b;">8-attempt search + A+B+D + L1+L2</text>
+        <rect x="230" y="174" width="164.9" height="26" rx="2" fill="#475569"/>
+        <rect x="394.9" y="174" width="165.2" height="26" rx="2" fill="#cbd5e1"/>
+        <text x="312" y="191" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #ffffff;">15.0k search</text>
+        <text x="477" y="191" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #1e293b;">15.0k downstream</text>
+        <text x="570" y="188" style="font-size: 13px; font-weight: 600; fill: #0f172a;">30,006 calls (16.98/pair)</text>
+        <text x="570" y="202" style="font-size: 11px; fill: #64748b;">88.1% ceil · 81.9 / 75.2 F1</text>
       </g>
 
-      <text x="230" y="192" text-anchor="middle" style="font-size: 11px; fill: #64748b;">0</text>
-      <text x="340" y="192" text-anchor="middle" style="font-size: 11px; fill: #64748b;">10k</text>
-      <text x="450" y="192" text-anchor="middle" style="font-size: 11px; fill: #64748b;">20k</text>
-      <text x="560" y="192" text-anchor="middle" style="font-size: 11px; fill: #64748b;">30k</text>
-      <text x="670" y="192" text-anchor="middle" style="font-size: 11px; fill: #64748b;">40k total calls</text>
+      <text x="230" y="234" text-anchor="middle" style="font-size: 11px; fill: #64748b;">0</text>
+      <text x="340" y="234" text-anchor="middle" style="font-size: 11px; fill: #64748b;">10k</text>
+      <text x="450" y="234" text-anchor="middle" style="font-size: 11px; fill: #64748b;">20k</text>
+      <text x="560" y="234" text-anchor="middle" style="font-size: 11px; fill: #64748b;">30k</text>
+      <text x="670" y="234" text-anchor="middle" style="font-size: 11px; fill: #64748b;">40k total calls</text>
     </svg>
     <table class="study-cases">
-      <thead><tr><th><code>gpt-5.4-mini</code> Frontend (1,767 pairs)</th><th>Ceiling</th><th>P / R</th><th>Rel / Joint F1</th><th>FactAcc</th><th>Wrong-Sib FN</th><th>Total calls (per pair)</th></tr></thead>
+      <thead><tr><th>Model &amp; Frontend (all 1,767 pairs)</th><th>Ceiling</th><th>P / R</th><th>Rel / Joint F1</th><th>FactAcc</th><th>Wrong-Sib FN</th><th>Total calls (per pair)</th></tr></thead>
       <tbody>
-        <tr class="fragment" data-fragment-index="4">
-          <td><strong>Canonical Frontend 2 + L1</strong></td>
+        <tr class="fragment" data-fragment-index="3">
+          <td><strong><code>gpt-5.6-sol</code> · Frontend 2 + L1</strong></td>
+          <td class="num"><strong>92.6%</strong></td>
+          <td class="num"><strong>87.3 / 81.9</strong></td>
+          <td class="num"><strong>84.5 / 78.3</strong></td>
+          <td class="num"><strong>92.7%</strong></td>
+          <td class="num"><strong>11</strong></td>
+          <td class="num"><strong>16,584 (9.39)</strong></td>
+        </tr>
+        <tr class="fragment" data-fragment-index="3">
+          <td><code>gpt-5.6-sol</code> · Frontend 1 + L1+L2</td>
+          <td class="num">88.1%</td>
+          <td class="num">86.2 / 81.3</td>
+          <td class="num">83.7 / 77.5</td>
+          <td class="num">92.6%</td>
+          <td class="num">39</td>
+          <td class="num">39,685 (22.46)</td>
+        </tr>
+        <tr class="fragment" data-fragment-index="3">
+          <td><strong><code>gpt-5.4-mini</code> · Frontend 2 + L1</strong></td>
           <td class="num"><strong>91.8%</strong></td>
           <td class="num"><strong>81.9</strong> / 80.7</td>
           <td class="num">81.3 / <strong>75.0</strong></td>
@@ -2911,8 +2956,8 @@ HPAI-BSC/Qwen2.5-Aloe-Beta-7B         43.9  27.9   34.11   29.11   85.4   953   
           <td class="num"><strong>14</strong></td>
           <td class="num"><strong>18,196 (10.30)</strong></td>
         </tr>
-        <tr class="fragment" data-fragment-index="4">
-          <td>Historical Frontend 1 + L1+L2</td>
+        <tr class="fragment" data-fragment-index="3">
+          <td><code>gpt-5.4-mini</code> · Frontend 1 + L1+L2</td>
           <td class="num">88.1%</td>
           <td class="num">81.5 / 82.4</td>
           <td class="num">81.9 / 75.2</td>
@@ -2922,10 +2967,10 @@ HPAI-BSC/Qwen2.5-Aloe-Beta-7B         43.9  27.9   34.11   29.11   85.4   953   
         </tr>
       </tbody>
     </table>
-    <p class="note fragment" data-fragment-index="5">Frontend 2 cuts 11,810 calls (-39.4% vs 30,006), lifts recall ceiling +3.7pp and wrong-sibling accuracy 4x (52 to 14), and matches joint F1 within 0.18 points. On open weights (<code>Qwen2.5-7B</code>), <code>GroundedSpanHandler</code> drops decode fails from 77% to 2.1% and <code>xgrammar</code> <code>disable_any_whitespace</code> drops fails from 345 to 4.</p>
+    <p class="note fragment" data-fragment-index="4">On <code>gpt-5.6-sol</code>, Frontend 2 beats Frontend 1 by +0.81 rel / +0.80 joint F1 (+4.5pp ceiling, wrong-sibling FNs 39 to 11) at 58.2% fewer calls (-23,101, 93.9% cached). On <code>gpt-5.4-mini</code>, it saves 39.4% (-11,810) and matches joint F1 within 0.18. On open weights (<code>Qwen2.5-7B</code>), <code>GroundedSpanHandler</code> cuts decode fails from 77% to 2.1% and <code>xgrammar</code> <code>disable_any_whitespace</code> cuts fails from 345 to 4.</p>
   </div>
   <p class="nav"><a href="#/research-map">Research map</a></p>
-  <aside class="notes">Exact metered total-call ablation comparing canonical Frontend 2 against historical Frontend 1 across all 1,767 BioRelFact pairs. On gpt-5.4-mini, historical Frontend 1 used 14,988 search calls (two-b8-all, 8.48/pair) plus 15,010 A+B+D downstream calls and 8 Layer-2 bridge calls = 30,006 total calls (16.98/pair; 29,998 for L1). Canonical Frontend 2 (joint-support-k3 + L1) uses 18,196 total calls (10.30/pair, ~5,301 synthesis + ~12,895 downstream, 18,200 with +4 L2), cutting total calls by 39.4% (-11,810 calls vs 30,006) while raising recall ceiling from 88.14% to 91.84%, cutting wrong-sibling FNs from 52 to 14, lifting precision (81.85 vs 81.46) and facticity accuracy (92.29% vs 91.75%), and matching joint F1 within 0.18 points (74.99 vs 75.17). On gpt-5.6-sol, historical Frontend 1 used 26,477 search calls (14.98/pair) plus 13,199 A+B+D and 9 L2 calls = 39,685 total calls (22.46/pair).</aside>
+  <aside class="notes">Exact metered total-call ablation comparing canonical Frontend 2 against historical Frontend 1 across all 1,767 BioRelFact pairs on both closed models. On gpt-5.6-sol, historical Frontend 1 used 26,477 search calls (all-sol-joined, 14.98/pair) plus 13,199 A+B+D downstream calls and 9 Layer-2 bridge calls = 39,685 total calls (22.46/pair; 39,676 for L1). Canonical Frontend 2 (joint-support-k3 + L1) uses 16,584 total calls (9.39/pair: 5,301 synthesis + 11,283 downstream, 93.9% prompt tokens cached), cutting total calls by 58.2% (-23,101 calls vs 39,685) while beating Frontend 1 on every metric: 84.51 vs 83.70 Rel F1 (+0.81), 78.30 vs 77.50 Joint F1 (+0.80), 87.27 vs 86.20 Precision, 81.92 vs 81.34 Recall, 92.61% vs 88.14% recall ceiling, and 11 vs 39 wrong-sibling FNs (Layer 2 +4 calls triggers zero rejections). On gpt-5.4-mini, Frontend 2 uses 18,196 total calls (10.30/pair) vs 30,006 (16.98/pair), saving 39.4% (-11,810 calls) while raising ceiling from 88.14% to 91.84%, cutting wrong-sibling FNs from 52 to 14, and matching joint F1 within 0.18 points (74.99 vs 75.17).</aside>
 </section>
 
 <section id="abcd-formal-results" class="no-marks" data-date="2026-12-07" data-prs="62,63,64,67,68">
@@ -3001,17 +3046,17 @@ DRUG : DISEASE - THERAPEUTIC_USE  mini +2.18 (88.3 -&gt; 90.5, TP 211-&gt;223) |
   <p class="eyebrow">Ablation · Error analysis · all 1,767 pairs</p>
   <h2>Error decomposition: where recall and precision stop</h2>
   <div class="code-example">
-    <div class="code-reference"><button type="button">Full FN &amp; FP tables (mini vs. sol) · source</button><div class="source-panel" role="region" aria-label="Full 1,767-pair false negative and false positive breakdowns by stage and relation"><p><strong>Recall breakdown on 1,029 gold positives (1,767 pairs):</strong></p><pre><code class="language-text">FN Bucket                                         mini unified (198)  mini search (180)  sol search (191)
-1. Gold in Q1, lost to NO_RELATION                    50 (25.3%)         66 (36.7%)        108 (56.5%)
-2. Wrong positive sibling                             14 ( 7.1%)         52 (28.9%)         39 (20.4%)
-3. Won Q1, Stage 2 audit rejected                     50 (25.3%)         36 (20.0%)         22 (11.5%)
-4. Missed by synthesis (seed / search+A)              84 (42.4%)         26 (14.4%)         22 (11.5%)
+    <div class="code-reference"><button type="button">Full FN &amp; FP tables (mini vs. sol) · source</button><div class="source-panel" role="region" aria-label="Full 1,767-pair false negative and false positive breakdowns by stage and relation"><p><strong>Recall breakdown on 1,029 gold positives (1,767 pairs):</strong></p><pre><code class="language-text">FN Bucket                                    sol unified (185)  mini unified (198)  mini search (180)  sol search (191)
+1. Gold in Q1, lost to NO_RELATION                86 (46.5%)          50 (25.3%)         66 (36.7%)        108 (56.5%)
+2. Wrong positive sibling                         11 ( 5.9%)          14 ( 7.1%)         52 (28.9%)         39 (20.4%)
+3. Won Q1, Stage 2 audit rejected                 12 ( 6.5%)          50 (25.3%)         36 (20.0%)         22 (11.5%)
+4. Missed by synthesis (seed / search+A)          76 (41.1%)          84 (42.4%)         26 (14.4%)         22 (11.5%)
 
 3 relations = ~60% of search FNs:
   GENE : DISEASE - MODULATES        mini R=67.9% (54 FN)  |  sol R=60.7% (66 FN)
   GENE : DISEASE - CAUSAL_EFFECT    mini R=25.5% (35 FN)  |  sol R=40.4% (28 FN)
   DRUG : GENE - MODULATES           mini R=61.9% (16 FN)  |  sol R=52.4% (20 FN)
-  All other 6 relations combined    mini R=90.3% (75 FN)  |  sol R=90.0% (77 FN)</code></pre><p><strong>Precision breakdown (A+B+D pre-formal: 199 FPs mini / 139 FPs sol; unified mini: 188 pre-L1 / 184 post-L1):</strong></p><pre><code class="language-text">FP Bucket (8-attempt search A+B+D)                gpt-5.4-mini (199)    gpt-5.6-sol (139)
+  All other 6 relations combined    mini R=90.3% (75 FN)  |  sol R=90.0% (77 FN)</code></pre><p><strong>Precision breakdown (A+B+D pre-formal: 199 FPs mini / 139 FPs sol; unified: 188/184 mini, 128/123 sol pre/post-L1):</strong></p><pre><code class="language-text">FP Bucket (8-attempt search A+B+D)                gpt-5.4-mini (199)    gpt-5.6-sol (139)
 NO_RELATION FP, Q1 unanimous 5/5 (Search + A)      101 (50.8%) [94+ 7]    77 (55.4%) [72+ 5]
 NO_RELATION FP, Q1 4/5 or 3/5 (Search + A)          46 (23.1%) [43+ 3]    23 (16.5%) [20+ 3]
 Wrong positive sibling (same pairs as FN #2)        52 (26.1%) [48+ 4]    39 (28.1%) [37+ 2]</code></pre><p>Full JSON record: <a href="sources/abcd-formal-results.json" target="_blank" rel="noopener">summary</a>.</p></div></div>
@@ -3038,12 +3083,12 @@ Wrong positive sibling (same pairs as FN #2)        52 (26.1%) [48+ 4]    39 (28
         <p class="failure-head fragment" data-fragment-index="1">Where recall stops</p>
         <ul>
           <li class="fragment" data-fragment-index="1">On sol (search ablation), more than half of missed positives (108 of 191) were already in Q1's option list, and Q1 still ranked <code>NO_RELATION</code> first.</li>
-          <li class="fragment" data-fragment-index="2">Switching mini to canonical 3-draw <code>GroundedSpanHandler</code> cuts wrong-sibling FNs from 52 to 14 and Q1-none FNs from 66 to 50; remaining Stage-2 rejections (50 vs 36) come from the stricter <code>n0 + n2 ≥ 4</code> threshold.</li>
+          <li class="fragment" data-fragment-index="2">Switching to canonical 3-draw <code>GroundedSpanHandler</code> cuts wrong-sibling FNs from 39 to 11 on sol (52 to 14 on mini) and Q1-none FNs from 108 to 86 on sol (66 to 50 on mini).</li>
         </ul>
         <p class="failure-head fragment" data-fragment-index="3">Where precision stops</p>
         <ul>
           <li class="fragment" data-fragment-index="3">Over half of all false positives win Q1 5/5 and pass Stage 2, mostly <code>GENEVARIANT</code> (60 mini, 40 sol) and mini's <code>BIOMARKER</code> expression pairs.</li>
-          <li class="fragment" data-fragment-index="4">Under unified <code>joint-support-k3</code> + L1, mini's total FPs drop from 193 to 184 (81.9% P).</li>
+          <li class="fragment" data-fragment-index="4">Under unified <code>joint-support-k3</code> + L1, total FPs drop from 134 to 123 on sol (87.3% P) and from 193 to 184 on mini (81.9% P).</li>
         </ul>
       </div>
     </div>

@@ -222,7 +222,63 @@
         "fn": 192,
         "extra_calls": 9,
         "triggers": {"total": 6, "fixed": 5, "broke": 1, "precision": 83.3}
+      },
+      "unified_joint_support_k3_zero_search": {
+        "frontend": "zero-search 3-draw GroundedSpanHandler + SupportLedger (PR #69, 141429c)",
+        "precision": 86.83,
+        "recall": 82.02,
+        "relation_f1": 84.36,
+        "joint_f1": 78.16,
+        "facticity_accuracy": 92.65,
+        "tp": 844,
+        "fp": 128,
+        "fn": 185,
+        "jtp": 782,
+        "failures": 0,
+        "calls": 16584,
+        "calls_per_pair": 9.39,
+        "prompt_tokens": 225344999,
+        "cached_tokens": 211581262,
+        "completion_tokens": 2689093,
+        "ceiling_hits": 953,
+        "ceiling_pct": 92.61
+      },
+      "unified_joint_support_k3_plus_formal_l1_zero_llm": {
+        "frontend": "zero-search 3-draw GroundedSpanHandler + SupportLedger + Formal L1 (#68, 27585a6)",
+        "precision": 87.27,
+        "recall": 81.92,
+        "relation_f1": 84.51,
+        "joint_f1": 78.3,
+        "facticity_accuracy": 92.65,
+        "tp": 843,
+        "fp": 123,
+        "fn": 186,
+        "jtp": 781,
+        "extra_calls": 0,
+        "triggers": {"total": 6, "fixed": 5, "broke": 1, "precision": 83.3}
+      },
+      "unified_joint_support_k3_plus_formal_l1_l2_4c": {
+        "frontend": "zero-search 3-draw GroundedSpanHandler + SupportLedger + Formal L1+L2 (#68, 27585a6)",
+        "precision": 87.27,
+        "recall": 81.92,
+        "relation_f1": 84.51,
+        "joint_f1": 78.3,
+        "facticity_accuracy": 92.65,
+        "tp": 843,
+        "fp": 123,
+        "fn": 186,
+        "jtp": 781,
+        "extra_calls": 4,
+        "triggers": {"total": 6, "fixed": 5, "broke": 1, "precision": 83.3}
       }
+    },
+    "fn_decomposition_unified_k3": {
+      "total_fn": 185,
+      "ceiling_pct": 92.61,
+      "seed_missed_gold": 76,
+      "q1_picked_no_relation": 86,
+      "s2_joint_support_rejected": 12,
+      "wrong_sibling": 11
     },
     "fn_decomposition_abcd": {
       "total_fn": 191,
