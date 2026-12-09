@@ -432,13 +432,13 @@
     .reveal .research-position { position: absolute; right: 24px; top: 12px; z-index: 25; font-size: 16px; background: white; padding-left: 10px; }
     .reveal .objective { margin: 24px 0; padding: 22px; background: #f4f6fa; border-left: 4px solid var(--blue); }
     .reveal .objective math { font-size: 1.12em; }
-    #joint-support-formula h2 { margin-bottom: 0.16em; }
-    #joint-support-formula .objective { margin: 0.2em 0 0.35em; padding: 10px 16px; }
-    #joint-support-formula .objective math { font-size: 0.84em; }
-    #joint-support-formula .objective math + math { margin-top: 0.28em; }
-    #joint-support-formula .arch-diagram { display: block; width: 100%; height: auto; margin: 0.2em 0 0.35em; }
-    #joint-support-formula table.handler-map { width: 100%; font-size: 0.52em; line-height: 1.32; margin: 0.2em 0 0.25em; }
-    #joint-support-formula table.handler-map th, #joint-support-formula table.handler-map td { padding: 4px 8px; }
+    #joint-support-formula h2 { margin-bottom: 0.12em; }
+    #joint-support-formula .objective { margin: 0.15em 0 0.25em; padding: 8px 14px; }
+    #joint-support-formula .objective math { font-size: 0.8em; }
+    #joint-support-formula .objective math + math { margin-top: 0.22em; }
+    #joint-support-formula .arch-diagram { display: block; width: 100%; max-height: 168px; height: auto; margin: 0.12em 0 0.22em; }
+    #joint-support-formula table.handler-map { width: 100%; font-size: 0.48em; line-height: 1.26; margin: 0.14em 0 0.18em; }
+    #joint-support-formula table.handler-map th, #joint-support-formula table.handler-map td { padding: 3px 7px; }
     #joint-support-formula table.handler-map th:first-child, #joint-support-formula table.handler-map td:first-child { white-space: nowrap; }
     #joint-support-formula .vq-tip-ground { width: 680px; font-size: 13px; line-height: 1.4; }
     #joint-support-formula .vq-tip-ground .vq-tip-step { display: block; margin: 0 0 5px; padding-left: 1.25em; text-indent: -1.25em; }
@@ -458,16 +458,17 @@
     #joint-support-formula .stage-detail-card li { margin: 0 0 5px; }
     #joint-support-formula .stage-detail-card li:last-child { margin-bottom: 0; }
     #joint-support-formula .stage-detail-card code { font-size: 12.5px; }
-    #joint-support-formula .note { margin: 0.2em 0 0; font-size: 0.56em; }
-    #joint-support-formula .nav { margin-top: 0.35em; font-size: 0.58em; }
-    #future-typed-boundaries h2 { margin-bottom: 0.16em; }
-    #future-typed-boundaries .definitions { margin: 0.16em 0 0.3em; font-size: 0.64em; line-height: 1.35; }
-    #future-typed-boundaries pre { margin: 0.2em 0 0.35em; font-size: 0.46em; line-height: 1.32; }
-    #future-typed-boundaries pre code { padding: 10px 14px; }
-    #future-typed-boundaries table.study-cases { font-size: 0.56em; line-height: 1.34; margin: 0.25em 0; }
-    #future-typed-boundaries table.study-cases th, #future-typed-boundaries table.study-cases td { padding: 6px 9px; }
-    #future-typed-boundaries .note { margin: 0.3em 0 0; font-size: 0.56em; }
-    #future-typed-boundaries .nav { margin-top: 0.45em; font-size: 0.58em; }
+    #joint-support-formula .note { margin: 0.14em 0 0; font-size: 0.54em; }
+    #joint-support-formula .nav { margin-top: 0.25em; font-size: 0.56em; }
+    #open-models-flagship .code-reference { top: -116px; }
+    #future-typed-boundaries h2 { margin-bottom: 0.12em; }
+    #future-typed-boundaries .definitions { margin: 0.12em 0 0.22em; font-size: 0.6em; line-height: 1.3; }
+    #future-typed-boundaries pre { margin: 0.15em 0 0.25em; font-size: 0.43em; line-height: 1.26; }
+    #future-typed-boundaries pre code { padding: 8px 12px; }
+    #future-typed-boundaries table.study-cases { font-size: 0.52em; line-height: 1.28; margin: 0.18em 0; }
+    #future-typed-boundaries table.study-cases th, #future-typed-boundaries table.study-cases td { padding: 4px 8px; }
+    #future-typed-boundaries .note { margin: 0.2em 0 0; font-size: 0.54em; }
+    #future-typed-boundaries .nav { margin-top: 0.25em; font-size: 0.56em; }
     #open-models-flagship h2 { margin-bottom: 0.14em; }
     #open-models-flagship .definitions { margin: 0.14em 0 0.28em; font-size: 0.6em; line-height: 1.32; }
     #open-models-flagship table.study-cases { font-size: 0.53em; line-height: 1.28; margin: 0.18em 0; }
@@ -2410,21 +2411,16 @@ Sentence: Methods: In this case-control retrospective study which was conducted 
   <aside class="notes">Source: keep-track PR #35 at 81786ed, merged with #39 and #40, run on November 27, 2026 (US Eastern; set up the evening before) on a rented H100 80GB. One trial per row, temperature 0, the paper's Table 6 configurations: Qwen3-8B Thinking and gpt-oss-20b get 8,192 output tokens, the others 512; the paper states no allowance. vLLM 0.34.0 with the openai_gptoss and qwen3 reasoning parsers, so a reply's content holds no reasoning; vLLM 0.34 dropped bitsandbytes, so the unsloth 4-bit Gemma 3 27B and MedGemma 27B ran on vLLM 0.11.0 with transformers 4.57.1, whose 5.x releases break Gemma 3's rope configuration under vLLM 0.11; vLLM 0.34.0 ran with transformers 5.22.2 (versions.txt beside the runs). Max model length 16,384. gpt-oss-20b's saved reasoning can disagree with its reply: the example's reasoning concludes NO_RELATION while the content gives an association with facticity null. The 2-shot demonstrations are the seed-0 draw of our GPT runs; the paper draws its own and averages three runs. Failed replies, zero-shot then 2-shot: gpt-oss-20b 58 and 8, Qwen3-8B Thinking 67 and 69, Non-Thinking 45 and 23, Qwen2.5-7B 269 and 39, Aloe 414 and 70, Gemma 55 and 4, MedGemma 95 and 0; most are a reply that does not list exactly one relation, or an invalid label, and each counts as a missed gold relation. The paper's runs and failures are not public, so how it counted them is unknown. 2-shot over zero-shot, paired bootstrap, 2,000 resamples, seed 20261103, relation F1: gpt-oss-20b 0.0 (−1.7 to 1.7), joint +2.5 (0.5 to 4.6); Qwen3-8B Thinking +0.2 (−1.7 to 2.0); Non-Thinking +5.1 (3.1 to 7.1); Qwen2.5-7B +2.1 (−0.2 to 4.3), joint −2.5 (−5.1 to 0.0); Aloe +6.9 (4.8 to 9.0); Gemma +4.7 (2.9 to 6.6); MedGemma +3.5 (1.8 to 5.1). Precision and recall per run and the paper's are in the summary file. What lowers gpt-oss-20b is untested; how vLLM serves its reasoning format next to the structured output, or a serving setup the paper does not state, are candidates. The paper also reports labels-only and 5-shot prompts, which the runner does not have; its best overall is gpt-oss-20b, 77.3 relation F1 with 2-shot definitions and 65.3 factuality F1 with 5-shot. Run records are experiments/runs/open-models-20261127 in the private HF dataset datvo06/keeptrack-biorelfact-runs; the paper is Gabryszak et al., LREC 2026, Table 6.</aside>
 </section>
 
-<section id="verified-bilateral-q2-flow" class="no-marks" data-date="2026-12-08" data-prs="61,62,63,64,68,69,70">
-  <p class="eyebrow">December 8, 2026 · Canonical unified pipeline · PRs #61 to #70</p>
-  <h2>How the canonical pipeline decides a pair</h2>
+<section id="verified-bilateral-q2-flow" class="no-marks" data-date="2026-12-08" data-prs="63,68,69,70">
+  <p class="eyebrow">December 8, 2026 · Canonical zero-voting pipeline · PRs #68, #69, #70</p>
+  <h2>How the zero-voting canonical pipeline decides a pair</h2>
   <div class="code-example">
-    <div class="code-reference"><button type="button">Canonical handler stack · source</button><div class="source-panel" role="region" aria-label="Canonical Keep Track pipeline handlers across GroundedSpanHandler, SupportLedger, Condorcet Q1, audit_claim, calibrated Q2, and boundary checks"><p><strong>Stage 0 (Synthesis, PR #69):</strong> 3 upfront draws of <code>extract_certified_claims</code> under <code>KeepTrackHandler o GroundedSpanHandler</code> compile verbatim quotes via <code>evaluate_program</code> and record draw multiplicity <code>n0</code> in <code>SupportLedger</code>.</p><p><strong>Stage 2 (Semantic audit effect, PR #70 commit <code>ec4d732</code>):</strong> isolated <code>audit_claim</code> effect (<code>experiments/biorelfact_audit.py</code>) keeps verifier prompts out of Q1 while composing <code>JointSupportAuditHandler</code> (<code>n0 + n2 &gt;= 4</code>) or <code>StrictJointSupportAuditHandler</code> (<code>n0 + n2 &gt;= 5</code>) over <code>UniformAuditHandler</code> or <code>BilateralAuditHandler</code>.</p><pre><code class="language-python">@defop
-def audit_claim(
-    case: PairInput, read: ReadClaim, *, needed: int = 1
-) -&gt; Claim | Literal["NO_RELATION"]:
-    raise NotHandled</code></pre><p><strong>Condorcet selection (<code>select_winner</code>, PR #61):</strong></p><pre><code class="language-python">def select_winner(orders: Sequence[Sequence[int]], count: int) -&gt; int:
-    majority = len(orders) / 2
-    for i in range(count):
-        if all(sum(1 for o in orders if o.index(i) &lt; o.index(j)) &gt; majority for j in range(count) if j != i):
-            return i
-    positions = [mean(o.index(i) for o in orders) for i in range(count)]
-    return min(range(count), key=lambda i: (positions[i], i))</code></pre><p><strong>Calibrated Q2 anchors (<code>classify_facticity_calibrated</code>, PR #63):</strong> trial evaluation aims score <code>uncommitted</code> (established cohorts and appositives stay <code>fact</code>); demonstrated conclusions with cautious biomedical hedging (“findings suggest ... could be used”) stay <code>fact</code>. Full 1,767-pair scores: <a href="sources/abcd-formal-results.json" target="_blank" rel="noopener">closed</a> · <a href="sources/open-models-joint-support-results.json" target="_blank" rel="noopener">open</a>.</p></div></div>
+    <div class="code-reference"><button type="button">Zero-voting handler stack · source</button><div class="source-panel" role="region" aria-label="Canonical zero-voting Keep Track pipeline handlers across GroundedSpanHandler, CompactSystemPromptHandler, CompletionBudgetHandler, OptionDomainHandler, Select^Q1, calibrated Q2, and boundary checks"><p><strong>Zero voting anywhere (commit <code>34a5ec5</code>, PR #70):</strong> no Condorcet ranking, no majority vote, no multi-draw K=3 union, and no Stage-2 double jeopardy. Runs in <strong>2.94 to 3.56 calls/pair</strong> across all 9 closed and open models.</p><pre><code class="language-python">with handler(CompactSystemPromptHandler()), \
+     handler(CompletionBudgetHandler(max_tokens=2048)):
+    # Stage 0: 1 draw under KeepTrackHandler o GroundedSpanHandler -> C_1(x)
+    # Stage 1: blind read_back_proof + single-pass Select^Q1 (OptionDomainHandler)
+    # Stage 2: single-pass classify_facticity_calibrated (synthesis facticity dropped)
+    # Stage 3: 0-call Layer 1 boundary checks (#1A, #2B, #4A)</code></pre><p><strong>Calibrated Q2 anchors (<code>classify_facticity_calibrated</code>, PR #63):</strong> trial evaluation aims score <code>uncommitted</code> (established cohorts and appositives stay <code>fact</code>); demonstrated conclusions with cautious biomedical hedging ("findings suggest ... could be used") stay <code>fact</code>. Full 1,767-pair scores: <a href="sources/zero-voting-canonical-results.json" target="_blank" rel="noopener">all 9 models</a>.</p></div></div>
     <div class="flow-diagram">
       <svg viewBox="0 0 1196 536" aria-hidden="true">
         <defs><marker id="vq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1e3a8a"/></marker></defs>
@@ -2443,34 +2439,34 @@ def audit_claim(
         </g>
         <g class="fragment" data-fragment-index="4">
           <path class="arrow" d="M958 410 V446"/>
-          <path class="arrow" d="M1138 218 V446"/>
+          <path class="arrow" d="M1124 332 H1138 V446"/>
         </g>
       </svg>
-      <div class="block vq-search"><strong>3-draw grounded lowering <small>· H_KT o H_ground</small></strong>3 upfront quote draws compiled via <code>evaluate_program</code>; <code>SupportLedger</code> records <code>n0</code>, plus <code>NO_RELATION</code>.</div>
+      <div class="block vq-search"><strong>1-draw grounded lowering <small>· H_KT o H_ground</small></strong>Single draw compiled via <code>evaluate_program</code> (verbatim <code>SpanProof</code>s) + <code>NO_RELATION</code>.</div>
       <span class="arrow-label vq-label-read">per claim</span>
-      <div class="block vq-read"><strong>read_back_proof <small>· LLM, once/claim</small></strong>Reads each claim's subject, predicate, and object proofs into plain English without seeing the sentence.</div>
-      <div class="block vq-sentence"><strong>Tagged sentence <small>· real pair</small></strong>“Background: Estrogen unopposed by <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">progestin</span><code class="tag">&lt;/H&gt;</code> increases <code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">endometrial cancer</span><code class="tag">&lt;/T&gt;</code> (EC) risk.”<div class="vq-meta">Gold: NO_RELATION. Q1 picked <code>CAUSAL_EFFECT</code> (mini); audit voted 0/3 False.</div></div>
-      <div class="block inject vq-q1 fragment" data-fragment-index="1"><strong>rank_bilateral_proved_readings <small>Q1 · 5 shuffles</small></strong>
+      <div class="block vq-read"><strong>read_back_proof <small>· blind, once/claim</small></strong>Reads each claim's subject, predicate, and object proofs into plain English without seeing the sentence.</div>
+      <div class="block vq-sentence"><strong>Tagged sentence <small>· real pair</small></strong>"Background: Estrogen unopposed by <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">progestin</span><code class="tag">&lt;/H&gt;</code> increases <code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">endometrial cancer</span><code class="tag">&lt;/T&gt;</code> (EC) risk."<div class="vq-meta">Runtime handlers: <code>CompactSystemPromptHandler</code> (23x-41x fewer ptok) + <code>CompletionBudgetHandler</code> (2048).</div></div>
+      <div class="block inject vq-q1 fragment" data-fragment-index="1"><strong>select_bilateral_proved_reading <small>Select<sup>Q1</sup> · 1 pass</small></strong>
         <dl>
-          <dt><span class="vq-term" tabindex="0">1. Attachment<span class="vq-tip" role="tooltip"><b>Attachment check</b><span class="vq-tip-p">Checks that the sentence syntax actually links <code>&lt;H&gt;</code> to <code>&lt;T&gt;</code> under the claimed relation, rather than mere co-occurrence.</span><span class="vq-tip-p">Rejects wrong agents, parallel or "respectively" lists pairing <code>&lt;H&gt;</code> with another item, cohort mentions, and world-knowledge <code>DRUG : GENE</code> guesses.</span></span></span></dt><dd>checks clause linkage; rejects cohort or drug-product guesses</dd>
-          <dt><span class="vq-term" tabindex="0">2. Coverage<span class="vq-tip" role="tooltip"><b>Coverage check</b><span class="vq-tip-p">When <code>&lt;H&gt;</code> and <code>&lt;T&gt;</code> are linked, picks the matching relation and keeps negated, hedged, doubtful, and study-aim discussions.</span><span class="vq-tip-p">Separates <code>BIOMARKER</code>, <code>MODULATES</code>, and <code>CAUSAL_EFFECT</code> for genes, and <code>ANTAGONIST</code>, <code>AGONIST</code>, and <code>MODULATES</code> for drugs.</span></span></span></dt><dd>keeps negated, hedged, and study-aim claims; separates sibling labels</dd>
+          <dt><span class="vq-term" tabindex="0">1. Attachment<span class="vq-tip" role="tooltip"><b>Attachment check</b><span class="vq-tip-p">Checks that sentence syntax actually links <code>&lt;H&gt;</code> to <code>&lt;T&gt;</code> under the claimed relation, rather than mere co-occurrence.</span><span class="vq-tip-p">Rejects wrong agents, parallel or "respectively" lists, cohort mentions, and world-knowledge <code>DRUG : GENE</code> guesses.</span></span></span></dt><dd>checks clause linkage against blind proof reading &amp; full <code>SpanProof</code></dd>
+          <dt><span class="vq-term" tabindex="0">2. Scoped rules<span class="vq-tip" role="tooltip"><b>Entity-family scoped definitions</b><span class="vq-tip-p">Shows only the active entity-pair family's official BioRelFact definitions (~150 tokens) to separate sibling labels while keeping negated, hedged, doubtful, and study-aim discussions.</span></span></span></dt><dd>active entity-family definitions (~150 tok); separates sibling labels</dd>
         </dl>
       </div>
-      <span class="arrow-label vq-label-orders fragment" data-fragment-index="1">5 shuffled orders</span>
-      <div class="block inject vq-condorcet fragment" data-fragment-index="1"><strong><span class="vq-term" tabindex="0">Condorcet<span class="vq-tip vq-tip-up" role="tooltip"><b>Condorcet pairwise majority</b><span class="vq-tip-p">An option wins if it beats every other option head-to-head in more than half of the 5 shuffles (at least 3-2). Cycles or ties fall back to mean rank (Borda), then offered order.</span><span class="vq-tip-p">Stops facticity clones of one relation from outvoting <code>NO_RELATION</code> when <code>NO_RELATION</code> wins 3/5 shuffles.</span></span></span> select_winner</strong>Pairwise majority (&gt; 2.5/5), Borda fallback on cycles. Stops facticity clones from outvoting 3/5 <code>NO_RELATION</code>.</div>
+      <span class="arrow-label vq-label-orders fragment" data-fragment-index="1">single pass</span>
+      <div class="block inject vq-condorcet fragment" data-fragment-index="1"><strong><span class="vq-term" tabindex="0">OptionDomainHandler<span class="vq-tip vq-tip-up" role="tooltip"><b>OptionDomainHandler(len(views))</b><span class="vq-tip-p">Intercepts <code>completion</code> to tighten <code>OptionChoice.chosen</code> to JSON-schema <code>enum: [0..|C_1(x)|]</code> at decoding time. Eliminates out-of-range index and permutation failures without voting.</span></span></span> (0 voting)</strong>Tightens <code>OptionChoice.chosen</code> to <code>enum: [0..|C<sub>1</sub>|]</code> at decoding time. No shuffles, no Condorcet.</div>
       <span class="arrow-label vq-label-norel fragment" data-fragment-index="1">NO_RELATION</span>
-      <div class="block inject vq-norel fragment" data-fragment-index="1"><strong>Short-circuit → NO_RELATION</strong>Stops immediately; skips Stage 2 audit and Q2 facticity.</div>
+      <div class="block inject vq-norel fragment" data-fragment-index="1"><strong>Short-circuit → NO_RELATION</strong>Stops immediately; skips Q2 facticity (0 extra calls).</div>
       <span class="arrow-label vq-label-pos fragment" data-fragment-index="2">positive<br>winner</span>
-      <div class="block group vq-verify-group fragment" data-fragment-index="2"><strong>Semantic audit effect <small>· <span class="vq-term" tabindex="0">@defop audit_claim<span class="vq-tip vq-tip-right" role="tooltip"><b>Isolated audit_claim effect (PRs #64, #70)</b><span class="vq-tip-p">Every positive Q1 winner invokes <code>audit_claim</code> in an isolated module with BioRelFact guidelines, <code>BIOMARKER</code> / <code>GENEVARIANT</code> exclusion notes, and <code>JointSupportAuditHandler</code> reading <code>n0</code> from <code>SupportLedger</code>.</span></span></span></small></strong></div>
-      <div class="block inject vq-verify fragment" data-fragment-index="2"><strong>audit_claim <small>· n0 + n2 ≥ τ, PR #70</small></strong><code>JointSupportAuditHandler</code> over isolated verifier (<code>τ=4</code> default; bilateral sibling re-compile at <code>τ=5</code>).</div>
-      <span class="arrow-label vq-label-kept fragment" data-fragment-index="3">n0 + n2 ≥ τ</span>
-      <div class="block inject vq-q2 fragment" data-fragment-index="3"><strong><span class="vq-term" tabindex="0">classify_facticity_calibrated<span class="vq-tip vq-tip-up vq-tip-right vq-tip-wide" role="tooltip"><b>Calibrated Q2 facticity (PR #63)</b><span class="vq-tip-p">Drops synthesis facticity to avoid anchoring. Trial evaluation aims score <code>uncommitted</code> while established cohorts and appositives stay <code>fact</code>; demonstrated conclusions with cautious biomedical wording stay <code>fact</code> rather than <code>possible</code>.</span></span></span> <small>· PR #63</small></strong>Drops synthesis <span class="facticity">facticity</span>. Trial aims → <span class="facticity">uncommitted</span>, cautious conclusions → <span class="facticity">fact</span>; 3-vote majority.</div>
-      <span class="arrow-label vq-label-fact fragment" data-fragment-index="4">majority facticity</span>
-      <span class="arrow-label vq-label-reject fragment" data-fragment-index="4">rejected<br>(skip<br>Q2)</span>
-      <div class="block vq-out fragment" data-fragment-index="4"><strong>Boundary checks (#68) → PairLabel</strong>Positives pass <code>#1A</code>/<code>#2B</code>/<code>#4A</code> (0 calls); rejected claims give <code>NO_RELATION</code>.</div>
+      <div class="block group vq-verify-group fragment" data-fragment-index="2"><strong>Factored epistemic stance <small>· <span class="vq-term" tabindex="0">1-pass Q2<span class="vq-tip vq-tip-right" role="tooltip"><b>No Stage-2 double jeopardy under K=1</b><span class="vq-tip-p">Under single-draw extraction, a separate skeptical Stage-2 verifier hurt F1 on 8 of 9 model/arm pairs. Positive winners flow directly into single-pass factored Q2.</span></span></span></small></strong></div>
+      <div class="block inject vq-verify fragment" data-fragment-index="2"><strong>classify_facticity_calibrated <small>· 1 pass, PR #63</small></strong>Drops synthesis <span class="facticity">facticity</span>. Trial aims → <span class="facticity">uncommitted</span>, cautious conclusions → <span class="facticity">fact</span> (0 voting).</div>
+      <span class="arrow-label vq-label-kept fragment" data-fragment-index="3">confirmed span</span>
+      <div class="block inject vq-q2 fragment" data-fragment-index="3"><strong><span class="vq-term" tabindex="0">Boundary checks (#68)<span class="vq-tip vq-tip-up vq-tip-right vq-tip-wide" role="tooltip"><b>Deterministic Layer 1 boundary refutation (0 LLM calls)</b><span class="vq-tip-p"><code>#1A</code> hyphen modifier capture, <code>#2B</code> peer appositive capture, and <code>#4A</code> unbridged cross-sentence separation. Monotonically positive on 9/9 models (70 fixed / 6 broke = 92.1% precision).</span></span></span> <small>· 0 LLM calls</small></strong><code>#1A</code> modifier capture, <code>#2B</code> peer appositive, <code>#4A</code> sentence break (92.1% precision across 9 models).</div>
+      <span class="arrow-label vq-label-fact fragment" data-fragment-index="4">passes L1</span>
+      <span class="arrow-label vq-label-reject fragment" data-fragment-index="4">refuted<br>by L1</span>
+      <div class="block vq-out fragment" data-fragment-index="4"><strong>Certified PairLabel <small>· ~3.0 calls/pair</small></strong>Accepted claims carry full verbatim <code>SpanProof</code> trees; L1 refutations emit <code>NO_RELATION</code>.</div>
     </div>
   </div>
-  <aside class="notes">Canonical unified Keep Track pipeline across closed and open models (PRs #61-#70). Stage 0 runs 3 upfront draws of extract_certified_claims under KeepTrackHandler composed with GroundedSpanHandler via fwd(), compiling verbatim quotes into checked PairProgram trees via evaluate_program and recording draw count n0 in SupportLedger. Stage 1 (Q1) reads each proved program back without the sentence and ranks candidates across 5 shuffled orders with Attachment and Coverage checks and Condorcet selection; NO_RELATION short-circuits immediately. Stage 2 invokes the @defop audit_claim effect (CheckStage='semantic', experiments/biorelfact_audit.py) with JointSupportAuditHandler layered over UniformAuditHandler (or BilateralAuditHandler in PR #70) enforcing n0 + n2 &gt;= tau while keeping verifier prompts isolated from Q1. Stage 3 (Q2) runs classify_facticity_calibrated with synthesis facticity stripped. Finally, Layer 1 deterministic boundary checks (#1A, #2B, #4A at 0 calls) filter syntactic violations.</aside>
+  <aside class="notes">Canonical zero-voting Keep Track pipeline across all 9 closed and open-weight models (commit 34a5ec5, PR #70). Zero Condorcet ranking, zero majority voting, zero K=3 multi-draw union, and zero Stage-2 double jeopardy. Stage 0 runs 1 upfront draw of extract_certified_claims under KeepTrackHandler composed with GroundedSpanHandler (with mark() tag stripping), lowering quotes into checked SpanProof trees. CompactSystemPromptHandler cuts prompt tokens 22.8x-41.5x and CompletionBudgetHandler bounds max_tokens=2048. Stage 1 runs blind read_back_proof (1 call/claim) followed by single-pass Select^Q1 (select_bilateral_proved_reading) with entity-family scoped definitions (~150 tok) and OptionDomainHandler constraining chosen to enum [0..|C_1|]. Positive winners skip Stage-2 double jeopardy and enter single-pass factored Q2 (classify_facticity_calibrated, synthesis facticity dropped), then pass zero-call deterministic Layer 1 boundary checks (#1A, #2B, #4A: 70 fixed / 6 broke = 92.1% precision across all 9 models).</aside>
 </section>
 
 <section id="verified-bilateral-q2-walkthrough" class="no-marks walk-slide" data-date="2026-12-07" data-prs="62,63,64,67">
@@ -2630,347 +2626,307 @@ Pair 2:4 (gold NO_RELATION):
 </section>
 
 <section id="joint-support-formula" class="no-marks walk-slide" data-date="2026-12-08" data-prs="68,69,70">
-  <p class="eyebrow">Canonical architecture · PRs #68, #69, #70 · one pipeline for closed and open models</p>
-  <h2>Canonical Keep Track: algebraic effect handlers</h2>
+  <p class="eyebrow">Canonical architecture · PRs #68, #69, #70 · zero voting</p>
+  <h2>Zero-voting Keep Track: effect handlers</h2>
   <div class="code-example">
-    <div class="code-reference"><button type="button">Handlers · source</button><div class="source-panel" role="region" aria-label="Native effectful GroundedSpanHandler, SupportLedger, audit_claim handlers, and full 1,767 gpt-5.4-mini and gpt-oss-20b comparisons"><p><strong>Native effectful constructs (<code>experiments/biorelfact_grounded.py</code> &amp; <code>experiments/biorelfact_audit.py</code>, PR #70 commit <code>ec4d732</code>):</strong></p><pre><code class="language-python">with handler(KeepTrackHandler(corpus, context)), \
-     handler(GroundedSpanHandler(case, max_words=8)), \
-     handler(SupportLedger()) as ledger:
-    claims = extract_certified_claims(case)   # K=3 draws -> C(x), n0(r)
-
-@defop
-def audit_claim(
-    case: PairInput, read: ReadClaim, *, needed: int = 1
-) -&gt; Claim | Literal["NO_RELATION"]:
-    """Semantic Stage-2 audit effect (CheckStage = 'semantic').
-    Handlers: UniformAuditHandler, BilateralAuditHandler,
-    JointSupportAuditHandler (fwd + SupportLedger, tau=4),
-    StrictJointSupportAuditHandler (fwd + SupportLedger, tau=5)."""</code></pre><p>Full JSON records: <a href="sources/abcd-formal-results.json" target="_blank" rel="noopener">closed models</a> · <a href="sources/open-models-joint-support-results.json" target="_blank" rel="noopener">open models</a>.</p></div></div>
+    <div class="code-reference"><button type="button">Handlers · source</button><div class="source-panel" role="region" aria-label="Native effectful KeepTrackHandler, GroundedSpanHandler, CompactSystemPromptHandler, CompletionBudgetHandler, and OptionDomainHandler"><p><strong>Native effectful handlers (<code>keeptrack/llm.py</code>, <code>experiments/biorelfact_grounded.py</code>, <code>experiments/biorelfact_select.py</code>, PR #70 commit <code>34a5ec5</code>):</strong></p><pre><code class="language-python">with handler(CompactSystemPromptHandler()), \
+     handler(CompletionBudgetHandler(max_tokens=2048)):
+    # Stage 0: 1 draw under KeepTrackHandler o GroundedSpanHandler
+    with handler(KeepTrackHandler(corpus, ctx)), \
+         handler(GroundedSpanHandler(case, max_words=8)):
+        claims = extract_certified_claims(case)   # K=1 -> C_1(x)
+    # Stage 1: blind read_back_proof + single-pass Select^Q1
+    with handler(OptionDomainHandler(len(views))):
+        choice = select_bilateral_proved_reading(sent, views, scoped_rules)
+    # Stage 2: single-pass Q2 (facticity stripped) -> Layer 1 Phi_bound</code></pre><p>Full JSON records: <a href="sources/zero-voting-canonical-results.json" target="_blank" rel="noopener">all 9 models (zero-voting)</a> · <a href="sources/abcd-formal-results.json" target="_blank" rel="noopener">8-att ablation</a>.</p></div></div>
     <div class="objective">
-      <math display="block" aria-label="y-hat of x equals Phi_bound of Maj_3^Q2 of H_audit of Condorcet_5^Q1 of Read of C(x) union bottom">
+      <math display="block" aria-label="y-hat of x equals Phi_bound of Q2 of Select^Q1 of Read of C_1(x) union bottom">
         <mover><mi>y</mi><mo>^</mo></mover><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo>
         <mo>=</mo>
         <msub><mi mathvariant="normal">Φ</mi><mtext>bound</mtext></msub>
         <mo stretchy="false">(</mo>
-        <msubsup><mi mathvariant="normal">Maj</mi><mn>3</mn><mrow><mi>Q</mi><mn>2</mn></mrow></msubsup>
+        <mi mathvariant="normal">Q2</mi>
         <mo stretchy="false">(</mo>
-        <msub><mi>ℋ</mi><mtext>audit</mtext></msub>
+        <msup><mi mathvariant="normal">Select</mi><mrow><mi>Q</mi><mn>1</mn></mrow></msup>
         <mo stretchy="false">(</mo>
-        <msubsup><mi mathvariant="normal">Condorcet</mi><mn>5</mn><mrow><mi>Q</mi><mn>1</mn></mrow></msubsup>
-        <mo stretchy="false">(</mo>
-        <mi mathvariant="normal">Read</mi><mo stretchy="false">(</mo><mi>𝒞</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo>
+        <mi mathvariant="normal">Read</mi><mo stretchy="false">(</mo><msub><mi>𝒞</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo>
         <mo>∪</mo>
         <mo stretchy="false">{</mo><mo>⊥</mo><mo stretchy="false">}</mo>
         <mo stretchy="false">)</mo>
         <mo stretchy="false">)</mo>
         <mo stretchy="false">)</mo>
-        <mo stretchy="false">)</mo>
       </math>
-      <math display="block" aria-label="where C(x) equals the union for k from 1 to 3 of extract(x) under H_KT composed with H_ground, and H_ledger records n0(r)">
-        <mi>𝒞</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo>
+      <math display="block" aria-label="where C_1(x) equals extract(x) under H_KT composed with H_ground, and H_runtime equals H_compact composed with H_budget composed with H_domain">
+        <msub><mi>𝒞</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo>
         <mo>=</mo>
-        <munderover><mo>⋃</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mn>3</mn></munderover>
         <msub>
           <mrow><mo stretchy="false">⟦</mo><mi mathvariant="normal">extract</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">⟧</mo></mrow>
           <mrow><msub><mi>ℋ</mi><mtext>KT</mtext></msub><mo>∘</mo><msub><mi>ℋ</mi><mtext>ground</mtext></msub></mrow>
         </msub>
         <mo>,</mo>
         <mspace width="1.1em"/>
-        <msub><mi>n</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo>
-        <mo>←</mo>
-        <msub><mi>ℋ</mi><mtext>ledger</mtext></msub>
+        <msub><mi>ℋ</mi><mtext>runtime</mtext></msub>
+        <mo>=</mo>
+        <msub><mi>ℋ</mi><mtext>compact</mtext></msub>
+        <mo>∘</mo>
+        <msub><mi>ℋ</mi><mtext>budget</mtext></msub>
+        <mo>∘</mo>
+        <msub><mi>ℋ</mi><mtext>domain</mtext></msub>
       </math>
     </div>
-    <svg class="arch-diagram" viewBox="0 0 1160 226" role="group" aria-label="Block diagram of the canonical Keep Track handler stack from tagged input through H_KT, H_ground, H_ledger side-channel, Condorcet_5^Q1, H_audit, Maj_3^Q2, and Phi_bound">
+    <svg class="arch-diagram" viewBox="0 0 1160 206" role="group" aria-label="Block diagram of the canonical zero-voting Keep Track handler stack from tagged input through H_KT, H_ground, single-pass Select^Q1 with OptionDomainHandler, single-pass Q2, and zero-call Phi_bound">
       <defs>
         <marker id="kt-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-        </marker>
-        <marker id="kt-arr-ledger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b338a"/>
         </marker>
         <marker id="kt-arr-reject" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#b42318"/>
         </marker>
       </defs>
 
-      <!-- Input -->
-      <rect x="4" y="54" width="100" height="58" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-      <text x="54" y="79" text-anchor="middle" style="font-size: 11.5px; font-weight: 600; fill: #0f172a;">x = (s, &lt;H&gt;, &lt;T&gt;)</text>
-      <text x="54" y="97" text-anchor="middle" style="font-size: 10px; fill: #64748b;">tagged pair</text>
-      <line x1="104" y1="83" x2="122" y2="83" stroke="#334155" stroke-width="1.8" marker-end="url(#kt-arr)"/>
+      <!-- Runtime handler bar wrapping all LLM stages -->
+      <rect x="126" y="4" width="844" height="24" rx="5" fill="#f5effb" stroke="#6b338a" stroke-width="1.3" stroke-dasharray="4 2"/>
+      <text x="548" y="20" text-anchor="middle" style="font-size: 10.6px; font-weight: 700; fill: #6b338a;">ℋ<tspan dy="2.5" font-size="7.8">runtime</tspan><tspan dy="-2.5"> : CompactSystemPromptHandler (23x-41x fewer ptok) ∘ CompletionBudgetHandler (max_tokens=2048)</tspan></text>
 
-      <!-- Stage 0: H_KT o H_ground + H_ledger -->
+      <!-- Input -->
+      <rect x="4" y="68" width="100" height="58" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="54" y="93" text-anchor="middle" style="font-size: 11.5px; font-weight: 600; fill: #0f172a;">x = (s, &lt;H&gt;, &lt;T&gt;)</text>
+      <text x="54" y="111" text-anchor="middle" style="font-size: 10px; fill: #64748b;">tagged pair</text>
+      <line x1="104" y1="97" x2="122" y2="97" stroke="#334155" stroke-width="1.8" marker-end="url(#kt-arr)"/>
+
+      <!-- Stage 0: H_KT o H_ground -->
       <g class="fragment" data-fragment-index="1">
         <g>
-          <title>KeepTrackHandler(corpus: CertifiedCorpus, ctx: ValidationContext) certifies retrieve, find_span, span_at, edits, refine_relation, and make_relation. Hover KeepTrackHandler in the table below for types and steps.</title>
-          <rect x="126" y="8" width="280" height="152" rx="8" fill="#eaf1fb" stroke="#174ea6" stroke-width="2"/>
-          <text x="266" y="27" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #174ea6;">ℋ<tspan dy="3" font-size="8.5">KT</tspan><tspan dy="-3"> · KeepTrackHandler</tspan></text>
-          <text x="266" y="42" text-anchor="middle" style="font-size: 10px; fill: #334155;">find_span + evaluate_program → SpanProof</text>
+          <title>KeepTrackHandler(corpus, ctx) certifies verbatim spans and evaluates programs into SpanProof trees.</title>
+          <rect x="126" y="38" width="290" height="122" rx="8" fill="#eaf1fb" stroke="#174ea6" stroke-width="2"/>
+          <text x="271" y="57" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #174ea6;">Stage 0 · ℋ<tspan dy="3" font-size="8.5">KT</tspan><tspan dy="-3"> (KeepTrackHandler)</tspan></text>
+          <text x="271" y="72" text-anchor="middle" style="font-size: 10px; fill: #334155;">find_span + evaluate_program → SpanProof</text>
         </g>
 
         <g>
-          <title>GroundedSpanHandler(case: PairInput, max_words: int = 8) intercepts find_span(doc: CertifiedDoc, phrase: str, *, occurrence: int | None = None) -&gt; ExtractedSpan. Hover GroundedSpanHandler in the table below for the step-by-step trace.</title>
-          <rect x="138" y="51" width="256" height="60" rx="6" fill="#ffffff" stroke="#174ea6" stroke-width="1.4"/>
-          <text x="266" y="69" text-anchor="middle" style="font-size: 11.5px; font-weight: 700; fill: #0f172a;">ℋ<tspan dy="3" font-size="8.5">ground</tspan><tspan dy="-3"> · GroundedSpanHandler</tspan></text>
-          <text x="266" y="85" text-anchor="middle" style="font-size: 10.2px; fill: #475569;">layered via fwd() · 3 structured quote draws</text>
-          <text x="266" y="101" text-anchor="middle" style="font-size: 10px; font-weight: 600; fill: #174ea6;">compiles directly to 𝒞(x) · 0 code synthesis</text>
+          <title>GroundedSpanHandler(case, max_words=8) strips entity markup tags, disambiguates repeats, trims over-budget clauses, and projects to verbatim span_at proofs in 1 draw (K=1).</title>
+          <rect x="138" y="82" width="266" height="66" rx="6" fill="#ffffff" stroke="#174ea6" stroke-width="1.4"/>
+          <text x="271" y="101" text-anchor="middle" style="font-size: 11.5px; font-weight: 700; fill: #0f172a;">ℋ<tspan dy="3" font-size="8.5">ground</tspan><tspan dy="-3"> · GroundedSpanHandler</tspan></text>
+          <text x="271" y="118" text-anchor="middle" style="font-size: 10.2px; fill: #475569;">layered via fwd() · 1 quote draw (K=1)</text>
+          <text x="271" y="135" text-anchor="middle" style="font-size: 10px; font-weight: 600; fill: #174ea6;">strips &lt;H&gt;/&lt;T&gt; · compiles to 𝒞<tspan dy="2.5" font-size="7.5">1</tspan><tspan dy="-2.5">(x)</tspan></text>
         </g>
 
-        <g>
-          <title>SupportLedger records per-relation Stage-0 draw count n0 via record_support and serves lookup_support to Stage 2. Hover SupportLedger in the table below for details.</title>
-          <rect x="138" y="119" width="256" height="32" rx="5" fill="#f5effb" stroke="#6b338a" stroke-width="1.4" stroke-dasharray="4 2"/>
-          <text x="266" y="139" text-anchor="middle" style="font-size: 10.8px; font-weight: 700; fill: #6b338a;">ℋ<tspan dy="3" font-size="8">ledger</tspan><tspan dy="-3"> · SupportLedger: records n</tspan><tspan dy="3" font-size="8">0</tspan><tspan dy="-3"> ∈ {1..3}</tspan></text>
-        </g>
-
-        <line x1="406" y1="83" x2="440" y2="83" stroke="#334155" stroke-width="1.8" marker-end="url(#kt-arr)"/>
-        <text x="424" y="75" text-anchor="middle" style="font-size: 10.5px; font-weight: 600; fill: #334155;">𝒞(x)</text>
+        <line x1="416" y1="97" x2="454" y2="97" stroke="#334155" stroke-width="1.8" marker-end="url(#kt-arr)"/>
+        <text x="435" y="89" text-anchor="middle" style="font-size: 10.5px; font-weight: 600; fill: #334155;">𝒞<tspan dy="2.5" font-size="7.5">1</tspan><tspan dy="-2.5">(x)</tspan></text>
       </g>
 
-      <!-- Stage 1: Condorcet_5^Q1 -->
+      <!-- Stage 1: Single-pass Select^Q1 -->
       <g class="fragment" data-fragment-index="2">
         <g id="stage1-trigger" class="stage-trigger" role="button" tabindex="0" aria-expanded="false" aria-controls="stage1-card">
-          <title>Click to expand Stage 1 (Condorcet_5^Q1): blind proof read-back, 5 shuffled rankings, pairwise majority, and Borda tiebreak.</title>
-          <rect x="444" y="20" width="172" height="124" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>
-          <text x="530" y="40" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #0f172a;">Stage 1 · Condorcet<tspan dy="3" font-size="8.5">5</tspan><tspan dy="-7" font-size="8.5">Q1</tspan></text>
-          <text x="530" y="59" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #1e293b;">Read(𝒞(x)) ∪ {⊥}</text>
-          <text x="530" y="77" text-anchor="middle" style="font-size: 10.2px; fill: #475569;">Blind proof readings</text>
-          <text x="530" y="93" text-anchor="middle" style="font-size: 10.2px; fill: #475569;">5 shuffled orders</text>
-          <text x="530" y="109" text-anchor="middle" style="font-size: 9.8px; fill: #64748b;">Pairwise maj. (Borda tie)</text>
-          <text x="530" y="133" text-anchor="middle" style="font-size: 9.4px; font-weight: 600; fill: #174ea6;">click to expand ▾</text>
+          <title>Click to expand Stage 1 (Select^Q1): blind proof read-back, entity-family scoped definitions, OptionDomainHandler enum tightening, and single-pass selection with zero voting.</title>
+          <rect x="458" y="38" width="266" height="122" rx="8" fill="#eef7f2" stroke="#00654c" stroke-width="2"/>
+          <text x="591" y="58" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #00654c;">Stage 1 · Select<tspan dy="-4" font-size="8.5">Q1</tspan><tspan dy="4"> (0 voting)</tspan></text>
+          <text x="591" y="76" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #1e293b;">Read(𝒞<tspan dy="2.5" font-size="7.5">1</tspan><tspan dy="-2.5">(x)) ∪ {⊥}</tspan></text>
+          <text x="591" y="94" text-anchor="middle" style="font-size: 10.2px; fill: #334155;">Blind proof read-back + full SpanProof</text>
+          <text x="591" y="110" text-anchor="middle" style="font-size: 10.2px; fill: #334155;">Scoped family rules + OptionDomainHandler</text>
+          <text x="591" y="126" text-anchor="middle" style="font-size: 10px; fill: #475569;">1 pass (no Condorcet, no Stage-2 audit)</text>
+          <text x="591" y="149" text-anchor="middle" style="font-size: 9.4px; font-weight: 600; fill: #174ea6;">click to expand ▾</text>
         </g>
 
-        <line x1="530" y1="144" x2="530" y2="170" stroke="#b42318" stroke-width="1.4" stroke-dasharray="3 2" marker-end="url(#kt-arr-reject)"/>
-        <text x="530" y="185" text-anchor="middle" style="font-size: 10px; font-weight: 600; fill: #b42318;">⊥ → NO_RELATION</text>
+        <line x1="591" y1="160" x2="591" y2="180" stroke="#b42318" stroke-width="1.4" stroke-dasharray="3 2" marker-end="url(#kt-arr-reject)"/>
+        <text x="591" y="195" text-anchor="middle" style="font-size: 10px; font-weight: 600; fill: #b42318;">⊥ → NO_RELATION (skips Q2)</text>
 
-        <line x1="616" y1="83" x2="648" y2="83" stroke="#334155" stroke-width="1.8" marker-end="url(#kt-arr)"/>
-        <text x="633" y="75" text-anchor="middle" style="font-size: 10.5px; font-weight: 600; fill: #334155;">r*</text>
+        <line x1="724" y1="97" x2="764" y2="97" stroke="#334155" stroke-width="1.8" marker-end="url(#kt-arr)"/>
+        <text x="744" y="89" text-anchor="middle" style="font-size: 10.5px; font-weight: 600; fill: #334155;">r*</text>
       </g>
 
-      <!-- Stage 2: H_audit + SupportLedger side-channel -->
+      <!-- Stage 2 & 3: Single-pass Q2 -> Phi_bound -> PairLabel -->
       <g class="fragment" data-fragment-index="3">
-        <g>
-          <title>@defop audit_claim(case: PairInput, read: ReadClaim, *, needed: int = 1) -&gt; Claim | Literal["NO_RELATION"]. JointSupportAuditHandler reads n0 from SupportLedger, enforces n0 + n2 &gt;= tau (0 LLM calls if n0 + 3 &lt; tau), and forwards via fwd() to isolated UniformAuditHandler or BilateralAuditHandler. Hover @defop audit_claim in the table below for full step-by-step details.</title>
-          <rect x="652" y="8" width="236" height="152" rx="8" fill="#eef7f2" stroke="#00654c" stroke-width="2"/>
-          <text x="770" y="27" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #00654c;">ℋ<tspan dy="3" font-size="8.5">audit</tspan><tspan dy="-3"> · @defop audit_claim</tspan></text>
-          <text x="770" y="42" text-anchor="middle" style="font-size: 10px; fill: #334155;">CheckStage = "semantic" (isolated prompt)</text>
+        <rect x="768" y="48" width="202" height="102" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>
+        <text x="869" y="70" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #0f172a;">Stage 2 · Q2 (1 pass)</text>
+        <text x="869" y="90" text-anchor="middle" style="font-size: 10.4px; fill: #334155;">Calibrated facticity</text>
+        <text x="869" y="108" text-anchor="middle" style="font-size: 10.2px; fill: #475569;">over proved spans</text>
+        <text x="869" y="128" text-anchor="middle" style="font-size: 9.8px; fill: #64748b;">(drops synthesis facticity)</text>
 
-          <rect x="664" y="51" width="212" height="44" rx="5" fill="#f5effb" stroke="#6b338a" stroke-width="1.4"/>
-          <text x="770" y="68" text-anchor="middle" style="font-size: 11px; font-weight: 700; fill: #6b338a;">JointSupportAuditHandler</text>
-          <text x="770" y="84" text-anchor="middle" style="font-size: 10px; fill: #334155;">reads n<tspan dy="2.5" font-size="7.5">0</tspan><tspan dy="-2.5">; enforces n</tspan><tspan dy="2.5" font-size="7.5">0</tspan><tspan dy="-2.5"> + n</tspan><tspan dy="2.5" font-size="7.5">2</tspan><tspan dy="-2.5"> ≥ τ</tspan></text>
+        <line x1="970" y1="97" x2="1002" y2="97" stroke="#334155" stroke-width="1.8" marker-end="url(#kt-arr)"/>
 
-          <rect x="664" y="102" width="212" height="49" rx="5" fill="#ffffff" stroke="#00654c" stroke-width="1.4"/>
-          <text x="770" y="119" text-anchor="middle" style="font-size: 10.8px; font-weight: 700; fill: #0f172a;">fwd() → Uniform / Bilateral</text>
-          <text x="770" y="134" text-anchor="middle" style="font-size: 10px; fill: #475569;">guideline check, 3 votes → n<tspan dy="2.5" font-size="7.5">2</tspan></text>
-          <text x="770" y="146" text-anchor="middle" style="font-size: 9.4px; fill: #64748b;">(0 LLM calls if n<tspan dy="2" font-size="7.5">0</tspan><tspan dy="-2"> + 3 &lt; τ)</tspan></text>
-        </g>
-
-        <!-- Purple SupportLedger side-channel bypassing Q1 -->
-        <path d="M 266 151 L 266 212 L 722 212 L 722 164" fill="none" stroke="#6b338a" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#kt-arr-ledger)"/>
-        <rect x="366" y="201" width="256" height="19" rx="4" fill="#ffffff"/>
-        <text x="494" y="214" text-anchor="middle" style="font-size: 10.2px; font-weight: 600; fill: #6b338a;">SupportLedger side-channel: n<tspan dy="2.5" font-size="7.5">0</tspan><tspan dy="-2.5"> (bypasses Q1)</tspan></text>
-
-        <line x1="836" y1="160" x2="836" y2="180" stroke="#b42318" stroke-width="1.4" stroke-dasharray="3 2" marker-end="url(#kt-arr-reject)"/>
-        <text x="836" y="195" text-anchor="middle" style="font-size: 10px; font-weight: 600; fill: #b42318;">reject → NO_RELATION</text>
-
-        <line x1="888" y1="83" x2="910" y2="83" stroke="#334155" stroke-width="1.8" marker-end="url(#kt-arr)"/>
-      </g>
-
-      <!-- Stage 3 & 4: Maj_3^Q2 -> Phi_bound -> PairLabel -->
-      <g class="fragment" data-fragment-index="4">
-        <rect x="914" y="36" width="108" height="94" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>
-        <text x="968" y="57" text-anchor="middle" style="font-size: 11.5px; font-weight: 700; fill: #0f172a;">Stage 3 · Maj<tspan dy="3" font-size="8">3</tspan><tspan dy="-7" font-size="8">Q2</tspan></text>
-        <text x="968" y="77" text-anchor="middle" style="font-size: 10px; fill: #475569;">Calibrated 3-vote</text>
-        <text x="968" y="93" text-anchor="middle" style="font-size: 10px; fill: #475569;">facticity</text>
-        <text x="968" y="111" text-anchor="middle" style="font-size: 9.5px; fill: #64748b;">(drops synthesis)</text>
-
-        <line x1="1022" y1="83" x2="1042" y2="83" stroke="#334155" stroke-width="1.8" marker-end="url(#kt-arr)"/>
-
-        <rect x="1046" y="36" width="110" height="94" rx="8" fill="#fff6ce" stroke="#8a6d00" stroke-width="1.6"/>
-        <text x="1101" y="57" text-anchor="middle" style="font-size: 11.5px; font-weight: 700; fill: #625200;">Stage 4 · Φ<tspan dy="3" font-size="8">bound</tspan></text>
-        <text x="1101" y="77" text-anchor="middle" style="font-size: 10.2px; fill: #334155;">#1A / #2B / #4A</text>
-        <text x="1101" y="93" text-anchor="middle" style="font-size: 10px; fill: #625200;">0 LLM calls</text>
-        <text x="1101" y="113" text-anchor="middle" style="font-size: 11px; font-weight: 700; fill: #0f172a;">→ PairLabel</text>
+        <rect x="1006" y="48" width="150" height="102" rx="8" fill="#fff6ce" stroke="#8a6d00" stroke-width="1.6"/>
+        <text x="1081" y="70" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #625200;">Stage 3 · Φ<tspan dy="3" font-size="8">bound</tspan></text>
+        <text x="1081" y="90" text-anchor="middle" style="font-size: 10.4px; fill: #334155;">#1A / #2B / #4A</text>
+        <text x="1081" y="108" text-anchor="middle" style="font-size: 10px; fill: #625200;">0 LLM calls (92.1% P)</text>
+        <text x="1081" y="130" text-anchor="middle" style="font-size: 11px; font-weight: 700; fill: #0f172a;">→ PairLabel</text>
       </g>
     </svg>
-    <div id="stage1-card" class="stage-detail-card" role="region" aria-label="Stage 1 Condorcet_5^Q1 step-by-step details" hidden>
+    <div id="stage1-card" class="stage-detail-card" role="region" aria-label="Stage 1 Select^Q1 zero-voting step-by-step details" hidden>
       <div class="stage-detail-head">
-        <strong>Stage 1 · Condorcet<sub>5</sub><sup>Q1</sup> (Blind proof reading &amp; pairwise majority)</strong>
+        <strong>Stage 1 · Select<sup>Q1</sup> (Blind proof reading &amp; single-pass selection, 0 voting)</strong>
         <button type="button" class="stage-detail-close" aria-label="Close Stage 1 card">Close ×</button>
       </div>
-      <p><strong>Input:</strong> unique certified claims <code>𝒞(x) : list[Claim]</code> from Stage 0 plus <code>⊥ = PairLabel("NO_RELATION")</code> and tagged sentence <code>x = (s, &lt;H&gt;, &lt;T&gt;)</code>.<br><strong>Output:</strong> winning <code>ReadClaim</code> (<code>r*</code> → Stage 2 ℋ<sub>audit</sub>) or <code>⊥ = NO_RELATION</code> (short-circuits immediately; 0 Stage-2 / Q2 calls).</p>
+      <p><strong>Input:</strong> unique certified claims <code>𝒞<sub>1</sub>(x) : list[Claim]</code> from Stage 0 plus <code>⊥ = PairLabel("NO_RELATION")</code> and tagged sentence <code>x = (s, &lt;H&gt;, &lt;T&gt;)</code>.<br><strong>Output:</strong> winning <code>ReadClaim</code> (<code>r*</code> → Stage 2 Q2) or <code>⊥ = NO_RELATION</code> (short-circuits immediately; 0 Q2 calls).</p>
       <ol>
-        <li><strong>Blind proof read-back (<code>read_back_proof</code>, 1 call/claim):</strong> takes <code>(label: PositiveLabel, subject: SpanProof, predicate: SpanProof, object: SpanProof) -&gt; str</code> <em>without seeing the sentence</em>. Produces <code>ReadClaim(claim, reading)</code> stating only what the verbatim spans support.</li>
-        <li><strong>5 shuffled orders (<code>rank_bilateral_proved_readings</code>):</strong> shows <code>sentence</code> and <code>readings: dict[int, ReadClaim | PairLabel]</code> in 5 shuffled permutations, returning 5 complete <code>Ranking</code> orders. Each pass runs (a) <em>Attachment check</em> (syntax links <code>&lt;H&gt;</code> to <code>&lt;T&gt;</code>; rejects wrong agents, parallel/"respectively" lists, cohort co-occurrence, and world-knowledge <code>DRUG : GENE</code> guesses) and (b) <em>Coverage &amp; sibling check</em> (keeps negated, hedged, doubtful, and study-aim discussions; separates sibling labels).</li>
-        <li><strong>Condorcet pairwise majority (<code>select_winner</code>):</strong> option <code>i</code> wins iff it beats every other option <code>j</code> head-to-head in <code>&gt; 2.5 / 5</code> orders (at least 3-2). This stops facticity or predicate clones of one relation from outvoting a 3/5 <code>NO_RELATION</code> majority.</li>
-        <li><strong>Borda fallback &amp; exit:</strong> on a Condorcet cycle or tie, picks the lowest mean rank across the 5 orders (then offered order). If <code>⊥</code> wins, Stage 1 returns <code>NO_RELATION</code> immediately.</li>
+        <li><strong>Blind proof read-back (<code>read_back_proof</code>, 1 call/claim):</strong> reads <code>(label, subject, predicate, object)</code> <em>without seeing the sentence</em>, exposing what the verbatim spans actually claim (impossible without the certified program).</li>
+        <li><strong>Entity-family scoped rules (~150 tok):</strong> passes only the active entity-pair family's official BioRelFact definitions (<code>SURGICAL_GUIDELINE_SLICES</code> / <code>COMPACT_TABLE13_SLICES</code>) alongside the full <code>SpanProof</code> derivation trees.</li>
+        <li><strong>Schema-constrained single pass (<code>OptionDomainHandler</code>):</strong> intercepts <code>completion</code> to tighten <code>OptionChoice.chosen</code> to <code>enum: [0..|𝒞<sub>1</sub>(x)|]</code> at decoding time. One pass checks syntactic attachment and sibling boundaries with zero shuffles, zero Condorcet, and zero Stage-2 double jeopardy.</li>
       </ol>
     </div>
     <table class="handler-map">
       <thead><tr><th>Handler / operator</th><th>Composition role</th><th>Hard check &amp; signal</th></tr></thead>
       <tbody>
-        <tr><td><strong>ℋ<sub>KT</sub></strong> (<span class="vq-term" tabindex="0"><code>KeepTrackHandler</code><span class="vq-tip vq-tip-up vq-tip-ground" role="tooltip"><b>KeepTrackHandler(corpus: CertifiedCorpus, ctx: ValidationContext)</b><span class="vq-tip-p">Base <code>effectful</code> <code>ObjectInterpretation</code> implementing the core provenance ops (<code>keeptrack/ops.py</code>).</span><span class="vq-tip-p"><strong>Ops &amp; types:</strong> <code>retrieve(key: str) -&gt; CertifiedDoc</code> · <code>find_span(doc, phrase, *, occurrence=None) -&gt; ExtractedSpan</code> · <code>span_at(key, loc, start, end) -&gt; ExtractedSpan</code> · <code>refine_relation(pred: Span, keyword: str) -&gt; RefinedSpan</code> · <code>make_relation(subj, pred: RefinedSpan, obj, evidence, ...) -&gt; Relation</code>.</span><span class="vq-tip-step"><strong>1. Corpus &amp; verbatim span lookup:</strong> <code>retrieve</code> fetches a <code>CertifiedDoc</code> from <code>corpus</code>; <code>find_span</code> scans exact substring matches (raising <code>SpanNotFound</code> on 0 matches or <code>AmbiguousSpan</code> on &gt;1 when <code>occurrence=None</code>) and delegates to <code>span_at</code>.</span><span class="vq-tip-step"><strong>2. Certified span minting (<code>span_at</code>):</strong> checks <code>0 &lt;= start &lt; end &lt;= len(source)</code> on the corpus string and mints <code>ExtractedSpan</code>; direct construction outside a handler fails <code>ExtractedSpan</code>'s Pydantic <code>@model_validator</code>.</span><span class="vq-tip-step"><strong>3. Budgeted edits &amp; schema refinement:</strong> <code>replace</code>/<code>add</code>/<code>delete</code> wrap spans in costed <code>EditedSpan</code>s; <code>refine_relation</code> checks <code>keyword</code> against <code>ctx.schema.validate_keyword</code> and returns <code>RefinedSpan</code>.</span><span class="vq-tip-step"><strong>4. Proof-carrying relation:</strong> <code>make_relation</code> requires <code>type(predicate) is RefinedSpan</code> and emits a <code>Relation</code> carrying full <code>SpanProof</code> provenance trees.</span></span></span>)</td><td>Core effect handler wrapping extraction</td><td>Verifies verbatim <code>find_span</code> offsets via <code>evaluate_program</code>; emits certified <code>SpanProof</code> trees</td></tr>
-        <tr><td><strong>ℋ<sub>ground</sub></strong> (<span class="vq-term" tabindex="0"><code>GroundedSpanHandler</code><span class="vq-tip vq-tip-up vq-tip-ground" role="tooltip"><b>GroundedSpanHandler(case: PairInput, max_words: int = 8)</b><span class="vq-tip-p">Intercepts <code>@implements(find_span)</code> over <code>KeepTrackHandler</code> via <code>fwd()</code> (<code>experiments/biorelfact_grounded.py</code>).</span><span class="vq-tip-p"><strong>Input:</strong> <code>(doc: CertifiedDoc, phrase: str, *, occurrence: int | None = None)</code><br><strong>Output:</strong> <code>ExtractedSpan</code> (certified via <code>span_at(doc_id, 0, start, end)</code>) or raises <code>SpanNotFound</code> / <code>AmbiguousSpan</code>.</span><span class="vq-tip-step"><strong>1. Forward via <code>fwd()</code>:</strong> calls inner <code>KeepTrackHandler.find_span</code>. If it matches <code>case.sentence</code> (<code>occurrence is None</code>), trims quotes over <code>max_words</code> (<code>_fit_budget</code>) to the non-mention window (up to <code>max_words - 2</code> words) nearest the <code>&lt;H&gt;</code>/<code>&lt;T&gt;</code> inner midpoint.</span><span class="vq-tip-step"><strong>2. On <code>AmbiguousSpan</code> (repeated phrase):</strong> finds all verbatim offsets of <code>phrase</code> in <code>case.sentence</code>, picks the non-mention match closest to the <code>&lt;H&gt;</code>/<code>&lt;T&gt;</code> midpoint (<code>_pick_closest</code> → <code>span_at</code>), and runs <code>_fit_budget</code>.</span><span class="vq-tip-step"><strong>3. On <code>SpanNotFound</code> (punctuation, case, or minor edit):</strong> strips outer punctuation/whitespace and retries case-insensitive verbatim regex search. If still missing, <code>_project_subclause</code> scans word n-grams (<code>n = min(len, max_words)..1</code>, skipping &lt;4-char unigrams) for the longest contiguous verbatim non-mention sub-span and returns <code>_pick_closest</code> → <code>span_at</code>.</span><span class="vq-tip-step"><strong>4. Certified output &amp; rejection:</strong> every returned <code>ExtractedSpan</code> is minted via <code>span_at</code> (validated against the corpus at construction); if no verbatim sub-span exists, <code>SpanNotFound</code> is re-raised and rejects the claim.</span></span></span>)</td><td>Layered over ℋ<sub>KT</sub> via <code>fwd()</code></td><td>Disambiguates repeats, trims over-budget clauses, and projects minor edits to verbatim <code>span_at</code> sub-spans (92.6% sol / 91.8% mini / 90.3% oss ceiling)</td></tr>
-        <tr><td><strong>ℋ<sub>ledger</sub></strong> (<span class="vq-term" tabindex="0"><code>SupportLedger</code><span class="vq-tip vq-tip-up vq-tip-ground" role="tooltip"><b>SupportLedger(counts: dict[tuple[str, PositiveRelation], int])</b><span class="vq-tip-p">Thread-local side-channel handler carrying Stage-0 draw support to Stage 2 without mutating <code>Claim</code> objects or leaking <code>n0</code> into Q1 (<code>experiments/biorelfact_grounded.py</code>).</span><span class="vq-tip-p"><strong>Ops &amp; types:</strong> <code>record_support(case_id: str, relation: PositiveRelation, count: int) -&gt; None</code> · <code>lookup_support(case_id: str, relation: PositiveRelation) -&gt; int</code>.</span><span class="vq-tip-step"><strong>1. Stage 0 writes:</strong> across the <code>K = 3</code> draws of <code>extract_certified_claims</code>, tallies how many draws certified each relation (<code>n0 ∈ {1, 2, 3}</code>) and calls <code>record_support(case_id, relation, n0)</code>.</span><span class="vq-tip-step"><strong>2. Bypasses Stage 1 (Q1):</strong> <code>Condorcet₅^Q1</code> never reads <code>SupportLedger</code>, keeping blind proof ranking independent of draw count.</span><span class="vq-tip-step"><strong>3. Stage 2 reads:</strong> <code>JointSupportAuditHandler</code> / <code>StrictJointSupportAuditHandler</code> calls <code>lookup_support(case_id, relation)</code> (0 if unrecorded) to set the Stage-2 vote threshold.</span></span></span>)</td><td>Side-channel <code>@defop</code> across the 3 draws</td><td>Counts per-relation draw multiplicity n<sub>0</sub> ∈ {1..3} and forwards it past Q1 to Stage 2</td></tr>
-        <tr><td><strong>ℋ<sub>audit</sub></strong> (<span class="vq-term" tabindex="0"><code>@defop audit_claim</code><span class="vq-tip vq-tip-up vq-tip-ground" role="tooltip"><b>@defop audit_claim · CheckStage = "semantic" (isolated prompt)</b><span class="vq-tip-p">Composable Stage-2 semantic audit in <code>experiments/biorelfact_audit.py</code> (PR #70) keeping guideline prompts isolated from Q1.</span><span class="vq-tip-p"><strong>Input:</strong> <code>(case: PairInput, read: ReadClaim, *, needed: int = 1)</code><br><strong>Output:</strong> <code>Claim | Literal["NO_RELATION"]</code> (surviving claim, certified re-compiled sibling, or rejection).</span><span class="vq-tip-step"><strong>1. Outer joint-support wrapper:</strong> <code>JointSupportAuditHandler(threshold=4)</code> or <code>StrictJointSupportAuditHandler(threshold=5)</code> reads <code>n0 = lookup_support(case.case_id, relation)</code> from <code>SupportLedger</code>, computes required Stage-2 votes for <code>n0 + n2 ≥ τ</code> (clamped <code>max(1, min(3, τ - n0))</code> or strict <code>max(1, τ - n0)</code>), and calls <code>fwd(case, read, needed=max(needed, req))</code>.</span><span class="vq-tip-step"><strong>2. Zero-call short-circuit:</strong> inner handler checks <code>if needed &gt; verify_samples</code> (i.e. <code>n0 + 3 &lt; τ</code>, such as <code>n0 = 1</code> at <code>τ = 5</code>) and immediately returns <code>NO_RELATION</code> at <strong>0 LLM calls</strong>.</span><span class="vq-tip-step"><strong>3. Isolated guideline audit (<code>verify_samples = 3</code>):</strong> loads the entity-family <code>GuidelineSlice</code> (general rules, sibling definitions, boundary notes) with tagged sentence, predicate quote, and blind reading:</span><span class="vq-tip-step"><strong>4a. <code>UniformAuditHandler</code>:</strong> runs <code>verify_relation_claim</code> up to 3 times (<code>n2</code> valid votes) with two-sided early exit (accepts when <code>yes &gt;= needed</code>; rejects as soon as <code>yes + remaining &lt; needed</code>).</span><span class="vq-tip-step"><strong>4b. <code>BilateralAuditHandler</code>:</strong> runs prosecution-vs-defense (<code>verify_relation_bilateral</code> → <code>SupportedOutcome | SiblingOutcome | RejectedOutcome</code>); if support fails but a sibling wins majority (<code>≥ 2/3</code>), re-compiles it through <code>certify_sibling</code> under <code>KeepTrackHandler</code>.</span></span></span>)</td><td>Semantic stage (<code>CheckStage="semantic"</code>)</td><td>Isolated guideline audit; <code>JointSupportAuditHandler</code> (n<sub>0</sub> + n<sub>2</sub> ≥ τ) wraps <code>Uniform</code>/<code>Bilateral</code> via <code>fwd()</code></td></tr>
-        <tr><td><strong>Condorcet<sub>5</sub><sup>Q1</sup></strong>, <strong>Maj<sub>3</sub><sup>Q2</sup></strong>, <strong>Φ<sub>bound</sub></strong></td><td>Selection, facticity, and syntactic gate</td><td>5-shuffle blind reading vs. ⊥ (click Stage 1 box), calibrated 3-vote facticity, and 0-call boundary rules (<code>#1A/#2B/#4A</code>)</td></tr>
+        <tr><td><strong>ℋ<sub>KT</sub></strong> (<span class="vq-term" tabindex="0"><code>KeepTrackHandler</code><span class="vq-tip vq-tip-up vq-tip-ground" role="tooltip"><b>KeepTrackHandler(corpus: CertifiedCorpus, ctx: ValidationContext)</b><span class="vq-tip-p">Base <code>effectful</code> <code>ObjectInterpretation</code> implementing the core provenance ops (<code>keeptrack/ops.py</code>).</span><span class="vq-tip-step"><strong>1. Corpus &amp; span lookup:</strong> <code>retrieve</code> fetches a <code>CertifiedDoc</code>; <code>find_span</code> checks exact substring matches and delegates to <code>span_at</code>.</span><span class="vq-tip-step"><strong>2. Certified minting:</strong> checks <code>0 &lt;= start &lt; end &lt;= len(source)</code>; direct construction outside a handler fails validation.</span><span class="vq-tip-step"><strong>3. Proof-carrying relation:</strong> <code>refine_relation</code> + <code>make_relation</code> emit certified <code>SpanProof</code> derivation trees under budget <code>B = 8</code>.</span></span></span>)</td><td>Core effect handler wrapping extraction</td><td>Verifies verbatim <code>find_span</code> offsets via <code>evaluate_program</code>; emits certified <code>SpanProof</code> trees</td></tr>
+        <tr><td><strong>ℋ<sub>ground</sub></strong> (<span class="vq-term" tabindex="0"><code>GroundedSpanHandler</code><span class="vq-tip vq-tip-up vq-tip-ground" role="tooltip"><b>GroundedSpanHandler(case: PairInput, max_words: int = 8)</b><span class="vq-tip-p">Intercepts <code>@implements(find_span)</code> over <code>KeepTrackHandler</code> via <code>fwd()</code> (<code>experiments/biorelfact_grounded.py</code>).</span><span class="vq-tip-step"><strong>1. Tag stripping &amp; repeat disambiguation:</strong> strips echoed <code>&lt;H&gt;/&lt;T&gt;</code> markup tags and picks matches closest to <code>&lt;H&gt;/&lt;T&gt;</code>.</span><span class="vq-tip-step"><strong>2. Budget trimming &amp; subclause projection:</strong> trims over-budget quotes to non-mention windows and projects minor edits to verbatim <code>span_at</code> sub-spans.</span></span></span>)</td><td>Layered over ℋ<sub>KT</sub> via <code>fwd()</code></td><td>Single upfront draw (K=1): strips <code>&lt;H&gt;/&lt;T&gt;</code> tags, trims over-budget clauses, mints verbatim <code>span_at</code> proofs</td></tr>
+        <tr><td><strong>ℋ<sub>compact</sub></strong>, <strong>ℋ<sub>budget</sub></strong> (<span class="vq-term" tabindex="0"><code>keeptrack/llm.py</code><span class="vq-tip vq-tip-up vq-tip-ground" role="tooltip"><b>CompactSystemPromptHandler &amp; CompletionBudgetHandler</b><span class="vq-tip-p"><code>CompactSystemPromptHandler</code> implements <code>call_system</code> via <code>fwd()</code>, replacing 15k-19k token REPL/module dumps with a 135-char JSON contract (22.8x-41.5x prompt-token cut).</span><span class="vq-tip-p"><code>CompletionBudgetHandler(max_tokens=2048)</code> implements <code>completion</code> to stop runaway JSON loops on open-weight models.</span></span></span>)</td><td>Outer runtime handlers on <code>call_system</code> / <code>completion</code></td><td>22.8x to 41.5x fewer prompt tokens/pair; bounds completions to 2,048 tokens (Gemma-3 fails 138 → 0; Aloe 953 → 111)</td></tr>
+        <tr><td><strong>ℋ<sub>domain</sub></strong> (<span class="vq-term" tabindex="0"><code>OptionDomainHandler</code><span class="vq-tip vq-tip-up vq-tip-ground" role="tooltip"><b>OptionDomainHandler(option_count: int)</b><span class="vq-tip-p">Intercepts <code>completion</code> during <code>Select^Q1</code> (<code>experiments/biorelfact_select.py</code>) and tightens <code>OptionChoice.chosen</code> to JSON-schema <code>enum: [0..option_count-1]</code> at token-generation time.</span></span></span>)</td><td>Stage 1 decoding constraint on <code>Select<sup>Q1</sup></code></td><td>Enforces <code>chosen ∈ {0..|𝒞<sub>1</sub>|}</code> at decoding time; single pass over blind readings + scoped family rules (click Stage 1)</td></tr>
+        <tr><td><strong>Q2</strong>, <strong>Φ<sub>bound</sub></strong></td><td>Factored facticity &amp; syntactic gate</td><td>Single-pass calibrated Q2 (drops synthesis facticity) + 0-call Layer 1 (<code>#1A/#2B/#4A</code>: 70/6 = 92.1% P on 9/9 models)</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="note">One self-contained handler stack runs identically on closed and open models, with no legacy Python search loop.</p>
+  <p class="note">Zero Condorcet, zero majority vote, zero Stage-2 double jeopardy: runs in 2.94 to 3.56 calls/pair identically across closed and open models.</p>
   <p class="nav"><a href="#/open-models-flagship">Canonical results →</a> <a href="#/research-map">Research map</a></p>
-  <aside class="notes">Self-contained canonical Keep Track architecture slide designed to follow directly after the synthesis introduction. Every symbol in the top MathML formula maps 1-to-1 onto a block in the diagram and a row in the handler reference table. Stage 0 composes KeepTrackHandler (H_KT, verbatim find_span and evaluate_program -> SpanProof) with GroundedSpanHandler (H_ground via fwd(), compiling 3 structured quote draws into C(x) without free-form Python synthesis, achieving 92.6% ceiling on gpt-5.6-sol, 91.8% on gpt-5.4-mini, and 90.3% on gpt-oss-20b). SupportLedger (H_ledger) records draw multiplicity n0 in {1..3} as a side-channel effect bypassing Q1. Stage 1 runs Condorcet_5^Q1 over blind proof readings Read(C(x)) union {bottom}, short-circuiting bottom to NO_RELATION. Stage 2 expresses semantic audit as a single @defop audit_claim effect (CheckStage='semantic', experiments/biorelfact_audit.py, PR #70 commit ec4d732), where JointSupportAuditHandler reads n0 from SupportLedger, enforces n0 + n2 >= tau (short-circuiting at 0 LLM calls if n0 + 3 < tau), and forwards via fwd() to isolated UniformAuditHandler or BilateralAuditHandler. Stage 3 runs calibrated 3-vote Q2 facticity with synthesis facticity stripped, and Stage 4 applies zero-call syntactic boundary rules Phi_bound (#1A, #2B, #4A).</aside>
+  <aside class="notes">Canonical zero-voting Keep Track architecture (commit 34a5ec5, PR #70). Every symbol in the MathML equation maps 1-to-1 onto a diagram block and handler row. Zero Condorcet ranking, zero majority voting, zero K=3 sampling, and zero Stage-2 double jeopardy. All gains come strictly from provenance-carrying programs and composable algebraic effect handlers: KeepTrackHandler + GroundedSpanHandler (K=1 draw, mark() tag stripping), CompactSystemPromptHandler (22.8x-41.5x prompt-token cut), CompletionBudgetHandler (max_tokens=2048), blind read_back_proof + single-pass Select^Q1 under OptionDomainHandler with scoped entity-family definitions, single-pass factored Q2, and zero-call deterministic Layer 1 boundary refutation (#1A/#2B/#4A, 70 fixed / 6 broke = 92.1% precision across all 9 models).</aside>
 </section>
 
-<section id="open-models-flagship" class="no-marks" data-date="2026-12-08" data-prs="69,70">
-  <p class="eyebrow">December 8, 2026 · Canonical unified pipeline · all 1,767 pairs</p>
-  <h2>Canonical Keep Track across closed and open models</h2>
-  <p class="definitions">One unified pipeline (<code>joint-support-k3</code>, zero search traces, certified spans) on closed <code>gpt-5.6-sol</code> and <code>gpt-5.4-mini</code> (+ Layer 1 boundary checks) and all seven BioRelFact Table 6 open checkpoints. Parentheses show Table 6 means; asterisks mark positive 95% paired bootstrap CIs.</p>
+<section id="open-models-flagship" class="no-marks" data-date="2026-12-08" data-prs="68,69,70">
+  <p class="eyebrow">December 8, 2026 · Canonical zero-voting pipeline (+L1) · all 1,767 pairs</p>
+  <h2>Zero-voting Keep Track across all 9 models</h2>
+  <p class="definitions">One zero-voting pipeline (<code>3stage-compact</code> + 0-call Layer 1, 2.94 to 3.56 calls/pair, 23x to 41x fewer prompt tokens) on closed and all seven BioRelFact Table 6 open models. Parentheses show Table 6 means; asterisks mark positive 95% paired bootstrap CIs.</p>
   <div class="code-example">
-    <div class="code-reference"><button type="button">Full 1,767 metrics &amp; CIs · source</button><div class="source-panel" role="region" aria-label="Full 1,767-pair canonical KeepTrack joint-support metrics across gpt-5.6-sol, gpt-5.4-mini, and all 7 open-weight checkpoints"><p><strong>Full 1,767-pair canonical <code>joint-support-k3</code> vs. paper prompts (paired bootstrap 2,000 resamples, seed 20261103):</strong></p><pre><code class="language-text">Model (all 1,767 pairs)                 P     R    RelF1  JointF1  Fact%  Fails  Ceil%   Calls
-openai/gpt-5.6-sol (+ Boundary L1)    87.3  81.9   84.51   78.30   92.7     0    92.6    9.4
-openai/gpt-5.6-sol (raw k3)           86.8  82.0   84.36   78.16   92.7     0    92.6    9.4
-openai/gpt-5.4-mini (+ Boundary L1)   81.9  80.7   81.25   74.99   92.3     0    91.8   10.3
-openai/gpt-5.4-mini (raw k3)          81.6  80.8   81.15   74.90   92.3     0    91.8   10.3
-openai/gpt-oss-20b                    73.4  77.4   75.31   63.48   84.3     0    90.3   11.6  (+3.55* / +4.08* vs 2-shot)
-Qwen/Qwen3-8B:thinking                64.4  83.4   72.68   62.94   86.6     0    91.6   13.2  (-2.99  / +0.99  vs 2-shot)
-Qwen/Qwen2.5-7B-Instruct              51.7  71.3   59.97   50.82   84.7     4    84.7   13.1  (-3.77  / +4.30* vs 2-shot)
-Qwen/Qwen3-8B:non-thinking            49.8  76.6   60.34   50.15   83.1    62    86.3   13.1  (-5.70  / -1.82  vs 2-shot)
-unsloth/medgemma-27b-text-it (4-bit)  61.5  56.5   58.87   52.38   89.0    25    84.7   11.4  (-10.26 / -7.25  vs 2-shot)
-unsloth/gemma-3-27b-it (4-bit)        50.2  62.0   55.48   46.43   83.7   138    81.5   13.6  (-12.91 / -7.36  vs 2-shot)
-HPAI-BSC/Qwen2.5-Aloe-Beta-7B         43.9  27.9   34.11   29.11   85.4   953    40.5   14.0  (-30.22 / -21.72 vs 2-shot)</code></pre><p>Full JSON records: <a href="sources/abcd-formal-results.json" target="_blank" rel="noopener">closed</a> · <a href="sources/open-models-joint-support-results.json" target="_blank" rel="noopener">open</a>.</p></div></div>
+    <div class="code-reference"><button type="button">Full 1,767 &amp; Maj_5 · source</button><div class="source-panel" role="region" aria-label="Full 1,767-pair canonical zero-voting Keep Track metrics across all 9 models plus matched-compute Maj_5 control on gpt-oss-20b"><p><strong>Full 1,767-pair canonical zero-voting <code>3stage-compact</code> + 0-call Layer 1 (9/9 models improved, 70 fixed / 6 broke = 92.1% P):</strong></p><pre><code class="language-text">Model (all 1,767 pairs)                 P     R    RelF1  JointF1  Fact%  L1 f/b  Fails  Calls  pTok/pair
+openai/gpt-5.6-sol                    82.7  85.6   84.11   77.33   91.9    5/1      0    2.94     5,613
+openai/gpt-5.4-mini                   80.0  79.5   79.73   72.90   91.4    4/1      0    2.94     5,603
+Qwen/Qwen3-8B:thinking                71.9  81.4   76.36   67.24   88.1    9/1     25    3.39     6,082
+openai/gpt-oss-20b                    73.6  79.2   76.31   65.73   86.1    7/1      0    3.14     5,321
+openai/gpt-oss-20b (t13 slices)       75.5  77.3   76.37   64.75   84.8    6/0      0    3.07     3,846
+unsloth/medgemma-27b-text-it (t13)    64.7  65.4   65.06   57.13   87.8    8/1     27    3.25     4,218
+unsloth/gemma-3-27b-it-FP8            54.9  76.4   63.88   54.61   85.5   14/0      0    3.56     5,835
+Qwen/Qwen2.5-7B-Instruct              57.2  66.1   61.32   49.86   81.3    5/0     55    3.32     5,846
+Qwen/Qwen3-8B:non-thinking            58.2  63.4   60.65   47.16   77.8   12/1     40    3.09     5,790
+HPAI-BSC/Qwen2.5-Aloe-Beta-7B         49.0  43.9   46.34   38.24   82.5    6/0    111    3.05     6,443
+
+Matched-compute control on openai/gpt-oss-20b (2,000 bootstrap resamples, seed 20261103):
+  Plain 2-shot Maj_5 (5.00 calls/pair, 0 provenance): 73.35 / 61.32 raw | 73.58 / 61.58 (+L1)
+  Zero-Voting Keep Track (3.14 calls/pair, -37.2% calls): 76.31 / 65.73 (+L1)
+  Delta vs Maj_5 (+L1): +2.73* Rel F1 [+0.84, +4.59] p=0.003 | +4.15* Joint F1 [+1.74, +6.58] p=0.001</code></pre><p>Full JSON record: <a href="sources/zero-voting-canonical-results.json" target="_blank" rel="noopener">all 9 models</a>.</p></div></div>
     <table class="study-cases">
-      <thead><tr><th>Model (all 1,767 pairs)</th><th>0-shot Rel / Joint</th><th>2-shot Rel / Joint</th><th>KeepTrack Rel / Joint</th><th>Fails</th><th>dJoint vs 2-shot</th></tr></thead>
+      <thead><tr><th>Model (all 1,767 pairs)</th><th>0-shot Rel / Joint</th><th>2-shot Rel / Joint</th><th>Zero-Voting (+L1)</th><th>Calls</th><th>Fails</th><th>dJoint vs 2-shot</th></tr></thead>
       <tbody>
-        <tr class="fragment"><td><strong>gpt-5.6-sol (+ L1)</strong></td><td class="num">79.9 / 71.4</td><td class="num">81.5 / 72.9</td><td class="num"><strong>84.5 / 78.3</strong></td><td class="num"><strong>0</strong></td><td class="num"><strong>+5.4</strong></td></tr>
-        <tr class="fragment"><td><strong>gpt-5.4-mini (+ L1)</strong></td><td class="num">78.2 / 67.2</td><td class="num">76.9 / 67.6</td><td class="num"><strong>81.3 / 75.0</strong></td><td class="num"><strong>0</strong></td><td class="num"><strong>+7.4</strong></td></tr>
-        <tr class="fragment"><td><strong>gpt-oss-20b</strong></td><td class="num">71.8 / 56.9</td><td class="num">71.8 / 59.4 <span class="muted">(63.2)</span></td><td class="num"><strong>75.3 / 63.5</strong></td><td class="num"><strong>0</strong></td><td class="num"><strong>+4.1*</strong></td></tr>
-        <tr class="fragment"><td><strong>Qwen3-8B Thinking</strong></td><td class="num">75.5 / 58.5</td><td class="num">75.7 / 61.9 <span class="muted">(56.5)</span></td><td class="num">72.7 / <strong>62.9</strong></td><td class="num"><strong>0</strong></td><td class="num"><strong>+1.0</strong></td></tr>
-        <tr class="fragment"><td><strong>Qwen2.5-7B-Instruct</strong></td><td class="num">61.6 / 49.1</td><td class="num">63.7 / 46.5 <span class="muted">(49.7)</span></td><td class="num">60.0 / <strong>50.8</strong></td><td class="num">4</td><td class="num"><strong>+4.3*</strong></td></tr>
-        <tr class="fragment"><td>Qwen3-8B Non-Thinking</td><td class="num">61.0 / 49.2</td><td class="num">66.0 / 52.0 <span class="muted">(51.3)</span></td><td class="num">60.3 / 50.2</td><td class="num">62</td><td class="num">-1.8</td></tr>
-        <tr class="fragment"><td>MedGemma 27B, 4-bit</td><td class="num">65.6 / 52.6</td><td class="num">69.1 / 59.6 <span class="muted">(60.7)</span></td><td class="num">58.9 / 52.4</td><td class="num">25</td><td class="num">-7.3</td></tr>
-        <tr class="fragment"><td>Gemma 3 27B, 4-bit</td><td class="num">63.7 / 49.0</td><td class="num">68.4 / 53.8 <span class="muted">(56.5)</span></td><td class="num">55.5 / 46.4</td><td class="num">138</td><td class="num">-7.4</td></tr>
-        <tr class="fragment"><td>Qwen2.5-Aloe-Beta-7B</td><td class="num">57.4 / 45.2</td><td class="num">64.3 / 50.8 <span class="muted">(46.0)</span></td><td class="num">34.1 / 29.1</td><td class="num">953</td><td class="num">-21.7</td></tr>
+        <tr class="fragment"><td><strong>gpt-5.6-sol</strong></td><td class="num">79.9 / 71.4</td><td class="num">81.5 / 72.9</td><td class="num"><strong>84.1 / 77.3</strong></td><td class="num"><strong>2.94</strong></td><td class="num"><strong>0</strong></td><td class="num"><strong>+4.4</strong></td></tr>
+        <tr class="fragment"><td><strong>gpt-5.4-mini</strong></td><td class="num">78.2 / 67.2</td><td class="num">76.9 / 67.6</td><td class="num"><strong>79.7 / 72.9</strong></td><td class="num"><strong>2.94</strong></td><td class="num"><strong>0</strong></td><td class="num"><strong>+5.3</strong></td></tr>
+        <tr class="fragment"><td><strong>Qwen3-8B Thinking</strong></td><td class="num">75.5 / 58.5</td><td class="num">75.7 / 61.9 <span class="muted">(56.5)</span></td><td class="num"><strong>76.4 / 67.2</strong></td><td class="num">3.39</td><td class="num">25</td><td class="num"><strong>+5.3</strong></td></tr>
+        <tr class="fragment"><td><strong>gpt-oss-20b</strong></td><td class="num">71.8 / 56.9</td><td class="num">71.8 / 59.4 <span class="muted">(63.2)</span></td><td class="num"><strong>76.3 / 65.7</strong></td><td class="num">3.14</td><td class="num"><strong>0</strong></td><td class="num"><strong>+6.3*</strong></td></tr>
+        <tr class="fragment"><td>MedGemma 27B (t13)</td><td class="num">65.6 / 52.6</td><td class="num">69.1 / 59.6 <span class="muted">(60.7)</span></td><td class="num">65.1 / 57.1</td><td class="num">3.25</td><td class="num">27</td><td class="num">-2.5</td></tr>
+        <tr class="fragment"><td><strong>Gemma 3 27B FP8</strong></td><td class="num">63.7 / 49.0</td><td class="num">68.4 / 53.8 <span class="muted">(56.5)</span></td><td class="num">63.9 / <strong>54.6</strong></td><td class="num">3.56</td><td class="num"><strong>0</strong></td><td class="num"><strong>+0.8</strong></td></tr>
+        <tr class="fragment"><td><strong>Qwen2.5-7B-Instruct</strong></td><td class="num">61.6 / 49.1</td><td class="num">63.7 / 46.5 <span class="muted">(49.7)</span></td><td class="num">61.3 / <strong>49.9</strong></td><td class="num">3.32</td><td class="num">55</td><td class="num"><strong>+3.4</strong></td></tr>
+        <tr class="fragment"><td>Qwen3-8B Non-Thinking</td><td class="num">61.0 / 49.2</td><td class="num">66.0 / 52.0 <span class="muted">(51.3)</span></td><td class="num">60.7 / 47.2</td><td class="num">3.09</td><td class="num">40</td><td class="num">-4.8</td></tr>
+        <tr class="fragment"><td>Qwen2.5-Aloe-Beta-7B</td><td class="num">57.4 / 45.2</td><td class="num">64.3 / 50.8 <span class="muted">(46.0)</span></td><td class="num">46.3 / 38.2</td><td class="num">3.05</td><td class="num">111</td><td class="num">-12.6</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="note fragment">Frontier and reasoning models gain most: <code>gpt-5.6-sol</code> reaches 84.5 / 78.3 (92.7% facticity, 9.4 calls/pair, +5.4 joint over 2-shot), <code>gpt-5.4-mini</code> hits 81.3 / 75.0 (10.3 calls/pair), <code>gpt-oss-20b</code> beats 2-shot by +3.6 / +4.1 (passing Table 6's 63.2), and Qwen3-8B Thinking and Qwen2.5-7B beat 2-shot on joint F1.</p>
-  <p class="nav"><a href="#/research-map">Research map</a></p>
-  <aside class="notes">Full 1,767-pair benchmark of the canonical unified KeepTrack joint-support-k3 pipeline (zero search traces, verbatim certified span proofs) across closed gpt-5.6-sol (OpenAI API, 9.39 total calls/pair = 16,584 calls, 93.9% cached tokens, 0 failures, 92.61% ceiling, 84.36/78.16 raw and 84.51/78.30 with Layer 1 boundary checks at 0 extra calls), closed gpt-5.4-mini (10.30 total calls/pair = 18,196 calls, 83.6% cached, 0 failures, 91.84% ceiling, 81.15/74.90 raw and 81.25/74.99 with Layer 1), and all seven BioRelFact Table 6 open-weight checkpoints on H100 80GB. openai/gpt-oss-20b reaches 75.31 / 63.48 (0 fails, +3.55 rel and +4.08 joint over 2-shot); Qwen3-8B Thinking reaches 72.68 / 62.94 (0 fails, +6.44 over Table 6); Qwen2.5-7B-Instruct reaches 59.97 / 50.82 (4 fails, +4.30 joint over 2-shot). Smaller non-reasoning models (Aloe-7B, Gemma 3, MedGemma) are limited by schema strictness and effectful's ~12.5k-token harness prompt.</aside>
+  <p class="note fragment">Zero voting beats 5-vote plain 2-shot <code>Maj<sub>5</sub></code> on <code>gpt-oss-20b</code> (+2.73* rel / +4.15* joint, p=0.001) using 37% fewer calls (3.14 vs. 5.00), lifts 8B <code>Qwen3-8B Thinking</code> to 76.4 / 67.2 (+10.7 over Table 6), and cuts <code>Gemma-3</code> fails 138→0 and <code>Aloe</code> 953→111.</p>
+  <p class="nav"><a href="#/ablations">Ablations →</a> <a href="#/research-map">Research map</a></p>
+  <aside class="notes">Full 1,767-pair benchmark of the canonical zero-voting Keep Track pipeline (3stage-compact + 0-call Layer 1 boundary refutation, commit 34a5ec5) across closed gpt-5.6-sol, gpt-5.4-mini, and all seven BioRelFact Table 6 open checkpoints. Zero Condorcet, zero majority vote, zero Stage-2 double jeopardy, 2.94 to 3.56 calls/pair, and 22.8x to 41.5x fewer prompt tokens/pair than the uncompacted voting pipeline. Layer 1 boundary refutation improves all 9/9 models (70 fixed / 6 broke = 92.1% precision at 0 extra calls). On gpt-oss-20b, zero-voting Keep Track (3.14 calls/pair, 76.31 / 65.73) beats matched-compute plain 2-shot Maj_5 (5.00 calls/pair, 73.58 / 61.58 with L1) by +2.73* Rel F1 (p=0.003) and +4.15* Joint F1 (p=0.001) at 37.2% fewer calls. Qwen3-8B Thinking reaches 76.36 / 67.24 (+3.68 / +4.30 over our 13.2-call voting pipeline and +10.7 over Table 6). Gemma-3-27B drops failures from 138 to 0 and beats 2-shot joint F1 (54.6 vs 53.8). Aloe-Beta-7B cuts failures 8.6x (953 to 111) while documenting the base structured-reasoning floor.</aside>
 </section>
 
 <section id="ablations" class="no-marks walk-slide" data-date="2026-12-08" data-prs="68,69,70">
-  <p class="eyebrow">Ablations · Synthesis frontend total calls and accuracy · all 1,767 pairs</p>
-  <h2>Ablations: Frontend 2 vs. historical Frontend 1</h2>
-  <p class="definitions">Exact metered total LLM calls across all 1,767 pairs (synthesis + Q1 + Stage 2 + Q2 + boundary checks), comparing canonical 3-draw <code>GroundedSpanHandler</code> against historical 8-attempt Python search on both closed models.</p>
+  <p class="eyebrow">Ablations · Zero-voting vs. voting vs. 8-attempt search &amp; Maj_5 control · all 1,767 pairs</p>
+  <h2>Ablations: provenance vs. voting &amp; total compute</h2>
+  <p class="definitions">Metered total LLM calls across all 1,767 pairs comparing canonical zero-voting (<code>3stage-compact</code> + L1) against our voting ablation (K=3, Condorcet<sub>5</sub>, Verify<sub>3</sub>, Maj<sub>3</sub>), historical 8-attempt search, and matched-compute plain 2-shot <code>Maj<sub>5</sub></code>.</p>
   <div class="code-example">
-    <svg viewBox="0 0 920 242" style="width: 100%; max-height: 215px; display: block; margin: 0.1em 0 0.25em;" role="img" aria-label="Total LLM calls across all 1,767 pairs: Canonical Frontend 2 (16,584 on sol, 18,196 on mini) vs Historical Frontend 1 (39,685 on sol, 30,006 on mini)">
-      <rect x="20" y="4" width="12" height="12" rx="2" fill="#1e3a8a"/>
-      <text x="38" y="14" style="font-size: 12px; fill: #475569;">Synthesis (Frontend 2: 3 grounded draws; Frontend 1: 8-attempt Python search)</text>
-      <rect x="520" y="4" width="12" height="12" rx="2" fill="#93c5fd"/>
-      <text x="538" y="14" style="font-size: 12px; fill: #475569;">Downstream (read-back, Q1, Stage 2, Q2, recovery)</text>
+    <svg viewBox="0 0 920 264" style="width: 100%; max-height: 212px; display: block; margin: 0.05em 0 0.2em;" role="img" aria-label="Total LLM calls across all 1,767 pairs: Zero-Voting Canonical (5,196 on sol, 5,194 on mini) vs Voting Ablation (16,584 on sol, 18,196 on mini) vs Historical 8-Attempt Search (39,685 on sol, 30,006 on mini)">
+      <rect x="20" y="4" width="12" height="12" rx="2" fill="#00654c"/>
+      <text x="38" y="14" style="font-size: 12px; fill: #475569;">Zero-Voting Canonical (1 draw + blind read + Select^Q1 + Q2)</text>
+      <rect x="425" y="4" width="12" height="12" rx="2" fill="#1e3a8a"/>
+      <text x="443" y="14" style="font-size: 12px; fill: #475569;">Voting Ablation (K=3, Condorcet_5, Verify_3, Maj_3)</text>
+      <rect x="752" y="4" width="12" height="12" rx="2" fill="#475569"/>
+      <text x="770" y="14" style="font-size: 12px; fill: #475569;">8-att search</text>
 
-      <line x1="230" y1="26" x2="230" y2="216" stroke="#cbd5e1" stroke-width="1"/>
-      <line x1="340" y1="26" x2="340" y2="216" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
-      <line x1="450" y1="26" x2="450" y2="216" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
-      <line x1="560" y1="26" x2="560" y2="216" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
-      <line x1="670" y1="26" x2="670" y2="216" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
-
-      <g class="fragment" data-fragment-index="1">
-        <text x="20" y="46" style="font-size: 13px; font-weight: 600; fill: #0f172a;">gpt-5.6-sol · Frontend 2</text>
-        <text x="20" y="60" style="font-size: 11px; fill: #64748b;">Canonical 3-draw + L1 (92.6% ceil)</text>
-        <rect x="230" y="32" width="58.3" height="26" rx="2" fill="#1e3a8a"/>
-        <rect x="288.3" y="32" width="124.1" height="26" rx="2" fill="#93c5fd"/>
-        <text x="259" y="49" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #ffffff;">5.3k</text>
-        <text x="350" y="49" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #1e293b;">11.3k</text>
-        <text x="422" y="46" style="font-size: 13px; font-weight: 700; fill: #1e3a8a;">16,584 calls (9.39/pair)</text>
-        <text x="422" y="60" style="font-size: 11px; fill: #475569;">-58.2% (-23,101) vs Frontend 1 · 84.5 / 78.3 F1</text>
-      </g>
+      <line x1="230" y1="24" x2="230" y2="240" stroke="#cbd5e1" stroke-width="1"/>
+      <line x1="340" y1="24" x2="340" y2="240" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="450" y1="24" x2="450" y2="240" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="560" y1="24" x2="560" y2="240" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="670" y1="24" x2="670" y2="240" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
 
       <g class="fragment" data-fragment-index="1">
-        <text x="20" y="92" style="font-size: 13px; font-weight: 600; fill: #0f172a;">gpt-5.6-sol · Frontend 1</text>
-        <text x="20" y="106" style="font-size: 11px; fill: #64748b;">8-attempt search + A+B+D + L1+L2</text>
-        <rect x="230" y="78" width="291.2" height="26" rx="2" fill="#475569"/>
-        <rect x="521.2" y="78" width="145.3" height="26" rx="2" fill="#cbd5e1"/>
-        <text x="375" y="95" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #ffffff;">26.5k search</text>
-        <text x="594" y="95" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #1e293b;">13.2k</text>
-        <text x="676" y="92" style="font-size: 13px; font-weight: 600; fill: #0f172a;">39,685 calls (22.46/pair)</text>
-        <text x="676" y="106" style="font-size: 11px; fill: #64748b;">88.1% ceil · 83.7 / 77.5 F1</text>
+        <text x="20" y="44" style="font-size: 12.5px; font-weight: 700; fill: #00654c;">gpt-5.6-sol · Zero-Voting</text>
+        <text x="20" y="57" style="font-size: 10.5px; fill: #64748b;">Canonical 3-stage + L1 (22.8x fewer ptok)</text>
+        <rect x="230" y="30" width="19.4" height="24" rx="2" fill="#00654c"/>
+        <rect x="249.4" y="30" width="37.7" height="24" rx="2" fill="#6ee7b7"/>
+        <text x="296" y="44" style="font-size: 12.5px; font-weight: 700; fill: #00654c;">5,196 calls (2.94/pair)</text>
+        <text x="296" y="57" style="font-size: 10.5px; fill: #475569;">-86.9% vs 8-att · -68.7% vs voting · 84.1 / 77.3 F1</text>
+
+        <text x="20" y="80" style="font-size: 12px; font-weight: 600; fill: #0f172a;">gpt-5.6-sol · Voting Ablation</text>
+        <rect x="230" y="67" width="58.3" height="20" rx="2" fill="#1e3a8a"/>
+        <rect x="288.3" y="67" width="124.1" height="20" rx="2" fill="#93c5fd"/>
+        <text x="421" y="81" style="font-size: 11.5px; font-weight: 600; fill: #1e3a8a;">16,584 (9.39/pair) · 84.5 / 78.3 F1 (+0.40 rel for +6.45 calls/pair)</text>
+
+        <text x="20" y="109" style="font-size: 12px; font-weight: 600; fill: #0f172a;">gpt-5.6-sol · 8-Attempt Search</text>
+        <rect x="230" y="96" width="291.2" height="20" rx="2" fill="#475569"/>
+        <rect x="521.2" y="96" width="145.3" height="20" rx="2" fill="#cbd5e1"/>
+        <text x="676" y="110" style="font-size: 11.5px; font-weight: 600; fill: #475569;">39,685 (22.46/pair) · 83.7 / 77.5 F1</text>
       </g>
+
+      <line x1="20" y1="126" x2="900" y2="126" stroke="#e2e8f0" stroke-width="1"/>
 
       <g class="fragment" data-fragment-index="2">
-        <text x="20" y="142" style="font-size: 13px; font-weight: 600; fill: #0f172a;">gpt-5.4-mini · Frontend 2</text>
-        <text x="20" y="156" style="font-size: 11px; fill: #64748b;">Canonical 3-draw + L1 (91.8% ceil)</text>
-        <rect x="230" y="128" width="58.3" height="26" rx="2" fill="#1e3a8a"/>
-        <rect x="288.3" y="128" width="141.9" height="26" rx="2" fill="#93c5fd"/>
-        <text x="259" y="145" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #ffffff;">5.3k</text>
-        <text x="359" y="145" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #1e293b;">12.9k</text>
-        <text x="440" y="142" style="font-size: 13px; font-weight: 700; fill: #1e3a8a;">18,196 calls (10.30/pair)</text>
-        <text x="440" y="156" style="font-size: 11px; fill: #475569;">-39.4% (-11,810) vs Frontend 1 · 81.3 / 75.0 F1</text>
+        <text x="20" y="148" style="font-size: 12.5px; font-weight: 700; fill: #00654c;">gpt-5.4-mini · Zero-Voting</text>
+        <text x="20" y="161" style="font-size: 10.5px; fill: #64748b;">Canonical 3-stage + L1 (5,603 ptok/pair)</text>
+        <rect x="230" y="134" width="19.4" height="24" rx="2" fill="#00654c"/>
+        <rect x="249.4" y="134" width="37.7" height="24" rx="2" fill="#6ee7b7"/>
+        <text x="296" y="148" style="font-size: 12.5px; font-weight: 700; fill: #00654c;">5,194 calls (2.94/pair)</text>
+        <text x="296" y="161" style="font-size: 10.5px; fill: #475569;">-82.7% vs 8-att · -71.5% vs voting · 79.7 / 72.9 F1</text>
+
+        <text x="20" y="184" style="font-size: 12px; font-weight: 600; fill: #0f172a;">gpt-5.4-mini · Voting Ablation</text>
+        <rect x="230" y="171" width="58.3" height="20" rx="2" fill="#1e3a8a"/>
+        <rect x="288.3" y="171" width="141.9" height="20" rx="2" fill="#93c5fd"/>
+        <text x="439" y="185" style="font-size: 11.5px; font-weight: 600; fill: #1e3a8a;">18,196 (10.30/pair) · 81.3 / 75.0 F1 (+1.52 rel for +7.36 calls/pair)</text>
+
+        <text x="20" y="213" style="font-size: 12px; font-weight: 600; fill: #0f172a;">gpt-5.4-mini · 8-Attempt Search</text>
+        <rect x="230" y="200" width="164.9" height="20" rx="2" fill="#475569"/>
+        <rect x="394.9" y="200" width="165.2" height="20" rx="2" fill="#cbd5e1"/>
+        <text x="570" y="214" style="font-size: 11.5px; font-weight: 600; fill: #475569;">30,006 (16.98/pair) · 81.9 / 75.2 F1</text>
       </g>
 
-      <g class="fragment" data-fragment-index="2">
-        <text x="20" y="188" style="font-size: 13px; font-weight: 600; fill: #0f172a;">gpt-5.4-mini · Frontend 1</text>
-        <text x="20" y="202" style="font-size: 11px; fill: #64748b;">8-attempt search + A+B+D + L1+L2</text>
-        <rect x="230" y="174" width="164.9" height="26" rx="2" fill="#475569"/>
-        <rect x="394.9" y="174" width="165.2" height="26" rx="2" fill="#cbd5e1"/>
-        <text x="312" y="191" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #ffffff;">15.0k search</text>
-        <text x="477" y="191" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #1e293b;">15.0k downstream</text>
-        <text x="570" y="188" style="font-size: 13px; font-weight: 600; fill: #0f172a;">30,006 calls (16.98/pair)</text>
-        <text x="570" y="202" style="font-size: 11px; fill: #64748b;">88.1% ceil · 81.9 / 75.2 F1</text>
-      </g>
-
-      <text x="230" y="234" text-anchor="middle" style="font-size: 11px; fill: #64748b;">0</text>
-      <text x="340" y="234" text-anchor="middle" style="font-size: 11px; fill: #64748b;">10k</text>
-      <text x="450" y="234" text-anchor="middle" style="font-size: 11px; fill: #64748b;">20k</text>
-      <text x="560" y="234" text-anchor="middle" style="font-size: 11px; fill: #64748b;">30k</text>
-      <text x="670" y="234" text-anchor="middle" style="font-size: 11px; fill: #64748b;">40k total calls</text>
+      <text x="230" y="256" text-anchor="middle" style="font-size: 11px; fill: #64748b;">0</text>
+      <text x="340" y="256" text-anchor="middle" style="font-size: 11px; fill: #64748b;">10k</text>
+      <text x="450" y="256" text-anchor="middle" style="font-size: 11px; fill: #64748b;">20k</text>
+      <text x="560" y="256" text-anchor="middle" style="font-size: 11px; fill: #64748b;">30k</text>
+      <text x="670" y="256" text-anchor="middle" style="font-size: 11px; fill: #64748b;">40k total calls</text>
     </svg>
     <table class="study-cases">
-      <thead><tr><th>Model &amp; Frontend (all 1,767 pairs)</th><th>Ceiling</th><th>P / R</th><th>Rel / Joint F1</th><th>FactAcc</th><th>Wrong-Sib FN</th><th>Total calls (per pair)</th></tr></thead>
+      <thead><tr><th>Matched-Compute &amp; Open Ablations (1,767 pairs)</th><th>Voting?</th><th>Rel / Joint F1</th><th>FactAcc</th><th>Calls/Pair</th><th>pTok/Pair</th></tr></thead>
       <tbody>
         <tr class="fragment" data-fragment-index="3">
-          <td><strong><code>gpt-5.6-sol</code> · Frontend 2 + L1</strong></td>
-          <td class="num"><strong>92.6%</strong></td>
-          <td class="num"><strong>87.3 / 81.9</strong></td>
-          <td class="num"><strong>84.5 / 78.3</strong></td>
-          <td class="num"><strong>92.7%</strong></td>
-          <td class="num"><strong>11</strong></td>
-          <td class="num"><strong>16,584 (9.39)</strong></td>
+          <td><strong><code>gpt-oss-20b</code> · Zero-Voting (<code>3stage</code> + L1)</strong></td>
+          <td class="num"><strong>No (0)</strong></td>
+          <td class="num"><strong>76.3 / 65.7</strong></td>
+          <td class="num"><strong>86.1%</strong></td>
+          <td class="num"><strong>3.14</strong></td>
+          <td class="num"><strong>5,321</strong></td>
         </tr>
         <tr class="fragment" data-fragment-index="3">
-          <td><code>gpt-5.6-sol</code> · Frontend 1 + L1+L2</td>
-          <td class="num">88.1%</td>
-          <td class="num">86.2 / 81.3</td>
-          <td class="num">83.7 / 77.5</td>
-          <td class="num">92.6%</td>
-          <td class="num">39</td>
-          <td class="num">39,685 (22.46)</td>
+          <td><code>gpt-oss-20b</code> · Plain 2-shot <code>Maj<sub>5</sub></code> (+ L1)</td>
+          <td class="num">Yes (5x)</td>
+          <td class="num">73.6 / 61.6</td>
+          <td class="num">83.7%</td>
+          <td class="num">5.00</td>
+          <td class="num">~9,500</td>
         </tr>
         <tr class="fragment" data-fragment-index="3">
-          <td><strong><code>gpt-5.4-mini</code> · Frontend 2 + L1</strong></td>
-          <td class="num"><strong>91.8%</strong></td>
-          <td class="num"><strong>81.9</strong> / 80.7</td>
-          <td class="num">81.3 / <strong>75.0</strong></td>
-          <td class="num"><strong>92.3%</strong></td>
-          <td class="num"><strong>14</strong></td>
-          <td class="num"><strong>18,196 (10.30)</strong></td>
+          <td><code>gpt-oss-20b</code> · Voting Keep Track (<code>k3</code> raw)</td>
+          <td class="num">Yes (11.6x)</td>
+          <td class="num">75.3 / 63.5</td>
+          <td class="num">84.3%</td>
+          <td class="num">11.61</td>
+          <td class="num">159,424</td>
         </tr>
         <tr class="fragment" data-fragment-index="3">
-          <td><code>gpt-5.4-mini</code> · Frontend 1 + L1+L2</td>
-          <td class="num">88.1%</td>
-          <td class="num">81.5 / 82.4</td>
-          <td class="num">81.9 / 75.2</td>
-          <td class="num">91.8%</td>
-          <td class="num">52</td>
-          <td class="num">30,006 (16.98)</td>
+          <td><strong><code>Qwen3-8B:think</code> · Zero-Voting (+ L1) vs. Voting</strong></td>
+          <td class="num"><strong>No vs 13.2x</strong></td>
+          <td class="num"><strong>76.4 / 67.2</strong> <span class="muted">(72.7/62.9)</span></td>
+          <td class="num"><strong>88.1%</strong></td>
+          <td class="num"><strong>3.39</strong></td>
+          <td class="num"><strong>6,082</strong></td>
         </tr>
       </tbody>
     </table>
-    <p class="note fragment" data-fragment-index="4">On <code>gpt-5.6-sol</code>, Frontend 2 beats Frontend 1 by +0.81 rel / +0.80 joint F1 (+4.5pp ceiling, wrong-sibling FNs 39 to 11) at 58.2% fewer calls (-23,101, 93.9% cached). On <code>gpt-5.4-mini</code>, it saves 39.4% (-11,810) and matches joint F1 within 0.18. On open weights (<code>Qwen2.5-7B</code>), <code>GroundedSpanHandler</code> cuts decode fails from 77% to 2.1% and <code>xgrammar</code> <code>disable_any_whitespace</code> cuts fails from 345 to 4.</p>
+    <p class="note fragment" data-fragment-index="4">What did NOT help (negative ablations): Stage-2 double jeopardy under K=1 (hurt 8/9 pairs), flattening <code>SpanProof</code> (-0.92 rel / -1.51 joint on oss-20b), single-pass <code>BilateralAuditHandler</code> (-5.56 rel), and dropping Q2 reasoning (<code>fn-compact</code> FactAcc 83%→25.7%).</p>
   </div>
   <p class="nav"><a href="#/research-map">Research map</a></p>
-  <aside class="notes">Exact metered total-call ablation comparing canonical Frontend 2 against historical Frontend 1 across all 1,767 BioRelFact pairs on both closed models. On gpt-5.6-sol, historical Frontend 1 used 26,477 search calls (all-sol-joined, 14.98/pair) plus 13,199 A+B+D downstream calls and 9 Layer-2 bridge calls = 39,685 total calls (22.46/pair; 39,676 for L1). Canonical Frontend 2 (joint-support-k3 + L1) uses 16,584 total calls (9.39/pair: 5,301 synthesis + 11,283 downstream, 93.9% prompt tokens cached), cutting total calls by 58.2% (-23,101 calls vs 39,685) while beating Frontend 1 on every metric: 84.51 vs 83.70 Rel F1 (+0.81), 78.30 vs 77.50 Joint F1 (+0.80), 87.27 vs 86.20 Precision, 81.92 vs 81.34 Recall, 92.61% vs 88.14% recall ceiling, and 11 vs 39 wrong-sibling FNs (Layer 2 +4 calls triggers zero rejections). On gpt-5.4-mini, Frontend 2 uses 18,196 total calls (10.30/pair) vs 30,006 (16.98/pair), saving 39.4% (-11,810 calls) while raising ceiling from 88.14% to 91.84%, cutting wrong-sibling FNs from 52 to 14, and matching joint F1 within 0.18 points (74.99 vs 75.17).</aside>
+  <aside class="notes">Compute, voting, and negative ablations across all 1,767 BioRelFact pairs. On closed models, removing Condorcet and majority voting cuts total calls by 68.7% on gpt-5.6-sol (5,196 vs 16,584; -86.9% vs 8-attempt search 39,685) and 71.5% on gpt-5.4-mini (5,194 vs 18,196) while cutting prompt tokens 22.8x (5,613 vs 127,856 ptok/pair). On open weights, zero-voting + runtime compaction handlers STRICTLY beat our heavy voting pipeline on all 7 open models (+0.31 to +12.23 Rel F1) at 71.5%-78.2% fewer calls and 30x-41.5x fewer prompt tokens. Crucially, on gpt-oss-20b, zero-voting Keep Track (3.14 calls/pair, 76.31/65.73) beats matched-compute plain 2-shot Maj_5 (5.00 calls/pair, 73.58/61.58 with L1) by +2.73* Rel F1 (p=0.003) and +4.15* Joint F1 (p=0.001) using 37.2% fewer calls. Negative ablations prove why full SpanProof trees, concise CoT reasoning, and dropping Stage-2 double jeopardy under K=1 are essential.</aside>
 </section>
 
 <section id="abcd-formal-results" class="no-marks" data-date="2026-12-07" data-prs="62,63,64,67,68">
@@ -3116,12 +3072,12 @@ type Connectivity = SameClause | RepeatedEntity | CrossClauseBridge
         <tr class="fragment" data-fragment-index="1">
           <td><code>#4A / #4C</code> sentence break<br><span class="muted">separate skill after Q2</span></td>
           <td><code>connectivity: Connectivity</code> field on <code>Relation</code> / <code>RelationProof</code></td>
-          <td>Unbridged cross-sentence programs fail at synthesis; <code>read_back_proof</code> reads bridge spans to Q1 and Stage 2.</td>
+          <td>Unbridged cross-sentence programs fail at synthesis; <code>read_back_proof</code> reads bridge spans aloud to <code>Select<sup>Q1</sup></code>.</td>
         </tr>
         <tr class="fragment" data-fragment-index="2">
           <td><code>#1A</code> modifier capture<br><span class="muted">post-Q2 regex check</span></td>
           <td><code>"syntactic"</code> stage in <code>validate_answer</code> (already reserved in <code>CheckStage</code>)</td>
-          <td>Modifier-list violations become typed handler refusals before candidates enter Condorcet voting.</td>
+          <td>Modifier-list violations become typed handler refusals before candidates enter single-pass <code>Select<sup>Q1</sup></code>.</td>
         </tr>
         <tr class="fragment" data-fragment-index="3">
           <td><code>#2B</code> appositive capture<br><span class="muted">peer scan after Q2</span></td>
@@ -3131,9 +3087,9 @@ type Connectivity = SameClause | RepeatedEntity | CrossClauseBridge
       </tbody>
     </table>
   </div>
-  <p class="note fragment" data-fragment-index="4">This collapses the pipeline from four stages to three: scope-certified synthesis, proof-driven selection and verification, and factored facticity.</p>
+  <p class="note fragment" data-fragment-index="4">This eliminates the post-hoc refutation pass: scope-certified synthesis feeds directly into blind proof selection (<code>Select<sup>Q1</sup></code>) and factored Q2.</p>
   <p class="nav"><a href="#/research-map">Research map</a></p>
-  <aside class="notes">Future direction: fold Subtheme 4 (syntactic and discourse boundary checks from Draft PR #68) directly into the extraction program's output type and provenance. keeptrack/validation.py already reserves "syntactic" in CheckStage and validate_answer already accepts list[Relation]. First, add a typed Connectivity witness (SameClause | RepeatedEntity | CrossClauseBridge(referent, bridge)) to Relation and RelationProof so KeepTrackHandler enforces the cross-sentence interval-crossing invariant at make_relation time and read_back_proof surfaces bridge spans to Q1 and Stage 2. Second, wire #1A modifier capture into the syntactic stage of validate_answer so invalid programs fail inside synthesis rather than after Q2. Third, lift synthesis from one program per pair to one sentence-level list[Relation] graph so cross-pair constraints like #2B appositive exclusion and #1C/#1D coordination alignment become graph-level type invariants.</aside>
+  <aside class="notes">Future direction: fold Subtheme 4 (syntactic and discourse boundary checks from Draft PR #68) directly into the extraction program's output type and provenance. keeptrack/validation.py already reserves "syntactic" in CheckStage and validate_answer already accepts list[Relation]. First, add a typed Connectivity witness (SameClause | RepeatedEntity | CrossClauseBridge(referent, bridge)) to Relation and RelationProof so KeepTrackHandler enforces the cross-sentence interval-crossing invariant at make_relation time and read_back_proof surfaces bridge spans to Select^Q1. Second, wire #1A modifier capture into the syntactic stage of validate_answer so invalid programs fail inside synthesis rather than after Q2. Third, lift synthesis from one program per pair to one sentence-level list[Relation] graph so cross-pair constraints like #2B appositive exclusion and #1C/#1D coordination alignment become graph-level type invariants.</aside>
 </section>
 
 <section id="search-objective" data-date="2026-10-01" data-prs="13">
