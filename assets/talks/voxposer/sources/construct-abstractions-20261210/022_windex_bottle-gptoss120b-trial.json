@@ -1,0 +1,47 @@
+{
+  "success": false,
+  "boundary": "task_incomplete",
+  "simulation_s": 19.999996185302734,
+  "wall_s": 346.9674640884623,
+  "wall_per_simulated_s": 17.348376513363338,
+  "stages_accepted_s": [],
+  "maximum_penetration_m": 0.0020977172799839247,
+  "deadline_misses": 98,
+  "judge": {
+    "success": false,
+    "simulated_s": 19.999996185302734,
+    "stages_accepted_s": [],
+    "stages": [
+      {
+        "stage": 0,
+        "start_s": 0.0,
+        "end_s": 19.999996185302734,
+        "passed": false,
+        "longest_lifted_s": 0.0,
+        "longest_contained_s": 0.1875
+      }
+    ],
+    "final": {
+      "palm_gap_m": -0.017281878660422745,
+      "palm_up": -0.02050098861942773,
+      "object_axis_normal": -0.1506123303799969,
+      "palm_contact_n": 3.6823445787922173,
+      "hand_contact_n": 10.03218009784165,
+      "whole_clearance_m": 0.16800735231665206,
+      "hand_weight_fraction": 1.0006306512915881,
+      "external_weight_fraction": 0.012076090771615497,
+      "opposition_cosine": -0.5663759800334186,
+      "beyond_stop": 0.0004360765451565385,
+      "spray_stroke_m": 0.0,
+      "orientation_cosine": 0.9001772888091539,
+      "penetration_m": 0.00011373453656755482
+    },
+    "maximum_penetration_m": 0.0020977172799839247,
+    "peak_carried_clearance_m": 0.18161654384194745
+  },
+  "arm_joint_span_rad": 2.1535496711730957,
+  "hand_joint_span_rad": 2.0185738503932953,
+  "hand_mpc_simulation_s": 12.75,
+  "planned_arm_simulation_s": 19.999996185302734,
+  "planned_arm_calls": 5
+}
