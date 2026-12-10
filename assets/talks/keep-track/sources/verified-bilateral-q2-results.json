@@ -1,6 +1,10 @@
 {
   "commit": "b63fb19",
   "pr": 61,
+  "provenance": {
+    "pr61_arms": "keep-track PR #61 at commit b63fb19 (bilateral_q2, verified_bilateral_q2)",
+    "uniform_all9_arms": "post-PR-#61 ablation over PR #61 Q1/Q2 selections (ablation-all-label-verify, uniform verify_relation_claim across all 9 labels)"
+  },
   "pairs": 1767,
   "bootstrap": {
     "resamples": 2000,
@@ -53,6 +57,30 @@
         "fn": 185,
         "jtp": 760
       },
+      "uniform_all9_raw": {
+        "precision": 80.91,
+        "recall": 77.84,
+        "relation_f1": 79.35,
+        "joint_f1": 71.72,
+        "facticity_accuracy": 90.39,
+        "tp": 801,
+        "fp": 189,
+        "fn": 228,
+        "jtp": 724,
+        "verifier_calls": 1406
+      },
+      "uniform_all9_verified": {
+        "precision": 81.03,
+        "recall": 79.3,
+        "relation_f1": 80.16,
+        "joint_f1": 72.5,
+        "facticity_accuracy": 90.44,
+        "tp": 816,
+        "fp": 191,
+        "fn": 213,
+        "jtp": 738,
+        "verifier_calls": 1364
+      },
       "verified_bilateral_q2": {
         "precision": 80.25,
         "recall": 81.34,
@@ -84,6 +112,25 @@
         "joint_f1_delta": 4.77,
         "joint_f1_ci95": [2.63, 6.88]
       }
+    },
+    "deltas_uniform_all9_vs": {
+      "bilateral_q2": {
+        "relation_f1_delta": 0.72,
+        "relation_f1_ci95": [-0.13, 1.56],
+        "joint_f1_delta": 0.97,
+        "joint_f1_ci95": [0.17, 1.75]
+      }
+    },
+    "per_relation_uniform_all9": {
+      "DRUG : DISEASE - CAUSAL_EFFECT": {"f1": 84.96, "tp": 48, "fp": 2, "fn": 15, "tested": 57, "rej_tp": 0, "rej_fp": 7},
+      "DRUG : DISEASE - THERAPEUTIC_USE": {"f1": 88.28, "tp": 211, "fp": 21, "fn": 35, "tested": 249, "rej_tp": 5, "rej_fp": 12},
+      "DRUG : GENE - AGONIST": {"f1": 76.19, "tp": 16, "fp": 4, "fn": 6, "tested": 24, "rej_tp": 1, "rej_fp": 3},
+      "DRUG : GENE - ANTAGONIST": {"f1": 86.55, "tp": 74, "fp": 8, "fn": 15, "tested": 93, "rej_tp": 6, "rej_fp": 5},
+      "DRUG : GENE - MODULATES": {"f1": 68.29, "tp": 28, "fp": 12, "fn": 14, "tested": 47, "rej_tp": 2, "rej_fp": 5},
+      "GENE : DISEASE - BIOMARKER": {"f1": 59.63, "tp": 48, "fp": 61, "fn": 4, "tested": 117, "rej_tp": 1, "rej_fp": 7},
+      "GENE : DISEASE - CAUSAL_EFFECT": {"f1": 36.62, "tp": 13, "fp": 11, "fn": 34, "tested": 27, "rej_tp": 1, "rej_fp": 2},
+      "GENE : DISEASE - MODULATES": {"f1": 68.29, "tp": 98, "fp": 21, "fn": 70, "tested": 126, "rej_tp": 5, "rej_fp": 2},
+      "GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION": {"f1": 88.75, "tp": 280, "fp": 51, "fn": 20, "tested": 356, "rej_tp": 7, "rej_fp": 18}
     },
     "per_relation_verified": {
       "DRUG : DISEASE - CAUSAL_EFFECT": {"precision": 84.2, "recall": 76.2, "f1": 80.0, "tp": 48, "fp": 9, "fn": 15},
@@ -156,6 +203,41 @@
         "fn": 164,
         "jtp": 771
       },
+      "bilateral_q2": {
+        "precision": 85.47,
+        "recall": 81.73,
+        "relation_f1": 83.56,
+        "joint_f1": 77.1,
+        "facticity_accuracy": 92.27,
+        "tp": 841,
+        "fp": 143,
+        "fn": 188,
+        "jtp": 776
+      },
+      "uniform_all9_raw": {
+        "precision": 86.28,
+        "recall": 80.08,
+        "relation_f1": 83.06,
+        "joint_f1": 76.92,
+        "facticity_accuracy": 92.6,
+        "tp": 824,
+        "fp": 131,
+        "fn": 205,
+        "jtp": 763,
+        "verifier_calls": 1071
+      },
+      "uniform_all9_verified": {
+        "precision": 86.37,
+        "recall": 80.66,
+        "relation_f1": 83.42,
+        "joint_f1": 77.19,
+        "facticity_accuracy": 92.53,
+        "tp": 830,
+        "fp": 131,
+        "fn": 199,
+        "jtp": 768,
+        "verifier_calls": 1056
+      },
       "verified_bilateral_q2": {
         "precision": 86.95,
         "recall": 80.95,
@@ -193,6 +275,17 @@
         "joint_f1_delta": 4.15,
         "joint_f1_ci95": [2.03, 6.31]
       }
+    },
+    "per_relation_uniform_all9": {
+      "DRUG : DISEASE - CAUSAL_EFFECT": {"f1": 86.67, "tp": 52, "fp": 5, "fn": 11, "tested": 59, "rej_tp": 1, "rej_fp": 1},
+      "DRUG : DISEASE - THERAPEUTIC_USE": {"f1": 92.31, "tp": 228, "fp": 20, "fn": 18, "tested": 251, "rej_tp": 2, "rej_fp": 1},
+      "DRUG : GENE - AGONIST": {"f1": 88.37, "tp": 19, "fp": 2, "fn": 3, "tested": 22, "rej_tp": 0, "rej_fp": 1},
+      "DRUG : GENE - ANTAGONIST": {"f1": 92.63, "tp": 88, "fp": 13, "fn": 1, "tested": 101, "rej_tp": 0, "rej_fp": 0},
+      "DRUG : GENE - MODULATES": {"f1": 64.71, "tp": 22, "fp": 4, "fn": 20, "tested": 27, "rej_tp": 0, "rej_fp": 1},
+      "GENE : DISEASE - BIOMARKER": {"f1": 67.74, "tp": 42, "fp": 30, "fn": 10, "tested": 77, "rej_tp": 2, "rej_fp": 3},
+      "GENE : DISEASE - CAUSAL_EFFECT": {"f1": 53.16, "tp": 21, "fp": 11, "fn": 26, "tested": 33, "rej_tp": 0, "rej_fp": 1},
+      "GENE : DISEASE - MODULATES": {"f1": 65.41, "tp": 87, "fp": 11, "fn": 81, "tested": 98, "rej_tp": 0, "rej_fp": 0},
+      "GENEVARIANT : DISEASE/PHENOTYPE - ASSOCIATION": {"f1": 89.44, "tp": 271, "fp": 35, "fn": 29, "tested": 316, "rej_tp": 6, "rej_fp": 4}
     },
     "per_relation_verified": {
       "DRUG : DISEASE - CAUSAL_EFFECT": {"precision": 89.8, "recall": 84.1, "f1": 86.9, "tp": 53, "fp": 6, "fn": 10},
