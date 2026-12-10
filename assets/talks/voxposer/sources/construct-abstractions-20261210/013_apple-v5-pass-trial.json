@@ -1,0 +1,49 @@
+{
+  "success": true,
+  "boundary": "success",
+  "simulation_s": 13.3074951171875,
+  "wall_s": 183.727107510902,
+  "wall_per_simulated_s": 13.806287801947521,
+  "stages_accepted_s": [
+    13.3074951171875
+  ],
+  "maximum_penetration_m": 0.0017132717163571454,
+  "output": "/home/datnguyen/Marc/construct-eval-20261209/v5-hybrid-w5c/013_apple/trial",
+  "deadline_misses": 65,
+  "judge": {
+    "success": true,
+    "simulated_s": 13.3074951171875,
+    "stages_accepted_s": [
+      13.3074951171875
+    ],
+    "stages": [
+      {
+        "stage": 0,
+        "start_s": 0.0,
+        "end_s": 13.3074951171875,
+        "passed": true,
+        "longest_lifted_s": 5.002494812011719,
+        "longest_contained_s": 5.002494812011719
+      }
+    ],
+    "final": {
+      "palm_gap_m": 0.024271959452065353,
+      "palm_up": -0.9991782013401901,
+      "object_axis_normal": 0.7585500661823661,
+      "palm_contact_n": 0.0,
+      "hand_contact_n": 0.6683301827991794,
+      "whole_clearance_m": 0.1202355750637644,
+      "hand_weight_fraction": 1.0018741122491746,
+      "external_weight_fraction": 0.0,
+      "opposition_cosine": -0.9989549729611926,
+      "penetration_m": 0.00043976027871002156
+    },
+    "maximum_penetration_m": 0.0017132717163571454,
+    "peak_carried_clearance_m": 0.12735944041714894
+  },
+  "arm_joint_span_rad": 2.9675941467285156,
+  "hand_joint_span_rad": 1.6841212213039398,
+  "hand_mpc_simulation_s": 4.25,
+  "planned_arm_simulation_s": 13.3074951171875,
+  "planned_arm_calls": 4
+}

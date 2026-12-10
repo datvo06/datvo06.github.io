@@ -1,0 +1,7 @@
+[
+  {
+    "generator": "Spray bottle, gpt-oss-120b OpenRouter LLM (v5-ergo program-1, 181.6 mm carry)",
+    "language": "python",
+    "code": "def program(runtime: ComponentProgramRuntime) -> None:\n    # Import the impedance runtime inside the program\n    from robotl.handlers.mujoco.control.impedance_grasp import ImpedanceSkillRuntime\n    rt = ImpedanceSkillRuntime(runtime)\n    # Inspect tool info (optional)\n    info = rt.inspect()\n    # Choose grasp suitable for upright bottle\n    grasp = rt.select_grasp(mode=\"side\", height_frac=0.62)\n    # Acquire hold, free index digit for trigger actuation\n    with rt.acquire_hold(grasp, hold_digits=\"non_index\", wrap_style=\"power\") as hold:\n        # Lift the bottle while keeping upright\n        hold.lift(height_m=0.18, min_clearance_m=0.09, duration_s=20.0, dwell_s=6.5, keep_upright=True)\n        # Verify still carried\n        if not hold.is_carried(min_clearance_m=0.05):\n            return\n        # Actuate the trigger using the index finger\n        # Target joint angle about 0.30 rad (>= 0.284 rad)\n        hold.actuate_part(\n            part=\"trigger\",\n            target=0.30,\n            bound=\"above\",\n            digit=\"index\",\n            duration_s=14.0,\n            dwell_s=5.5,\n            press_force_n=5.5,\n            contact_link=\"middle\",\n            keep_upright=False,\n        )\n        # Ensure still carried after actuation\n        _ = hold.is_carried(min_clearance_m=0.05)\n"
+  }
+]
