@@ -8,7 +8,6 @@
     14.409993171691895
   ],
   "maximum_penetration_m": 0.002280112964228984,
-  "output": "/home/datnguyen/Marc/construct-eval-20261209/studies/gpt-oss-20b-v5-r2/043_phillips_screwdriver/program-0",
   "deadline_misses": 160,
   "judge": {
     "success": false,

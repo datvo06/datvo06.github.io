@@ -12,7 +12,7 @@
       "longest_contained_s": [5.00],
       "wall_s": 183.7,
       "trial_json": "013_apple-v5-pass-trial.json",
-      "code_json": "013_apple-v5-pass-code.json"
+      "code_block": 0
     },
     "043_screwdriver_v5_pass": {
       "ok": true,
@@ -24,7 +24,7 @@
       "final_orientation_cosine": 0.9987,
       "wall_s": 277.0,
       "trial_json": "043_screwdriver-v5-pass-trial.json",
-      "code_json": "043_screwdriver-v5-pass-code.json"
+      "code_block": 1
     },
     "043_screwdriver_gptoss20b": {
       "ok": false,
@@ -36,7 +36,7 @@
       "final_orientation_cosine": 0.9992,
       "wall_s": 277.5,
       "trial_json": "043_screwdriver-gptoss20b-trial.json",
-      "code_json": "043_screwdriver-gptoss20b-code.json"
+      "code_block": 2
     },
     "022_windex_bottle_gptoss120b": {
       "ok": false,
@@ -47,9 +47,10 @@
       "longest_lifted_s": [0.00],
       "longest_contained_s": [0.19],
       "final_orientation_cosine": 0.9002,
+      "final_opposition_cosine": -0.566,
       "wall_s": 347.0,
       "trial_json": "022_windex_bottle-gptoss120b-trial.json",
-      "code_json": "022_windex_bottle-gptoss120b-code.json"
+      "code_block": 3
     },
     "051_large_clamp_v5_zerojit": {
       "ok": false,
@@ -61,7 +62,7 @@
       "hand_mpc_simulation_s": 0.00,
       "wall_s": 149.7,
       "trial_json": "051_large_clamp-v5-zerojit-trial.json",
-      "code_json": "051_large_clamp-v5-zerojit-code.json"
+      "code_block": 4
     }
   },
   "gpt_oss_ablation": [

@@ -6,7 +6,6 @@
   "wall_per_simulated_s": 17.348376513363338,
   "stages_accepted_s": [],
   "maximum_penetration_m": 0.0020977172799839247,
-  "output": "/home/amberli/Marc/construct-eval/studies/gpt-oss-120b-v5-ergo/022_windex_bottle/program-1",
   "deadline_misses": 98,
   "judge": {
     "success": false,

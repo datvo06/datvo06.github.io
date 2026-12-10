@@ -1,7 +1,0 @@
-[
-  {
-    "generator": "Screwdriver, gpt-oss-20b local LLM (v5-r2 program-0, Stage 0 pass)",
-    "language": "python",
-    "code": "def program(runtime: ComponentProgramRuntime) -> None:\n    # Runtime imports must be inside the program\n    from robotl.handlers.mujoco.control.impedance_grasp import ImpedanceSkillRuntime\n\n    # Create runtime helper\n    rt = ImpedanceSkillRuntime(runtime)\n\n    # Inspect tool to get parts\n    info = rt.inspect()\n    part = info.parts[0] if info.parts else None\n\n    # Select a grasp \u2013 auto is fine for this task\n    grasp = rt.select_grasp(mode=\"auto\", height_frac=0.56)\n\n    # Acquire a hold that keeps all digits and uses the default wrap style\n    with rt.acquire_hold(grasp, hold_digits=\"all\", wrap_style=\"auto\") as hold:\n        # First, lift the tool to clear the workspace\n        hold.lift(\n            height_m=0.18,\n            min_clearance_m=0.09,\n            duration_s=20.0,\n            dwell_s=6.5,\n            keep_upright=False,\n        )\n        # Then orient the tool \u2013 tip down to perform the turn\n        hold.orient(\n            direction=[0.0, 0.0, -1.0],  # tip down\n            duration_s=18.0,\n            tol_rad=0.22,\n            dwell_s=6.8,\n        )\n        # Optional: check that the tool is still carried before ending\n        if not runtime.complete and hold.is_carried(min_clearance_m=0.05):\n            pass\n\n    # The program ends here \u2013 the TaskJudge will record telemetry\n"
-  }
-]

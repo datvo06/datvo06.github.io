@@ -8,7 +8,6 @@
     13.3074951171875
   ],
   "maximum_penetration_m": 0.0017132717163571454,
-  "output": "/home/datnguyen/Marc/construct-eval-20261209/v5-hybrid-w5c/013_apple/trial",
   "deadline_misses": 65,
   "judge": {
     "success": true,

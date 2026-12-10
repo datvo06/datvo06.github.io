@@ -9,7 +9,6 @@
     22.79753875732422
   ],
   "maximum_penetration_m": 0.002280112964228984,
-  "output": "/home/datnguyen/Marc/construct-eval-20261209/v5-hybrid-w5i/043_phillips_screwdriver/trial",
   "deadline_misses": 162,
   "judge": {
     "success": true,
