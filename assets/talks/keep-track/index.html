@@ -76,22 +76,39 @@
     .p-slide table.study-cases th, .p-slide table.study-cases td { padding: 4px 7px; font-variant-numeric: tabular-nums; }
     .p-slide .note { margin: 0.14em 0 0; font-size: 0.47em; line-height: 1.3; }
     .p-slide .nav { margin-top: 0.20em; font-size: 0.52em; }
-    #formal-formulation h2 { margin-bottom: 0.12em; }
-    #formal-formulation .objective { margin: 0.14em 0 0.20em; padding: 9px 14px; background: #f4f6fa; border-left: 4px solid var(--blue); }
-    #formal-formulation .objective math { font-size: 0.78em; }
-    #formal-formulation .objective math + math { margin-top: 0.34em; }
-    .ff-math-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; margin: 0.16em 0 0.20em; }
-    .ff-math-card { padding: 7px 11px; border-radius: 7px; border: 1px solid #cbd5e1; background: #ffffff; }
+    #formal-formulation .eyebrow { margin: 0 0 0.08em; font-size: 0.50em; }
+    #formal-formulation h2 { margin-bottom: 0.06em; font-size: 1.24em; }
+    #formal-formulation .code-reference { top: -2px; }
+    #formal-formulation .source-panel { width: 1020px; max-height: 500px; font-size: 14.5px; line-height: 1.38; }
+    #formal-formulation .source-panel table { font-size: 13.5px; margin: 6px 0 10px; }
+    #formal-formulation .source-panel th, #formal-formulation .source-panel td { padding: 4px 7px; vertical-align: top; }
+    #formal-formulation .source-panel td:first-child { white-space: nowrap; font-weight: 600; color: var(--blue); width: 22%; }
+    #formal-formulation .source-panel h4 { margin: 8px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    #formal-formulation .objective { position: relative; margin: 0.10em 0 0.14em; padding: 6px 10px 5px; background: #f4f6fa; border-left: 4px solid var(--blue); }
+    #formal-formulation .objective:has(.vq-term:hover, .vq-term:focus, .vq-term:focus-within) { z-index: 45; }
+    #formal-formulation .ff-eq-row { display: flex; flex-wrap: nowrap; align-items: baseline; justify-content: center; gap: 0.28em; }
+    #formal-formulation .ff-eq-row + .ff-eq-row { margin-top: 0.18em; }
+    #formal-formulation .ff-pi-tuple { display: inline-flex; align-items: baseline; gap: 0.04em; white-space: nowrap; }
+    #formal-formulation .objective math { font-size: 0.64em; }
+    #formal-formulation .ff-pi-strip { display: flex; flex-wrap: nowrap; justify-content: center; gap: 14px; margin-top: 4px; padding-top: 3px; border-top: 1px dashed #cbd5e1; font-size: 0.39em; color: #334155; }
+    #formal-formulation .ff-pi-strip strong { color: var(--blue); }
+    #formal-formulation .ff-hint { font-size: 0.39em; color: var(--muted); margin: 0 0 0.14em; padding-right: 260px; line-height: 1.5; }
+    #formal-formulation .vq-term { border-bottom: 1.5px dotted var(--blue); padding-bottom: 1px; }
+    #formal-formulation .vq-tip { width: 410px; font-size: 13px; line-height: 1.4; }
+    #formal-formulation .vq-tip-center { left: 50%; transform: translateX(-50%); }
+    .ff-math-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 9px; margin: 0.10em 0 0.12em; }
+    .ff-math-card { position: relative; padding: 5px 10px; border-radius: 7px; border: 1px solid #cbd5e1; background: #ffffff; }
+    .ff-math-card:has(.vq-term:hover, .vq-term:focus, .vq-term:focus-within) { z-index: 45; }
     .ff-math-card.ff-meta { border-color: #86efac; background: #f0fdf4; }
     .ff-math-card.ff-proof { border-color: #d8b4fe; background: #faf5ff; }
-    .ff-math-label { font-size: 0.45em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #334155; margin-bottom: 4px; }
+    .ff-math-label { font-size: 0.41em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #334155; margin-bottom: 3px; }
     .ff-math-card.ff-meta .ff-math-label { color: #166534; }
     .ff-math-card.ff-proof .ff-math-label { color: #6b338a; }
-    .ff-math-card math { font-size: 0.68em; }
-    .ff-math-card math + math { margin-top: 0.24em; }
-    #formal-formulation table.handler-map { width: 100%; font-size: 0.46em; line-height: 1.24; margin: 0.14em 0 0.14em; }
-    #formal-formulation table.handler-map th, #formal-formulation table.handler-map td { padding: 4px 7px; }
-    #formal-formulation .nav { margin-top: 0.18em; font-size: 0.52em; }
+    .ff-math-card math { font-size: 0.60em; }
+    .ff-math-card .ff-eq-row + .ff-eq-row { margin-top: 0.16em; }
+    #formal-formulation table.handler-map { width: 100%; font-size: 0.41em; line-height: 1.20; margin: 0.08em 0 0.08em; }
+    #formal-formulation table.handler-map th, #formal-formulation table.handler-map td { padding: 3px 6px; }
+    #formal-formulation .nav { margin-top: 0.10em; font-size: 0.46em; }
     .h-badge { display: inline-block; padding: 0 5px; border-radius: 4px; font-family: var(--mono); font-size: 11px; font-weight: 700; background: #f5effb; color: #6b338a; border: 1px solid #d8b4fe; vertical-align: middle; margin-left: 3px; }
     #verified-bilateral-q2-flow .block:has(.vq-term:hover, .vq-term:focus, .vq-term:focus-within) { z-index: 45; }
     .vq-tip-right { left: auto; right: 0; }
@@ -208,90 +225,252 @@
   <p class="eyebrow">Formal formulation · Provenance semantics, metamorphic selection &amp; handler composition (Sections 2-4)</p>
   <h2>Formal semantics: provenance, invariants &amp; handlers</h2>
 
-  <div class="objective">
-    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="C_1 of x equals Propose_1 of x under H_KT composed with H_ground composed with H_think; r star equals Select^Q1 under H_domain of Read of tau_erase of C_1 of x union bottom; y-hat of x equals Commit of x and r star under H_commit">
-      <msub><mi>𝒞</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo>
-      <mo>=</mo>
-      <msub>
-        <mrow><mo stretchy="false">⟦</mo><msub><mi mathvariant="normal">Propose</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">⟧</mo></mrow>
-        <mrow><msub><mi>ℋ</mi><mtext>KT</mtext></msub><mo>∘</mo><msub><mi>ℋ</mi><mtext>ground</mtext></msub><mo>∘</mo><msub><mi>ℋ</mi><mtext>think</mtext></msub></mrow>
-      </msub>
-      <mo>,</mo><mspace width="0.9em"/>
-      <msup><mi>r</mi><mo>⋆</mo></msup>
-      <mo>=</mo>
-      <msubsup><mi mathvariant="normal">Select</mi><msub><mi>ℋ</mi><mtext>domain</mtext></msub><mrow><mi>Q</mi><mn>1</mn></mrow></msubsup>
-      <mo stretchy="false">(</mo>
-      <mi mathvariant="normal">Read</mi><mo stretchy="false">(</mo><msub><mi>τ</mi><mtext>erase</mtext></msub><mo stretchy="false">(</mo><msub><mi>𝒞</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo stretchy="false">)</mo>
-      <mo>∪</mo>
-      <mo stretchy="false">{</mo><mo>⊥</mo><mo stretchy="false">}</mo>
-      <mo stretchy="false">)</mo>
-      <mo>,</mo><mspace width="0.9em"/>
-      <mover><mi>y</mi><mo>^</mo></mover><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo>
-      <mo>=</mo>
-      <msub>
-        <mrow><mo stretchy="false">⟦</mo><mi mathvariant="normal">Commit</mi><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><msup><mi>r</mi><mo>⋆</mo></msup><mo stretchy="false">)</mo><mo stretchy="false">⟧</mo></mrow>
-        <msub><mi>ℋ</mi><mtext>commit</mtext></msub>
-      </msub>
-    </math>
-    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="wrapped by H_runtime equals H_compact composed with H_budget composed with H_retry, and P maps PairInput to Relation times derivation tree pi">
-      <msub><mi>ℋ</mi><mtext>runtime</mtext></msub>
-      <mo>=</mo>
-      <msub><mi>ℋ</mi><mtext>compact</mtext></msub><mo>∘</mo><msub><mi>ℋ</mi><mtext>budget</mtext></msub><mo>∘</mo><msub><mi>ℋ</mi><mtext>retry</mtext></msub>
-      <mo>,</mo><mspace width="1.2em"/>
-      <mi>P</mi><mo>:</mo><mtext>PairInput</mtext><mo>→</mo><mtext>Relation</mtext><mo>×</mo><mi>π</mi>
-      <mo>,</mo><mspace width="0.8em"/>
-      <mi>π</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>π</mi><mi>h</mi></msub><mo>,</mo><msub><mi>π</mi><mi>p</mi></msub><mo>,</mo><msub><mi>π</mi><mi>o</mi></msub><mo>,</mo><msub><mi>π</mi><mi>e</mi></msub><mo>,</mo><msub><mi>π</mi><mtext>commit</mtext></msub><mo stretchy="false">)</mo>
-    </math>
-  </div>
-
-  <div class="ff-math-grid">
-    <div class="ff-math-card ff-proof fragment" data-fragment-index="1">
-      <div class="ff-math-label">Subtheme 1 · Checked Budget, Coverage &amp; Deductive Commitment</div>
-      <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Edit cost u(P,x) is at most B and checked word coverage C(P,x) is in [0,1]">
-        <mi>u</mi><mo stretchy="false">(</mo><mi>P</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>e</mi><mo>∈</mo><mi>π</mi></mrow></munder><mi mathvariant="normal">cost</mi><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>B</mi>
-        <mo>,</mo><mspace width="0.9em"/>
-        <mi>C</mi><mo stretchy="false">(</mo><mi>P</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mo stretchy="false">|</mo><mi mathvariant="normal">words</mi><mo stretchy="false">(</mo><mi>π</mi><mo stretchy="false">)</mo><mo stretchy="false">|</mo></mrow><mrow><mo stretchy="false">|</mo><mi mathvariant="normal">words</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo stretchy="false">|</mo></mrow></mfrac><mo>∈</mo><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">]</mo>
-      </math>
-      <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Commitment m equals delta of role rho, scope hull equals hull of h, p, o, c, with cue word budget at most B_m">
-        <mi>m</mi><mo>=</mo><mi>δ</mi><mo stretchy="false">(</mo><mi>ρ</mi><mo stretchy="false">)</mo>
-        <mo>,</mo><mspace width="0.8em"/>
-        <msub><mi>π</mi><mtext>scope</mtext></msub><mo>=</mo><mi mathvariant="normal">hull</mi><mo stretchy="false">(</mo><msub><mi>π</mi><mi>h</mi></msub><mo>,</mo><msub><mi>π</mi><mi>p</mi></msub><mo>,</mo><msub><mi>π</mi><mi>o</mi></msub><mo>,</mo><msub><mi>π</mi><mi>c</mi></msub><mo stretchy="false">)</mo>
-        <mo>,</mo><mspace width="0.8em"/>
-        <mo stretchy="false">|</mo><msub><mi>π</mi><mi>c</mi></msub><msub><mo stretchy="false">|</mo><mtext>words</mtext></msub><mo>≤</mo><msub><mi>B</mi><mi>m</mi></msub>
-      </math>
+  <div class="code-example">
+    <div class="code-reference">
+      <button type="button">All symbols &amp; notation · glossary</button>
+      <div class="source-panel" role="region" aria-label="Self-contained glossary of every mathematical symbol on the formal semantics slide">
+        <p><strong>Self-contained symbol guide</strong> using running example <em>s</em> = <code>"Thus, &lt;H&gt;TIPE2&lt;/H&gt; may be a new target for &lt;T&gt;breast cancer&lt;/T&gt; chemotherapy."</code></p>
+        <h4>1. Proof tuple π = (π<sub>h</sub>, π<sub>p</sub>, π<sub>o</sub>, π<sub>e</sub>, π<sub>commit</sub>)</h4>
+        <table>
+          <tbody>
+            <tr><td>π</td><td>Complete kernel-checked provenance derivation tree emitted by program <code>P(x)</code>.</td></tr>
+            <tr><td>π<sub>h</sub></td><td><strong>Head / subject <code>SpanProof</code></strong>: exact verbatim <code>[start:end]</code> offsets of <code>&lt;H&gt;</code> in <code>CertifiedDoc</code> (e.g., <code>"TIPE2" [6:11]</code>).</td></tr>
+            <tr><td>π<sub>p</sub></td><td><strong>Predicate <code>SpanProof</code></strong>: exact verbatim relation cue span in <em>s</em> (e.g., <code>"new target" [21:31]</code>), refined to a schema label via <code>refine_relation</code>; reused by Stage 1, Stage 2, and P1-P3 mining.</td></tr>
+            <tr><td>π<sub>o</sub></td><td><strong>Object / tail <code>SpanProof</code></strong>: exact verbatim <code>[start:end]</code> offsets of <code>&lt;T&gt;</code> in <code>CertifiedDoc</code> (e.g., <code>"breast cancer" [36:49]</code>).</td></tr>
+            <tr><td>π<sub>e</sub></td><td><strong>Evidence / clause-bridge <code>SpanProof</code></strong>: checked syntactic support span(s) connecting <code>π<sub>h</sub>, π<sub>p</sub>, π<sub>o</sub></code> (<code>SameClause</code> or <code>CrossClauseBridge</code>, verified by <code>validate_edge</code>).</td></tr>
+            <tr><td>π<sub>commit</sub></td><td><strong>Stage-2 <code>CommitmentProof</code></strong>: tuple <code>(ρ, m = δ(ρ), π<sub>c</sub>, π<sub>scope</sub>)</code> attaching the source's epistemic stance to <code>r<sup>⋆</sup></code>.</td></tr>
+          </tbody>
+        </table>
+        <h4>2. Pipeline inputs, stages &amp; outputs</h4>
+        <table>
+          <tbody>
+            <tr><td>x = (s, &lt;H&gt;, &lt;T&gt;)</td><td>Tagged input pair (<code>PairInput</code>): source sentence <em>s</em> with marked head <code>&lt;H&gt;</code>, tail <code>&lt;T&gt;</code>, and entity family.</td></tr>
+            <tr><td>Propose<sub>1</sub>(x), P</td><td>Single-draw (K=1) Stage-0 synthesis emitting Keep Track program <code>P : PairInput -&gt; Relation x π</code>.</td></tr>
+            <tr><td>⟦·⟧<sub>ℋ</sub>, ∘</td><td>Algebraic effect evaluation under composed handlers <code>ℋ<sub>1</sub> ∘ ℋ<sub>2</sub></code> (innermost runs first, delegating via <code>fwd()</code>).</td></tr>
+            <tr><td>𝒞<sub>1</sub>(x)</td><td>Certified Stage-0 candidate set of <code>(Relation, π)</code> proof trees that passed <code>KeepTrackHandler</code>.</td></tr>
+            <tr><td>τ<sub>erase</sub>, Read, ⊥</td><td><code>τ<sub>erase</sub></code> strips <em>s</em> to only <code>(π<sub>h</sub>, π<sub>p</sub>, π<sub>o</sub>)</code>; <code>Read</code> renders a blind sentence from those spans alone; <code>⊥</code> is explicit abstention (<code>NO_RELATION</code>).</td></tr>
+            <tr><td>Select<sup>Q1</sup>, r<sup>⋆</sup></td><td>Single-pass Stage-1 selector under enum guard <code>ℋ<sub>domain</sub></code> picking winning certified relation <code>r<sup>⋆</sup></code> (or <code>⊥</code>, which skips Stage 2 at 0 calls).</td></tr>
+            <tr><td>Commit, ŷ(x)</td><td>Stage-2 post-triplet commitment step producing final certified output <code>ŷ(x) = (r<sup>⋆</sup>, m, π)</code>.</td></tr>
+          </tbody>
+        </table>
+        <h4>3. Quantitative invariants &amp; deductive commitment</h4>
+        <table>
+          <tbody>
+            <tr><td>u(P, x) &lt;= B</td><td>Total edit/paraphrase cost summed over all proof steps <code>e ∈ π</code>; verbatim <code>span_at</code> and compiled <code>LocalEquivalenceSet</code> synonyms cost 0; policy cap <code>B = 8</code>.</td></tr>
+            <tr><td>C(P, x)</td><td>Checked word coverage <code>|words(π)| / |words(s)| ∈ [0, 1]</code>: fraction of sentence words highlighted by verified spans (typically 5-6 words, ~40x compression vs full abstracts).</td></tr>
+            <tr><td>m = δ(ρ)</td><td>Deterministic lookup <code>δ = ROLE_TO_COMMITMENT</code> mapping LLM-chosen syntactic role <code>ρ</code> (<code>assertion</code>, <code>hedge</code>, <code>negation</code>, <code>aim_hypothesis</code>) to label <code>m ∈ {fact, possible, negated, uncommitted}</code>.</td></tr>
+            <tr><td>π<sub>c</sub>, B<sub>m</sub></td><td>Verbatim commitment cue <code>SpanProof</code> (reuses <code>π<sub>p</sub></code> on 63%-71% of positives, or grounds e.g. <code>"may be" [12:18]</code>) bounded by word budget <code>|π<sub>c</sub>|<sub>words</sub> &lt;= B<sub>m</sub></code> (<code>B<sub>m</sub> = 8</code>).</td></tr>
+            <tr><td>π<sub>scope</sub></td><td>Minimal contiguous character interval <code>hull(π<sub>h</sub>, π<sub>p</sub>, π<sub>o</sub>, π<sub>c</sub>)</code> derived deterministically by the kernel (no LLM-predicted scope coordinates) and checked against <code>π<sub>scope</sub> ⊆ π<sub>e</sub></code> (enforcing sentence/doc containment on multi-sentence corpora).</td></tr>
+            <tr><td>s ⊨ Read(·)</td><td>Context-erasure metamorphic invariant: if <code>P</code> is faithful to <em>s</em>, then <em>s</em> must semantically entail the blind reading of <code>(π<sub>h</sub>, π<sub>p</sub>, π<sub>o</sub>)</code> alone.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <div class="ff-math-card ff-meta fragment" data-fragment-index="2">
-      <div class="ff-math-label">Subtheme 2 · Context-Erasure Metamorphic Invariant</div>
-      <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="P is faithful to s implies s entails Read of tau_erase of P(x)">
-        <mi>P</mi><mtext>&nbsp;is faithful to&nbsp;</mtext><mi>s</mi>
-        <mspace width="0.5em"/><mo>⟹</mo><mspace width="0.5em"/>
-        <mi>s</mi><mo>⊨</mo><mi mathvariant="normal">Read</mi><mo stretchy="false">(</mo><msub><mi>τ</mi><mtext>erase</mtext></msub><mo stretchy="false">(</mo><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo stretchy="false">)</mo>
-      </math>
-      <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="tau_erase strips s to only (pi_h, pi_p, pi_o); if bottom wins then Commit short-circuits at 0 calls">
-        <msub><mi>τ</mi><mtext>erase</mtext></msub><mo stretchy="false">(</mo><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><msub><mi>π</mi><mi>h</mi></msub><mo>,</mo><msub><mi>π</mi><mi>p</mi></msub><mo>,</mo><msub><mi>π</mi><mi>o</mi></msub><mo stretchy="false">)</mo>
-        <mo>,</mo><mspace width="0.7em"/>
-        <msup><mi>r</mi><mo>⋆</mo></msup><mo>=</mo><mo>⊥</mo><mo>⇒</mo><mn>0</mn><mtext>&nbsp;Stage-2 calls</mtext>
-      </math>
-    </div>
-  </div>
+    <p class="ff-hint">Hover or focus any underlined symbol below for its definition &amp; concrete example, or click <strong>All symbols &amp; notation · glossary</strong> on the right.</p>
 
-  <table class="handler-map fragment" data-fragment-index="3">
-    <thead>
-      <tr><th>Handler</th><th>Stage / Boundary</th><th>Formal Role &amp; Checked Guarantee</th></tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>ℋ<sub>KT</sub></strong> (<code>KeepTrackHandler</code>)</td><td>Stage 0 kernel</td><td>Executes <code>P(x)</code> over immutable <code>CertifiedCorpus</code>; enforces <code>u(P,x) &lt;= B</code>, <code>validate_edge</code>, and <code>LocalEquivalenceSet</code> (cost 0)</td></tr>
-      <tr><td><strong>ℋ<sub>ground</sub></strong> (<code>GroundedSpanHandler</code>)</td><td>Stage 0 lowering</td><td>Projects proposed quotes onto exact <code>span_at</code> offsets nearest <code>[h,t]</code> without inventing text (<strong>0.00%</strong> fabrication)</td></tr>
-      <tr><td><strong>ℋ<sub>think</sub></strong> (<code>T8</code> / <code>NoOp</code>)</td><td>Stage 0 deliberation</td><td>Swappable quarantined scratchpad + deterministic verbatim span projection (<code>T8</code>) or 0-call identity (<code>NoOp</code>); never leaks to Stage 1</td></tr>
-      <tr><td><strong>ℋ<sub>domain</sub></strong> (<code>OptionDomainHandler</code>)</td><td>Stage 1 <code>Select<sup>Q1</sup></code></td><td>Constrains decoding enum to <code>chosen ∈ {0..|𝒞<sub>1</sub>|}</code> over blind readings <code>Read(τ<sub>erase</sub>(·))</code> + active-family rules</td></tr>
-      <tr><td><strong>ℋ<sub>commit</sub></strong> (<code>CommitmentSpanHandler</code>)</td><td>Stage 2 post-triplet</td><td>Reuses <code>π<sub>p</sub></code> (63%-71%) or grounds <code>π<sub>c</sub></code> via <code>span_at</code>; deduces <code>m = δ(ρ)</code>; derives <code>π<sub>scope</sub></code> hull; checks <code>validate_answer</code></td></tr>
-      <tr><td><strong>ℋ<sub>runtime</sub></strong> (<code>compact ∘ budget ∘ retry</code>)</td><td>All LLM boundaries</td><td>135-char contract (23x-41x pTok cut), bounded completion cap, retry tombstoning -&gt; <strong>0 / 53,000+</strong> open-model failures</td></tr>
-    </tbody>
-  </table>
+    <div class="objective">
+      <div class="ff-eq-row">
+        <span class="vq-term" tabindex="0">
+          <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="C_1 of x equals Propose_1 of x under H_KT composed with H_ground composed with H_think">
+            <msub><mi>𝒞</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo>
+            <mo>=</mo>
+            <msub>
+              <mrow><mo stretchy="false">⟦</mo><msub><mi mathvariant="normal">Propose</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">⟧</mo></mrow>
+              <mrow><msub><mi>ℋ</mi><mtext>KT</mtext></msub><mo>∘</mo><msub><mi>ℋ</mi><mtext>ground</mtext></msub><mo>∘</mo><msub><mi>ℋ</mi><mtext>think</mtext></msub></mrow>
+            </msub>
+          </math>
+          <span class="vq-tip" role="tooltip">
+            <b>Stage 0 · Certified candidate proof set 𝒞<sub>1</sub>(x)</b>
+            <span class="vq-tip-p"><code>x = (s, &lt;H&gt;, &lt;T&gt;)</code> is the tagged sentence pair. <code>Propose<sub>1</sub>(x)</code> synthesizes a Keep Track program <code>P(x)</code> in a single draw (K=1).</span>
+            <span class="vq-tip-p"><code>⟦·⟧<sub>ℋ</sub></code> evaluates <code>P(x)</code> under composed algebraic handlers: <code>ℋ<sub>think</sub></code> (quarantined scratchpad/projection) -&gt; <code>ℋ<sub>ground</sub></code> (verbatim <code>span_at</code> lowering) -&gt; <code>ℋ<sub>KT</sub></code> (kernel checking), yielding certified candidates <code>𝒞<sub>1</sub>(x)</code>.</span>
+          </span>
+        </span>
+        <span>,</span>
+        <span class="vq-term" tabindex="0">
+          <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="r star equals Select^Q1 under H_domain of Read of tau_erase of C_1 of x union bottom">
+            <msup><mi>r</mi><mo>⋆</mo></msup>
+            <mo>=</mo>
+            <msubsup><mi mathvariant="normal">Select</mi><msub><mi>ℋ</mi><mtext>domain</mtext></msub><mrow><mi>Q</mi><mn>1</mn></mrow></msubsup>
+            <mo stretchy="false">(</mo>
+            <mi mathvariant="normal">Read</mi><mo stretchy="false">(</mo><msub><mi>τ</mi><mtext>erase</mtext></msub><mo stretchy="false">(</mo><msub><mi>𝒞</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo stretchy="false">)</mo>
+            <mo>∪</mo>
+            <mo stretchy="false">{</mo><mo>⊥</mo><mo stretchy="false">}</mo>
+            <mo stretchy="false">)</mo>
+          </math>
+          <span class="vq-tip vq-tip-center" role="tooltip">
+            <b>Stage 1 · Blind metamorphic selection r<sup>⋆</sup></b>
+            <span class="vq-tip-p"><code>τ<sub>erase</sub></code> strips source sentence <em>s</em> to only <code>(π<sub>h</sub>, π<sub>p</sub>, π<sub>o</sub>)</code>; <code>Read</code> renders each candidate's spans blind; <code>⊥</code> adds explicit <code>NO_RELATION</code> abstention.</span>
+            <span class="vq-tip-p"><code>Select<sup>Q1</sup></code> runs once under <code>ℋ<sub>domain</sub></code> (enum constraint <code>chosen ∈ {0..|𝒞<sub>1</sub>|}</code>) to pick winning relation <code>r<sup>⋆</sup></code> or <code>⊥</code>.</span>
+          </span>
+        </span>
+        <span>,</span>
+        <span class="vq-term" tabindex="0">
+          <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="y-hat of x equals Commit of x and r star under H_commit">
+            <mover><mi>y</mi><mo>^</mo></mover><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo>
+            <mo>=</mo>
+            <msub>
+              <mrow><mo stretchy="false">⟦</mo><mi mathvariant="normal">Commit</mi><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><msup><mi>r</mi><mo>⋆</mo></msup><mo stretchy="false">)</mo><mo stretchy="false">⟧</mo></mrow>
+              <msub><mi>ℋ</mi><mtext>commit</mtext></msub>
+            </msub>
+          </math>
+          <span class="vq-tip vq-tip-right" role="tooltip">
+            <b>Stage 2 · Certified output ŷ(x) = (r<sup>⋆</sup>, m, π)</b>
+            <span class="vq-tip-p">Takes both the Stage-0 proof DAG and Stage-1 winner <code>r<sup>⋆</sup></code>, then runs <code>Commit(x, r<sup>⋆</sup>)</code> under <code>ℋ<sub>commit</sub></code> to attach <code>π<sub>commit</sub></code> and deduce epistemic commitment <code>m = δ(ρ)</code>.</span>
+            <span class="vq-tip-p">Skipped completely (0 LLM calls) whenever <code>r<sup>⋆</sup> = ⊥</code>.</span>
+          </span>
+        </span>
+      </div>
+
+      <div class="ff-eq-row">
+        <span class="vq-term" tabindex="0">
+          <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="H_runtime equals H_compact composed with H_budget composed with H_retry">
+            <msub><mi>ℋ</mi><mtext>runtime</mtext></msub>
+            <mo>=</mo>
+            <msub><mi>ℋ</mi><mtext>compact</mtext></msub><mo>∘</mo><msub><mi>ℋ</mi><mtext>budget</mtext></msub><mo>∘</mo><msub><mi>ℋ</mi><mtext>retry</mtext></msub>
+          </math>
+          <span class="vq-tip" role="tooltip">
+            <b>Outer runtime guard stack ℋ<sub>runtime</sub></b>
+            <span class="vq-tip-p">Wraps every LLM call without changing proof soundness: <code>ℋ<sub>compact</sub></code> (135-char JSON contract, 23x-41x fewer prompt tokens), <code>ℋ<sub>budget</sub></code> (2,048-token cap + repetition guard), and <code>ℋ<sub>retry</sub></code> (compacts failed retry turns).</span>
+          </span>
+        </span>
+        <span>,</span>
+        <span class="vq-term" tabindex="0">
+          <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="P maps PairInput to Relation times derivation tree pi">
+            <mi>P</mi><mo>:</mo><mtext>PairInput</mtext><mo>→</mo><mtext>Relation</mtext><mo>×</mo><mi>π</mi>
+          </math>
+          <span class="vq-tip vq-tip-center" role="tooltip">
+            <b>Synthesized program type P</b>
+            <span class="vq-tip-p"><code>P</code> is a typed Python program synthesized for input <code>x : PairInput</code>. Executing <code>P(x)</code> returns a predicted <code>Relation</code> paired with its kernel-checked provenance derivation tree <code>π</code>.</span>
+          </span>
+        </span>
+        <span>,</span>
+        <span class="ff-pi-tuple"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>π</mi><mo>=</mo><mo stretchy="false">(</mo></math><span class="vq-term" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>π</mi><mi>h</mi></msub></math><span class="vq-tip vq-tip-center" role="tooltip"><b>π<sub>h</sub> · Head / subject SpanProof</b><span class="vq-tip-p">Exact verbatim <code>[start:end]</code> character offsets of the head entity <code>&lt;H&gt;</code> grounded in immutable <code>CertifiedDoc</code> via <code>span_at</code>.</span><span class="vq-tip-p">Example: <code>"TIPE2" [6:11]</code>.</span></span></span><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>,</mo></math><span class="vq-term" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>π</mi><mi>p</mi></msub></math><span class="vq-tip vq-tip-center" role="tooltip"><b>π<sub>p</sub> · Predicate SpanProof</b><span class="vq-tip-p">Exact verbatim trigger/cue span in <em>s</em> justifying the relation, refined via <code>refine_relation</code>.</span><span class="vq-tip-p">Example: <code>"new target" [21:31] -&gt; MODULATES</code>. Reused directly by Stage 1 blind read, Stage 2 commitment (63%-71%), and P1-P3 proof mining.</span></span></span><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>,</mo></math><span class="vq-term" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>π</mi><mi>o</mi></msub></math><span class="vq-tip vq-tip-right" role="tooltip"><b>π<sub>o</sub> · Object / tail SpanProof</b><span class="vq-tip-p">Exact verbatim <code>[start:end]</code> character offsets of the tail entity <code>&lt;T&gt;</code> grounded in immutable <code>CertifiedDoc</code> via <code>span_at</code>.</span><span class="vq-tip-p">Example: <code>"breast cancer" [36:49]</code>.</span></span></span><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>,</mo></math><span class="vq-term" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>π</mi><mi>e</mi></msub></math><span class="vq-tip vq-tip-right" role="tooltip"><b>π<sub>e</sub> · Evidence / clause-bridge SpanProof</b><span class="vq-tip-p">Syntactic support span(s) connecting <code>π<sub>h</sub></code>, <code>π<sub>p</sub></code>, and <code>π<sub>o</sub></code> (<code>SameClause</code> or <code>CrossClauseBridge</code>), checked deterministically by <code>validate_edge</code>.</span></span></span><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>,</mo></math><span class="vq-term" tabindex="0"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>π</mi><mtext>commit</mtext></msub></math><span class="vq-tip vq-tip-right" role="tooltip"><b>π<sub>commit</sub> · Stage-2 CommitmentProof</b><span class="vq-tip-p">Epistemic stance proof <code>(ρ, m = δ(ρ), π<sub>c</sub>, π<sub>scope</sub>)</code> attached to <code>r<sup>⋆</sup></code> after Stage 1.</span><span class="vq-tip-p">Example: <code>role="hedge" -&gt; m="possible"</code>, cue <code>π<sub>c</sub>="may be" [12:18]</code>, scope hull <code>[6:49]</code>.</span></span></span><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo stretchy="false">)</mo></math></span>
+      </div>
+
+      <div class="ff-pi-strip">
+        <span><strong>π<sub>h</sub></strong> head span</span>
+        <span><strong>π<sub>p</sub></strong> predicate span</span>
+        <span><strong>π<sub>o</sub></strong> object span</span>
+        <span><strong>π<sub>e</sub></strong> clause evidence</span>
+        <span><strong>π<sub>commit</sub></strong> Stage-2 commitment</span>
+      </div>
+    </div>
+
+    <div class="ff-math-grid">
+      <div class="ff-math-card ff-proof fragment" data-fragment-index="1">
+        <div class="ff-math-label">Subtheme 1 · Checked Budget, Coverage &amp; Deductive Commitment</div>
+        <div class="ff-eq-row">
+          <span class="vq-term" tabindex="0">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="Edit cost u(P,x) equals sum over e in pi of cost(e) at most B">
+              <mi>u</mi><mo stretchy="false">(</mo><mi>P</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>e</mi><mo>∈</mo><mi>π</mi></mrow></munder><mi mathvariant="normal">cost</mi><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>B</mi>
+            </math>
+            <span class="vq-tip" role="tooltip">
+              <b>Checked edit / rewrite budget u(P, x) &lt;= B</b>
+              <span class="vq-tip-p">Sums per-step lexical rewrite cost <code>cost(e)</code> over every derivation step <code>e ∈ π</code>. Exact verbatim <code>span_at</code> lookups and compiled <code>LocalEquivalenceSet</code> rules have <code>cost = 0</code>; paraphrases incur positive cost bounded by policy budget <code>B</code> (default <code>B = 8</code>).</span>
+            </span>
+          </span>
+          <span>,</span>
+          <span class="vq-term" tabindex="0">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="Checked word coverage C(P,x) equals words(pi) over words(s) in [0,1]">
+              <mi>C</mi><mo stretchy="false">(</mo><mi>P</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mo stretchy="false">|</mo><mi mathvariant="normal">words</mi><mo stretchy="false">(</mo><mi>π</mi><mo stretchy="false">)</mo><mo stretchy="false">|</mo></mrow><mrow><mo stretchy="false">|</mo><mi mathvariant="normal">words</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo stretchy="false">|</mo></mrow></mfrac><mo>∈</mo><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">]</mo>
+            </math>
+            <span class="vq-tip vq-tip-center" role="tooltip">
+              <b>Checked word coverage C(P, x)</b>
+              <span class="vq-tip-p">Fraction of source sentence <em>s</em> covered by verified verbatim spans in <code>π</code>. Keep Track highlights a median of 5-6 words per relation (~40x reading compression vs ~250-word abstracts).</span>
+            </span>
+          </span>
+        </div>
+        <div class="ff-eq-row">
+          <span class="vq-term" tabindex="0">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="Commitment m equals delta of role rho">
+              <mi>m</mi><mo>=</mo><mi>δ</mi><mo stretchy="false">(</mo><mi>ρ</mi><mo stretchy="false">)</mo>
+            </math>
+            <span class="vq-tip" role="tooltip">
+              <b>Deterministic commitment deduction m = δ(ρ)</b>
+              <span class="vq-tip-p">The LLM selects a syntactic/epistemic role <code>ρ</code> (e.g., <code>assertion</code>, <code>hedge</code>, <code>negation</code>, <code>aim_hypothesis</code>). The kernel applies pure lookup <code>δ = ROLE_TO_COMMITMENT</code> to deduce commitment label <code>m ∈ {fact, possible, negated, uncommitted}</code>.</span>
+            </span>
+          </span>
+          <span>,</span>
+          <span class="vq-term" tabindex="0">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="Scope hull pi_scope equals hull of pi_h, pi_p, pi_o, pi_c">
+              <msub><mi>π</mi><mtext>scope</mtext></msub><mo>=</mo><mi mathvariant="normal">hull</mi><mo stretchy="false">(</mo><msub><mi>π</mi><mi>h</mi></msub><mo>,</mo><msub><mi>π</mi><mi>p</mi></msub><mo>,</mo><msub><mi>π</mi><mi>o</mi></msub><mo>,</mo><msub><mi>π</mi><mi>c</mi></msub><mo stretchy="false">)</mo>
+            </math>
+            <span class="vq-tip vq-tip-center" role="tooltip">
+              <b>Kernel-derived scope hull π<sub>scope</sub></b>
+              <span class="vq-tip-p">Smallest contiguous character interval in <em>s</em> enclosing head <code>π<sub>h</sub></code>, predicate <code>π<sub>p</sub></code>, object <code>π<sub>o</sub></code>, and commitment cue <code>π<sub>c</sub></code>. Derived deterministically by the kernel (so the LLM never predicts scope coordinates) and checked to lie inside relation evidence <code>π<sub>e</sub></code> (enforcing sentence/doc containment on multi-sentence corpora).</span>
+            </span>
+          </span>
+          <span>,</span>
+          <span class="vq-term" tabindex="0">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="Commitment cue word count at most B_m">
+              <mo stretchy="false">|</mo><msub><mi>π</mi><mi>c</mi></msub><msub><mo stretchy="false">|</mo><mtext>words</mtext></msub><mo>≤</mo><msub><mi>B</mi><mi>m</mi></msub>
+            </math>
+            <span class="vq-tip vq-tip-center" role="tooltip">
+              <b>Commitment cue π<sub>c</sub> &amp; word budget B<sub>m</sub></b>
+              <span class="vq-tip-p"><code>π<sub>c</sub></code> is the verbatim commitment cue span (reusing <code>π<sub>p</sub></code> on 63%-71% of positives, or grounding a cue like <code>"may be"</code> via <code>span_at</code>). Capped at <code>B<sub>m</sub> = 8</code> words so the model cannot dump the whole sentence.</span>
+            </span>
+          </span>
+        </div>
+      </div>
+
+      <div class="ff-math-card ff-meta fragment" data-fragment-index="2">
+        <div class="ff-math-label">Subtheme 2 · Context-Erasure Metamorphic Invariant</div>
+        <div class="ff-eq-row">
+          <span class="vq-term" tabindex="0">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="P is faithful to s implies s entails Read of tau_erase of P(x)">
+              <mi>P</mi><mtext>&nbsp;is faithful to&nbsp;</mtext><mi>s</mi>
+              <mspace width="0.4em"/><mo>⟹</mo><mspace width="0.4em"/>
+              <mi>s</mi><mo>⊨</mo><mi mathvariant="normal">Read</mi><mo stretchy="false">(</mo><msub><mi>τ</mi><mtext>erase</mtext></msub><mo stretchy="false">(</mo><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo stretchy="false">)</mo>
+            </math>
+            <span class="vq-tip vq-tip-right" role="tooltip">
+              <b>Context-erasure metamorphic invariant</b>
+              <span class="vq-tip-p">If program <code>P</code> genuinely captures a relation stated in <em>s</em>, then erasing all context except <code>(π<sub>h</sub>, π<sub>p</sub>, π<sub>o</sub>)</code> and reading those spans blind via <code>Read</code> must yield a claim semantically entailed (<code>⊨</code>) by <em>s</em>.</span>
+              <span class="vq-tip-p">Co-occurring or swapped-agent hallucinations fail this test and are rejected in Stage 1.</span>
+            </span>
+          </span>
+        </div>
+        <div class="ff-eq-row">
+          <span class="vq-term" tabindex="0">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="tau_erase of P(x) equals (pi_h, pi_p, pi_o)">
+              <msub><mi>τ</mi><mtext>erase</mtext></msub><mo stretchy="false">(</mo><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><msub><mi>π</mi><mi>h</mi></msub><mo>,</mo><msub><mi>π</mi><mi>p</mi></msub><mo>,</mo><msub><mi>π</mi><mi>o</mi></msub><mo stretchy="false">)</mo>
+            </math>
+            <span class="vq-tip vq-tip-right" role="tooltip">
+              <b>Context erasure projection τ<sub>erase</sub></b>
+              <span class="vq-tip-p">Drops source sentence <em>s</em>, Stage-0 thinking scratchpads, and auxiliary metadata, passing only the three verified spans <code>(head π<sub>h</sub>, predicate π<sub>p</sub>, object π<sub>o</sub>)</code> to blind <code>Read</code>.</span>
+            </span>
+          </span>
+          <span>,</span>
+          <span class="vq-term" tabindex="0">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="r star equals bottom implies 0 Stage-2 calls">
+              <msup><mi>r</mi><mo>⋆</mo></msup><mo>=</mo><mo>⊥</mo><mo>⇒</mo><mn>0</mn><mtext>&nbsp;Stage-2 calls</mtext>
+            </math>
+            <span class="vq-tip vq-tip-right" role="tooltip">
+              <b>Abstention short-circuit (r<sup>⋆</sup> = ⊥)</b>
+              <span class="vq-tip-p">When Stage 1 selects <code>⊥</code> (<code>NO_RELATION</code>), no relation exists to attach an epistemic commitment to, so Stage 2 (<code>Commit</code>) is bypassed at 0 LLM calls.</span>
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <table class="handler-map fragment" data-fragment-index="3">
+      <thead>
+        <tr><th>Handler</th><th>Stage / Boundary</th><th>Formal Role &amp; Checked Guarantee</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>ℋ<sub>KT</sub></strong> (<code>KeepTrackHandler</code>)</td><td>Stage 0 kernel</td><td>Executes <code>P(x)</code> over immutable <code>CertifiedCorpus</code>; enforces <code>u(P,x) &lt;= B</code>, <code>validate_edge</code>, and <code>LocalEquivalenceSet</code> (cost 0)</td></tr>
+        <tr><td><strong>ℋ<sub>ground</sub></strong> (<code>GroundedSpanHandler</code>)</td><td>Stage 0 lowering</td><td>Projects proposed quotes onto exact <code>span_at</code> offsets nearest <code>[h,t]</code> without inventing text (<strong>0.00%</strong> fabrication)</td></tr>
+        <tr><td><strong>ℋ<sub>think</sub></strong> (<code>T8</code> / <code>NoOp</code>)</td><td>Stage 0 deliberation</td><td>Swappable quarantined scratchpad + deterministic verbatim span projection (<code>T8</code>) or 0-call identity (<code>NoOp</code>); never leaks to Stage 1</td></tr>
+        <tr><td><strong>ℋ<sub>domain</sub></strong> (<code>OptionDomainHandler</code>)</td><td>Stage 1 <code>Select<sup>Q1</sup></code></td><td>Constrains decoding enum to <code>chosen ∈ {0..|𝒞<sub>1</sub>|}</code> over blind readings <code>Read(τ<sub>erase</sub>(·))</code> + active-family rules</td></tr>
+        <tr><td><strong>ℋ<sub>commit</sub></strong> (<code>CommitmentSpanHandler</code>)</td><td>Stage 2 post-triplet</td><td>Reuses <code>π<sub>p</sub></code> (63%-71%) or grounds <code>π<sub>c</sub></code> via <code>span_at</code>; deduces <code>m = δ(ρ)</code>; derives <code>π<sub>scope</sub></code> hull; checks <code>validate_answer</code></td></tr>
+        <tr><td><strong>ℋ<sub>runtime</sub></strong> (<code>compact ∘ budget ∘ retry</code>)</td><td>All LLM boundaries</td><td>135-char contract (23x-41x pTok cut), bounded completion cap, retry tombstoning -&gt; <strong>0 / 53,000+</strong> open-model failures</td></tr>
+      </tbody>
+    </table>
+  </div>
 
   <p class="nav"><a href="#/synthesis-types">&larr; Program language P(x)</a> &middot; <a href="#/verified-bilateral-q2-flow">Visual Proof DAG &rarr;</a> &middot; <a href="archive.html">Prior iterations archive</a></p>
-  <aside class="notes">Formal mathematical formulation of Keep Track uniting the 6-primitive provenance language, quantitative invariants, context-erasure metamorphic selection, and algebraic handler composition. Stage 0 evaluates Propose_1(x) under H_KT o H_ground o H_think to produce checked SpanProof set C_1(x) satisfying edit budget u(P,x) <= B and exact word coverage C(P,x). Stage 1 applies context erasure tau_erase to expose only (pi_h, pi_p, pi_o) to blind read-back Read, testing the metamorphic invariant that faithful P must yield a reading entailed by s under single-pass Select^Q1 with H_domain enum narrowing. Stage 2 evaluates Commit(x, r*) under H_commit to deduce m = delta(rho) deterministically, reuse pi_p or ground pi_c within word budget B_m, and derive the minimal scope hull pi_scope. H_runtime wraps all LLM calls cleanly without affecting proof soundness.</aside>
+  <aside class="notes">Formal mathematical formulation of Keep Track uniting the 6-primitive provenance language, quantitative invariants, context-erasure metamorphic selection, and algebraic handler composition. Every symbol on this slide is explained via hover/focus tooltips and the top-right Symbol Glossary popup card. In particular, pi = (pi_h, pi_p, pi_o, pi_e, pi_commit) denotes the 5-part checked provenance derivation tree: head/subject SpanProof pi_h, predicate SpanProof pi_p, object/tail SpanProof pi_o, clause-evidence SpanProof pi_e, and Stage-2 CommitmentProof pi_commit = (rho, m = delta(rho), pi_c, pi_scope).</aside>
 </section>
 
 <section id="verified-bilateral-q2-flow" class="no-marks" data-date="2026-12-10">
