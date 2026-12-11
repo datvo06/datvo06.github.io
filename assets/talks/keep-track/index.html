@@ -260,7 +260,7 @@
             <tr><td>C(P, x)</td><td>Checked word coverage <code>|words(π)| / |words(s)| ∈ [0, 1]</code>: fraction of sentence words highlighted by verified spans (typically 5-6 words, ~40x compression vs full abstracts).</td></tr>
             <tr><td>m = δ(ρ)</td><td>Deterministic lookup <code>δ = ROLE_TO_COMMITMENT</code> mapping LLM-chosen syntactic role <code>ρ</code> (<code>assertion</code>, <code>hedge</code>, <code>negation</code>, <code>aim_hypothesis</code>) to label <code>m ∈ {fact, possible, negated, uncommitted}</code>.</td></tr>
             <tr><td>π<sub>c</sub>, B<sub>m</sub></td><td>Verbatim commitment cue <code>SpanProof</code> (reuses <code>π<sub>p</sub></code> on 63%-71% of positives, or grounds e.g. <code>"may be" [12:18]</code>) bounded by word budget <code>|π<sub>c</sub>|<sub>words</sub> &lt;= B<sub>m</sub></code> (<code>B<sub>m</sub> = 8</code>).</td></tr>
-            <tr><td>π<sub>scope</sub></td><td>Minimal contiguous character interval <code>hull(π<sub>h</sub>, π<sub>p</sub>, π<sub>o</sub>, π<sub>c</sub>)</code> derived deterministically by the kernel (never LLM-generated).</td></tr>
+            <tr><td>π<sub>scope</sub></td><td>Minimal contiguous character interval <code>hull(π<sub>h</sub>, π<sub>p</sub>, π<sub>o</sub>, π<sub>c</sub>)</code> derived deterministically by the kernel (no LLM-predicted scope coordinates) and checked against <code>π<sub>scope</sub> ⊆ π<sub>e</sub></code> (enforcing sentence/doc containment on multi-sentence corpora).</td></tr>
             <tr><td>s ⊨ Read(·)</td><td>Context-erasure metamorphic invariant: if <code>P</code> is faithful to <em>s</em>, then <em>s</em> must semantically entail the blind reading of <code>(π<sub>h</sub>, π<sub>p</sub>, π<sub>o</sub>)</code> alone.</td></tr>
           </tbody>
         </table>
@@ -398,7 +398,7 @@
             </math>
             <span class="vq-tip vq-tip-center" role="tooltip">
               <b>Kernel-derived scope hull π<sub>scope</sub></b>
-              <span class="vq-tip-p">Smallest contiguous character interval in <em>s</em> enclosing head <code>π<sub>h</sub></code>, predicate <code>π<sub>p</sub></code>, object <code>π<sub>o</sub></code>, and commitment cue <code>π<sub>c</sub></code>. Computed deterministically by the kernel so the LLM cannot cherry-pick out-of-scope cues.</span>
+              <span class="vq-tip-p">Smallest contiguous character interval in <em>s</em> enclosing head <code>π<sub>h</sub></code>, predicate <code>π<sub>p</sub></code>, object <code>π<sub>o</sub></code>, and commitment cue <code>π<sub>c</sub></code>. Derived deterministically by the kernel (so the LLM never predicts scope coordinates) and checked to lie inside relation evidence <code>π<sub>e</sub></code> (enforcing sentence/doc containment on multi-sentence corpora).</span>
             </span>
           </span>
           <span>,</span>
