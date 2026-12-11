@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-11",
+  "branch": "agy/construct-abstractions",
+  "judge": "experiments/tool_judge.py (unchanged fixed TaskJudge)",
+  "unit_tests": "12/12 passing (AST Component-level check, SimpleArm IK, ShadowHand FK, OpenParametricHand tendon moment-arm Jacobian, PandaArm+ShadowHand discovery tools)",
+  "verified_trials": {
+    "013_apple_refactored_pass": {
+      "ok": true,
+      "stages_accepted_s": [12.86],
+      "peak_clearance_mm": 131.8,
+      "max_penetration_mm": 1.74,
+      "longest_lifted_s": [5.00],
+      "longest_contained_s": [5.00],
+      "final_opposition_cosine": -0.960,
+      "wall_s": 155.3,
+      "trial_json": "013_apple-refactored-pass-trial.json",
+      "code_block": 0
+    },
+    "051_large_clamp_refactored_pass": {
+      "ok": true,
+      "stages_accepted_s": [12.20],
+      "peak_clearance_mm": 126.0,
+      "max_penetration_mm": 0.86,
+      "longest_lifted_s": [5.00],
+      "longest_contained_s": [5.37],
+      "final_opposition_cosine": -0.996,
+      "wall_s": 168.8,
+      "trial_json": "051_large_clamp-refactored-pass-trial.json",
+      "code_block": 0
+    },
+    "043_screwdriver_refactored_pass": {
+      "ok": true,
+      "stages_accepted_s": [34.39, 39.39],
+      "peak_clearance_mm": 131.8,
+      "max_penetration_mm": 2.78,
+      "longest_lifted_s": [5.00, 5.00],
+      "longest_contained_s": [5.22, 5.00],
+      "final_orientation_cosine": 0.9995,
+      "final_opposition_cosine": -0.987,
+      "wall_s": 298.9,
+      "trial_json": "043_screwdriver-refactored-pass-trial.json",
+      "code_block": 0
+    },
+    "006_mustard_discovery_lift": {
+      "ok": false,
+      "stages_accepted_s": [],
+      "peak_clearance_mm": 167.4,
+      "pre_drop_max_penetration_mm": 2.88,
+      "max_penetration_mm": 11.02,
+      "airborne_carry_above_50mm_s": 6.06,
+      "airborne_carry_above_5mm_s": 7.71,
+      "longest_lifted_s": [0.00],
+      "longest_contained_s": [0.03],
+      "wall_s": 161.7,
+      "note": "Zero hardcoded clearances via discover_grasps; v62-coulomb also reached 132.6 mm with 1.04 s lifted and 2.88 mm pre-drop pen.",
+      "trial_json": "006_mustard-discovery-lift-trial.json",
+      "code_block": 0
+    }
+  },
+  "discovery_readouts": [
+    {
+      "tool": "048_hammer",
+      "elapsed_s": 3.30,
+      "ik_feasible": true,
+      "local_mu": 0.324,
+      "overhang_slope": 0.00,
+      "lever_mm": 87.5,
+      "support_clearance_mm": 61.7,
+      "object_clearance_mm": 13.1,
+      "standoff_mm": 20.0,
+      "note": "Automatically chose wood handle neck (mu=0.324), rejecting steel head slices (mu=0.150)."
+    },
+    {
+      "tool": "006_mustard_bottle",
+      "elapsed_s": 2.16,
+      "ik_feasible": true,
+      "local_mu": 0.281,
+      "overhang_slope": 0.00,
+      "lever_mm": 17.4,
+      "support_clearance_mm": 11.4,
+      "object_clearance_mm": 8.9,
+      "standoff_mm": 43.9,
+      "note": "Automatically chose table-safe vertical waist (z=97.6 mm), rejecting lower table collisions (-11.7 mm) and upper shoulder (-1.28 slope)."
+    },
+    {
+      "tool": "022_windex_bottle",
+      "elapsed_s": 2.31,
+      "ik_feasible": true,
+      "local_mu": 0.281,
+      "overhang_slope": 1.83,
+      "lever_mm": 89.4,
+      "support_clearance_mm": 98.7,
+      "object_clearance_mm": 21.7,
+      "standoff_mm": 33.3,
+      "note": "Automatically chose narrow neck (38.9 mm) directly under the spray-head overhang shelf (+1.83 slope)."
+    }
+  ]
+}
