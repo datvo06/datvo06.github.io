@@ -1,0 +1,45 @@
+{
+  "success": false,
+  "boundary": "task_incomplete",
+  "simulation_s": 32.55009841918945,
+  "wall_s": 161.6712518115528,
+  "wall_per_simulated_s": 4.9668437167072215,
+  "stages_accepted_s": [],
+  "maximum_penetration_m": 0.011017455749988032,
+  "output": "v69-lock/006_mustard_bottle/trial",
+  "deadline_misses": 211,
+  "judge": {
+    "success": false,
+    "simulated_s": 32.55009841918945,
+    "stages_accepted_s": [],
+    "stages": [
+      {
+        "stage": 0,
+        "start_s": 0.0,
+        "end_s": 32.55009841918945,
+        "passed": false,
+        "longest_lifted_s": 0.0,
+        "longest_contained_s": 0.032500267028808594
+      }
+    ],
+    "final": {
+      "palm_gap_m": 0.05243764427003264,
+      "palm_up": 0.037163194114710835,
+      "object_axis_normal": 0.707817965840563,
+      "palm_contact_n": 0.0,
+      "hand_contact_n": 0.0,
+      "whole_clearance_m": -8.462427537377082e-05,
+      "hand_weight_fraction": 0.0,
+      "external_weight_fraction": 1.0006681994288753,
+      "opposition_cosine": 0.0,
+      "penetration_m": 8.462427537377776e-05
+    },
+    "maximum_penetration_m": 0.011017455749988032,
+    "peak_carried_clearance_m": 0.16739348166968102
+  },
+  "arm_joint_span_rad": 2.3328903317451477,
+  "hand_joint_span_rad": 1.8611544370651245,
+  "hand_mpc_simulation_s": 1.2499995231628418,
+  "planned_arm_simulation_s": 32.55009841918945,
+  "planned_arm_calls": 6
+}
