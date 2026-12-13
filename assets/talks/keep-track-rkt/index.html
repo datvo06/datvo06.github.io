@@ -14,7 +14,6 @@
   <style>
     .reveal h1 { font-family: "IBM Plex Serif", Georgia, serif; text-transform: none; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); font-size: 2.25em; margin-bottom: 0.25em; }
     .reveal h2 { margin-bottom: 0.35em; font-size: 1.28em; }
-    .reveal table.study-cases td:first-child { width: auto; }
     .reveal table.rkt-table { width: 100%; font-size: 0.47em; line-height: 1.26; margin: 0.14em 0; border-collapse: collapse; }
     .reveal table.rkt-table th, .reveal table.rkt-table td { padding: 5px 7px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; vertical-align: middle; }
     .reveal table.rkt-table th { color: var(--muted); font-weight: 600; background: #f8fafc; }
@@ -26,8 +25,6 @@
     /* Stat pills & banners */
     .rkt-banner { display: block; padding: 7px 12px; border-radius: 8px; background: #eff6ff; border: 1.6px solid #174ea6; border-left: 5px solid #174ea6; font-size: 0.50em; line-height: 1.34; color: #0f172a; margin: 0.12em 0 0.22em; }
     .rkt-banner.green { background: #f0fdf4; border-color: #166534; border-left-color: #166534; }
-    .rkt-banner.red { background: #fef2f2; border-color: #b91c1c; border-left-color: #b91c1c; }
-    .rkt-banner.purple { background: #faf5ff; border-color: #6b338a; border-left-color: #6b338a; }
 
     .rkt-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; margin: 0.22em 0; }
     .rkt-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0.20em 0; }
@@ -54,7 +51,6 @@
     .rkt-code-dark { margin: 6px 0; padding: 8px 10px; border-radius: 6px; background: #0f172a; color: #e2e8f0; font-family: var(--mono); font-size: 0.88em; line-height: 1.34; white-space: pre; overflow: hidden; border: 1px solid #334155; }
     .rkt-code-dark .kw { color: #93c5fd; font-weight: 600; }
     .rkt-code-dark .tp { color: #c4b5fd; }
-    .rkt-code-dark .st { color: #86efac; }
     .rkt-code-dark .cm { color: #94a3b8; }
 
     .rkt-kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0.22em 0 0.14em; }
@@ -74,7 +70,6 @@
     #rkt-pipeline-flow .flow-diagram { height: 528px; font-size: 12.2px; line-height: 1.26; }
     #rkt-pipeline-flow .block { padding: 7px 9px; }
     #rkt-pipeline-flow .block > strong { font-size: 13.6px; margin-bottom: 3px; }
-    #rkt-pipeline-flow .block > strong small { font-size: 11.5px; }
     #overview .nav a { margin-right: 1.15em; }
     .rf-s0a { left: 0; top: 8px; width: 274px; height: 186px; }
     .rf-s0b { left: 0; top: 218px; width: 274px; height: 148px; }
@@ -297,9 +292,9 @@
       <table class="rkt-table" style="font-size:0.95em;margin-top:8px;">
         <thead><tr><th><code>gpt-oss-20b</code> Bundle</th><th class="num">BioRED</th><th class="num">Re-Doc</th><th class="num">MuSiQue</th><th class="num">CNLI</th><th class="num">Avg4</th></tr></thead>
         <tbody>
-          <tr><td>Regex split (H27)</td><td class="num">38.67</td><td class="num">53.64</td><td class="num">48.03</td><td class="num">65.00</td><td class="num">51.34</td></tr>
+          <tr><td>Regex split (H27)</td><td class="num">38.67</td><td class="num"><strong>53.64</strong></td><td class="num"><strong>48.03</strong></td><td class="num">65.00</td><td class="num">51.34</td></tr>
           <tr><td>Flat <code>pysbd</code> (H28)</td><td class="num">43.36</td><td class="num">48.04</td><td class="num">46.96</td><td class="num">59.89</td><td class="num">49.56</td></tr>
-          <tr class="hl-green"><td><strong>LLM <code>ExtractedSpan</code> (H29)</strong></td><td class="num"><strong>46.46</strong></td><td class="num">51.15</td><td class="num"><strong>48.00</strong></td><td class="num"><strong>67.50</strong></td><td class="num"><strong>53.28</strong></td></tr>
+          <tr class="hl-green"><td><strong>LLM <code>ExtractedSpan</code> (H29)</strong></td><td class="num"><strong>46.46</strong></td><td class="num">51.15</td><td class="num">48.00</td><td class="num"><strong>67.50</strong></td><td class="num"><strong>53.28</strong></td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:6px;">One offline pass per document (100% query-blind); every <code>document_context</code> and <code>governing_parent</code> frame is still modality-certified in Stage 1 (H27 + H31).</p>
@@ -335,27 +330,23 @@
         </defs>
         <!-- Stage 0a -> Stage 0b fallback -->
         <path d="M137 194 V216" fill="none" stroke="#1e3a8a" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#rk-b)"/>
-        <!-- Stage 0a fast path & Stage 0b -> Stage 1 -->
-        <path d="M274 96 H316" fill="none" stroke="#166534" stroke-width="2.1" marker-end="url(#rk-g)"/>
-        <path d="M274 282 H296 V132 H316" fill="none" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#rk-b)"/>
-        <!-- Stage 1 -> Central Proof Term -->
+        <!-- Stage 0a/0b -> Stage 1 -> Central Proof Term -->
         <g class="fragment" data-fragment-index="1">
+          <path d="M274 96 H316" fill="none" stroke="#166534" stroke-width="2.1" marker-end="url(#rk-g)"/>
+          <path d="M274 282 H296 V132 H316" fill="none" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#rk-b)"/>
           <path d="M462 172 V194" fill="none" stroke="#6b338a" stroke-width="2" marker-end="url(#rk-p)"/>
         </g>
-        <!-- Bilateral CE -> Stage 3 / Challenge -->
+        <!-- Central Proof Term -> Stage 2 <-> Recursive ProofGoal / AltProof -->
         <g class="fragment" data-fragment-index="2">
-          <path d="M274 452 H316" fill="none" stroke="#b91c1c" stroke-width="1.9" marker-end="url(#rk-r)"/>
-          <!-- Central Proof Term -> Stage 2 -->
           <path d="M606 254 H628 V116 H648" fill="none" stroke="#166534" stroke-width="2" marker-end="url(#rk-g)"/>
-          <!-- Stage 2 <-> Recursive ProofGoal / AltProof -->
           <path d="M760 230 V252" fill="none" stroke="#1e3a8a" stroke-width="1.9" marker-end="url(#rk-b)"/>
           <path d="M820 254 V232" fill="none" stroke="#1e3a8a" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#rk-b)"/>
         </g>
-        <!-- Stage 2 & Stage 3 -> Pure Kernel -->
+        <!-- Bilateral CE -> Stage 3 & Stage 2/3 -> Pure Kernel -> Reuse -->
         <g class="fragment" data-fragment-index="3">
+          <path d="M274 452 H316" fill="none" stroke="#b91c1c" stroke-width="1.9" marker-end="url(#rk-r)"/>
           <path d="M932 118 H964" fill="none" stroke="#166534" stroke-width="2.1" marker-end="url(#rk-g)"/>
           <path d="M606 452 H628 V522 H948 V186 H964" fill="none" stroke="#b91c1c" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#rk-r)"/>
-          <!-- Pure Kernel -> Downstream Reuse -->
           <path d="M1081 244 V266" fill="none" stroke="#1e3a8a" stroke-width="2" marker-end="url(#rk-b)"/>
         </g>
       </svg>
