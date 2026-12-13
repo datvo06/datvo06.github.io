@@ -73,16 +73,6 @@
     .p-slide.theme-p2 .p-split-pill { background: #f0fdf4; border-color: #166534; border-left-color: #166534; }
     .p-slide.theme-p3 .p-split-pill { background: #faf5ff; border-color: #6b338a; border-left-color: #6b338a; }
     .p-diag-svg { display: block; width: 100%; height: auto; max-height: 365px; margin: 0.08em auto 0.10em; }
-    .p-step-rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin: 0.12em 0 0.22em; }
-    .p-step-rail.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .p-step { border-radius: 7px; border: 1.4px solid #cbd5e1; background: #ffffff; padding: 7px 9px; font-size: 0.45em; line-height: 1.3; position: relative; }
-    .p-step b { display: block; font-size: 1.04em; margin-bottom: 3px; }
-    .p-slide.theme-p1 .p-step { border-color: #93c5fd; background: linear-gradient(180deg, #eff6ff 0%, #ffffff 42%); }
-    .p-slide.theme-p1 .p-step b { color: #174ea6; }
-    .p-slide.theme-p2 .p-step { border-color: #86efac; background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 42%); }
-    .p-slide.theme-p2 .p-step b { color: #166534; }
-    .p-slide.theme-p3 .p-step { border-color: #d8b4fe; background: linear-gradient(180deg, #faf5ff 0%, #ffffff 42%); }
-    .p-slide.theme-p3 .p-step b { color: #6b338a; }
     .p-slide table.study-cases { font-size: 0.50em; line-height: 1.28; margin: 0.18em 0; width: 100%; }
     .p-slide table.study-cases th, .p-slide table.study-cases td { padding: 5px 8px; font-variant-numeric: tabular-nums; }
     .p-slide .note { margin: 0.18em 0 0; font-size: 0.50em; line-height: 1.34; }
@@ -167,7 +157,7 @@
     #open-models-flagship .note { margin: 0.25em 0 0; font-size: 0.54em; }
     #open-models-flagship .nav { margin-top: 0.35em; font-size: 0.56em; }
     #auditability-and-t8 h2, #symbols-vs-icl h2 { margin-bottom: 0.10em; }
-    #auditability-and-t8 .definitions, #symbols-vs-icl .definitions { margin: 0.08em 0 0.16em; font-size: 0.50em; line-height: 1.32; }
+    #symbols-vs-icl .definitions { margin: 0.08em 0 0.16em; font-size: 0.50em; line-height: 1.32; }
     #auditability-and-t8 .think-legend { display: grid; grid-template-columns: 1fr 1.35fr; gap: 8px; margin: 0.08em 0 0.16em; }
     #auditability-and-t8 .think-card { padding: 5px 8px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 0.44em; line-height: 1.28; }
     #auditability-and-t8 .think-card.think-op { background: #eff6ff; border-color: #93c5fd; }
@@ -1611,34 +1601,34 @@ Wrong positive sibling (same pairs as FN #2)        52 (26.1%) [48+ 4]    39 (28
 </section>
 
 <section id="future-typed-boundaries" class="no-marks walk-slide" data-date="2026-12-10">
-  <p class="eyebrow">December 10, 2026 · Open problems &amp; next directions · Section 7 &amp; 7.1</p>
+  <p class="eyebrow">December 10, 2026 · Open problems &amp; next directions · Sections 5.5.5, 6 &amp; 8</p>
   <h2>Open problems &amp; next directions</h2>
-  <p class="definitions">Building on the domain-agnostic 3-stage core, our H100 Section 7.1 prototype, and P1-P3 corpus proof compilation, three open research directions remain:</p>
+  <p class="definitions">Building on the domain-agnostic 3-stage core, P1-P3 proof compilation, and our multi-hop Recursive Keep Track (RKT) prototype, three open research directions remain:</p>
   <div class="code-example">
     <table class="study-cases">
       <thead><tr><th>Open direction</th><th>What we prototyped / verified</th><th>Remaining research challenge</th></tr></thead>
       <tbody>
         <tr class="fragment" data-fragment-index="1">
-          <td><strong>Typed discourse &amp; graph output</strong><br><span class="muted"><code>Connectivity</code> &amp; <code>list[Relation]</code></span></td>
-          <td>Prototyped on H100 (BioRelFact 47 cross-sentence pairs + 162 multi-pair sentences / 358 pairs): <strong>4.2x to 4.8x</strong> fewer multi-pair pTok, <strong>-36% to -52%</strong> calls, and <strong>-65% to -73%</strong> cross-sentence FPs via <code>RepeatedEntity</code>.</td>
-          <td>High-recall single-pass batched graph extraction and cross-sentence anaphora bridging (<code>0/47</code> <code>CrossClauseBridge</code> proposals grounded in v1).</td>
+          <td><strong>Multi-hop &amp; framed proof terms</strong><br><span class="muted">RKT: <code>FrameProof</code>, <code>SpanLinkProof</code>, <code>Select<sup>Label</sup></code></span></td>
+          <td>Section 6 RKT + Section 8.1 <code>Connectivity</code> / <code>list[Relation]</code>: typed <code>FrameProof</code> clause framing, blind <code>SpanLinkProof</code> alias certification, and Stage-0-label-erased <code>Select<sup>Label</sup></code> (cutting cross-sentence FPs <strong>-65% to -73%</strong> &amp; multi-pair pTok <strong>4.2x-4.8x</strong>).</td>
+          <td>Backport label-erased <code>Select<sup>Label</sup></code> + <code>FrameProof</code> to close zero-shot REFinD precision/recall gaps, and close remaining multi-hop recall gaps at 0.00% fabrication.</td>
         </tr>
         <tr class="fragment" data-fragment-index="2">
-          <td><strong>Cross-domain epistemic proofs</strong><br><span class="muted"><code>CommitmentProof</code> beyond BioRelFact</span></td>
-          <td>REFinD validates pure relation extraction and P1-P3 compilation on SEC filings (<code>31,800</code> runs, <code>0</code> fails), but annotates no facticity labels.</td>
-          <td>Evaluate post-triplet <code>CommitmentProof</code> + subterm reuse on legal / clinical uncertainty corpora and measure multi-seed variance.</td>
+          <td><strong>Cross-domain epistemic proof terms</strong><br><span class="muted"><code>CommitmentProof</code> beyond BioRelFact</span></td>
+          <td>REFinD validates pure relation extraction and P1-P3 compilation on SEC filings (<code>31,800</code> runs, <code>0</code> fails), but annotates no facticity labels; RKT extends commitment propagation via a graded provenance semiring.</td>
+          <td>Evaluate post-triplet <code>CommitmentProof</code> + subterm reuse on facticity-annotated legal / clinical uncertainty corpora and measure multi-seed variance.</td>
         </tr>
         <tr class="fragment" data-fragment-index="3">
-          <td><strong>Richer symbolic compilation &amp; harness</strong><br><span class="muted"><code>LocalEquivalenceSet</code> &amp; effect runtime</span></td>
-          <td>Compiled n-gram/stem lemmas reach <strong>70.07</strong> 0-LLM F1 on REFinD (<strong>72.15</strong> hybrid); factored-out runtime achieves <code>0 / 53,000+</code> open-model failures.</td>
-          <td>Synthesize compositional multi-hop symbolic rules and benchmark the standalone effect harness on security (<code>AgentDojo</code>) &amp; math search (<code>Game-of-24</code>).</td>
+          <td><strong>Richer Zero-LLM compilation &amp; harness</strong><br><span class="muted"><code>LocalEquivalenceSet</code> &amp; effect runtime</span></td>
+          <td>Levels 1-4 proof mining (lexicons, dependency paths, anti-unified macros, span embeddings) lifts standalone REFinD <strong>Zero-LLM</strong> F1 to <strong>72.68</strong> (<strong>73.06</strong> hybrid, skipping 52.7% of calls); runtime hits <code>0 / 53,000+</code> open-model fails.</td>
+          <td>Synthesize compositional multi-hop symbolic rules and benchmark the standalone algebraic-effect harness on security (<code>AgentDojo</code>) &amp; search (<code>Game-of-24</code>).</td>
         </tr>
       </tbody>
     </table>
   </div>
-  <p class="note fragment" data-fragment-index="4">Together, these extensions lift lexical grounding, schema typing, epistemic commitment, discourse connectivity, and corpus-level symbolic compilation onto one unified, verifiable program type.</p>
+  <p class="note fragment" data-fragment-index="4">Together, these extensions lift lexical grounding, schema typing, epistemic commitment, contextual framing, discourse connectivity, and Zero-LLM symbolic compilation onto one unified, verifiable proof term.</p>
   <p class="nav"><a href="archive.html#/research-map">Prior iterations archive</a></p>
-  <aside class="notes">Current open problems and next directions matching Section 7 and Section 7.1 of KEEP_TRACK_PAPER_V2. First, our H100 prototype of typed Connectivity (SameClause | RepeatedEntity | CrossClauseBridge) and sentence-level list[Relation] graphs cut multi-pair prompt tokens 4.2x-4.8x, calls 36%-52%, and cross-sentence FPs 65%-73%, while high-recall multi-pair graph synthesis and cross-clause anaphora bridging remain open problems. Second, extending post-triplet CommitmentProof evaluation beyond BioRelFact to facticity-annotated legal or clinical corpora. Third, synthesizing richer compositional symbolic rules beyond n-gram/stem LocalEquivalenceSet lemmas and benchmarking our factored-out effect-handler runtime on AgentDojo and Game-of-24.</aside>
+  <aside class="notes">Current open problems and next directions matching Sections 5.5.5, 6, and 8 of KEEP_TRACK_PAPER_V2. First, multi-hop Recursive Keep Track (RKT) introduces FrameProof contextual framing, blind SpanLinkProof alias certification, and Stage-0-label-erased Select^Label alongside Section 8.1 Connectivity/list[Relation] graphs; backporting Select^Label and FrameProof directly addresses zero-shot REFinD precision (label confirmation bias on 7B) and recall (long clause prefixes). Second, extending post-triplet CommitmentProof and subterm reuse beyond BioRelFact to facticity-annotated legal/clinical corpora. Third, Levels 1-4 Zero-LLM proof mining already lifts standalone REFinD Zero-LLM F1 from 70.07 to 72.68 (73.06 hybrid), pointing toward compositional multi-hop symbolic rules and standalone effect-harness benchmarks on AgentDojo and Game-of-24.</aside>
 </section>
 
 
@@ -1665,7 +1655,7 @@ Wrong positive sibling (same pairs as FN #2)        52 (26.1%) [48+ 4]    39 (28
     sections: [
       ['source-support', '1 / 3 · Problem & Language'],
       ['verified-bilateral-q2-flow', '2 / 3 · Method & Proofs'],
-      ['open-models-flagship', '3 / 3 · Results & Compilation'],
+      ['benchmark-biorelfact', '3 / 3 · Results & Compilation'],
     ],
   });
 </script>
