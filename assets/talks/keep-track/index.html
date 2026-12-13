@@ -15,7 +15,13 @@
     .reveal h1 { font-family: "IBM Plex Serif", Georgia, serif; text-transform: none; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); font-size: 2.35em; }
     #open-models-flagship .source-panel { width: 1120px; }
     #open-models-flagship .source-panel code.language-text { white-space: pre-wrap; }
-    #open-models-flagship table td:first-child, #ablations table td:first-child { width: auto; }
+    #open-models-flagship table td:first-child,
+    #ablations table td:first-child,
+    #auditability-and-t8 table td:first-child,
+    #refind-baselines table td:first-child,
+    .p-slide table td:first-child,
+    #symbols-vs-icl table td:first-child,
+    #future-typed-boundaries table td:first-child { width: auto; }
     #open-models-flagship td.num, #ablations td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
     #verified-bilateral-q2-flow h2 { margin-bottom: 0.45em; }
     #verified-bilateral-q2-flow .source-panel { width: 1120px; }
@@ -27,16 +33,18 @@
     .vq-sentence { left: 0; top: 8px; width: 312px; height: 214px; }
     .vq-search { left: 0; top: 260px; width: 312px; height: 274px; }
     .vq-label-s0 { left: 314px; top: 210px; width: 48px; text-align: center; }
-    .vq-proof-hub { left: 364px; top: 8px; width: 432px; height: 274px; padding: 8px 10px !important; border: 2px solid #174ea6 !important; background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%) !important; box-shadow: 0 4px 14px rgba(23, 78, 166, 0.10); }
-    .vq-proof-hub > strong { margin-bottom: 3px !important; font-size: 13.5px !important; }
-    .vq-dag-svg { display: block; width: 100%; height: 196px; margin: 2px 0 4px; }
+    .vq-proof-hub { left: 364px; top: 8px; width: 432px; height: 274px; padding: 7px 10px !important; border: 2px solid #174ea6 !important; background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%) !important; box-shadow: 0 4px 14px rgba(23, 78, 166, 0.10); }
+    .vq-proof-hub > strong { margin-bottom: 2px !important; font-size: 13.5px !important; }
+    .vq-term-svg { display: block; width: 100%; height: 174px; margin: 1px 0 3px; }
+    .vq-audit-callout { display: flex; align-items: center; gap: 6px; padding: 3px 8px; margin: 2px 0 4px; border-radius: 6px; background: #f0fdf4; border: 1.3px solid #86efac; color: #166534; font-size: 10.6px; line-height: 1.24; }
+    .vq-audit-callout svg { width: 13px; height: 13px; flex: 0 0 auto; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
     .vq-reuse-chips { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 4px; margin-top: 2px; }
     .vq-chip { display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; border-radius: 999px; font-size: 10.5px; font-weight: 600; background: #eef2ff; color: #1e3a8a; border: 1px solid #c7d2fe; white-space: nowrap; }
     .vq-chip svg { width: 10px; height: 10px; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
     .vq-label-read { left: 548px; top: 288px; text-align: left; }
     .vq-q1 { left: 364px; top: 316px; width: 432px; height: 218px; }
     .vq-norel-inline { margin-top: 7px; padding: 4px 8px; border-radius: 5px; background: #fef2f2; border: 1px dashed #dc2626; color: #991b1b; font-size: 12.5px; }
-    .vq-label-dag { left: 797px; top: 78px; width: 48px; font-size: 11px !important; line-height: 1.15; text-align: center; }
+    .vq-label-term { left: 797px; top: 78px; width: 48px; font-size: 11px !important; line-height: 1.15; text-align: center; }
     .vq-label-attach { left: 797px; top: 162px; width: 48px; font-size: 11px !important; line-height: 1.15; text-align: center; color: #6b338a !important; }
     .vq-label-pos { left: 797px; top: 286px; width: 48px; font-size: 11.5px !important; line-height: 1.15; text-align: center; color: #00654c !important; }
     .vq-verify { left: 846px; top: 8px; width: 350px; height: 228px; padding: 9px 11px !important; font-size: 13.2px; line-height: 1.32; }
@@ -61,21 +69,31 @@
     .kt-prim-card.prim-rel { background: #eef7f2; border-color: #86efac; }
     .kt-prim-card.prim-rel b { color: #00654c; }
     .p-slide h2 { margin-bottom: 0.10em; }
-    .p-slide .p-split-pill { display: inline-block; padding: 3px 9px; border-radius: 999px; background: #f1f5f9; border: 1px solid #cbd5e1; font-size: 0.45em; color: #334155; margin: 0 0 0.22em; }
-    .p-step-rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin: 0.12em 0 0.22em; }
-    .p-step-rail.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .p-step { border-radius: 7px; border: 1.4px solid #cbd5e1; background: #ffffff; padding: 7px 9px; font-size: 0.45em; line-height: 1.3; position: relative; }
-    .p-step b { display: block; font-size: 1.04em; margin-bottom: 3px; }
-    .p-slide.theme-p1 .p-step { border-color: #93c5fd; background: linear-gradient(180deg, #eff6ff 0%, #ffffff 42%); }
-    .p-slide.theme-p1 .p-step b { color: #174ea6; }
-    .p-slide.theme-p2 .p-step { border-color: #86efac; background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 42%); }
-    .p-slide.theme-p2 .p-step b { color: #166534; }
-    .p-slide.theme-p3 .p-step { border-color: #d8b4fe; background: linear-gradient(180deg, #faf5ff 0%, #ffffff 42%); }
-    .p-slide.theme-p3 .p-step b { color: #6b338a; }
-    .p-slide table.study-cases { font-size: 0.46em; line-height: 1.24; margin: 0.14em 0; width: 100%; }
-    .p-slide table.study-cases th, .p-slide table.study-cases td { padding: 4px 7px; font-variant-numeric: tabular-nums; }
-    .p-slide .note { margin: 0.14em 0 0; font-size: 0.47em; line-height: 1.3; }
-    .p-slide .nav { margin-top: 0.20em; font-size: 0.52em; }
+    .p-slide .p-split-pill { display: block; padding: 7px 13px; border-radius: 8px; background: #eff6ff; border: 1.8px solid #174ea6; border-left: 5px solid #174ea6; font-size: 0.54em; line-height: 1.34; color: #0f172a; margin: 0.06em 0 0.16em; }
+    .p-slide.theme-p2 .p-split-pill { background: #f0fdf4; border-color: #166534; border-left-color: #166534; }
+    .p-slide.theme-p3 .p-split-pill { background: #faf5ff; border-color: #6b338a; border-left-color: #6b338a; }
+    .p-diag-svg { display: block; width: 100%; height: auto; max-height: 365px; margin: 0.08em auto 0.10em; }
+    .p-slide table.study-cases { font-size: 0.50em; line-height: 1.28; margin: 0.18em 0; width: 100%; }
+    .p-slide table.study-cases th, .p-slide table.study-cases td { padding: 5px 8px; font-variant-numeric: tabular-nums; }
+    .p-slide .note { margin: 0.18em 0 0; font-size: 0.50em; line-height: 1.34; }
+    .p-slide .nav { margin-top: 0.22em; font-size: 0.52em; }
+    .bench-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0.18em 0 0.22em; }
+    .bench-card { border-radius: 10px; border: 1.8px solid #cbd5e1; background: #ffffff; padding: 12px 14px; font-size: 0.49em; line-height: 1.34; }
+    .bench-card.bench-bio { border-color: #93c5fd; background: linear-gradient(180deg, #eff6ff 0%, #ffffff 30%); }
+    .bench-card.bench-fin { border-color: #86efac; background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 30%); }
+    .bench-card h3 { margin: 0 0 6px; font-size: 1.18em; font-weight: 700; color: #0f172a; }
+    .bench-card.bench-bio h3 { color: #174ea6; }
+    .bench-card.bench-fin h3 { color: #166534; }
+    .bench-card ul { margin: 4px 0 8px 16px; padding: 0; }
+    .bench-card li { margin: 3px 0; }
+    .bench-ex { padding: 7px 9px; border-radius: 6px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 0.92em; line-height: 1.32; }
+    #refind-baselines h2 { margin-bottom: 0.08em; }
+    #refind-baselines .fab-box { display: block; padding: 6px 11px; border-radius: 7px; background: #fef2f2; border: 1.4px solid #fca5a5; border-left: 4.5px solid #b91c1c; font-size: 0.45em; line-height: 1.32; color: #1e293b; margin: 0.06em 0 0.14em; }
+    #refind-baselines .fab-box strong { color: #991b1b; }
+    #refind-baselines table.study-cases { font-size: 0.46em; line-height: 1.24; margin: 0.10em 0; width: 100%; }
+    #refind-baselines table.study-cases th, #refind-baselines table.study-cases td { padding: 4px 6px; font-variant-numeric: tabular-nums; }
+    #refind-baselines table.study-cases td:not(:nth-child(2)) { white-space: nowrap; }
+    #refind-baselines .note { margin: 0.14em 0 0; font-size: 0.46em; line-height: 1.32; }
     #formal-formulation .eyebrow { margin: 0 0 0.08em; font-size: 0.50em; }
     #formal-formulation h2 { margin-bottom: 0.06em; font-size: 1.24em; }
     #formal-formulation .code-reference { top: -2px; }
@@ -138,12 +156,16 @@
     #open-models-flagship table.study-cases th, #open-models-flagship table.study-cases td { padding: 4px 8px; }
     #open-models-flagship .note { margin: 0.25em 0 0; font-size: 0.54em; }
     #open-models-flagship .nav { margin-top: 0.35em; font-size: 0.56em; }
-    #auditability-and-t8 h2, #symbols-vs-icl h2 { margin-bottom: 0.12em; }
-    #auditability-and-t8 .definitions, #symbols-vs-icl .definitions { margin: 0.1em 0 0.22em; font-size: 0.56em; line-height: 1.3; }
-    #auditability-and-t8 table.study-cases, #symbols-vs-icl table.study-cases { font-size: 0.48em; line-height: 1.24; margin: 0.14em 0; width: 100%; }
-    #auditability-and-t8 table.study-cases th, #auditability-and-t8 table.study-cases td, #symbols-vs-icl table.study-cases th, #symbols-vs-icl table.study-cases td { padding: 4px 7px; }
+    #auditability-and-t8 h2, #symbols-vs-icl h2 { margin-bottom: 0.10em; }
+    #symbols-vs-icl .definitions { margin: 0.08em 0 0.16em; font-size: 0.50em; line-height: 1.32; }
+    #auditability-and-t8 .think-legend { display: grid; grid-template-columns: 1fr 1.35fr; gap: 8px; margin: 0.08em 0 0.16em; }
+    #auditability-and-t8 .think-card { padding: 5px 8px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 0.44em; line-height: 1.28; }
+    #auditability-and-t8 .think-card.think-op { background: #eff6ff; border-color: #93c5fd; }
+    #auditability-and-t8 .think-card code { font-weight: 700; color: #174ea6; }
+    #auditability-and-t8 table.study-cases, #symbols-vs-icl table.study-cases { font-size: 0.45em; line-height: 1.22; margin: 0.10em 0; width: 100%; }
+    #auditability-and-t8 table.study-cases th, #auditability-and-t8 table.study-cases td, #symbols-vs-icl table.study-cases th, #symbols-vs-icl table.study-cases td { padding: 4px 6px; }
     #auditability-and-t8 table.study-cases td:not(:first-child) { white-space: nowrap; font-variant-numeric: tabular-nums; }
-    #auditability-and-t8 .note, #symbols-vs-icl .note { margin: 0.22em 0 0; font-size: 0.50em; line-height: 1.32; }
+    #auditability-and-t8 .note, #symbols-vs-icl .note { margin: 0.16em 0 0; font-size: 0.47em; line-height: 1.30; }
     #ablations h2 { margin-bottom: 0.12em; }
     #ablations .definitions { margin: 0.12em 0 0.22em; font-size: 0.6em; line-height: 1.32; }
     #ablations table.study-cases { font-size: 0.52em; line-height: 1.28; margin: 0.18em 0; }
@@ -197,7 +219,7 @@
 <section id="synthesis-types" data-date="2026-12-10">
   <p class="eyebrow">Provenance-carrying program synthesis · 6 checked primitives (Section 2.1)</p>
   <h2>The provenance-carrying extraction program language</h2>
-  <p class="definitions">Instead of predicting a raw label, Keep Track synthesizes a typed Python extractor <code>P: PairInput -&gt; Relation</code> over six checked primitives. Executing <code>P(x)</code> on an immutable <code>CertifiedCorpus</code> mints a verified <code>SpanProof</code> + <code>CommitmentProof</code> DAG or raises <code>Refusal</code>.</p>
+  <p class="definitions">Instead of predicting a raw label, Keep Track synthesizes a typed Python extractor <code>P: PairInput -&gt; Relation</code> over six checked primitives. Executing <code>P(x)</code> on an immutable <code>CertifiedCorpus</code> mints a checked proof term (<code>SpanProof</code> + <code>CommitmentProof</code>) or raises <code>Refusal</code>.</p>
   <div class="code-example">
 <div class="code-reference"><button type="button">6 checked primitives · source</button><div class="source-panel" role="region" aria-label="Canonical 6-primitive provenance-carrying program language in Keep Track"><p><strong>Canonical provenance primitives (KEEP_TRACK_PAPER_V2.md Section 2.1)</strong></p><p>Every candidate extraction is lowered into an executable program over <code>span_at</code>, <code>find_span</code>, <code>replace</code>, <code>refine_relation</code>, <code>make_relation</code>, and <code>attach_commitment</code>, then executed under <code>KeepTrackHandler</code> and checked by <code>validate_answer</code>. Every accepted execution yields exact <code>[start:end]</code> offsets, edit cost <code>u(P, x) &lt;= B</code>, and checked word coverage <code>C(P, x)</code>.</p></div></div>
 <pre><code class="language-python">def P(x: PairInput) -&gt; Relation:
@@ -207,7 +229,7 @@
         find_span(x.doc, "new target"), "MODULATES"
     )
     rel  = make_relation(subj, pred, obj, span_at(x.doc, 0, 6, 49))
-    return attach_commitment(                       # Stage 2: DAG reuse (63%-71%) or cue span_at
+    return attach_commitment(                       # Stage 2: subterm reuse (63%-71%) or cue span_at
         rel, role="hedge", cue=span_at(x.doc, 0, 12, 18)   # "may be" -&gt; delta(hedge) = "possible"
     )</code></pre>
 </div>
@@ -218,7 +240,160 @@
     <div class="kt-prim-card prim-rel"><b>make_relation</b>Checks same-doc containment + ontology <code>validate_edge</code> -&gt; <code>RelationProof</code>.</div>
     <div class="kt-prim-card prim-commit"><b>attach_commitment</b>Reuses <code>rel.predicate</code> (63%-71%) or grounds cue; <code>delta(role)</code> + <code>validate_answer</code>.</div>
   </div>
-  <aside class="notes">Keep Track replaces unconstrained classification with synthesizing and executing a typed provenance-carrying program P(x) over six checked primitives: span_at / find_span for immutable verbatim offsets, replace and refine_relation for explicit edit-cost accounting u(P,x) <= B and LocalEquivalenceSet synonym lookup, make_relation for same-document containment and ontology edge validation, and attach_commitment for post-triplet epistemic provenance with predicate DAG reuse and deterministic ROLE_TO_COMMITMENT deduction. Executing P(x) either mints a checked Proof DAG or fails certification.</aside>
+  <aside class="notes">Keep Track replaces unconstrained classification with synthesizing and executing a typed provenance-carrying program P(x) over six checked primitives: span_at / find_span for immutable verbatim offsets, replace and refine_relation for explicit edit-cost accounting u(P,x) <= B and LocalEquivalenceSet synonym lookup, make_relation for same-document containment and ontology edge validation, and attach_commitment for post-triplet epistemic provenance with predicate subterm reuse and deterministic ROLE_TO_COMMITMENT deduction. Executing P(x) either mints a checked proof term or fails certification.</aside>
+</section>
+
+<section id="verified-bilateral-q2-flow" class="no-marks" data-date="2026-12-10">
+  <p class="eyebrow">December 10, 2026 · Program synthesis -> exec(P(x)) -> central Proof Term · zero voting</p>
+  <h2>Synthesizing, executing &amp; reusing P(x)'s Proof Term</h2>
+  <div class="code-example">
+    <div class="code-reference"><button type="button">Proof-centric handler stack · source</button><div class="source-panel" role="region" aria-label="Proof-centric 3-stage Keep Track pipeline: Stage 0 mints SpanProof term, Stage 1 reads spans blind for Select^Q1, Stage 2 takes both Stage 0 SpanProof term and Stage 1 winner r* to attach CommitmentProof, feeding Zero-LLM replay and P1-P3 compilation"><p><strong>One central proof term reused by four consumers (zero voting, zero lexical regexes):</strong> Stage 2 consumes <em>both</em> Stage 0's certified <code>SpanProof</code> term (reusing its <code>predicate</code> subterm on 63%-71% of positives) and Stage 1's winning relation <code>r*</code>.</p><pre><code class="language-python">with handler(CompactSystemPromptHandler()), \
+     handler(CompletionBudgetHandler(max_tokens=2048)), \
+     handler(RetryCompactionHandler()):
+    # Stage 0 -> Central Proof Term: @defop think / NoOpThinkHandler -> KeepTrackHandler o GroundedSpanHandler -> C_1(x)
+    # Stage 1 <- Proof Term:         context-erased blind read-back + single-pass Select^Q1 (enum [0..|C_1|])
+    # Stage 2 <- Proof Term + r*:    CommitmentSpanHandler reuses predicate subterm / grounds cue -> attach CommitmentProof
+    # Reuse   <- Certified Term:     Zero-LLM policy replay + P1-P3 LocalEquivalenceSet compilation</code></pre><p><strong>Optional extension boundaries (factored out of core):</strong> certified proof terms also support optional domain plugins (e.g., BioRelFact <code>#1A/#2B/#4A</code>) outside the domain-agnostic core.</p></div></div>
+    <div class="flow-diagram">
+      <svg viewBox="0 0 1196 536" aria-hidden="true">
+        <defs>
+          <marker id="vq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1e3a8a"/></marker>
+          <marker id="vq-arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#00654c"/></marker>
+          <marker id="vq-arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6b338a"/></marker>
+        </defs>
+        <!-- Input -> Stage 0 -> Central Proof Term -->
+        <path class="arrow" d="M156 222 V258"/>
+        <path class="arrow" d="M312 318 H336 V156 H362"/>
+        <!-- Central Proof Term -> Stage 1 (Blind Read + Select^Q1) -->
+        <g class="fragment" data-fragment-index="1">
+          <path class="arrow" d="M540 282 V314"/>
+        </g>
+        <!-- Dual inputs into Stage 2: (1) direct from Central Proof Term, (2) winner r* from Stage 1, plus return attach -->
+        <g class="fragment" data-fragment-index="2">
+          <path class="arrow" d="M796 106 H844"/>
+          <path d="M846 156 H798" fill="none" stroke="#6b338a" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#vq-arrow-purple)"/>
+          <path d="M796 376 H822 V204 H844" fill="none" stroke="#00654c" stroke-width="2.1" marker-end="url(#vq-arrow-green)"/>
+        </g>
+        <!-- Certified Proof Term -> Downstream Zero-LLM Reuse Callouts -->
+        <g class="fragment" data-fragment-index="3">
+          <path class="arrow" d="M1021 236 V272"/>
+          <path class="arrow" d="M1021 398 V408"/>
+        </g>
+      </svg>
+
+      <!-- Left Column: Input + Stage 0 -->
+      <div class="block vq-sentence"><strong>Tagged input pair <span class="h-badge">ℋ<sub>runtime</sub></span></strong>"Thus, <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">TIPE2</span><code class="tag">&lt;/H&gt;</code> may be a new target for <code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">breast cancer</span><code class="tag">&lt;/T&gt;</code> chemotherapy."<div class="vq-meta">Runtime guards: <code>CompactSystemPrompt</code> (23x-41x ptok) + <code>CompletionBudget</code> + <code>RetryCompaction</code>.</div></div>
+      <div class="block vq-search"><strong>Stage 0 · Synthesize P(x) <span class="h-badge">ℋ<sub>KT</sub>∘ℋ<sub>ground</sub>∘ℋ<sub>think</sub></span></strong><p class="vq-card-body"><code>@defop think</code> / <code>NoOpThinkHandler</code> lowers 1 draw via <code>GroundedSpanHandler</code> into a typed program:</p><pre class="vq-mini-code">p = <span class="kf">refine_relation</span>(<span class="kf">span_at</span>(<span class="kn">21</span>, <span class="kn">31</span>),
+                    <span class="ks">"MODULATES"</span>)
+rel = <span class="kf">make_relation</span>(subj, p, obj, ev)</pre><div class="vq-meta">Executed under <code>KeepTrackHandler</code> (<code>u(P,x) &lt;= B</code>, <code>0.00%</code> fab) -> <code>C<sub>1</sub>(x)</code>.</div></div>
+      <span class="arrow-label vq-label-s0">exec(P)</span>
+
+      <!-- Center Column: Central Proof Term Hero Card -->
+      <div class="block vq-proof-hub">
+        <strong>Central Proof Term <small>· minted by exec(P(x)), shared across consumers</small></strong>
+        <svg class="vq-term-svg" viewBox="0 0 412 196" role="img" aria-label="Vector Proof Term minted by exec(P(x)) from CertifiedDoc through four verbatim span_at leaves to make_relation RelationProof and attach_commitment CommitmentProof sharing the predicate subterm">
+          <defs>
+            <marker id="term-arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#174ea6"/></marker>
+            <marker id="term-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#00654c"/></marker>
+            <marker id="term-arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#6b338a"/></marker>
+          </defs>
+          <!-- Layer 0: CertifiedDoc root -->
+          <rect x="34" y="2" width="344" height="24" rx="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.3"/>
+          <text x="206" y="17.5" text-anchor="middle" style="font-size: 10px; font-weight: 700; fill: #0f172a;">CertifiedDoc (immutable source sentence)</text>
+          <!-- Edges: Root -> 4 span_at leaves -->
+          <path d="M120 26 L51 47" fill="none" stroke="#64748b" stroke-width="1.2" marker-end="url(#term-arr-b)"/>
+          <path d="M180 26 L158 47" fill="none" stroke="#174ea6" stroke-width="1.6" marker-end="url(#term-arr-b)"/>
+          <path d="M242 26 L266 47" fill="none" stroke="#64748b" stroke-width="1.2" marker-end="url(#term-arr-b)"/>
+          <path class="fragment" data-fragment-index="2" d="M312 26 L364 47" fill="none" stroke="#6b338a" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#term-arr-p)"/>
+
+          <!-- Layer 1: 4 verbatim span_at leaves -->
+          <rect x="4" y="48" width="94" height="39" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+          <text x="51" y="62" text-anchor="middle" style="font-size: 9px; font-weight: 700; fill: #334155;">span_at(6,11)</text>
+          <text x="51" y="77" text-anchor="middle" style="font-size: 9px; fill: #1e293b;">subj: "TIPE2"</text>
+
+          <rect x="106" y="48" width="104" height="39" rx="5" fill="#dbeafe" stroke="#174ea6" stroke-width="2"/>
+          <text x="158" y="62" text-anchor="middle" style="font-size: 9.2px; font-weight: 700; fill: #174ea6;">span_at(21,31)</text>
+          <text x="158" y="77" text-anchor="middle" style="font-size: 9.2px; font-weight: 600; fill: #0f172a;">pred: "new target"</text>
+
+          <rect x="218" y="48" width="96" height="39" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+          <text x="266" y="62" text-anchor="middle" style="font-size: 9px; font-weight: 700; fill: #334155;">span_at(36,49)</text>
+          <text x="266" y="77" text-anchor="middle" style="font-size: 8.7px; fill: #1e293b;">obj: "breast cancer"</text>
+
+          <g class="fragment" data-fragment-index="2">
+            <rect x="322" y="48" width="86" height="39" rx="5" fill="#f5effb" stroke="#6b338a" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <text x="365" y="62" text-anchor="middle" style="font-size: 8.8px; font-weight: 700; fill: #6b338a;">span_at(12,18)</text>
+            <text x="365" y="77" text-anchor="middle" style="font-size: 9px; fill: #4c1d95;">cue: "may be"</text>
+          </g>
+
+          <!-- Edges: Layer 1 -> Layer 2 (Shared Predicate Subterm) -->
+          <path d="M51 87 L80 123" fill="none" stroke="#00654c" stroke-width="1.3" marker-end="url(#term-arr-g)"/>
+          <path d="M142 87 L112 123" fill="none" stroke="#174ea6" stroke-width="1.8" marker-end="url(#term-arr-b)"/>
+          <path d="M254 87 L148 123" fill="none" stroke="#00654c" stroke-width="1.3" marker-end="url(#term-arr-g)"/>
+
+          <g class="fragment" data-fragment-index="2">
+            <path d="M178 87 L276 123" fill="none" stroke="#6b338a" stroke-width="1.9" stroke-dasharray="4 2" marker-end="url(#term-arr-p)"/>
+            <rect x="190" y="95" width="102" height="15" rx="3" fill="#f5effb" stroke="#d8b4fe" stroke-width="0.9"/>
+            <text x="241" y="105.5" text-anchor="middle" style="font-size: 8.0px; font-weight: 700; fill: #6b338a;">subterm reuse 63%-71%</text>
+            <path d="M365 87 L336 123" fill="none" stroke="#6b338a" stroke-width="1.4" marker-end="url(#term-arr-p)"/>
+          </g>
+
+          <!-- Layer 2: RelationProof + CommitmentProof -->
+          <rect x="6" y="125" width="192" height="67" rx="7" fill="#eef7f2" stroke="#00654c" stroke-width="1.6"/>
+          <text x="102" y="141" text-anchor="middle" style="font-size: 9.8px; font-weight: 700; fill: #00654c;">make_relation -&gt; RelationProof</text>
+          <text x="102" y="156" text-anchor="middle" style="font-size: 8.7px; fill: #1e293b;">refine_relation("new target", MODULATES)</text>
+          <text x="102" y="170" text-anchor="middle" style="font-size: 8.6px; fill: #334155;">u(P,x) &lt;= B · 0.00% fab · feeds Blind Read</text>
+          <text x="102" y="184" text-anchor="middle" style="font-size: 8.4px; font-weight: 600; fill: #00654c;">validate_edge + validate_answer OK</text>
+
+          <g class="fragment" data-fragment-index="2">
+            <rect x="210" y="125" width="198" height="67" rx="7" fill="#f5effb" stroke="#6b338a" stroke-width="1.6"/>
+            <text x="309" y="141" text-anchor="middle" style="font-size: 9.6px; font-weight: 700; fill: #6b338a;">attach_commitment -&gt; CommitmentProof</text>
+            <text x="309" y="156" text-anchor="middle" style="font-size: 8.7px; fill: #1e293b;">delta(role=hedge) = possible</text>
+            <text x="309" y="170" text-anchor="middle" style="font-size: 8.6px; fill: #334155;">scope [6:49] hull · 0 lexical regexes</text>
+            <text x="309" y="184" text-anchor="middle" style="font-size: 8.4px; font-weight: 600; fill: #6b338a;">98.7%-99.9% kernel-verified</text>
+          </g>
+        </svg>
+        <div class="vq-audit-callout fragment" data-fragment-index="3">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span><strong>Human Audit:</strong> exact <code>span_at</code> leaves -&gt; <b>5-6 highlighted words</b> (<code>0.00%</code> fab, <code>9x-115x</code> compression)</span>
+        </div>
+        <div class="vq-reuse-chips">
+          <span class="vq-chip"><svg viewBox="0 0 24 24"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 20C5 20 1 12 1 12a18.5 18.5 0 0 1 5.1-5.9"/><path d="M1 1l22 22"/></svg>Blind Read</span>
+          <span class="vq-chip"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1L11 4.9"/><path d="M14 11a5 5 0 0 0-7.1 0L4.1 13.8a5 5 0 0 0 7.1 7.1L13 19.1"/></svg>Stage 2 Reuse</span>
+          <span class="vq-chip"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Zero-LLM Replay</span>
+          <span class="vq-chip"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>P1-P3 Compile</span>
+        </div>
+      </div>
+
+      <!-- Center Bottom: Stage 1 (Blind Read + Select^Q1) -->
+      <span class="arrow-label vq-label-read fragment" data-fragment-index="1">blind read (subj, pred, obj)</span>
+      <div class="block inject vq-q1 fragment" data-fragment-index="1"><strong>Stage 1 · Blind Read-Back &amp; Select<sup>Q1</sup> <span class="h-badge">τ<sub>erase</sub> · ℋ<sub>domain</sub></span></strong>
+        <dl>
+          <dt><span class="vq-term" tabindex="0">1. Context erasure<span class="vq-tip vq-tip-up" role="tooltip"><b>Context-erasure metamorphic test</b><span class="vq-tip-p">Reuses only <code>(subject, predicate, object)</code> from the Central Proof Term without showing the source sentence, then checks whether clause syntax genuinely links <code>&lt;H&gt;</code> to <code>&lt;T&gt;</code>.</span></span></span></dt><dd>reads proof spans blind; rejects wrong agents &amp; co-occurrence</dd>
+          <dt><span class="vq-term" tabindex="0">2. Scoped rules &amp; enum<span class="vq-tip vq-tip-up" role="tooltip"><b>Family rules + decoding-time enum guard</b><span class="vq-tip-p">Active entity-family definitions (~150 tok) + <code>OptionDomainHandler</code> narrowing <code>chosen</code> to <code>[0..|C_1|]</code>.</span></span></span></dt><dd>active family definitions (~150 tok) + <code>chosen in [0..|C<sub>1</sub>|]</code></dd>
+        </dl>
+        <div class="vq-norel-inline"><strong>Reject (<code>⊥</code>):</strong> short-circuits to <code>NO_RELATION</code> (skips Stage 2, 0 extra calls).</div>
+      </div>
+
+      <!-- Right Top: Stage 2 (Dual inputs: Stage 0 Proof Term + Stage 1 winner r*) -->
+      <span class="arrow-label vq-label-term fragment" data-fragment-index="2">Stage 0<br>term</span>
+      <span class="arrow-label vq-label-attach fragment" data-fragment-index="2">attach<br>commit</span>
+      <span class="arrow-label vq-label-pos fragment" data-fragment-index="2">Stage 1<br>r*</span>
+      <div class="block inject vq-verify fragment" data-fragment-index="2"><strong><span class="vq-term" tabindex="0">Stage 2 · Extend P(x) with commitment<span class="vq-tip vq-tip-right" role="tooltip"><b>Dual-input Post-Triplet CommitmentProof (Section 2.3)</b><span class="vq-tip-p">Takes BOTH the Stage-0 <code>SpanProof</code> term (reusing its <code>predicate</code> subterm on 63%-71% of positives and entity coords for the <code>scope</code> hull) and Stage 1's winning relation <code>r*</code>.</span><span class="vq-tip-p">Deduces <code>ROLE_TO_COMMITMENT[role]</code> deterministically and checks the attached proof in <code>validate_answer</code> (98.7%-99.9% grounded, 0 lexical regexes; skipped on relation-only tasks like REFinD).</span></span></span> <span class="h-badge">ℋ<sub>commit</sub></span></strong><p class="vq-card-body">Takes <b>Stage 0 term + Stage 1 <code>r*</code></b> and appends:</p><pre class="vq-mini-code"><span class="kf">attach_commitment</span>(rel, role=<span class="ks">"hedge"</span>,
+                  cue=pred_or_<span class="kf">span_at</span>)</pre><p class="vq-card-body">Reuses <code>rel.predicate</code> (63%-71%), derives <code>scope</code> hull, deduces <code>delta(role)</code>, checked by <code>validate_answer</code>.</p></div>
+
+      <!-- Right Bottom: Two Downstream Zero-LLM Reuse Cards -->
+      <span class="arrow-label vq-label-fact fragment" data-fragment-index="3">reuse term</span>
+      <div class="block vq-reuse-audit fragment" data-fragment-index="3">
+        <div class="vq-card-head" style="color:#166534;"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><strong>Zero-LLM Policy Replay</strong></div>
+        <p class="vq-card-body">Deterministically replays tighter edit budgets <code>u &lt;= B</code>, commitment/scope policies, and speculation tiers over stored proof terms with <b>0 LLM calls</b>.</p>
+      </div>
+      <div class="block vq-reuse-compile fragment" data-fragment-index="3">
+        <div class="vq-card-head" style="color:#92400e;"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><strong>Zero-LLM Corpus Compilation (P1-P3)</strong></div>
+        <p class="vq-card-body">Compiles verified <code>refine_relation</code> lemmas into <code>LocalEquivalenceSet</code> -> executes <code>P</code> at <b>0 calls</b> (<b>70.07</b> F1, <b>61x</b> audit, <b>+8.1/+9.5</b> transfer).</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Proof-centric view of Keep Track's 3-stage pipeline showing why the certified Proof Term sits at the center of the architecture. Stage 0 constructs verified SpanProof terms C_1(x). Four distinct mechanisms reuse that exact same proof term: (1) Stage 1 erases sentence context and reads only (subject, predicate, object) spans blind to verify clause attachment in a single pass of Select^Q1; (2) Stage 2 (CommitmentSpanHandler) takes BOTH Stage 0's SpanProof term (reusing its predicate subterm directly on 63%-71% of positives and entity coordinates to derive the scope hull) AND Stage 1's winning relation r*, attaching a kernel-checked CommitmentProof back onto the term; (3) Zero-LLM policy replay evaluates tighter edit budgets u <= B and trust policies deterministically over stored proof terms (while Human Audit falls directly out of the central term's span_at leaves at 5-6 highlighted words and 0.00% fabrication); and (4) Zero-LLM P1-P3 corpus compilation reuses verified predicate surfaces to compile LocalEquivalenceSet for 0-LLM fast-path extraction, 61x bulk lemma auditing, and 0-call teacher-to-student transfer.</aside>
 </section>
 
 <section id="formal-formulation" class="no-marks" data-date="2026-12-10">
@@ -247,7 +422,7 @@
             <tr><td>x = (s, &lt;H&gt;, &lt;T&gt;)</td><td>Tagged input pair (<code>PairInput</code>): source sentence <em>s</em> with marked head <code>&lt;H&gt;</code>, tail <code>&lt;T&gt;</code>, and entity family.</td></tr>
             <tr><td>Propose<sub>1</sub>(x), P</td><td>Single-draw (K=1) Stage-0 synthesis emitting Keep Track program <code>P : PairInput -&gt; Relation x π</code>.</td></tr>
             <tr><td>⟦·⟧<sub>ℋ</sub>, ∘</td><td>Algebraic effect evaluation under composed handlers <code>ℋ<sub>1</sub> ∘ ℋ<sub>2</sub></code> (innermost runs first, delegating via <code>fwd()</code>).</td></tr>
-            <tr><td>𝒞<sub>1</sub>(x)</td><td>Certified Stage-0 candidate set of <code>(Relation, π)</code> proof trees that passed <code>KeepTrackHandler</code>.</td></tr>
+            <tr><td>𝒞<sub>1</sub>(x)</td><td>Certified Stage-0 candidate set of <code>(Relation, π)</code> proof terms that passed <code>KeepTrackHandler</code>.</td></tr>
             <tr><td>τ<sub>erase</sub>, Read, ⊥</td><td><code>τ<sub>erase</sub></code> strips <em>s</em> to only <code>(π<sub>h</sub>, π<sub>p</sub>, π<sub>o</sub>)</code>; <code>Read</code> renders a blind sentence from those spans alone; <code>⊥</code> is explicit abstention (<code>NO_RELATION</code>).</td></tr>
             <tr><td>Select<sup>Q1</sup>, r<sup>⋆</sup></td><td>Single-pass Stage-1 selector under enum guard <code>ℋ<sub>domain</sub></code> picking winning certified relation <code>r<sup>⋆</sup></code> (or <code>⊥</code>, which skips Stage 2 at 0 calls).</td></tr>
             <tr><td>Commit, ŷ(x)</td><td>Stage-2 post-triplet commitment step producing final certified output <code>ŷ(x) = (r<sup>⋆</sup>, m, π)</code>.</td></tr>
@@ -316,7 +491,7 @@
           </math>
           <span class="vq-tip vq-tip-right" role="tooltip">
             <b>Stage 2 · Certified output ŷ(x) = (r<sup>⋆</sup>, m, π)</b>
-            <span class="vq-tip-p">Takes both the Stage-0 proof DAG and Stage-1 winner <code>r<sup>⋆</sup></code>, then runs <code>Commit(x, r<sup>⋆</sup>)</code> under <code>ℋ<sub>commit</sub></code> to attach <code>π<sub>commit</sub></code> and deduce epistemic commitment <code>m = δ(ρ)</code>.</span>
+            <span class="vq-tip-p">Takes both the Stage-0 proof term and Stage-1 winner <code>r<sup>⋆</sup></code>, then runs <code>Commit(x, r<sup>⋆</sup>)</code> under <code>ℋ<sub>commit</sub></code> to attach <code>π<sub>commit</sub></code> and deduce epistemic commitment <code>m = δ(ρ)</code>.</span>
             <span class="vq-tip-p">Skipped completely (0 LLM calls) whenever <code>r<sup>⋆</sup> = ⊥</code>.</span>
           </span>
         </span>
@@ -461,7 +636,7 @@
       <tbody>
         <tr><td><strong>ℋ<sub>KT</sub></strong> (<code>KeepTrackHandler</code>)</td><td>Stage 0 kernel</td><td>Executes <code>P(x)</code> over immutable <code>CertifiedCorpus</code>; enforces <code>u(P,x) &lt;= B</code>, <code>validate_edge</code>, and <code>LocalEquivalenceSet</code> (cost 0)</td></tr>
         <tr><td><strong>ℋ<sub>ground</sub></strong> (<code>GroundedSpanHandler</code>)</td><td>Stage 0 lowering</td><td>Projects proposed quotes onto exact <code>span_at</code> offsets nearest <code>[h,t]</code> without inventing text (<strong>0.00%</strong> fabrication)</td></tr>
-        <tr><td><strong>ℋ<sub>think</sub></strong> (<code>T8</code> / <code>NoOp</code>)</td><td>Stage 0 deliberation</td><td>Swappable quarantined scratchpad + deterministic verbatim span projection (<code>T8</code>) or 0-call identity (<code>NoOp</code>); never leaks to Stage 1</td></tr>
+        <tr><td><strong>ℋ<sub>think</sub></strong> (<code>@defop think</code> / <code>NoOpThinkHandler</code>)</td><td>Stage 0 &amp; 2 deliberation</td><td>Swappable quarantined CoT via <code>@defop think</code> (free-text + deterministic verbatim span projection, plus Stage-2 scratchpad) or 0-call identity <code>NoOpThinkHandler</code>; never leaks to Stage 1</td></tr>
         <tr><td><strong>ℋ<sub>domain</sub></strong> (<code>OptionDomainHandler</code>)</td><td>Stage 1 <code>Select<sup>Q1</sup></code></td><td>Constrains decoding enum to <code>chosen ∈ {0..|𝒞<sub>1</sub>|}</code> over blind readings <code>Read(τ<sub>erase</sub>(·))</code> + active-family rules</td></tr>
         <tr><td><strong>ℋ<sub>commit</sub></strong> (<code>CommitmentSpanHandler</code>)</td><td>Stage 2 post-triplet</td><td>Reuses <code>π<sub>p</sub></code> (63%-71%) or grounds <code>π<sub>c</sub></code> via <code>span_at</code>; deduces <code>m = δ(ρ)</code>; derives <code>π<sub>scope</sub></code> hull; checks <code>validate_answer</code></td></tr>
         <tr><td><strong>ℋ<sub>runtime</sub></strong> (<code>compact ∘ budget ∘ retry</code>)</td><td>All LLM boundaries</td><td>135-char contract (23x-41x pTok cut), bounded completion cap, retry tombstoning -&gt; <strong>0 / 53,000+</strong> open-model failures</td></tr>
@@ -469,172 +644,23 @@
     </table>
   </div>
 
-  <p class="nav"><a href="#/synthesis-types">&larr; Program language P(x)</a> &middot; <a href="#/verified-bilateral-q2-flow">Visual Proof DAG &rarr;</a> &middot; <a href="archive.html">Prior iterations archive</a></p>
+  <p class="nav"><a href="#/verified-bilateral-q2-flow">&larr; Visual Proof Term</a> &middot; <a href="#/verified-bilateral-q2-walkthrough">Real proof traces &rarr;</a> &middot; <a href="archive.html">Prior iterations archive</a></p>
   <aside class="notes">Formal mathematical formulation of Keep Track uniting the 6-primitive provenance language, quantitative invariants, context-erasure metamorphic selection, and algebraic handler composition. Every symbol on this slide is explained via hover/focus tooltips and the top-right Symbol Glossary popup card. In particular, pi = (pi_h, pi_p, pi_o, pi_e, pi_commit) denotes the 5-part checked provenance derivation tree: head/subject SpanProof pi_h, predicate SpanProof pi_p, object/tail SpanProof pi_o, clause-evidence SpanProof pi_e, and Stage-2 CommitmentProof pi_commit = (rho, m = delta(rho), pi_c, pi_scope).</aside>
-</section>
-
-<section id="verified-bilateral-q2-flow" class="no-marks" data-date="2026-12-10">
-  <p class="eyebrow">December 10, 2026 · Program synthesis -> exec(P(x)) -> central Proof DAG · zero voting</p>
-  <h2>Synthesizing, executing &amp; reusing P(x)'s Proof DAG</h2>
-  <div class="code-example">
-    <div class="code-reference"><button type="button">Proof-centric handler stack · source</button><div class="source-panel" role="region" aria-label="Proof-centric 3-stage Keep Track pipeline: Stage 0 mints SpanProof DAG, Stage 1 reads spans blind for Select^Q1, Stage 2 takes both Stage 0 SpanProof DAG and Stage 1 winner r* to attach CommitmentProof, feeding human audit and P1-P3 compilation"><p><strong>One central proof DAG reused by four consumers (zero voting, zero lexical regexes):</strong> Stage 2 consumes <em>both</em> Stage 0's certified <code>SpanProof</code> DAG (reusing its <code>predicate</code> node on 63%-71% of positives) and Stage 1's winning relation <code>r*</code>.</p><pre><code class="language-python">with handler(CompactSystemPromptHandler()), \
-     handler(CompletionBudgetHandler(max_tokens=2048)), \
-     handler(RetryCompactionHandler()):
-    # Stage 0 -> Central Proof DAG: T8 span proj / NoOp -> KeepTrackHandler o GroundedSpanHandler -> C_1(x)
-    # Stage 1 <- Proof DAG:         context-erased blind read-back + single-pass Select^Q1 (enum [0..|C_1|])
-    # Stage 2 <- Proof DAG + r*:    CommitmentSpanHandler reuses predicate DAG node / grounds cue -> attach CommitmentProof
-    # Reuse   <- Certified Proof:   5-6w audit &amp; $0 policy replay + P1-P3 LocalEquivalenceSet compilation</code></pre><p><strong>Optional extension boundaries (factored out of core):</strong> certified proof trees also support optional domain plugins (e.g., BioRelFact <code>#1A/#2B/#4A</code>) outside the domain-agnostic core.</p></div></div>
-    <div class="flow-diagram">
-      <svg viewBox="0 0 1196 536" aria-hidden="true">
-        <defs>
-          <marker id="vq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1e3a8a"/></marker>
-          <marker id="vq-arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#00654c"/></marker>
-          <marker id="vq-arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6b338a"/></marker>
-        </defs>
-        <!-- Input -> Stage 0 -> Central Proof DAG -->
-        <path class="arrow" d="M156 222 V258"/>
-        <path class="arrow" d="M312 318 H336 V156 H362"/>
-        <!-- Central Proof DAG -> Stage 1 (Blind Read + Select^Q1) -->
-        <g class="fragment" data-fragment-index="1">
-          <path class="arrow" d="M540 282 V314"/>
-        </g>
-        <!-- Dual inputs into Stage 2: (1) direct from Central Proof DAG, (2) winner r* from Stage 1, plus return attach -->
-        <g class="fragment" data-fragment-index="2">
-          <path class="arrow" d="M796 106 H844"/>
-          <path d="M846 156 H798" fill="none" stroke="#6b338a" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#vq-arrow-purple)"/>
-          <path d="M796 376 H822 V204 H844" fill="none" stroke="#00654c" stroke-width="2.1" marker-end="url(#vq-arrow-green)"/>
-        </g>
-        <!-- Certified Proof -> Downstream Reuse Callouts -->
-        <g class="fragment" data-fragment-index="3">
-          <path class="arrow" d="M1021 236 V272"/>
-          <path class="arrow" d="M1021 398 V408"/>
-        </g>
-      </svg>
-
-      <!-- Left Column: Input + Stage 0 -->
-      <div class="block vq-sentence"><strong>Tagged input pair <span class="h-badge">ℋ<sub>runtime</sub></span></strong>"Thus, <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">TIPE2</span><code class="tag">&lt;/H&gt;</code> may be a new target for <code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">breast cancer</span><code class="tag">&lt;/T&gt;</code> chemotherapy."<div class="vq-meta">Runtime guards: <code>CompactSystemPrompt</code> (23x-41x ptok) + <code>CompletionBudget</code> + <code>RetryCompaction</code>.</div></div>
-      <div class="block vq-search"><strong>Stage 0 · Synthesize P(x) <span class="h-badge">ℋ<sub>KT</sub>∘ℋ<sub>ground</sub>∘ℋ<sub>think</sub></span></strong><p class="vq-card-body">Think (<code>T8</code>/<code>NoOp</code>) lowers 1 draw via <code>GroundedSpanHandler</code> into a typed program:</p><pre class="vq-mini-code">p = <span class="kf">refine_relation</span>(<span class="kf">span_at</span>(<span class="kn">21</span>, <span class="kn">31</span>),
-                    <span class="ks">"MODULATES"</span>)
-rel = <span class="kf">make_relation</span>(subj, p, obj, ev)</pre><div class="vq-meta">Executed under <code>KeepTrackHandler</code> (<code>u(P,x) &lt;= B</code>, <code>0.00%</code> fab) -> <code>C<sub>1</sub>(x)</code>.</div></div>
-      <span class="arrow-label vq-label-s0">exec(P)</span>
-
-      <!-- Center Column: Central Proof DAG Hero Card (Vector DAG) -->
-      <div class="block vq-proof-hub">
-        <strong>Central Proof DAG <small>· minted by exec(P(x)), shared across consumers</small></strong>
-        <svg class="vq-dag-svg" viewBox="0 0 412 196" role="img" aria-label="Vector Proof DAG minted by exec(P(x)) from CertifiedDoc through four verbatim span_at leaves to make_relation RelationProof and attach_commitment CommitmentProof sharing the predicate node">
-          <defs>
-            <marker id="dag-arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#174ea6"/></marker>
-            <marker id="dag-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#00654c"/></marker>
-            <marker id="dag-arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#6b338a"/></marker>
-          </defs>
-          <!-- Layer 0: CertifiedDoc root -->
-          <rect x="34" y="2" width="344" height="24" rx="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.3"/>
-          <text x="206" y="17.5" text-anchor="middle" style="font-size: 10px; font-weight: 700; fill: #0f172a;">CertifiedDoc (immutable source sentence)</text>
-          <!-- Edges: Root -> 4 span_at leaves -->
-          <path d="M120 26 L51 47" fill="none" stroke="#64748b" stroke-width="1.2" marker-end="url(#dag-arr-b)"/>
-          <path d="M180 26 L158 47" fill="none" stroke="#174ea6" stroke-width="1.6" marker-end="url(#dag-arr-b)"/>
-          <path d="M242 26 L266 47" fill="none" stroke="#64748b" stroke-width="1.2" marker-end="url(#dag-arr-b)"/>
-          <path class="fragment" data-fragment-index="2" d="M312 26 L364 47" fill="none" stroke="#6b338a" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#dag-arr-p)"/>
-
-          <!-- Layer 1: 4 verbatim span_at leaves -->
-          <rect x="4" y="48" width="94" height="39" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
-          <text x="51" y="62" text-anchor="middle" style="font-size: 9px; font-weight: 700; fill: #334155;">span_at(6,11)</text>
-          <text x="51" y="77" text-anchor="middle" style="font-size: 9px; fill: #1e293b;">subj: "TIPE2"</text>
-
-          <rect x="106" y="48" width="104" height="39" rx="5" fill="#dbeafe" stroke="#174ea6" stroke-width="2"/>
-          <text x="158" y="62" text-anchor="middle" style="font-size: 9.2px; font-weight: 700; fill: #174ea6;">span_at(21,31)</text>
-          <text x="158" y="77" text-anchor="middle" style="font-size: 9.2px; font-weight: 600; fill: #0f172a;">pred: "new target"</text>
-
-          <rect x="218" y="48" width="96" height="39" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
-          <text x="266" y="62" text-anchor="middle" style="font-size: 9px; font-weight: 700; fill: #334155;">span_at(36,49)</text>
-          <text x="266" y="77" text-anchor="middle" style="font-size: 8.7px; fill: #1e293b;">obj: "breast cancer"</text>
-
-          <g class="fragment" data-fragment-index="2">
-            <rect x="322" y="48" width="86" height="39" rx="5" fill="#f5effb" stroke="#6b338a" stroke-width="1.3" stroke-dasharray="3 2"/>
-            <text x="365" y="62" text-anchor="middle" style="font-size: 8.8px; font-weight: 700; fill: #6b338a;">span_at(12,18)</text>
-            <text x="365" y="77" text-anchor="middle" style="font-size: 9px; fill: #4c1d95;">cue: "may be"</text>
-          </g>
-
-          <!-- Edges: Layer 1 -> Layer 2 (Shared Predicate DAG Diamond!) -->
-          <path d="M51 87 L80 123" fill="none" stroke="#00654c" stroke-width="1.3" marker-end="url(#dag-arr-g)"/>
-          <path d="M142 87 L112 123" fill="none" stroke="#174ea6" stroke-width="1.8" marker-end="url(#dag-arr-b)"/>
-          <path d="M254 87 L148 123" fill="none" stroke="#00654c" stroke-width="1.3" marker-end="url(#dag-arr-g)"/>
-
-          <g class="fragment" data-fragment-index="2">
-            <path d="M178 87 L276 123" fill="none" stroke="#6b338a" stroke-width="1.9" stroke-dasharray="4 2" marker-end="url(#dag-arr-p)"/>
-            <rect x="196" y="95" width="90" height="15" rx="3" fill="#f5effb" stroke="#d8b4fe" stroke-width="0.9"/>
-            <text x="241" y="105.5" text-anchor="middle" style="font-size: 8.2px; font-weight: 700; fill: #6b338a;">DAG reuse 63%-71%</text>
-            <path d="M365 87 L336 123" fill="none" stroke="#6b338a" stroke-width="1.4" marker-end="url(#dag-arr-p)"/>
-          </g>
-
-          <!-- Layer 2: RelationProof + CommitmentProof -->
-          <rect x="6" y="125" width="192" height="67" rx="7" fill="#eef7f2" stroke="#00654c" stroke-width="1.6"/>
-          <text x="102" y="141" text-anchor="middle" style="font-size: 9.8px; font-weight: 700; fill: #00654c;">make_relation -&gt; RelationProof</text>
-          <text x="102" y="156" text-anchor="middle" style="font-size: 8.7px; fill: #1e293b;">refine_relation("new target", MODULATES)</text>
-          <text x="102" y="170" text-anchor="middle" style="font-size: 8.6px; fill: #334155;">u(P,x) &lt;= B · 0.00% fab · feeds Blind Read</text>
-          <text x="102" y="184" text-anchor="middle" style="font-size: 8.4px; font-weight: 600; fill: #00654c;">validate_edge + validate_answer OK</text>
-
-          <g class="fragment" data-fragment-index="2">
-            <rect x="210" y="125" width="198" height="67" rx="7" fill="#f5effb" stroke="#6b338a" stroke-width="1.6"/>
-            <text x="309" y="141" text-anchor="middle" style="font-size: 9.6px; font-weight: 700; fill: #6b338a;">attach_commitment -&gt; CommitmentProof</text>
-            <text x="309" y="156" text-anchor="middle" style="font-size: 8.7px; fill: #1e293b;">delta(role=hedge) = possible</text>
-            <text x="309" y="170" text-anchor="middle" style="font-size: 8.6px; fill: #334155;">scope [6:49] hull · 0 lexical regexes</text>
-            <text x="309" y="184" text-anchor="middle" style="font-size: 8.4px; font-weight: 600; fill: #6b338a;">98.7%-99.9% kernel-verified</text>
-          </g>
-        </svg>
-        <div class="vq-reuse-chips">
-          <span class="vq-chip"><svg viewBox="0 0 24 24"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 20C5 20 1 12 1 12a18.5 18.5 0 0 1 5.1-5.9"/><path d="M1 1l22 22"/></svg>Blind Read</span>
-          <span class="vq-chip"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1L11 4.9"/><path d="M14 11a5 5 0 0 0-7.1 0L4.1 13.8a5 5 0 0 0 7.1 7.1L13 19.1"/></svg>Stage 2 Reuse</span>
-          <span class="vq-chip"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>5-6w Audit</span>
-          <span class="vq-chip"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>P1-P3 Compile</span>
-        </div>
-      </div>
-
-      <!-- Center Bottom: Stage 1 (Blind Read + Select^Q1) -->
-      <span class="arrow-label vq-label-read fragment" data-fragment-index="1">blind read (subj, pred, obj)</span>
-      <div class="block inject vq-q1 fragment" data-fragment-index="1"><strong>Stage 1 · Blind Read-Back &amp; Select<sup>Q1</sup> <span class="h-badge">τ<sub>erase</sub> · ℋ<sub>domain</sub></span></strong>
-        <dl>
-          <dt><span class="vq-term" tabindex="0">1. Context erasure<span class="vq-tip vq-tip-up" role="tooltip"><b>Context-erasure metamorphic test</b><span class="vq-tip-p">Reuses only <code>(subject, predicate, object)</code> from the Central Proof DAG without showing the source sentence, then checks whether clause syntax genuinely links <code>&lt;H&gt;</code> to <code>&lt;T&gt;</code>.</span></span></span></dt><dd>reads proof spans blind; rejects wrong agents &amp; co-occurrence</dd>
-          <dt><span class="vq-term" tabindex="0">2. Scoped rules &amp; enum<span class="vq-tip vq-tip-up" role="tooltip"><b>Family rules + decoding-time enum guard</b><span class="vq-tip-p">Active entity-family definitions (~150 tok) + <code>OptionDomainHandler</code> narrowing <code>chosen</code> to <code>[0..|C_1|]</code>.</span></span></span></dt><dd>active family definitions (~150 tok) + <code>chosen in [0..|C<sub>1</sub>|]</code></dd>
-        </dl>
-        <div class="vq-norel-inline"><strong>Reject (<code>⊥</code>):</strong> short-circuits to <code>NO_RELATION</code> (skips Stage 2, 0 extra calls).</div>
-      </div>
-
-      <!-- Right Top: Stage 2 (Dual inputs: Stage 0 Proof DAG + Stage 1 winner r*) -->
-      <span class="arrow-label vq-label-dag fragment" data-fragment-index="2">Stage 0<br>DAG</span>
-      <span class="arrow-label vq-label-attach fragment" data-fragment-index="2">attach<br>commit</span>
-      <span class="arrow-label vq-label-pos fragment" data-fragment-index="2">Stage 1<br>r*</span>
-      <div class="block inject vq-verify fragment" data-fragment-index="2"><strong><span class="vq-term" tabindex="0">Stage 2 · Extend P(x) with commitment<span class="vq-tip vq-tip-right" role="tooltip"><b>Dual-input Post-Triplet CommitmentProof (Section 2.3)</b><span class="vq-tip-p">Takes BOTH the Stage-0 <code>SpanProof</code> DAG (reusing its <code>predicate</code> node on 63%-71% of positives and entity coords for the <code>scope</code> hull) and Stage 1's winning relation <code>r*</code>.</span><span class="vq-tip-p">Deduces <code>ROLE_TO_COMMITMENT[role]</code> deterministically and checks the attached proof in <code>validate_answer</code> (98.7%-99.9% grounded, 0 lexical regexes; skipped on relation-only tasks like REFinD).</span></span></span> <span class="h-badge">ℋ<sub>commit</sub></span></strong><p class="vq-card-body">Takes <b>Stage 0 DAG + Stage 1 <code>r*</code></b> and appends:</p><pre class="vq-mini-code"><span class="kf">attach_commitment</span>(rel, role=<span class="ks">"hedge"</span>,
-                  cue=pred_or_<span class="kf">span_at</span>)</pre><p class="vq-card-body">Reuses <code>rel.predicate</code> (63%-71%), derives <code>scope</code> hull, deduces <code>delta(role)</code>, checked by <code>validate_answer</code>.</p></div>
-
-      <!-- Right Bottom: Two Downstream Proof-Reuse Callout Cards -->
-      <span class="arrow-label vq-label-fact fragment" data-fragment-index="3">reuse proof</span>
-      <div class="block vq-reuse-audit fragment" data-fragment-index="3">
-        <div class="vq-card-head" style="color:#166534;"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><strong>Human Audit &amp; $0 Policy Replay</strong></div>
-        <p class="vq-card-body">Reuses exact <code>span_at</code> offsets -> <b>5-6 highlighted words</b> (<code>0.00%</code> fab, <code>9x-115x</code> compression); replays tighter <code>u &lt;= B</code> at <code>$0</code>.</p>
-      </div>
-      <div class="block vq-reuse-compile fragment" data-fragment-index="3">
-        <div class="vq-card-head" style="color:#92400e;"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><strong>Corpus Compilation (P1-P3, $0)</strong></div>
-        <p class="vq-card-body">Compiles verified <code>refine_relation</code> lemmas into <code>LocalEquivalenceSet</code> -> executes <code>P</code> at <b>0 calls</b> (<b>70.07</b> F1, <b>61x</b> audit, <b>+8.1/+9.5</b> transfer).</p>
-      </div>
-    </div>
-  </div>
-  <aside class="notes">Proof-centric view of Keep Track's 3-stage pipeline showing why the certified Proof DAG sits at the center of the architecture. Stage 0 constructs verified SpanProof trees C_1(x). Four distinct mechanisms reuse that exact same proof structure: (1) Stage 1 erases sentence context and reads only (subject, predicate, object) spans blind to verify clause attachment in a single pass of Select^Q1; (2) Stage 2 (CommitmentSpanHandler) takes BOTH Stage 0's SpanProof DAG (reusing its predicate node directly on 63%-71% of positives and entity coordinates to derive the scope hull) AND Stage 1's winning relation r*, attaching a kernel-checked CommitmentProof back onto the proof; (3) human auditors and zero-cost policy replay reuse the exact [start:end] spans for 5-6 word highlighting at 0.00% fabrication; and (4) P1-P3 corpus compilation reuses verified predicate surfaces to compile LocalEquivalenceSet for 0-LLM fast-path extraction, 61x bulk lemma auditing, and 0-call teacher-to-student transfer.</aside>
 </section>
 
 <section id="verified-bilateral-q2-walkthrough" class="no-marks walk-slide" data-date="2026-12-10">
   <p class="eyebrow">December 10, 2026 · Zero-voting end-to-end proof traces · SpanProof + CommitmentProof</p>
   <h2>Three stages on real pairs (zero voting)</h2>
   <div class="code-example">
-    <div class="code-reference"><button type="button">Full proof traces · source</button><div class="source-panel" role="region" aria-label="End-to-end zero-voting traces showing blind read-back rejection, predicate DAG reuse, external CommitmentProof cue grounding, and REFinD financial certification"><p><strong>1. Blind read-back catches wrong agent (EMBASE:L636199642:0:83:0:1, gold NO_RELATION):</strong></p><pre><code class="language-text">Sentence:   Background: Estrogen unopposed by &lt;H&gt;progestin&lt;/H&gt; increases &lt;T&gt;endometrial cancer&lt;/T&gt; (EC) risk.
+    <div class="code-reference"><button type="button">Full proof traces · source</button><div class="source-panel" role="region" aria-label="End-to-end zero-voting traces showing blind read-back rejection, predicate subterm reuse, external CommitmentProof cue grounding, and REFinD financial certification"><p><strong>1. Blind read-back catches wrong agent (EMBASE:L636199642:0:83:0:1, gold NO_RELATION):</strong></p><pre><code class="language-text">Sentence:   Background: Estrogen unopposed by &lt;H&gt;progestin&lt;/H&gt; increases &lt;T&gt;endometrial cancer&lt;/T&gt; (EC) risk.
 Stage 0:    GroundedSpanHandler certifies "increases" [44:53] -> CAUSAL_EFFECT
 Blind read: "progestin increases endometrial cancer" (source sentence hidden)
 Select^Q1:  1 pass detects estrogen (not progestin) is the agent -> option 0 (NO_RELATION; Stage 2 skipped)</code></pre><p><strong>2. Post-triplet CommitmentProof with external cue (EMBASE:L2022201909:1142:1205:15:17, gold MODULATES, possible):</strong></p><pre><code class="language-text">Sentence:   Thus, &lt;H&gt;TIPE2&lt;/H&gt; may be a new target for &lt;T&gt;breast cancer&lt;/T&gt; chemotherapy.
 Stage 0+1:  SpanProof certifies predicate "new target" [21:31] -> GENE : DISEASE - MODULATES
 Stage 2:    CommitmentSpanHandler grounds cue "may be" [12:18] -> role=hedge -> ROLE_TO_COMMITMENT["hedge"]="possible"
-Scope hull: [6:49] encloses subject, predicate, object, and cue -> validate_answer OK (6 highlighted words)</code></pre><p><strong>3. Post-triplet CommitmentProof with predicate DAG reuse (EMBASE:L635835247:356:488:0:3, gold THERAPEUTIC_USE, uncommitted):</strong></p><pre><code class="language-text">Sentence:   This Phase 3 study (ONSET-2) evaluated the efficacy and safety of &lt;H&gt;OC-01&lt;/H&gt; in treating &lt;T&gt;dry eye disease&lt;/T&gt;.
+Scope hull: [6:49] encloses subject, predicate, object, and cue -> validate_answer OK (6 highlighted words)</code></pre><p><strong>3. Post-triplet CommitmentProof with predicate subterm reuse (EMBASE:L635835247:356:488:0:3, gold THERAPEUTIC_USE, uncommitted):</strong></p><pre><code class="language-text">Sentence:   This Phase 3 study (ONSET-2) evaluated the efficacy and safety of &lt;H&gt;OC-01&lt;/H&gt; in treating &lt;T&gt;dry eye disease&lt;/T&gt;.
 Stage 2:    role=open_inquiry -> cue "evaluated the efficacy" -> commitment="uncommitted" (0 lexical regexes)
-Direct assertions (63%-71% of pos) reuse the proven predicate SpanProof DAG node directly (0 extra span minting).</code></pre><p><strong>4. Cross-domain financial SEC 10-K proof (REFinD test_4300, zero biomedical code):</strong></p><pre><code class="language-text">Sentence:   &lt;H&gt;Omega Corp&lt;/H&gt; is a wholly owned subsidiary of &lt;T&gt;Holding Inc&lt;/T&gt;.
+Direct assertions (63%-71% of pos) reuse the proven predicate SpanProof subterm directly (0 extra span minting).</code></pre><p><strong>4. Cross-domain financial SEC 10-K proof (REFinD test_4300, zero biomedical code):</strong></p><pre><code class="language-text">Sentence:   &lt;H&gt;Omega Corp&lt;/H&gt; is a wholly owned subsidiary of &lt;T&gt;Holding Inc&lt;/T&gt;.
 Stage 0+1:  SpanProof certifies "wholly owned subsidiary of" [16:42] -> org:org:subsidiary_of (0.00% fabrication)
 Compiled:   distilled into LocalEquivalenceSet rule ("org:org:subsidiary_of", "wholly owned subsidiary") -> 0 LLM calls.</code></pre></div></div>
     <table class="study-cases">
@@ -651,9 +677,9 @@ Compiled:   distilled into LocalEquivalenceSet rule ("org:org:subsidiary_of", "w
           <td><code>CommitmentSpanHandler</code> grounds cue “may be” via <code>span_at</code> → <code>role=hedge</code> → <code>ROLE_TO_COMMITMENT</code> = <span class="facticity">possible</span>.</td>
         </tr>
         <tr class="fragment" data-fragment-index="3">
-          <td>Stage 2 · DAG reuse / inquiry<br><span class="muted">BioRelFact · L635835247</span></td>
+          <td>Stage 2 · Subterm reuse / inquiry<br><span class="muted">BioRelFact · L635835247</span></td>
           <td>“This Phase 3 study <span class="semantic-mark role-predicate">evaluated the efficacy</span> of <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">OC-01</span><code class="tag">&lt;/H&gt;</code> in treating <code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">dry eye disease</span><code class="tag">&lt;/T&gt;</code>…”</td>
-          <td><code>open_inquiry</code> grounds “evaluated the efficacy” → <span class="facticity">uncommitted</span>; direct assertions (63%-71%) reuse predicate DAG node directly.</td>
+          <td><code>open_inquiry</code> grounds “evaluated the efficacy” → <span class="facticity">uncommitted</span>; direct assertions (63%-71%) reuse predicate subterm directly.</td>
         </tr>
         <tr class="fragment" data-fragment-index="4">
           <td>Cross-domain · Proof compile<br><span class="muted">REFinD · SEC 10-K/10-Q</span></td>
@@ -665,53 +691,84 @@ Compiled:   distilled into LocalEquivalenceSet rule ("org:org:subsidiary_of", "w
   </div>
   <p class="note fragment" data-fragment-index="5">Every positive output carries exact <code>[start:end]</code> offsets checked by <code>validate_answer</code>: <strong>98.7% to 99.9%</strong> grounded <code>CommitmentProof</code> on BioRelFact and <strong>0.00%</strong> verbatim fabrication across both domains.</p>
   <p class="nav"><a href="archive.html#/research-map">Prior iterations archive</a></p>
-  <aside class="notes">Real end-to-end zero-voting proof traces across BioRelFact and REFinD. Row 1 shows context-erased blind read-back catching wrong-agent syntax in a single pass of Select^Q1. Row 2 shows post-triplet CommitmentProof grounding an external hedge cue ("may be") via span_at and deducing commitment="possible" deterministically via ROLE_TO_COMMITMENT. Row 3 shows open_inquiry grounding for clinical trial aims and predicate DAG reuse on direct assertions (63%-71% of positives). Row 4 shows the exact same kernel certifying SEC 10-K/10-Q financial relations on REFinD and compiling verified predicate spans into LocalEquivalenceSet for 0-LLM fast-path execution.</aside>
+  <aside class="notes">Real end-to-end zero-voting proof traces across BioRelFact and REFinD. Row 1 shows context-erased blind read-back catching wrong-agent syntax in a single pass of Select^Q1. Row 2 shows post-triplet CommitmentProof grounding an external hedge cue ("may be") via span_at and deducing commitment="possible" deterministically via ROLE_TO_COMMITMENT. Row 3 shows open_inquiry grounding for clinical trial aims and predicate subterm reuse on direct assertions (63%-71% of positives). Row 4 shows the exact same kernel certifying SEC 10-K/10-Q financial relations on REFinD and compiling verified predicate spans into LocalEquivalenceSet for 0-LLM fast-path execution.</aside>
+</section>
+
+<section id="benchmark-biorelfact" class="no-marks" data-date="2026-12-10">
+  <p class="eyebrow">Benchmark 1 · Biomedical Relation &amp; Epistemic Factuality · Gabryszak et al. (LREC 2026)</p>
+  <h2>Benchmark 1: BioRelFact (Biomedical Abstracts)</h2>
+  <div class="bench-grid">
+    <div class="bench-card bench-bio">
+      <h3>Dataset, Schema &amp; Metrics</h3>
+      <ul>
+        <li><strong>Corpus:</strong> <code>1,408</code> PubMed/EMBASE clinical &amp; biomedical abstracts containing <strong><code>1,767</code> labeled entity pairs</strong> (<code>1,029</code> positives, <code>738</code> <code>NO_RELATION</code>).</li>
+        <li><strong>9 positive relation labels:</strong> typed biomedical families (<code>CHEMICAL-DISEASE</code>, <code>GENE-DISEASE</code>, <code>CHEMICAL-GENE</code>, <code>BIOMARKER</code>, etc.) plus <code>NO_RELATION</code>.</li>
+        <li><strong>5 epistemic facticity classes:</strong> <code>fact</code> (<code>832</code>), <code>uncommitted</code> (<code>121</code>), <code>possible</code> (<code>51</code>), <code>counterfact</code> (<code>21</code>), <code>doubtful</code> (<code>4</code>).</li>
+        <li><strong>Metrics:</strong> Micro <strong>Relation F1</strong> (over 9 positive classes) and exact-match <strong>Joint F1</strong> (requiring exact agreement on both relation and facticity; failures count as <code>NO_RELATION</code>).</li>
+        <li><strong>Splits:</strong> Full <code>1,767</code> pairs across 9 closed &amp; open models (matching BioRelFact Table 6) + strict <strong>5-fold document-grouped CV</strong> (0 abstract overlap) for P1-P3 &amp; ICL.</li>
+      </ul>
+    </div>
+    <div class="bench-card bench-bio">
+      <h3>Why It Stresses Provenance + Pipeline Fit</h3>
+      <ul>
+        <li><strong>Exercises all 3 stages:</strong> Stage 0 certifies relation <code>SpanProof</code> -&gt; Stage 1 <code>Select<sup>Q1</sup></code> checks clause syntax blind -&gt; Stage 2 attaches post-triplet <code>CommitmentProof</code>.</li>
+        <li><strong>Hard failure modes:</strong> Unconstrained LLMs conflate trial aims with established facts, miss hedge/negation scope, or rely on memorized biomedical priors across disconnected clauses.</li>
+      </ul>
+      <div class="bench-ex"><strong>Example 1 (Hedged relation):</strong><br>“Thus, <code>&lt;H&gt;TIPE2&lt;/H&gt;</code> <u>may be</u> a <u>new target</u> for <code>&lt;T&gt;breast cancer&lt;/T&gt;</code> chemotherapy.”<br>-&gt; <code>(GENE : DISEASE - MODULATES, possible)</code></div>
+      <div class="bench-ex" style="margin-top:8px;"><strong>Example 2 (Clinical trial aim):</strong><br>“This Phase 3 study <u>evaluated the efficacy</u> of <code>&lt;H&gt;OC-01&lt;/H&gt;</code> in treating <code>&lt;T&gt;dry eye disease&lt;/T&gt;</code>.”<br>-&gt; <code>(THERAPEUTIC_USE, uncommitted)</code></div>
+    </div>
+  </div>
+  <p class="nav"><a href="#/verified-bilateral-q2-walkthrough">&larr; Real proof traces</a> &middot; <a href="#/open-models-flagship">BioRelFact Results &rarr;</a> &middot; <a href="#/benchmark-refind">Benchmark 2: REFinD</a></p>
+  <aside class="notes">Introduction to BioRelFact (Gabryszak et al., LREC 2026) immediately preceding the BioRelFact results: 1,767 biomedical entity pairs across 1,408 PubMed/EMBASE abstracts, 9 positive relation labels plus NO_RELATION, and 5 facticity classes (fact, uncommitted, possible, counterfact, doubtful). Exercises all 3 Keep Track stages including Stage-2 CommitmentProof, evaluated by Relation F1 and exact-match Joint F1 across all 1,767 pairs (and strict 5-fold doc-grouped CV for P1-P3/ICL).</aside>
 </section>
 
 <section id="open-models-flagship" class="no-marks" data-date="2026-12-10">
   <p class="eyebrow">December 10, 2026 · Pure domain-agnostic zero-voting Keep Track (0 plugins) · all 1,767 pairs</p>
   <h2>Domain-agnostic Keep Track across all 9 models</h2>
-  <p class="definitions">One domain-agnostic 3-stage core (<code>NoOp</code> on closed &amp; native reasoning models; <code>T8</code> quarantined span projection on non-reasoning models; zero voting, zero domain heuristics, post-triplet <code>CommitmentProof</code>). Parentheses show BioRelFact Table 6 means.</p>
+  <p class="definitions">One domain-agnostic 3-stage core (<code>NoOpThinkHandler</code> on closed &amp; native reasoning models; <code>@defop think</code> quarantined span projection on non-reasoning models; zero voting, zero domain heuristics, post-triplet <code>CommitmentProof</code>). Parentheses show BioRelFact Table 6 means.</p>
   <div class="code-example">
-    <div class="code-reference"><button type="button">Full 1,767 &amp; Maj_5 · source</button><div class="source-panel" role="region" aria-label="Full 1,767-pair pure domain-agnostic zero-voting Keep Track metrics across all 9 models plus matched-compute Maj_5 control on gpt-oss-20b"><p><strong>Full 1,767-pair pure domain-agnostic Keep Track (0 voting, 0 biomedical heuristics; 9/9 beat 0-shot, 2-shot &amp; Table 6 Joint F1):</strong></p><pre><code class="language-text">Model (all 1,767 pairs)                 Core Arm       RelF1  JointF1  Fails  dJnt vs 2-shot  dJnt vs Tbl6
-openai/gpt-5.6-sol                    3stage-compact   83.96   77.20     0       +4.3            --
-openai/gpt-5.4-mini                   3stage-compact   79.63   72.82     0       +5.2            --
-openai/gpt-oss-20b (native)           3stage-commit    78.73   68.90     2       +9.5           +5.7
-Qwen/Qwen3-8B:thinking (native)       3stage-commit    77.88   67.43     0       +5.5          +10.9
-medgemma-27b-text-it                  T8 think_op      73.43   64.89     0       +5.3           +4.2
-Qwen/Qwen3-8B:non-thinking            T8 think_op      71.42   61.77     0       +9.8          +10.5
-gemma-3-27b-it-FP8                    T8 think_op      69.03   60.23     0       +6.4           +3.7
-Qwen/Qwen2.5-7B-Instruct              T8 think_op      63.68   54.37     0       +7.9           +4.7
-Qwen2.5-Aloe-Beta-7B                  T8 think_op      62.43   51.17     0       +0.4           +5.2
+    <div class="code-reference"><button type="button">Full 1,767 &amp; Maj_5 · source</button><div class="source-panel" role="region" aria-label="Full 1,767-pair pure domain-agnostic zero-voting Keep Track metrics across all 9 models plus matched-compute Maj_5 control on gpt-oss-20b"><p><strong>Full 1,767-pair pure domain-agnostic Keep Track (0 voting, 0 biomedical heuristics; 9/9 beat 0-shot, 2-shot &amp; Table 6 Joint F1):</strong></p><pre><code class="language-text">Model (all 1,767 pairs)                 Think Handler      RelF1  JointF1  Fails  dJnt vs 2-shot  dJnt vs Tbl6
+openai/gpt-5.6-sol                    NoOpThinkHandler     83.96   77.20     0       +4.3            --
+openai/gpt-5.4-mini                   NoOpThinkHandler     79.63   72.82     0       +5.2            --
+openai/gpt-oss-20b (native)           NoOpThinkHandler     78.73   68.90     2       +9.5           +5.7
+Qwen/Qwen3-8B:thinking (native)       NoOpThinkHandler     77.88   67.43     0       +5.5          +10.9
+medgemma-27b-text-it                  @defop think         73.43   64.89     0       +5.3           +4.2
+Qwen/Qwen3-8B:non-thinking            @defop think         71.42   61.77     0       +9.8          +10.5
+gemma-3-27b-it-FP8                    @defop think         69.03   60.23     0       +6.4           +3.7
+Qwen/Qwen2.5-7B-Instruct              @defop think         63.68   54.37     0       +7.9           +4.7
+Qwen2.5-Aloe-Beta-7B                  @defop think         62.43   51.17     0       +0.4           +5.2
 
 Matched-compute control on openai/gpt-oss-20b (2,000 bootstrap resamples, seed 20261103):
   Plain 2-shot Maj_5 (5.00 calls/pair, 0 provenance): 73.35 / 61.32 raw
   Domain-Agnostic Keep Track (3.14 calls/pair, -37.2% calls): 76.12 / 65.49 raw (3stage-compact); 78.73 / 68.90 (3stage-commit)
   Delta vs Maj_5 (raw, matched 3stage-compact): +2.77* Rel F1 (p=0.003) | +4.17* Joint F1 (p=0.001)</code></pre><p>Adding optional BioRelFact plugins (Section 5.6) is strictly additive (e.g. <code>gpt-5.6-sol</code> 84.11 / 77.33, <code>Qwen3:thinking</code> 77.77 / 69.33).</p></div></div>
     <table class="study-cases">
-      <thead><tr><th>Model (all 1,767 pairs)</th><th>0-shot Rel / Joint</th><th>2-shot Rel / Joint</th><th>Domain-Agnostic KT</th><th>Mode</th><th>Fails</th><th>dJoint vs 2-shot</th></tr></thead>
+      <thead><tr><th>Model (all 1,767 pairs)</th><th>0-shot Rel / Joint</th><th>2-shot Rel / Joint</th><th>Domain-Agnostic KT</th><th>Think Handler</th><th>Fails</th><th>dJoint vs 2-shot</th></tr></thead>
       <tbody>
-        <tr class="fragment"><td><strong>gpt-5.6-sol</strong></td><td class="num">79.9 / 71.4</td><td class="num">81.5 / 72.9</td><td class="num"><strong>83.96 / 77.20</strong></td><td>NoOp</td><td class="num"><strong>0</strong></td><td class="num"><strong>+4.3</strong></td></tr>
-        <tr class="fragment"><td><strong>gpt-5.4-mini</strong></td><td class="num">78.2 / 67.2</td><td class="num">76.9 / 67.6</td><td class="num"><strong>79.63 / 72.82</strong></td><td>NoOp</td><td class="num"><strong>0</strong></td><td class="num"><strong>+5.2</strong></td></tr>
-        <tr class="fragment"><td><strong>gpt-oss-20b</strong></td><td class="num">71.8 / 56.9</td><td class="num">71.8 / 59.4 <span class="muted">(63.2)</span></td><td class="num"><strong>78.73 / 68.90</strong></td><td>NoOp</td><td class="num">2</td><td class="num"><strong>+9.5*</strong></td></tr>
-        <tr class="fragment"><td><strong>Qwen3-8B Thinking</strong></td><td class="num">75.5 / 58.5</td><td class="num">75.7 / 61.9 <span class="muted">(56.5)</span></td><td class="num"><strong>77.88 / 67.43</strong></td><td>NoOp</td><td class="num"><strong>0</strong></td><td class="num"><strong>+5.5</strong></td></tr>
-        <tr class="fragment"><td><strong>MedGemma 27B</strong></td><td class="num">65.6 / 52.6</td><td class="num">69.1 / 59.6 <span class="muted">(60.7)</span></td><td class="num"><strong>73.43 / 64.89</strong></td><td>T8</td><td class="num"><strong>0</strong></td><td class="num"><strong>+5.3</strong></td></tr>
-        <tr class="fragment"><td><strong>Qwen3-8B Non-Thinking</strong></td><td class="num">61.0 / 49.2</td><td class="num">66.0 / 52.0 <span class="muted">(51.3)</span></td><td class="num"><strong>71.42 / 61.77</strong></td><td>T8</td><td class="num"><strong>0</strong></td><td class="num"><strong>+9.8</strong></td></tr>
-        <tr class="fragment"><td><strong>Gemma 3 27B FP8</strong></td><td class="num">63.7 / 49.0</td><td class="num">68.4 / 53.8 <span class="muted">(56.5)</span></td><td class="num"><strong>69.03 / 60.23</strong></td><td>T8</td><td class="num"><strong>0</strong></td><td class="num"><strong>+6.4</strong></td></tr>
-        <tr class="fragment"><td><strong>Qwen2.5-7B-Instruct</strong></td><td class="num">61.6 / 49.1</td><td class="num">63.7 / 46.5 <span class="muted">(49.7)</span></td><td class="num">63.68 / <strong>54.37</strong></td><td>T8</td><td class="num"><strong>0</strong></td><td class="num"><strong>+7.9</strong></td></tr>
-        <tr class="fragment"><td>Qwen2.5-Aloe-Beta-7B</td><td class="num">57.4 / 45.2</td><td class="num"><strong>64.3</strong> / 50.8 <span class="muted">(46.0)</span></td><td class="num">62.43 / <strong>51.17</strong></td><td>T8</td><td class="num"><strong>0</strong></td><td class="num">+0.4</td></tr>
+        <tr class="fragment"><td><strong>gpt-5.6-sol</strong></td><td class="num">79.9 / 71.4</td><td class="num">81.5 / 72.9</td><td class="num"><strong>83.96 / 77.20</strong></td><td><code>NoOpThinkHandler</code></td><td class="num"><strong>0</strong></td><td class="num"><strong>+4.3</strong></td></tr>
+        <tr class="fragment"><td><strong>gpt-5.4-mini</strong></td><td class="num">78.2 / 67.2</td><td class="num">76.9 / 67.6</td><td class="num"><strong>79.63 / 72.82</strong></td><td><code>NoOpThinkHandler</code></td><td class="num"><strong>0</strong></td><td class="num"><strong>+5.2</strong></td></tr>
+        <tr class="fragment"><td><strong>gpt-oss-20b</strong></td><td class="num">71.8 / 56.9</td><td class="num">71.8 / 59.4 <span class="muted">(63.2)</span></td><td class="num"><strong>78.73 / 68.90</strong></td><td><code>NoOpThinkHandler</code></td><td class="num">2</td><td class="num"><strong>+9.5*</strong></td></tr>
+        <tr class="fragment"><td><strong>Qwen3-8B Thinking</strong></td><td class="num">75.5 / 58.5</td><td class="num">75.7 / 61.9 <span class="muted">(56.5)</span></td><td class="num"><strong>77.88 / 67.43</strong></td><td><code>NoOpThinkHandler</code></td><td class="num"><strong>0</strong></td><td class="num"><strong>+5.5</strong></td></tr>
+        <tr class="fragment"><td><strong>MedGemma 27B</strong></td><td class="num">65.6 / 52.6</td><td class="num">69.1 / 59.6 <span class="muted">(60.7)</span></td><td class="num"><strong>73.43 / 64.89</strong></td><td><code>@defop think</code></td><td class="num"><strong>0</strong></td><td class="num"><strong>+5.3</strong></td></tr>
+        <tr class="fragment"><td><strong>Qwen3-8B Non-Thinking</strong></td><td class="num">61.0 / 49.2</td><td class="num">66.0 / 52.0 <span class="muted">(51.3)</span></td><td class="num"><strong>71.42 / 61.77</strong></td><td><code>@defop think</code></td><td class="num"><strong>0</strong></td><td class="num"><strong>+9.8</strong></td></tr>
+        <tr class="fragment"><td><strong>Gemma 3 27B FP8</strong></td><td class="num">63.7 / 49.0</td><td class="num">68.4 / 53.8 <span class="muted">(56.5)</span></td><td class="num"><strong>69.03 / 60.23</strong></td><td><code>@defop think</code></td><td class="num"><strong>0</strong></td><td class="num"><strong>+6.4</strong></td></tr>
+        <tr class="fragment"><td><strong>Qwen2.5-7B-Instruct</strong></td><td class="num">61.6 / 49.1</td><td class="num">63.7 / 46.5 <span class="muted">(49.7)</span></td><td class="num">63.68 / <strong>54.37</strong></td><td><code>@defop think</code></td><td class="num"><strong>0</strong></td><td class="num"><strong>+7.9</strong></td></tr>
+        <tr class="fragment"><td>Qwen2.5-Aloe-Beta-7B</td><td class="num">57.4 / 45.2</td><td class="num"><strong>64.3</strong> / 50.8 <span class="muted">(46.0)</span></td><td class="num">62.43 / <strong>51.17</strong></td><td><code>@defop think</code></td><td class="num"><strong>0</strong></td><td class="num">+0.4</td></tr>
       </tbody>
     </table>
   </div>
   <p class="note fragment"><strong>9 of 9 closed and open models</strong> beat 0-shot, 2-shot, and Table 6 Joint F1 with <strong>zero domain plugins and zero voting</strong> (<strong>0 failures</strong> on 8 of 9 models; beats 5-vote plain 2-shot <code>Maj<sub>5</sub></code> by +2.77* rel / +4.17* joint at 37% fewer calls).</p>
-  <p class="nav"><a href="#/auditability-and-t8">Auditability &amp; T8 →</a> <a href="#/ablations">Ablations</a> <a href="archive.html#/research-map">Prior iterations archive</a></p>
-  <aside class="notes">Latest December 10 full 1,767-pair benchmark of pure domain-agnostic zero-voting Keep Track (0 biomedical plugins, 0 voting) across closed gpt-5.6-sol, gpt-5.4-mini, and all seven BioRelFact Table 6 open checkpoints. Using NoOp pass-through on closed and native reasoning models and T8 quarantined span-projection deliberation on non-reasoning models, all 9 of 9 models outperform 0-shot, 2-shot, and Table 6 Joint F1 (+0.4 to +9.8 Joint F1 vs 2-shot; +3.7 to +10.9 over Table 6) with 0 failures on 8 of 9 models and 0.00% verbatim fabrication.</aside>
+  <p class="nav"><a href="#/auditability-and-t8">Auditability &amp; @defop think →</a> <a href="#/ablations">Ablations</a> <a href="archive.html#/research-map">Prior iterations archive</a></p>
+  <aside class="notes">Latest December 10 full 1,767-pair benchmark of pure domain-agnostic zero-voting Keep Track (0 biomedical plugins, 0 voting) across closed gpt-5.6-sol, gpt-5.4-mini, and all seven BioRelFact Table 6 open checkpoints. Using NoOpThinkHandler on closed and native reasoning models and @defop think quarantined span-projection deliberation on non-reasoning models, all 9 of 9 models outperform 0-shot, 2-shot, and Table 6 Joint F1 (+0.4 to +9.8 Joint F1 vs 2-shot; +3.7 to +10.9 over Table 6) with 0 failures on 8 of 9 models and 0.00% verbatim fabrication.</aside>
 </section>
 
 <section id="auditability-and-t8" class="no-marks" data-date="2026-12-10">
-  <p class="eyebrow">December 10, 2026 · Quarantined CoT (T8) &amp; auditability · all 7 open models (12,369 BioRelFact pairs)</p>
-  <h2>Quarantined CoT &amp; quote fidelity vs. Plain Quote+CoT</h2>
-  <p class="definitions">Running swappable Stage-0 quarantined deliberation with verbatim span projection (<code>T8</code>) across all 7 open models eliminates <strong>100% of decode failures (0 / 12,369)</strong> (vs. 2 / 12,369 under the <code>T8</code>/<code>NoOp</code> split), guarantees <strong>0.00% verbatim fabrication</strong>, and compresses curator reading <strong>9.2x to 115x</strong>.</p>
+  <p class="eyebrow">December 10, 2026 · NoOpThinkHandler vs. @defop think &amp; auditability · all 7 open models (12,369 BioRelFact pairs, matched effort)</p>
+  <h2>Quarantined <code>@defop think</code> vs. <code>NoOpThinkHandler</code> &amp; Plain Quote+CoT</h2>
+  <div class="think-legend">
+    <div class="think-card"><code>NoOpThinkHandler</code>: <strong>0-call identity</strong> handler (no external CoT; direct structured JSON lowering; native reasoning models still use built-in thinking).</div>
+    <div class="think-card think-op"><code>@defop think</code>: <strong>quarantined external CoT</strong> (Stage-0 <code>GroundedThinkHandler ∘ FreeTextThinkHandler</code> projects quotes to exact <code>[start:end]</code> hints + Stage-2 <code>CoTScratchpadHandler</code>); raw thought is dropped before blind <code>Select<sup>Q1</sup></code> (<strong>2 / 12,369</strong> fails, <strong>0F</strong> on 6/7 models, <strong>0.00%</strong> fab).</div>
+  </div>
   <div class="code-example">
     <table class="study-cases">
       <thead>
@@ -719,15 +776,15 @@ Matched-compute control on openai/gpt-oss-20b (2,000 bootstrap resamples, seed 2
           <th>Open Model (all 1,767 pairs)</th>
           <th>Plain Quote+CoT Rel / Jnt (Fails)</th>
           <th>Plain Verbatim Miss / Prov. Fail</th>
-          <th>Keep Track T0 Rel / Jnt (Fails)</th>
-          <th>Keep Track + T8 Rel / Jnt (Fails, Tot Tok)</th>
+          <th>Keep Track + <code>NoOpThinkHandler</code> Rel / Jnt (Fails)</th>
+          <th>Keep Track + <code>@defop think</code> Rel / Jnt (Fails, Tot Tok)</th>
           <th>KT Fab / Grounded Commit</th>
           <th>KT Words (vs. CoT / Full)</th>
         </tr>
       </thead>
       <tbody>
-        <tr><td><strong>gpt-oss-20b</strong> <span class="muted">(native)</span></td><td>76.17 / 63.63 (52F)</td><td>7.75% / 8.76%</td><td><strong>78.73 / 68.90</strong> (2F)</td><td>76.70 / 65.98 (<strong>0F</strong>, 4,717*)</td><td><strong>0.00%</strong> / 99.9%</td><td><strong>5.0w</strong> (18.4x / 115x)</td></tr>
-        <tr><td><strong>Qwen3-8B:thinking</strong> <span class="muted">(native)</span></td><td>77.58 / 58.26 (213F)</td><td>8.49% / 9.51%</td><td>77.88 / 67.43 (0F)</td><td><strong>76.92 / 67.59</strong> (<strong>0F</strong>, -12.0%)</td><td><strong>0.00%</strong> / 99.7%</td><td><strong>5.0-6.0w</strong> (11.1x / 102x)</td></tr>
+        <tr><td><strong>gpt-oss-20b</strong> <span class="muted">(native, med)</span></td><td>76.17 / 63.63 (52F)</td><td>7.75% / 8.76%</td><td><strong>78.73</strong> / 68.90 (2F)</td><td>77.94 / <strong>68.94</strong> (2F, -10.8%)</td><td><strong>0.00%</strong> / 100%</td><td><strong>5.0w</strong> (18.4x / 115x)</td></tr>
+        <tr><td><strong>Qwen3-8B:thinking</strong> <span class="muted">(native)</span></td><td>77.58 / 58.26 (213F)</td><td>8.49% / 9.51%</td><td><strong>77.88</strong> / 67.43 (0F)</td><td>76.92 / <strong>67.59</strong> (<strong>0F</strong>, -12.0%)</td><td><strong>0.00%</strong> / 99.7%</td><td><strong>5.0-6.0w</strong> (11.1x / 102x)</td></tr>
         <tr><td><strong>MedGemma-27B</strong></td><td>71.98 / 61.64 (2F)</td><td>10.68% / 12.48%</td><td>62.87 / 55.25 (3F)</td><td><strong>73.43 / 64.89</strong> (<strong>0F</strong>, -7.4%)</td><td><strong>0.00%</strong> / 98.9%</td><td><strong>6.0w</strong> (11.8x)</td></tr>
         <tr><td><strong>Qwen3-8B:non-thinking</strong></td><td>66.78 / 45.41 (6F)</td><td>7.50% / 8.24%</td><td>62.64 / 53.02 (3F)</td><td><strong>71.42 / 61.77</strong> (<strong>0F</strong>, +6.1%)</td><td><strong>0.00%</strong> / 98.7%</td><td><strong>6.0w</strong> (15.8x)</td></tr>
         <tr><td><strong>Gemma-3-27B-FP8</strong></td><td>66.59 / 53.24 (2F)</td><td>11.68% / 13.51%</td><td>64.65 / 56.73 (0F)</td><td><strong>69.03 / 60.23</strong> (<strong>0F</strong>, -4.0%)</td><td><strong>0.00%</strong> / 99.9%</td><td><strong>6.0w</strong> (10.2x)</td></tr>
@@ -736,20 +793,237 @@ Matched-compute control on openai/gpt-oss-20b (2,000 bootstrap resamples, seed 2
       </tbody>
     </table>
   </div>
-  <p class="note"><strong>7/7 open models</strong> beat Plain Quote+CoT on both Rel F1 and Joint F1 (<strong>9/9</strong> closed+open beat every plain baseline on Joint F1), with <strong>-4.0% to -25.2% fewer total tokens</strong> than T0 on 6/7 models. (*gpt-oss T0 ran at medium effort vs. T8 low; at matched low on val-240, T8 beats T0 +3.14 Jnt at -15.8% tok.)</p>
-  <aside class="notes">Machine-checked auditability and quarantined CoT (T8) across all 7 open-weight models (12,369 BioRelFact pairs per arm). Plain Quote+CoT fails verbatim grounding on 20.25% of positives overall (up to 68.05% on 7B) and suffers 1,640 decode failures. Keep Track + T8 achieves 0 / 12,369 failures, 0.00% verbatim fabrication, 98.7%-99.9% grounded CommitmentProofs, and 5-6 median highlighted words (9.2x-115x compression vs CoT/thinking traces), lifting all 5 non-reasoning models by +1.05 to +9.64 Joint F1 while cutting total tokens on 6/7 models.</aside>
+  <p class="note"><strong>Fully matched across all 7/7 open models (12,369 pairs/arm):</strong> <code>@defop think</code> beats Plain Quote+CoT on Joint F1 on <strong>7/7</strong> models (<strong>9/9</strong> closed+open beat every plain baseline), matches or beats <code>NoOpThinkHandler</code> on Joint F1 on <strong>7/7</strong> models (<strong>+1.05 to +9.64</strong> on the 5 non-reasoning models; tied within +0.04 to +0.16 on native reasoning models), and cuts total tokens by <strong>-4.0% to -25.2%</strong> on <strong>6/7</strong> models (<code>gpt-oss-20b</code>: 6,458 vs. 7,242 tok/pair, <strong>-10.8%</strong>).</p>
+  <aside class="notes">Machine-checked auditability comparing NoOpThinkHandler (0-call identity) vs. @defop think (quarantined Stage-0 GroundedThinkHandler o FreeTextThinkHandler + Stage-2 CoTScratchpadHandler, dropped before blind Select^Q1) across all 7 open-weight models at matched reasoning effort (12,369 BioRelFact pairs per arm). Plain Quote+CoT fails verbatim grounding on 20.25% of positives overall (up to 68.05% on 7B) and suffers 1,640 decode failures. Keep Track + @defop think cuts decode failures by 99.9% (2 / 12,369; 0 failures on 6 of 7 models), guarantees 0.00% verbatim fabrication, achieves 98.7%-100.0% grounded CommitmentProofs and 5-6 median highlighted words (9.2x-115x compression vs CoT/thinking traces), lifts all 5 non-reasoning models by +1.05 to +9.64 Joint F1 while matching native reasoning models on Joint F1 (gpt-oss-20b 68.94 vs 68.90 at -10.8% tokens; Qwen3-8B:thinking 67.59 vs 67.43 at -12.0% tokens), and cuts total tokens on 6/7 models.</aside>
+</section>
+
+<section id="benchmark-refind" class="no-marks" data-date="2026-12-10">
+  <p class="eyebrow">Benchmark 2 · Financial SEC 10-K/10-Q Filings · Kaur et al. (SIGIR 2023) · Zero Biomedical Code</p>
+  <h2>Benchmark 2: REFinD (Financial SEC 10-K / 10-Q Filings)</h2>
+  <div class="bench-grid">
+    <div class="bench-card bench-fin">
+      <h3>Dataset, Schema &amp; Leak-Free Protocol</h3>
+      <ul>
+        <li><strong>Corpus:</strong> Real SEC 10-K / 10-Q corporate filings; <strong><code>20,070</code> official train / <code>4,300</code> official test pairs</strong> (<code>2,347</code> positives in <code>test_4300</code>; long ~51-word Penn-Treebank-tokenized sentences).</li>
+        <li><strong>Schema:</strong> <strong>8 typed entity-pair families</strong> and <strong>21 positive financial relation labels</strong> + <code>no_relation</code> (e.g., <code>per:org:title</code>, <code>org:org:subsidiary_of</code>, <code>org:gpe:formed</code>, <code>org:org:acquired_by</code>).</li>
+        <li><strong>Relation-only task:</strong> No facticity labels -&gt; Keep Track runs <strong>Stages 0 &amp; 1</strong> and automatically skips Stage 2 (0 extra calls).</li>
+        <li><strong>Strict zero-leakage splits:</strong> Upstream <code>train.csv</code> and <code>test.csv</code> share <code>226</code> sentences; our training proof pools (<code>train_250..train_4000</code>) strip all <code>226</code> shared sentences so <strong>0 sentence overlap</strong> occurs with <code>test_4300</code>.</li>
+      </ul>
+    </div>
+    <div class="bench-card bench-fin">
+      <h3>Cross-Domain Portability &amp; Real Examples</h3>
+      <ul>
+        <li><strong>Unchanged core kernel:</strong> Zero biomedical heuristics, zero domain plugins; only the REFinD schema table is swapped in (<strong>31,800</strong> open-model evaluations, <strong>0</strong> failures).</li>
+        <li><strong>Why REFinD matters:</strong> Long legal/financial sentences expose quote fabrication in plain LLMs and enable large-scale corpus compilation (<strong>P1-P3</strong>) and matched-data ICL controls.</li>
+      </ul>
+      <div class="bench-ex"><strong>Example 1 (Corporate structure):</strong><br>“<code>&lt;H:ORG&gt;Omega Corp&lt;/H&gt;</code> is a <u>wholly owned subsidiary of</u> <code>&lt;T:ORG&gt;Holding Inc&lt;/T&gt;</code>.”<br>-&gt; <code>org:org:subsidiary_of</code></div>
+      <div class="bench-ex" style="margin-top:8px;"><strong>Example 2 (Executive title):</strong><br>“<code>&lt;H:PER&gt;Jane Doe&lt;/H&gt;</code> <u>was appointed senior vice president</u> of <code>&lt;T:ORG&gt;Acme Corp&lt;/T&gt;</code>.”<br>-&gt; <code>per:org:title</code></div>
+    </div>
+  </div>
+  <p class="nav"><a href="#/auditability-and-t8">&larr; BioRelFact Auditability</a> &middot; <a href="#/refind-baselines">REFinD Results &rarr;</a> &middot; <a href="#/p1-proof-compilation">P1: Proof Compilation</a></p>
+  <aside class="notes">Introduction to REFinD (Kaur et al., SIGIR 2023) immediately preceding the REFinD results: SEC 10-K/10-Q financial filings with 20,070 official train and 4,300 official test pairs across 8 typed entity-pair families and 21 positive financial relations (relation-only, so Keep Track runs Stages 0 and 1 and skips Stage 2 with zero biomedical code). All 226 upstream shared train/test sentences are strictly stripped from training pools before P1-P3 and ICL.</aside>
+</section>
+
+<section id="refind-baselines" class="no-marks" data-date="2026-12-10">
+  <p class="eyebrow">Cross-Domain Auditability · REFinD SEC 10-K/10-Q Filings (test_4300) · 0 Biomedical Code · 31,800 Evals (0 Fails)</p>
+  <h2>REFinD: Zero-Shot Keep Track vs. Plain Quote+CoT (<code>test_4300</code>)</h2>
+  <p class="fab-box"><strong>How quote fabrication is detected deterministically (0 LLM judge):</strong> For every positive prediction, our string auditor strips <code>&lt;H&gt;/&lt;T&gt;</code> tags and outer quotes, then checks: (1) <strong>Raw Exact Miss</strong> = quote is not an exact contiguous substring of <code>sentence</code>; (2) <strong>Tag+Punct-Norm True Fabrication</strong> = <em>still</em> not a contiguous substring even after case-folding and normalizing Penn Treebank punctuation spacing (catching paraphrased/invented words, <code>...</code> ellipsis-spliced spans, and empty quotes, e.g. 49 empty on Qwen2.5-7B).</p>
+  <div class="code-example">
+    <table class="study-cases">
+      <thead>
+        <tr>
+          <th>REFinD <code>test_4300</code> Model</th>
+          <th>Arm</th>
+          <th>Fails</th>
+          <th>Rel P / R / F1</th>
+          <th>Raw Exact Quote Miss</th>
+          <th>Tag+Punct-Norm True Fabrication</th>
+          <th>Highlighted / Sent Words</th>
+          <th>Mean Calls / Total Tok</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>gpt-oss-20b</strong> <span class="muted">(native)</span></td>
+          <td>Plain Quote+CoT</td>
+          <td>0</td>
+          <td>63.36 / 70.00 / 66.52</td>
+          <td>76.90%</td>
+          <td>13.81%</td>
+          <td>N/A</td>
+          <td>1.00 / 700</td>
+        </tr>
+        <tr class="fragment" data-fragment-index="1">
+          <td><strong>gpt-oss-20b</strong> <span class="muted">(native)</span></td>
+          <td><strong>Keep Track (<code>NoOpThinkHandler</code>)</strong></td>
+          <td><strong>0</strong></td>
+          <td><strong>65.51</strong> / 61.18 / 63.27</td>
+          <td><strong>0.00%</strong></td>
+          <td><strong>0.00%</strong></td>
+          <td><strong>9.3 / 50.3 (5.4x)</strong></td>
+          <td>1.57 / 1,020</td>
+        </tr>
+        <tr>
+          <td><strong>Qwen3-8B:non-thinking</strong></td>
+          <td>Plain Quote+CoT</td>
+          <td>0</td>
+          <td>61.26 / 72.65 / 66.47</td>
+          <td>91.92%</td>
+          <td>15.20%</td>
+          <td>N/A</td>
+          <td>1.00 / 652</td>
+        </tr>
+        <tr class="fragment" data-fragment-index="2">
+          <td><strong>Qwen3-8B:non-thinking</strong></td>
+          <td><strong>Keep Track (<code>@defop think</code>)</strong></td>
+          <td><strong>0</strong></td>
+          <td><strong>63.77</strong> / 60.97 / 62.34</td>
+          <td><strong>0.00%</strong></td>
+          <td><strong>0.00%</strong></td>
+          <td><strong>8.7 / 51.4 (5.9x)</strong></td>
+          <td>2.56 / 1,617</td>
+        </tr>
+        <tr>
+          <td><strong>Qwen2.5-7B-Instruct</strong></td>
+          <td>Plain Quote+CoT</td>
+          <td>0</td>
+          <td>56.99 / 61.82 / 59.31</td>
+          <td>91.91%</td>
+          <td>33.50%</td>
+          <td>N/A</td>
+          <td>1.00 / 574</td>
+        </tr>
+        <tr class="fragment" data-fragment-index="3">
+          <td><strong>Qwen2.5-7B-Instruct</strong></td>
+          <td><strong>Keep Track (<code>@defop think</code>)</strong></td>
+          <td><strong>0</strong></td>
+          <td>54.65 / <strong>63.40</strong> / 58.70</td>
+          <td><strong>0.00%</strong></td>
+          <td><strong>0.00%</strong></td>
+          <td><strong>9.3 / 51.5 (5.5x)</strong></td>
+          <td>2.66 / 1,229</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><strong>Candid zero-shot takeaway:</strong> <code>0.00%</code> quote fabrication is an <strong>auditability guarantee</strong>, not a free zero-shot F1 boost on an unseen 21-class schema (KT raises Rel P on 2/3 models, trails on <code>Qwen2.5-7B</code> P, and trails Plain CoT zero-shot F1 by 0.6-4.1 pts). <strong>Why verified proofs still pay off (next slides):</strong> only exact verbatim <code>SpanProof</code>s can be compiled (<strong>P1</strong>), bulk-patched (<strong>P2</strong>, lifting <code>Qwen2.5-7B</code> P 54.7 -&gt; 59.8), and transferred (<strong>P3</strong>), overtaking Plain CoT &amp; matched RAG-ICL across all 3 models (<strong>72.15 / 72.52 / 69.49</strong> F1) at <strong>Zero-LLM</strong> marginal cost.</p>
+  <p class="nav"><a href="#/benchmark-refind">&larr; Benchmark 2: REFinD</a> &middot; <a href="#/p1-proof-compilation">P1: Proof Compilation &rarr;</a> &middot; <a href="#/auditability-and-t8">BioRelFact Auditability</a></p>
+  <aside class="notes">Cross-domain REFinD test_4300 head-to-head comparison between Plain Quote+CoT and zero-shot Keep Track across 3 open models (31,800 total evaluations, 0 failures). Fabrication is detected deterministically with zero LLM judge: even after stripping H/T tags, case-folding, and normalizing Penn Treebank punctuation whitespace, Plain Quote+CoT still fails contiguous substring matching on 13.81% to 33.50% of positive predictions (paraphrased/invented text, ellipsis-spliced spans, or empty quotes), whereas Keep Track guarantees 0.00% fabrication and higher precision (+2.2 to +2.5pp on gpt-oss-20b and Qwen3-8B). Compiling Keep Track's verified proof terms in P1-P3 then overturns the zero-shot recall gap, beating Plain Quote+CoT by +5.6 to +10.2 F1 at Zero-LLM marginal cost.</aside>
 </section>
 
 <section id="p1-proof-compilation" class="no-marks p-slide theme-p1" data-date="2026-12-10">
-  <p class="eyebrow">Corpus Dividend P1 · Proof-to-Code Compilation · $0 marginal LLM cost</p>
-  <h2>P1: Compiling verified SpanProofs into a 0-LLM fast path</h2>
-  <p class="p-split-pill"><strong>Leak-free splits:</strong> REFinD <code>train[:N] -&gt; test_4300</code> (0 sentence overlap; 0 / 31,800 fails, 0.00% fab) &middot; BioRelFact 5-fold doc-grouped CV (0 abstract overlap)</p>
-  <div class="p-step-rail">
-    <div class="p-step"><b>1. Mine Predicate Cues ($0)</b>Take each training <code>SpanProof</code>'s exact predicate span (e.g., <code>"was appointed senior vice president"</code>), extract 2-3 word phrases &amp; content stems with entity types and whether it sits between <code>&lt;H&gt;</code> &amp; <code>&lt;T&gt;</code>, and score against gold train labels (count <code>s</code>, precision <code>p</code>).</div>
-    <div class="p-step"><b>2. Compile L+ Library</b>Keep reliable recurring rules (<code>s&gt;=3..5, p&gt;=0.85..0.90</code>) in <code>LocalEquivalenceSet</code> as <code>(entity_types, phrase) -&gt; relation</code> (e.g., <code>"senior vice president"</code> 25/25 = 100%, <code>"was incorporated in"</code> 19/19 = 100%).</div>
-    <div class="p-step"><b>3. 0-LLM Fast Path (&lt;0.3s)</b>On test pair <code>x</code>, match the longest <code>L+</code> rule honoring entity types &amp; <code>&lt;H&gt;...&lt;T&gt;</code> position -&gt; mint a certified <code>SpanProof</code> directly at <strong>0 LLM calls</strong>.</div>
-    <div class="p-step"><b>4. Evaluate 2 Modes</b><code>0-LLM Only</code> (unmatched -&gt; <code>NO_RELATION</code>) vs. <code>Hybrid</code> (LLM runs only on unmatched pairs, skipping 35%-57% of calls).</div>
-  </div>
+  <p class="eyebrow">Corpus Dividend P1 · Algorithm &amp; Setting · Zero-LLM marginal cost</p>
+  <h2>P1: Proof-to-Code Compilation (Algorithm &amp; Setting)</h2>
+  <p class="p-split-pill"><strong>Strict Zero-Leakage Protocol (Never mined on test):</strong> Rules are mined <em>only</em> on training splits and frozen before inference.<br><strong>REFinD:</strong> mine on official <code>train[:N]</code> (all <code>226</code> shared test sentences stripped) -&gt; evaluate on held-out <code>test_4300</code> (<strong>0 sentence overlap</strong>) &middot; <strong>BioRelFact:</strong> 5-fold doc-grouped CV (mine on 4 train folds -&gt; evaluate on held-out 5th fold, <strong>0 abstract overlap</strong>).</p>
+  <svg class="p-diag-svg" viewBox="0 0 1180 390" role="img" aria-label="P1 Proof-to-Code Compilation block diagram: training SpanProof terms flow through Zero-LLM predicate cue mining into a compiled L+ LocalEquivalenceSet library, then route held-out test pairs to Zero-LLM Fast Path or Hybrid fallback">
+    <defs>
+      <marker id="p1-arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#174ea6"/></marker>
+      <marker id="p1-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#166534"/></marker>
+      <marker id="p1-arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#92400e"/></marker>
+    </defs>
+
+    <!-- Block 1: Training Proof Terms -->
+    <g class="fragment" data-fragment-index="1">
+      <rect x="8" y="24" width="248" height="338" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.8"/>
+      <rect x="8" y="24" width="248" height="34" rx="10" fill="#e2e8f0"/>
+      <rect x="8" y="48" width="248" height="10" fill="#e2e8f0"/>
+      <text x="132" y="46" text-anchor="middle" style="font-size: 13.5px; font-weight: 700; fill: #0f172a;">1. Training Proof Terms</text>
+      <text x="22" y="82" style="font-size: 12px; font-weight: 600; fill: #334155;">Verified SpanProofs on train[:N]:</text>
+      <rect x="20" y="96" width="224" height="106" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+      <text x="30" y="116" style="font-size: 11px; fill: #475569;">&lt;H:PER&gt;Jane Doe&lt;/H&gt;</text>
+      <rect x="28" y="124" width="208" height="24" rx="4" fill="#dbeafe" stroke="#174ea6" stroke-width="1.3"/>
+      <text x="132" y="140" text-anchor="middle" style="font-size: 11px; font-weight: 700; fill: #174ea6;">"was appointed senior vice president"</text>
+      <text x="30" y="166" style="font-size: 11px; fill: #475569;">of &lt;T:ORG&gt;Acme Corp&lt;/T&gt;</text>
+      <text x="30" y="189" style="font-size: 10.5px; font-weight: 600; fill: #00654c;">pred [14:49] · between=True</text>
+      <rect x="20" y="218" width="224" height="60" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+      <text x="132" y="238" text-anchor="middle" style="font-size: 11.2px; font-weight: 700; fill: #174ea6;">Only exact span_at predicates</text>
+      <text x="132" y="256" text-anchor="middle" style="font-size: 10.8px; fill: #334155;">0.00% fabricated spans;</text>
+      <text x="132" y="271" text-anchor="middle" style="font-size: 10.8px; fill: #334155;">strict train-only isolation</text>
+      <text x="132" y="314" text-anchor="middle" style="font-size: 11px; font-weight: 600; fill: #475569;">Input: N_train in {250..4,000}</text>
+      <text x="132" y="334" text-anchor="middle" style="font-size: 11px; fill: #64748b;">Gold labels used only on train</text>
+    </g>
+
+    <!-- Arrow 1 -> 2 + Block 2: Mine & Score Cues -->
+    <g class="fragment" data-fragment-index="2">
+      <line x1="256" y1="193" x2="294" y2="193" stroke="#174ea6" stroke-width="2.2" marker-end="url(#p1-arr-b)"/>
+      <text x="275" y="179" text-anchor="middle" style="font-size: 10.5px; font-weight: 700; fill: #174ea6;">Zero-LLM</text>
+      <rect x="298" y="24" width="250" height="338" rx="10" fill="#eff6ff" stroke="#174ea6" stroke-width="2"/>
+      <rect x="298" y="24" width="250" height="34" rx="10" fill="#dbeafe"/>
+      <rect x="298" y="48" width="250" height="10" fill="#dbeafe"/>
+      <text x="423" y="46" text-anchor="middle" style="font-size: 13.5px; font-weight: 700; fill: #174ea6;">2. Mine Predicate Cues</text>
+      <rect x="312" y="76" width="222" height="78" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+      <text x="324" y="96" style="font-size: 11.5px; font-weight: 700; fill: #0f172a;">Extract typed cue tuple:</text>
+      <text x="324" y="116" style="font-size: 11px; font-family: var(--mono); fill: #174ea6;">(H_type, T_type, between?)</text>
+      <text x="324" y="135" style="font-size: 11px; fill: #334155;">+ 2-3 word phrases &amp; content stems</text>
+      <rect x="312" y="168" width="222" height="84" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+      <text x="324" y="189" style="font-size: 11.5px; font-weight: 700; fill: #0f172a;">Score on gold train split:</text>
+      <text x="324" y="210" style="font-size: 11.2px; fill: #334155;">support <tspan style="font-weight: 700; fill: #174ea6;">s</tspan> = match count</text>
+      <text x="324" y="229" style="font-size: 11.2px; fill: #334155;">precision <tspan style="font-weight: 700; fill: #174ea6;">p</tspan> = correct / s</text>
+      <text x="324" y="245" style="font-size: 10.5px; fill: #64748b;">(deterministic; 0 LLM calls)</text>
+      <rect x="312" y="266" width="222" height="76" rx="7" fill="#dbeafe" stroke="#174ea6" stroke-width="1.4"/>
+      <text x="423" y="287" text-anchor="middle" style="font-size: 11.5px; font-weight: 700; fill: #1e3a8a;">Acceptance Threshold</text>
+      <text x="423" y="309" text-anchor="middle" style="font-size: 12px; font-family: var(--mono); font-weight: 700; fill: #174ea6;">s &gt;= 3..5,  p &gt;= 0.85..0.90</text>
+      <text x="423" y="330" text-anchor="middle" style="font-size: 10.5px; fill: #334155;">Retain only high-precision rules</text>
+    </g>
+
+    <!-- Arrow 2 -> 3 + Block 3: Compiled L+ LocalEquivalenceSet -->
+    <g class="fragment" data-fragment-index="3">
+      <line x1="548" y1="193" x2="586" y2="193" stroke="#174ea6" stroke-width="2.2" marker-end="url(#p1-arr-b)"/>
+      <text x="567" y="179" text-anchor="middle" style="font-size: 10.5px; font-weight: 700; fill: #174ea6;">compile</text>
+
+      <rect x="590" y="24" width="256" height="338" rx="10" fill="#f0fdf4" stroke="#166534" stroke-width="2"/>
+      <rect x="590" y="24" width="256" height="34" rx="10" fill="#dcfce7"/>
+      <rect x="590" y="48" width="256" height="10" fill="#dcfce7"/>
+      <text x="718" y="46" text-anchor="middle" style="font-size: 13.5px; font-weight: 700; fill: #166534;">3. L+ LocalEquivalenceSet</text>
+      <text x="604" y="82" style="font-size: 11.5px; font-weight: 700; fill: #166534;">Compiled rules (edit cost u = 0):</text>
+      <rect x="604" y="96" width="228" height="72" rx="7" fill="#ffffff" stroke="#86efac" stroke-width="1.3"/>
+      <text x="614" y="116" style="font-size: 10.8px; font-family: var(--mono); font-weight: 700; fill: #166534;">(PER, ORG, "senior vice president")</text>
+      <text x="614" y="135" style="font-size: 10.8px; fill: #1e293b;">-&gt; per:org:title  <tspan style="font-weight: 700; fill: #166534;">25/25 (100%)</tspan></text>
+      <text x="614" y="154" style="font-size: 10.5px; fill: #64748b;">between=True · verbatim offset</text>
+      <rect x="604" y="180" width="228" height="72" rx="7" fill="#ffffff" stroke="#86efac" stroke-width="1.3"/>
+      <text x="614" y="200" style="font-size: 10.8px; font-family: var(--mono); font-weight: 700; fill: #166534;">(ORG, GPE, "was incorporated in")</text>
+      <text x="614" y="219" style="font-size: 10.8px; fill: #1e293b;">-&gt; org:gpe:formed  <tspan style="font-weight: 700; fill: #166534;">19/19 (100%)</tspan></text>
+      <text x="614" y="238" style="font-size: 10.5px; fill: #64748b;">between=True · verbatim offset</text>
+      <rect x="604" y="268" width="228" height="74" rx="7" fill="#dcfce7" stroke="#166534" stroke-width="1.4"/>
+      <text x="718" y="290" text-anchor="middle" style="font-size: 11.5px; font-weight: 700; fill: #166534;">Longest-Span Matcher</text>
+      <text x="718" y="310" text-anchor="middle" style="font-size: 10.8px; fill: #1e293b;">Checks entity types + &lt;H&gt;..&lt;T&gt; pos</text>
+      <text x="718" y="328" text-anchor="middle" style="font-size: 10.8px; fill: #1e293b;">on held-out test pair x (&lt; 0.3s total)</text>
+    </g>
+
+    <!-- Fork Arrows 3 -> 4A / 4B -->
+    <g class="fragment" data-fragment-index="4">
+      <path d="M846 132 H872 V106 H898" fill="none" stroke="#166534" stroke-width="2.2" marker-end="url(#p1-arr-g)"/>
+      <text x="873" y="96" text-anchor="middle" style="font-size: 10px; font-weight: 700; fill: #166534;">hit</text>
+      <path d="M846 254 H872 V284 H898" fill="none" stroke="#92400e" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#p1-arr-a)"/>
+      <text x="873" y="274" text-anchor="middle" style="font-size: 10px; font-weight: 700; fill: #92400e;">miss</text>
+
+      <!-- Block 4A: Zero-LLM Fast Path -->
+      <rect x="902" y="24" width="270" height="158" rx="10" fill="#eef7f2" stroke="#166534" stroke-width="2"/>
+      <text x="1037" y="50" text-anchor="middle" style="font-size: 13.5px; font-weight: 700; fill: #166534;">4A. Zero-LLM Fast Path</text>
+      <text x="1037" y="76" text-anchor="middle" style="font-size: 11.5px; fill: #1e293b;">Mints certified SpanProof term</text>
+      <text x="1037" y="96" text-anchor="middle" style="font-size: 11.5px; fill: #1e293b;">directly via span_at + refine_relation</text>
+      <rect x="920" y="112" width="234" height="52" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.3"/>
+      <text x="1037" y="133" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #166534;">0 LLM calls · 0.00% fabrication</text>
+      <text x="1037" y="152" text-anchor="middle" style="font-size: 11px; fill: #334155;">Covers 46%-50% of REFinD in 260 ms</text>
+
+      <!-- Block 4B: Unmatched Modes -->
+      <rect x="902" y="204" width="270" height="158" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+      <text x="1037" y="230" text-anchor="middle" style="font-size: 13.5px; font-weight: 700; fill: #92400e;">4B. Two Evaluation Modes</text>
+      <rect x="918" y="244" width="238" height="46" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.3"/>
+      <text x="928" y="263" style="font-size: 11.2px; font-weight: 700; fill: #92400e;">Zero-LLM Only:</text>
+      <text x="928" y="280" style="font-size: 10.8px; fill: #334155;">unmatched -&gt; NO_RELATION (0 calls)</text>
+      <rect x="918" y="300" width="238" height="48" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.3"/>
+      <text x="928" y="319" style="font-size: 11.2px; font-weight: 700; fill: #174ea6;">Hybrid Fallback:</text>
+      <text x="928" y="336" style="font-size: 10.8px; fill: #334155;">LLM runs on misses only (-35% to -57%)</text>
+    </g>
+  </svg>
+  <p class="nav"><a href="#/refind-baselines">&larr; REFinD Baselines</a> &middot; <a href="#/p1-proof-compilation-results">P1 Results &rarr;</a> &middot; <a href="#/p2-bulk-auditing">P2: Bulk Auditing</a></p>
+  <aside class="notes">P1 Algorithm and Setting: Proof-to-Code Compilation into LocalEquivalenceSet. Verified training SpanProof terms are mined at zero LLM cost for typed predicate cues (entity types, phrase/stem, between flag), filtered by support s and precision p into an L+ LocalEquivalenceSet with u=0, and executed on unseen test pairs as either a pure Zero-LLM Fast Path (<0.3s) or a Hybrid router skipping 35%-57% of LLM calls.</aside>
+</section>
+
+<section id="p1-proof-compilation-results" class="no-marks p-slide theme-p1" data-date="2026-12-10">
+  <p class="eyebrow">Corpus Dividend P1 · Empirical Results · REFinD (test_4300) &amp; BioRelFact (5-fold CV)</p>
+  <h2>P1: Proof-to-Code Compilation (Results)</h2>
   <div class="code-example">
     <table class="study-cases">
       <thead>
@@ -757,8 +1031,8 @@ Matched-compute control on openai/gpt-oss-20b (2,000 bootstrap resamples, seed 2
           <th>Dataset, Model &amp; Threshold</th>
           <th>N<sub>train</sub></th>
           <th>Rules</th>
-          <th>0-LLM Coverage</th>
-          <th>0-LLM Rel P / R / F1</th>
+          <th>Zero-LLM Coverage</th>
+          <th>Zero-LLM Rel P / R / F1</th>
           <th>Hybrid Rel F1 (vs. 0-Shot KT / Plain CoT)</th>
           <th>Runtime / Cost</th>
         </tr>
@@ -791,20 +1065,96 @@ Matched-compute control on openai/gpt-oss-20b (2,000 bootstrap resamples, seed 2
       </tbody>
     </table>
   </div>
-  <p class="note"><strong>Takeaway:</strong> At <code>N=2,000</code>, the <strong>0-LLM compiled library alone (70.07 F1 in 260 ms)</strong> beats both zero-shot Keep Track (63.27, 475 s) and Plain Quote+CoT (66.52); Hybrid scales to <strong>72.15 F1</strong> at <strong>0.79 calls / 530 tok</strong>.</p>
-  <p class="nav"><a href="#/auditability-and-t8">&larr; Auditability &amp; T8</a> &middot; <a href="#/p2-bulk-auditing">P2: Bulk Auditing &rarr;</a> &middot; <a href="#/p3-concretized-transfer">P3: Transfer</a> &middot; <a href="#/symbols-vs-icl">Symbols vs. ICL</a></p>
-  <aside class="notes">Dedicated P1 slide combining the 4-step proof-to-code compilation setting with the full REFinD learning curve and BioRelFact 5-fold CV results. At N=2,000, the 0-LLM compiled LocalEquivalenceSet resolves 50.1% of official REFinD test pairs in 260 ms at 70.07 Rel F1, beating both 0-shot Keep Track (63.27) and Plain Quote+CoT (66.52) at zero LLM calls. Under s>=5, p>=0.90 at N=4,000, Hybrid reaches 72.15 Rel F1 while averaging only 0.79 LLM calls and 530 tokens per pair.</aside>
+  <p class="note"><strong>Takeaway:</strong> At <code>N=2,000</code>, the <strong>Zero-LLM compiled library alone (70.07 F1 in 260 ms)</strong> beats both zero-shot Keep Track (63.27, 475 s) and Plain Quote+CoT (66.52); Hybrid scales to <strong>72.15 F1</strong> at <strong>0.79 calls / 530 tok</strong> with <strong>0.00%</strong> fabrication.</p>
+  <p class="nav"><a href="#/p1-proof-compilation">&larr; P1 Algorithm &amp; Setting</a> &middot; <a href="#/p2-bulk-auditing">P2: Bulk Auditing &rarr;</a> &middot; <a href="#/p3-concretized-transfer">P3: Transfer</a> &middot; <a href="#/symbols-vs-icl">Symbols vs. ICL</a></p>
+  <aside class="notes">P1 Results across REFinD test_4300 and BioRelFact 5-fold CV. At N=2,000, the Zero-LLM compiled LocalEquivalenceSet resolves 50.1% of official REFinD test pairs in 260 ms at 70.07 Rel F1, beating both 0-shot Keep Track (63.27) and Plain Quote+CoT (66.52) at zero LLM calls. Under s>=5, p>=0.90 at N=4,000, Hybrid reaches 72.15 Rel F1 while averaging only 0.79 LLM calls and 530 tokens per pair.</aside>
 </section>
 
 <section id="p2-bulk-auditing" class="no-marks p-slide theme-p2" data-date="2026-12-10">
-  <p class="eyebrow">Corpus Dividend P2 · Lemma-Level Bulk Auditing &amp; Patching · $0 marginal LLM cost</p>
-  <h2>P2: Auditing K proof lemmas once to certify or patch hundreds</h2>
-  <p class="p-split-pill"><strong>Why black-box LLMs cannot do this:</strong> Free-text CoTs must be read one prediction at a time; typed <code>SpanProof</code> lemmas cluster cleanly by exact predicate surface.</p>
-  <div class="p-step-rail cols-3">
-    <div class="p-step"><b>1. Cluster by Recurring Predicate Cue</b>Group training <code>SpanProof</code>s by recurring predicate phrase + entity types + relation (same mined cues as P1), and rank clusters by frequency.</div>
-    <div class="p-step"><b>2. Human Curator Audits Top K Once</b>Inspect each top-<code>K</code> lemma (<code>K in {10..50}</code>) <em>once</em>: tag high-precision patterns <strong>Approve (<code>L+</code>)</strong> and error-prone triggers (<code>p &lt;= 0.25</code>) <strong>Revoke (<code>L-</code>)</strong>.</div>
-    <div class="p-step"><b>3. Bulk Replay on Test Set ($0)</b>Deterministically certify every held-out prediction matching <code>L+</code> and flip every prediction backed by <code>L-</code> to <code>NO_RELATION</code> (<strong>0 LLM re-runs</strong>).</div>
-  </div>
+  <p class="eyebrow">Corpus Dividend P2 · Algorithm &amp; Setting · Zero-LLM marginal cost</p>
+  <h2>P2: Lemma-Level Bulk Auditing &amp; Patching (Algorithm &amp; Setting)</h2>
+  <p class="p-split-pill"><strong>Why black-box LLMs cannot do this:</strong> Free-text CoTs must be read one prediction at a time; typed <code>SpanProof</code> terms cluster cleanly by exact predicate surface.</p>
+  <svg class="p-diag-svg" viewBox="0 0 1180 390" role="img" aria-label="P2 Lemma-Level Bulk Auditing block diagram: training SpanProof terms cluster by recurring predicate cue, a human curator audits the top K lemmas once into approved L+ and revoked L-, and Zero-LLM bulk replay certifies or patches hundreds of held-out predictions">
+    <defs>
+      <marker id="p2-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#166534"/></marker>
+      <marker id="p2-arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#b91c1c"/></marker>
+      <marker id="p2-arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#334155"/></marker>
+    </defs>
+
+    <!-- Block 1: Cluster by Recurring Predicate Cue -->
+    <g>
+      <rect x="8" y="24" width="330" height="338" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.8"/>
+      <rect x="8" y="24" width="330" height="34" rx="10" fill="#e2e8f0"/>
+      <rect x="8" y="48" width="330" height="10" fill="#e2e8f0"/>
+      <text x="173" y="46" text-anchor="middle" style="font-size: 13.5px; font-weight: 700; fill: #0f172a;">1. Cluster Proof Terms by Cue</text>
+      <text x="24" y="82" style="font-size: 11.8px; fill: #334155;">Group training SpanProofs by exact</text>
+      <text x="24" y="100" style="font-size: 11.5px; font-family: var(--mono); font-weight: 700; fill: #174ea6;">(entity_types, predicate_cue, rel)</text>
+      <rect x="22" y="118" width="302" height="66" rx="7" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+      <text x="34" y="139" style="font-size: 11.2px; font-weight: 700; fill: #166534;">Cluster #1 (n=62): "chief executive officer"</text>
+      <text x="34" y="158" style="font-size: 10.8px; fill: #334155;">(PER, ORG) -&gt; per:org:title · crisp trigger</text>
+      <text x="34" y="174" style="font-size: 10.4px; fill: #166534;">high training precision</text>
+      <rect x="22" y="196" width="302" height="66" rx="7" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+      <text x="34" y="217" style="font-size: 11.2px; font-weight: 700; fill: #b91c1c;">Cluster #7 (n=29): "agreement with"</text>
+      <text x="34" y="236" style="font-size: 10.8px; fill: #334155;">(ORG, ORG) -&gt; subsidiary_of · false cue</text>
+      <text x="34" y="252" style="font-size: 10.4px; fill: #b91c1c;">error-prone / poisoned cluster (p &lt;= 0.25)</text>
+      <rect x="22" y="276" width="302" height="66" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="173" y="302" text-anchor="middle" style="font-size: 11.5px; font-weight: 700; fill: #0f172a;">Rank clusters by corpus frequency</text>
+      <text x="173" y="324" text-anchor="middle" style="font-size: 11px; fill: #475569;">Select Top-K lemmas (K in {10..50})</text>
+    </g>
+
+    <!-- Arrow 1 -> 2 -->
+    <line x1="338" y1="193" x2="394" y2="193" stroke="#334155" stroke-width="2.2" marker-end="url(#p2-arr-s)"/>
+    <text x="366" y="179" text-anchor="middle" style="font-size: 10.5px; font-weight: 700; fill: #334155;">Top K</text>
+
+    <!-- Block 2: Single Curator Audit Pass -->
+    <g class="fragment" data-fragment-index="1">
+      <rect x="398" y="24" width="320" height="338" rx="10" fill="#f0fdf4" stroke="#166534" stroke-width="2"/>
+      <rect x="398" y="24" width="320" height="34" rx="10" fill="#dcfce7"/>
+      <rect x="398" y="48" width="320" height="10" fill="#dcfce7"/>
+      <text x="558" y="46" text-anchor="middle" style="font-size: 13.5px; font-weight: 700; fill: #166534;">2. Human Curator Audits K Once</text>
+      <text x="558" y="84" text-anchor="middle" style="font-size: 11.8px; fill: #1e293b;">Inspect each recurring lemma <tspan style="font-weight: 700;">once</tspan></text>
+      <text x="558" y="102" text-anchor="middle" style="font-size: 11.2px; fill: #475569;">(instead of reading 600+ individual outputs)</text>
+      <rect x="416" y="124" width="284" height="94" rx="8" fill="#ffffff" stroke="#166534" stroke-width="1.8"/>
+      <text x="558" y="148" text-anchor="middle" style="font-size: 13px; font-weight: 700; fill: #166534;">Approve -&gt; L+</text>
+      <text x="558" y="170" text-anchor="middle" style="font-size: 11.2px; fill: #334155;">Verified high-precision predicate cue</text>
+      <text x="558" y="190" text-anchor="middle" style="font-size: 10.8px; fill: #166534;">Trusted for bulk certification</text>
+      <rect x="416" y="236" width="284" height="94" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="1.8"/>
+      <text x="558" y="260" text-anchor="middle" style="font-size: 13px; font-weight: 700; fill: #b91c1c;">Revoke -&gt; L-</text>
+      <text x="558" y="282" text-anchor="middle" style="font-size: 11.2px; fill: #334155;">Poisoned / error-prone trigger (p &lt;= 0.25)</text>
+      <text x="558" y="302" text-anchor="middle" style="font-size: 10.8px; fill: #b91c1c;">Marked for deterministic revocation</text>
+    </g>
+
+    <!-- Fork Arrows 2 -> 3A / 3B -->
+    <g class="fragment" data-fragment-index="2">
+      <line x1="718" y1="170" x2="800" y2="108" stroke="#166534" stroke-width="2.4" marker-end="url(#p2-arr-g)"/>
+      <text x="758" y="120" text-anchor="middle" style="font-size: 10.5px; font-weight: 700; fill: #166534;">L+ replay</text>
+      <line x1="718" y1="282" x2="800" y2="282" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#p2-arr-r)"/>
+      <text x="758" y="268" text-anchor="middle" style="font-size: 10.5px; font-weight: 700; fill: #b91c1c;">L- patch</text>
+
+      <!-- Block 3A: Bulk Certify -->
+      <rect x="804" y="24" width="368" height="156" rx="10" fill="#eef7f2" stroke="#166534" stroke-width="2"/>
+      <text x="988" y="50" text-anchor="middle" style="font-size: 13.5px; font-weight: 700; fill: #166534;">3A. Zero-LLM Bulk Certification (L+)</text>
+      <text x="988" y="76" text-anchor="middle" style="font-size: 11.5px; fill: #1e293b;">Every held-out prediction matching L+ is certified</text>
+      <rect x="824" y="94" width="328" height="68" rx="7" fill="#ffffff" stroke="#86efac" stroke-width="1.4"/>
+      <text x="988" y="118" text-anchor="middle" style="font-size: 12.2px; font-weight: 700; fill: #166534;">61x-67x amplification (REFinD) · 12x-24x (BioRelFact)</text>
+      <text x="988" y="142" text-anchor="middle" style="font-size: 11.2px; fill: #334155;">Up to 88.9%-93.1% held-out precision · 0 LLM re-runs</text>
+
+      <!-- Block 3B: Bulk Patch -->
+      <rect x="804" y="206" width="368" height="156" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+      <text x="988" y="232" text-anchor="middle" style="font-size: 13.5px; font-weight: 700; fill: #b91c1c;">3B. Zero-LLM Poisoned-Cluster Patch (L-)</text>
+      <text x="988" y="258" text-anchor="middle" style="font-size: 11.5px; fill: #1e293b;">Deterministically flips L- backed predictions to NO_RELATION</text>
+      <rect x="824" y="276" width="328" height="68" rx="7" fill="#ffffff" stroke="#fca5a5" stroke-width="1.4"/>
+      <text x="988" y="300" text-anchor="middle" style="font-size: 12.2px; font-weight: 700; fill: #b91c1c;">Removes up to 285 FPs at 79.0% patch precision</text>
+      <text x="988" y="324" text-anchor="middle" style="font-size: 11.2px; fill: #334155;">+5.1 to +5.7pp held-out Rel P · 0 LLM re-runs</text>
+    </g>
+  </svg>
+  <p class="nav"><a href="#/p1-proof-compilation-results">&larr; P1 Results</a> &middot; <a href="#/p2-bulk-auditing-results">P2 Results &rarr;</a> &middot; <a href="#/p3-concretized-transfer">P3: Transfer</a></p>
+  <aside class="notes">P2 Algorithm and Setting: Lemma-Level Bulk Auditing and Poisoned-Cluster Patching. Training SpanProof terms cluster by exact predicate surface and entity types. A human curator inspects the top K recurring lemmas once, approving reliable patterns into L+ and revoking poisoned triggers into L-. Zero-LLM replay then bulk-certifies hundreds of held-out predictions and strips false positives without a single LLM re-run.</aside>
+</section>
+
+<section id="p2-bulk-auditing-results" class="no-marks p-slide theme-p2" data-date="2026-12-10">
+  <p class="eyebrow">Corpus Dividend P2 · Empirical Results · REFinD (test_4300) &amp; BioRelFact (5-fold CV)</p>
+  <h2>P2: Lemma-Level Bulk Auditing &amp; Patching (Results)</h2>
   <div class="code-example">
     <table class="study-cases">
       <thead>
@@ -870,19 +1220,105 @@ Matched-compute control on openai/gpt-oss-20b (2,000 bootstrap resamples, seed 2
     </table>
   </div>
   <p class="note"><strong>Takeaway:</strong> Auditing just <strong>10 lemmas</strong> covers <strong>123-237 BioRelFact</strong> (12x-24x) and <strong>612-673 REFinD</strong> (61x-67x) test predictions at up to <strong>88.9%-93.1% precision</strong>, while revoking poisoned lemmas removes up to <strong>285 FPs at 79.0% patch precision</strong> with 0 LLM calls.</p>
-  <p class="nav"><a href="#/p1-proof-compilation">&larr; P1: Compilation</a> &middot; <a href="#/p3-concretized-transfer">P3: Transfer &amp; Span-IoU &rarr;</a> &middot; <a href="#/symbols-vs-icl">Symbols vs. ICL</a></p>
-  <aside class="notes">Dedicated P2 slide detailing the 3-step lemma-level bulk auditing and $0 poisoned-cluster revocation setting. Instead of reading predictions one by one, a curator audits the top K recurring typed lemmas once, achieving 61.2x-67.3x audit amplification on REFinD and 12.3x-23.7x on BioRelFact, certifying predictions at up to 88.9%-93.1% held-out precision and deterministically stripping up to 285 false positives at 79.0% patch precision with zero LLM re-runs.</aside>
+  <p class="nav"><a href="#/p2-bulk-auditing">&larr; P2 Algorithm &amp; Setting</a> &middot; <a href="#/p3-concretized-transfer">P3: Transfer &amp; Span-IoU &rarr;</a> &middot; <a href="#/symbols-vs-icl">Symbols vs. ICL</a></p>
+  <aside class="notes">P2 Results across REFinD test_4300 and BioRelFact 5-fold CV. Auditing top-10 recurring typed lemmas achieves 61.2x-67.3x audit amplification on REFinD and 12.3x-23.7x on BioRelFact, certifying predictions at up to 88.9%-93.1% held-out precision and deterministically stripping up to 285 false positives at 79.0% patch precision with zero LLM re-runs.</aside>
 </section>
 
 <section id="p3-concretized-transfer" class="no-marks p-slide theme-p3" data-date="2026-12-10">
-  <p class="eyebrow">Corpus Dividend P3 · Teacher-to-Student Symbolic Transfer &amp; Span-IoU · 0 fine-tuning</p>
-  <h2>P3: Transferring a teacher's proof library to 7B-8B students</h2>
+  <p class="eyebrow">Corpus Dividend P3 · Algorithm &amp; Setting · 0 fine-tuning, 0 prompt bloat</p>
+  <h2>P3: Symbolic Transfer &amp; Span-IoU Consensus (Algorithm &amp; Setting)</h2>
   <p class="p-split-pill"><strong>Portable symbolic artifact:</strong> Teacher's compiled <code>(L+, L-)</code> transfers across models with <strong>0 gradient updates</strong>, <strong>0 prompt bloat</strong>, and <strong>0.00% fabrication</strong>.</p>
-  <div class="p-step-rail cols-3">
-    <div class="p-step"><b>1. Freeze Teacher Library</b>Export <code>gpt-oss-20b</code>'s leak-free compiled <code>(L+, L-)</code> from <code>train_4000</code> (REFinD) or 5-fold CV (BioRelFact).</div>
-    <div class="p-step"><b>2. Apply to 7B-8B Students</b><em>Stratify</em> student proofs (<code>L+</code> vs. <code>L-</code>); run <strong>Fast-Path-First</strong> (<code>s&gt;=5, p&gt;=0.90</code> fires <code>L+</code> first to skip <strong>46%</strong> of student LLM calls, runs student on the rest, revokes <code>L-</code>) or post-hoc 0-call rescue.</div>
-    <div class="p-step"><b>3. Cross-Model Span-IoU</b>When two independent models predict the <em>same relation label</em>, check if their certified predicate spans overlap (<code>IoU &gt; 0</code> vs. <code>IoU = 0</code>).</div>
-  </div>
+  <svg class="p-diag-svg" viewBox="0 0 1180 390" role="img" aria-label="P3 Teacher-to-Student Symbolic Transfer and Cross-Model Span-IoU block diagram: frozen gpt-oss-20b library (L+, L-) transfers to 7B-8B students via Fast-Path-First routing skipping 46% of calls, while cross-model Span-IoU checks predicate overlap among label-agreeing models">
+    <defs>
+      <marker id="p3-arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#6b338a"/></marker>
+      <marker id="p3-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#166534"/></marker>
+      <marker id="p3-arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#174ea6"/></marker>
+    </defs>
+
+    <!-- TOP LANE: Teacher-to-Student Transfer -->
+    <rect x="6" y="10" width="1168" height="218" rx="12" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.6"/>
+    <text x="22" y="32" style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; fill: #6b338a;">A. Teacher-to-Student Concretized Reasoning Transfer (0 fine-tuning)</text>
+
+    <!-- Teacher Frozen Library -->
+    <g>
+      <rect x="22" y="46" width="268" height="164" rx="9" fill="#ffffff" stroke="#6b338a" stroke-width="2"/>
+      <rect x="22" y="46" width="268" height="30" rx="9" fill="#f3e8ff"/>
+      <rect x="22" y="66" width="268" height="10" fill="#f3e8ff"/>
+      <text x="156" y="66" text-anchor="middle" style="font-size: 12.5px; font-weight: 700; fill: #6b338a;">1. Freeze Teacher Library</text>
+      <text x="156" y="98" text-anchor="middle" style="font-size: 11.8px; font-weight: 700; fill: #0f172a;">Teacher: gpt-oss-20b</text>
+      <text x="156" y="118" text-anchor="middle" style="font-size: 11px; fill: #334155;">Export leak-free compiled (L+, L-)</text>
+      <text x="156" y="136" text-anchor="middle" style="font-size: 10.6px; fill: #475569;">REFinD train_4000 or BioRelFact CV</text>
+      <rect x="38" y="152" width="236" height="44" rx="6" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.2"/>
+      <text x="156" y="170" text-anchor="middle" style="font-size: 10.8px; font-family: var(--mono); font-weight: 700; fill: #6b338a;">L+ (s&gt;=5, p&gt;=0.90) · L- (p&lt;=0.25)</text>
+      <text x="156" y="187" text-anchor="middle" style="font-size: 10.4px; fill: #475569;">Portable rules, 0 model weights</text>
+    </g>
+
+    <!-- Arrow Teacher -> Student Router -->
+    <g class="fragment" data-fragment-index="1">
+      <line x1="290" y1="128" x2="352" y2="128" stroke="#6b338a" stroke-width="2.2" marker-end="url(#p3-arr-p)"/>
+      <text x="321" y="114" text-anchor="middle" style="font-size: 10px; font-weight: 700; fill: #6b338a;">export</text>
+      <text x="321" y="146" text-anchor="middle" style="font-size: 9.8px; fill: #64748b;">0 grad</text>
+
+      <!-- Student Fast-Path-First Router -->
+      <rect x="356" y="46" width="388" height="164" rx="9" fill="#ffffff" stroke="#174ea6" stroke-width="2"/>
+      <rect x="356" y="46" width="388" height="30" rx="9" fill="#dbeafe"/>
+      <rect x="356" y="66" width="388" height="10" fill="#dbeafe"/>
+      <text x="550" y="66" text-anchor="middle" style="font-size: 12.5px; font-weight: 700; fill: #174ea6;">2. Apply to 7B-8B Student (Qwen3-8B / Qwen2.5-7B)</text>
+      <rect x="372" y="88" width="356" height="50" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+      <text x="384" y="108" style="font-size: 11.2px; font-weight: 700; fill: #166534;">Fast-Path-First (L+ hit -&gt; 46% of pairs):</text>
+      <text x="384" y="126" style="font-size: 10.8px; fill: #334155;">Fire teacher L+ directly -&gt; skip student LLM (0 calls, 0.00% fab)</text>
+      <rect x="372" y="148" width="356" height="50" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+      <text x="384" y="168" style="font-size: 11.2px; font-weight: 700; fill: #174ea6;">Misses + Post-Hoc Stratification:</text>
+      <text x="384" y="186" style="font-size: 10.8px; fill: #334155;">Run 7B-8B student Keep Track; revoke L- matches (+52-57pp gap)</text>
+    </g>
+
+    <!-- Arrow Router -> Transfer Output -->
+    <g class="fragment" data-fragment-index="1">
+      <line x1="744" y1="128" x2="800" y2="128" stroke="#166534" stroke-width="2.2" marker-end="url(#p3-arr-g)"/>
+      <rect x="804" y="46" width="352" height="164" rx="9" fill="#eef7f2" stroke="#166534" stroke-width="2"/>
+      <text x="980" y="76" text-anchor="middle" style="font-size: 13px; font-weight: 700; fill: #166534;">3. Upgraded 7B-8B Student Output</text>
+      <text x="980" y="106" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #0f172a;">+10.2 to +10.8 F1 on REFinD</text>
+      <text x="980" y="128" text-anchor="middle" style="font-size: 11.2px; fill: #334155;">Skips 46% of student LLM calls (670-865 tok)</text>
+      <text x="980" y="150" text-anchor="middle" style="font-size: 11.2px; fill: #166534;">Beats student Plain CoT AND 20B teacher 0-shot</text>
+      <text x="980" y="176" text-anchor="middle" style="font-size: 10.8px; fill: #475569;">5/5 BioRelFact students improve at 0 calls</text>
+    </g>
+
+    <!-- BOTTOM LANE: Cross-Model Span-IoU Consensus -->
+    <g class="fragment" data-fragment-index="2">
+      <rect x="6" y="242" width="1168" height="138" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+      <text x="22" y="264" style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; fill: #174ea6;">B. Cross-Model Span-IoU Witness Consensus (0 extra LLM calls)</text>
+
+      <rect x="22" y="278" width="268" height="88" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+      <text x="156" y="302" text-anchor="middle" style="font-size: 11.8px; font-weight: 700; fill: #0f172a;">Two Independent Models Agree</text>
+      <text x="156" y="324" text-anchor="middle" style="font-size: 11px; fill: #334155;">Model A: label r, pred [s_A:e_A]</text>
+      <text x="156" y="344" text-anchor="middle" style="font-size: 11px; fill: #334155;">Model B: label r, pred [s_B:e_B]</text>
+
+      <line x1="290" y1="322" x2="352" y2="322" stroke="#174ea6" stroke-width="2" marker-end="url(#p3-arr-b)"/>
+
+      <rect x="356" y="278" width="260" height="88" rx="8" fill="#eff6ff" stroke="#174ea6" stroke-width="1.6"/>
+      <text x="486" y="302" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #174ea6;">Compare Certified Spans</text>
+      <text x="486" y="326" text-anchor="middle" style="font-size: 12px; font-family: var(--mono); font-weight: 700; fill: #0f172a;">Span-IoU([s_A:e_A], [s_B:e_B])</text>
+      <text x="486" y="348" text-anchor="middle" style="font-size: 10.6px; fill: #475569;">Check whether both cite the same words</text>
+
+      <line x1="616" y1="306" x2="672" y2="296" stroke="#166534" stroke-width="2" marker-end="url(#p3-arr-g)"/>
+      <line x1="616" y1="338" x2="672" y2="348" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#p3-arr-b)"/>
+
+      <rect x="676" y="274" width="480" height="44" rx="7" fill="#eef7f2" stroke="#166534" stroke-width="1.6"/>
+      <text x="690" y="295" style="font-size: 11.5px; font-weight: 700; fill: #166534;">Span-IoU &gt; 0 (overlapping witness):</text>
+      <text x="690" y="311" style="font-size: 10.8px; fill: #1e293b;">Higher precision on 10 / 10 model pairs (+9.2 to +14.3pp BioRelFact, +2.3 to +3.2pp REFinD)</text>
+
+      <rect x="676" y="324" width="480" height="44" rx="7" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.3"/>
+      <text x="690" y="345" style="font-size: 11.5px; font-weight: 700; fill: #475569;">Span-IoU = 0 (disjoint spans despite same label):</text>
+      <text x="690" y="361" style="font-size: 10.8px; fill: #475569;">Signals shaky / spurious agreement -&gt; lower precision, prioritize for curator audit</text>
+    </g>
+  </svg>
+  <p class="nav"><a href="#/p2-bulk-auditing-results">&larr; P2 Results</a> &middot; <a href="#/p3-concretized-transfer-results">P3 Results &rarr;</a> &middot; <a href="#/symbols-vs-icl">Symbols vs. ICL</a></p>
+  <aside class="notes">P3 Algorithm and Setting: Teacher-to-Student Symbolic Transfer and Cross-Model Span-IoU Witness Consensus. Exporting gpt-oss-20b's frozen compiled (L+, L-) library lets 7B-8B students run Fast-Path-First (skipping 46% of calls) and revoke poisoned patterns with zero fine-tuning. Separately, comparing certified predicate spans via Span-IoU when two models agree on a label separates genuine shared evidence from spurious agreement at zero extra LLM calls.</aside>
+</section>
+
+<section id="p3-concretized-transfer-results" class="no-marks p-slide theme-p3" data-date="2026-12-10">
+  <p class="eyebrow">Corpus Dividend P3 · Empirical Results · REFinD (test_4300) &amp; BioRelFact (5-fold CV)</p>
+  <h2>P3: Symbolic Transfer &amp; Span-IoU Consensus (Results)</h2>
   <div class="code-example">
     <table class="study-cases">
       <thead>
@@ -890,7 +1326,7 @@ Matched-compute control on openai/gpt-oss-20b (2,000 bootstrap resamples, seed 2
           <th>Transfer / Consensus Setting</th>
           <th>Student Base F1</th>
           <th>L+ vs. L- Precision Stratification</th>
-          <th>Post-Hoc 0-Call F1</th>
+          <th>Post-Hoc Zero-LLM F1</th>
           <th>Fast-Path-First F1 (Test Cost)</th>
         </tr>
       </thead>
@@ -923,9 +1359,9 @@ Matched-compute control on openai/gpt-oss-20b (2,000 bootstrap resamples, seed 2
       </tbody>
     </table>
   </div>
-  <p class="note"><strong>Takeaway:</strong> Symbolic transfer lifts 7B-8B students by <strong>+10.18 to +10.79 F1</strong> on REFinD while skipping <strong>46% of student LLM calls</strong>, and beats both students' Plain CoT and the 20B teacher's own zero-shot score (66.52).</p>
-  <p class="nav"><a href="#/p2-bulk-auditing">&larr; P2: Bulk Auditing</a> &middot; <a href="#/symbols-vs-icl">Symbols vs. 4 ICL Paradigms &rarr;</a> &middot; <a href="archive.html">Prior iterations archive</a></p>
-  <aside class="notes">Dedicated P3 slide covering teacher-to-student concretized reasoning transfer and cross-model Span-IoU witness consensus. Freezing gpt-oss-20b's compiled library (L+, L-) stratifies 7B-8B student precision by +51.7pp to +56.9pp on REFinD and +21.2pp to +31.8pp on BioRelFact. Running Fast-Path-First (s>=5, p>=0.90) skips 46% of student LLM calls while lifting Qwen3-8B to 72.52 F1 and Qwen2.5-7B to 69.49 F1. Across both domains, Span-IoU > 0 wins 10 out of 10 model pairs among label-agreeing predictions.</aside>
+  <p class="note"><strong>Takeaway:</strong> Symbolic transfer lifts 7B-8B students by <strong>+10.18 to +10.79 F1</strong> on REFinD while skipping <strong>46% of student LLM calls</strong>, beating both students' Plain CoT and the 20B teacher's own zero-shot score (66.52).</p>
+  <p class="nav"><a href="#/p3-concretized-transfer">&larr; P3 Algorithm &amp; Setting</a> &middot; <a href="#/symbols-vs-icl">Symbols vs. 4 ICL Paradigms &rarr;</a> &middot; <a href="archive.html">Prior iterations archive</a></p>
+  <aside class="notes">P3 Results covering teacher-to-student concretized reasoning transfer and cross-model Span-IoU witness consensus. Freezing gpt-oss-20b's compiled library (L+, L-) stratifies 7B-8B student precision by +51.7pp to +56.9pp on REFinD and +21.2pp to +31.8pp on BioRelFact. Running Fast-Path-First (s>=5, p>=0.90) skips 46% of student LLM calls while lifting Qwen3-8B to 72.52 F1 and Qwen2.5-7B to 69.49 F1. Across both domains, Span-IoU > 0 wins 10 out of 10 model pairs among label-agreeing predictions.</aside>
 </section>
 
 <section id="symbols-vs-icl" class="no-marks" data-date="2026-12-10">
@@ -1165,34 +1601,34 @@ Wrong positive sibling (same pairs as FN #2)        52 (26.1%) [48+ 4]    39 (28
 </section>
 
 <section id="future-typed-boundaries" class="no-marks walk-slide" data-date="2026-12-10">
-  <p class="eyebrow">December 10, 2026 · Open problems &amp; next directions · Section 7 &amp; 7.1</p>
+  <p class="eyebrow">December 10, 2026 · Open problems &amp; next directions · Sections 5.5.5, 6 &amp; 8</p>
   <h2>Open problems &amp; next directions</h2>
-  <p class="definitions">Building on the domain-agnostic 3-stage core, our H100 Section 7.1 prototype, and P1-P3 corpus proof compilation, three open research directions remain:</p>
+  <p class="definitions">Building on the domain-agnostic 3-stage core, P1-P3 proof compilation, and our multi-hop Recursive Keep Track (RKT) prototype, three open research directions remain:</p>
   <div class="code-example">
     <table class="study-cases">
       <thead><tr><th>Open direction</th><th>What we prototyped / verified</th><th>Remaining research challenge</th></tr></thead>
       <tbody>
         <tr class="fragment" data-fragment-index="1">
-          <td><strong>Typed discourse &amp; graph output</strong><br><span class="muted"><code>Connectivity</code> &amp; <code>list[Relation]</code></span></td>
-          <td>Prototyped on H100 (BioRelFact 47 cross-sentence pairs + 162 multi-pair sentences / 358 pairs): <strong>4.2x to 4.8x</strong> fewer multi-pair pTok, <strong>-36% to -52%</strong> calls, and <strong>-65% to -73%</strong> cross-sentence FPs via <code>RepeatedEntity</code>.</td>
-          <td>High-recall single-pass batched graph extraction and cross-sentence anaphora bridging (<code>0/47</code> <code>CrossClauseBridge</code> proposals grounded in v1).</td>
+          <td><strong>Multi-hop &amp; framed proof terms</strong><br><span class="muted">RKT: <code>FrameProof</code>, <code>SpanLinkProof</code>, <code>Select<sup>Label</sup></code></span></td>
+          <td>Section 6 RKT + Section 8.1 <code>Connectivity</code> / <code>list[Relation]</code>: typed <code>FrameProof</code> clause framing, blind <code>SpanLinkProof</code> alias certification, and Stage-0-label-erased <code>Select<sup>Label</sup></code> (cutting cross-sentence FPs <strong>-65% to -73%</strong> &amp; multi-pair pTok <strong>4.2x-4.8x</strong>).</td>
+          <td>Backport label-erased <code>Select<sup>Label</sup></code> + <code>FrameProof</code> to close zero-shot REFinD precision/recall gaps, and close remaining multi-hop recall gaps at 0.00% fabrication.</td>
         </tr>
         <tr class="fragment" data-fragment-index="2">
-          <td><strong>Cross-domain epistemic proofs</strong><br><span class="muted"><code>CommitmentProof</code> beyond BioRelFact</span></td>
-          <td>REFinD validates pure relation extraction and P1-P3 compilation on SEC filings (<code>31,800</code> runs, <code>0</code> fails), but annotates no facticity labels.</td>
-          <td>Evaluate post-triplet <code>CommitmentProof</code> + DAG reuse on legal / clinical uncertainty corpora and measure multi-seed variance.</td>
+          <td><strong>Cross-domain epistemic proof terms</strong><br><span class="muted"><code>CommitmentProof</code> beyond BioRelFact</span></td>
+          <td>REFinD validates pure relation extraction and P1-P3 compilation on SEC filings (<code>31,800</code> runs, <code>0</code> fails), but annotates no facticity labels; RKT extends commitment propagation via a graded provenance semiring.</td>
+          <td>Evaluate post-triplet <code>CommitmentProof</code> + subterm reuse on facticity-annotated legal / clinical uncertainty corpora and measure multi-seed variance.</td>
         </tr>
         <tr class="fragment" data-fragment-index="3">
-          <td><strong>Richer symbolic compilation &amp; harness</strong><br><span class="muted"><code>LocalEquivalenceSet</code> &amp; effect runtime</span></td>
-          <td>Compiled n-gram/stem lemmas reach <strong>70.07</strong> 0-LLM F1 on REFinD (<strong>72.15</strong> hybrid); factored-out runtime achieves <code>0 / 53,000+</code> open-model failures.</td>
-          <td>Synthesize compositional multi-hop symbolic rules and benchmark the standalone effect harness on security (<code>AgentDojo</code>) &amp; math search (<code>Game-of-24</code>).</td>
+          <td><strong>Richer Zero-LLM compilation &amp; harness</strong><br><span class="muted"><code>LocalEquivalenceSet</code> &amp; effect runtime</span></td>
+          <td>Levels 1-4 proof mining (lexicons, dependency paths, anti-unified macros, span embeddings) lifts standalone REFinD <strong>Zero-LLM</strong> F1 to <strong>72.68</strong> (<strong>73.06</strong> hybrid, skipping 52.7% of calls); runtime hits <code>0 / 53,000+</code> open-model fails.</td>
+          <td>Synthesize compositional multi-hop symbolic rules and benchmark the standalone algebraic-effect harness on security (<code>AgentDojo</code>) &amp; search (<code>Game-of-24</code>).</td>
         </tr>
       </tbody>
     </table>
   </div>
-  <p class="note fragment" data-fragment-index="4">Together, these extensions lift lexical grounding, schema typing, epistemic commitment, discourse connectivity, and corpus-level symbolic compilation onto one unified, verifiable program type.</p>
+  <p class="note fragment" data-fragment-index="4">Together, these extensions lift lexical grounding, schema typing, epistemic commitment, contextual framing, discourse connectivity, and Zero-LLM symbolic compilation onto one unified, verifiable proof term.</p>
   <p class="nav"><a href="archive.html#/research-map">Prior iterations archive</a></p>
-  <aside class="notes">Current open problems and next directions matching Section 7 and Section 7.1 of KEEP_TRACK_PAPER_V2. First, our H100 prototype of typed Connectivity (SameClause | RepeatedEntity | CrossClauseBridge) and sentence-level list[Relation] graphs cut multi-pair prompt tokens 4.2x-4.8x, calls 36%-52%, and cross-sentence FPs 65%-73%, while high-recall multi-pair graph synthesis and cross-clause anaphora bridging remain open problems. Second, extending post-triplet CommitmentProof evaluation beyond BioRelFact to facticity-annotated legal or clinical corpora. Third, synthesizing richer compositional symbolic rules beyond n-gram/stem LocalEquivalenceSet lemmas and benchmarking our factored-out effect-handler runtime on AgentDojo and Game-of-24.</aside>
+  <aside class="notes">Current open problems and next directions matching Sections 5.5.5, 6, and 8 of KEEP_TRACK_PAPER_V2. First, multi-hop Recursive Keep Track (RKT) introduces FrameProof contextual framing, blind SpanLinkProof alias certification, and Stage-0-label-erased Select^Label alongside Section 8.1 Connectivity/list[Relation] graphs; backporting Select^Label and FrameProof directly addresses zero-shot REFinD precision (label confirmation bias on 7B) and recall (long clause prefixes). Second, extending post-triplet CommitmentProof and subterm reuse beyond BioRelFact to facticity-annotated legal/clinical corpora. Third, Levels 1-4 Zero-LLM proof mining already lifts standalone REFinD Zero-LLM F1 from 70.07 to 72.68 (73.06 hybrid), pointing toward compositional multi-hop symbolic rules and standalone effect-harness benchmarks on AgentDojo and Game-of-24.</aside>
 </section>
 
 
@@ -1219,7 +1655,7 @@ Wrong positive sibling (same pairs as FN #2)        52 (26.1%) [48+ 4]    39 (28
     sections: [
       ['source-support', '1 / 3 · Problem & Language'],
       ['verified-bilateral-q2-flow', '2 / 3 · Method & Proofs'],
-      ['open-models-flagship', '3 / 3 · Results & Compilation'],
+      ['benchmark-biorelfact', '3 / 3 · Results & Compilation'],
     ],
   });
 </script>
