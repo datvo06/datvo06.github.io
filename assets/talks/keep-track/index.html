@@ -172,6 +172,13 @@
     #symbols-vs-icl table.study-cases th, #symbols-vs-icl table.study-cases td { padding: 4px 6px; }
     #auditability-and-t8 table.study-cases td:not(:first-child) { white-space: nowrap; font-variant-numeric: tabular-nums; }
     #auditability-and-t8 .note { margin: 0.14em 0 0; font-size: 0.46em; line-height: 1.28; }
+    #harness-baselines h2 { margin-bottom: 0.08em; }
+    #harness-baselines table.study-cases { font-size: 0.42em; line-height: 1.18; margin: 0.10em 0; width: 100%; }
+    #harness-baselines table.study-cases th, #harness-baselines table.study-cases td { padding: 3.5px 5.5px; }
+    #harness-baselines table.study-cases td:not(:nth-last-child(7)) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    #harness-baselines table.study-cases tr.grp-start td { border-top: 2px solid #cbd5e1; }
+    #harness-baselines table.study-cases tr.kt-row { background: #eff6ff; }
+    #harness-baselines .note { margin: 0.14em 0 0; font-size: 0.45em; line-height: 1.28; }
     #symbols-vs-icl .note { margin: 0.16em 0 0; font-size: 0.47em; line-height: 1.30; }
     #ablations h2 { margin-bottom: 0.12em; }
     #ablations .definitions { margin: 0.12em 0 0.22em; font-size: 0.6em; line-height: 1.32; }
@@ -762,8 +769,48 @@ Compiled:   distilled into LocalEquivalenceSet rule ("org:org:subsidiary_of", "w
     </table>
   </div>
   <p class="note"><strong>Headline takeaway (15,903 pairs/arm; fair scoring: no submission != <code>NO_RELATION</code>):</strong> <code>@defop think</code> beats <strong>every</strong> paper &amp; CoT baseline (0-shot, 2-shot, Table 6, and Plain Quote+CoT) on Joint F1 across <strong>all 9/9 closed &amp; open models</strong> (<strong>+2.90 to +30.94</strong> vs. Plain CoT; <strong>+0.4 to +10.6</strong> vs. 2-shot), beats Plain CoT on Rel F1 on <strong>8/9</strong> models, guarantees <strong>0.00%</strong> verbatim fabrication (vs. <code>1.06%-68.05%</code>), achieves <strong>0 JSON/truncation decode fails</strong> (<code>K</code> = strict kernel rejections), and compresses auditing to <strong>5-6 words</strong> (<strong>6.3x-115x</strong>). <span class="muted">Non-CoT <code>NoOpThinkHandler</code> comparison is in the <a href="#/open-models-flagship">Appendix</a>.</span></p>
-  <p class="nav"><a href="#/benchmark-biorelfact">&larr; BioRelFact Setup</a> &middot; <a href="#/benchmark-refind">Benchmark 2: REFinD &rarr;</a> &middot; <a href="#/open-models-flagship">Appendix: Non-CoT (NoOpThinkHandler)</a></p>
+  <p class="nav"><a href="#/benchmark-biorelfact">&larr; BioRelFact Setup</a> &middot; <a href="#/harness-baselines">Reasoning-Harness Baselines &rarr;</a> &middot; <a href="#/open-models-flagship">Appendix: Non-CoT (NoOpThinkHandler)</a></p>
   <aside class="notes">Headline BioRelFact results across all 9 closed and open-weight models on all 1,767 BioRelFact pairs (15,903 pairs per arm), under fair scoring where missing/failed submissions are never scored as NO_RELATION. Keep Track + @defop think beats all four baselines (0-shot, 2-shot, BioRelFact Table 6 means in parentheses, and Plain Quote+CoT) on Joint F1 across all 9 of 9 models (+2.90 to +30.94 Joint F1 vs. Plain CoT and +0.4 to +10.6 vs. 2-shot), beats Plain Quote+CoT on Rel F1 on 8 of 9 models (and beats 2-shot Rel F1 on 7 of 9, with Qwen2.5-7B at 63.68 vs. 63.7 and Aloe-7B at 62.43 vs. 64.3), guarantees 0.00% verbatim fabrication (vs. 1.06%-68.05% miss in Plain Quote+CoT), achieves 0 JSON/token-truncation decode failures across all 9 models (K denotes strict Stage-2 kernel grounding rejections), achieves 98.7%-100.0% grounded CommitmentProofs, and compresses curator reading to 5-6 median highlighted words (6.3x-115x shorter than visible CoT and full reasoning traces). The Non-CoT comparison (0-shot / 2-shot vs. NoOpThinkHandler) is in the Appendix (#/open-models-flagship).</aside>
+</section>
+
+<section id="harness-baselines" class="no-marks" data-date="2026-12-13">
+  <p class="eyebrow">Matched-Harness Control · BioRelFact all 1,767 pairs · all baselines given PR #137 RetryCompactionHandler + Strict Scoring</p>
+  <h2>Reasoning-Harness Baselines: CRANE, DSPy Assertions &amp; CoVe vs. Keep Track</h2>
+  <div class="code-example">
+    <table class="study-cases">
+      <thead>
+        <tr>
+          <th>Open Model (1,767 pairs)</th>
+          <th>Harness (all + <code>RetryCompactionHandler</code>)</th>
+          <th>Rel F1</th>
+          <th>Joint F1</th>
+          <th>FactAcc</th>
+          <th>Fails</th>
+          <th>Verbatim Miss / Prov. Fail</th>
+          <th>Calls / Tok</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="grp-start"><td rowspan="4"><strong>gpt-oss-20b</strong><br><span class="muted">(native, med)</span></td><td><code>CRANE</code> (decoupled CoT -&gt; JSON, <code>b=1024</code>)</td><td>76.61</td><td>60.11</td><td>78.46%</td><td>0</td><td>18.27% / 18.86%</td><td>2.03 / 2.7k</td></tr>
+        <tr><td><code>DSPy Assertions</code> (quote assert, Suggest / Hard)</td><td>77.44 / 74.05</td><td>62.43 / 59.77</td><td>80.61%</td><td>0</td><td>5.02% / 5.10%</td><td>1.22 / 2.2k</td></tr>
+        <tr><td><code>CoVe</code> (4-step factored verification)</td><td>75.88</td><td>59.37</td><td>78.23%</td><td>1</td><td>22.31% / 22.41%</td><td>4.12 / 6.4k</td></tr>
+        <tr class="kt-row"><td><strong>Keep Track + <code>@defop think</code></strong></td><td><strong>77.78</strong></td><td><strong>70.02</strong></td><td><strong>90.02%</strong></td><td><strong>0 dec</strong> (3K)</td><td><strong>0.00% / 0.00%</strong></td><td>4.79 / 6.4k</td></tr>
+
+        <tr class="grp-start"><td rowspan="4"><strong>MedGemma-27B</strong><br><span class="muted">(27B non-think)</span></td><td><code>CRANE</code> (decoupled CoT -&gt; JSON, <code>b=256</code>)</td><td>70.88</td><td>54.50</td><td>76.90%</td><td>0</td><td>4.56% / 5.75%</td><td>2.00 / 1.4k</td></tr>
+        <tr><td><code>DSPy Assertions</code> (quote assert, Suggest / Hard)</td><td>72.44 / 67.43</td><td>59.55 / 55.11</td><td>82.20%</td><td>0</td><td>6.83% / 7.04%</td><td>1.18 / 1.3k</td></tr>
+        <tr><td><code>CoVe</code> (4-step factored verification)</td><td>73.11</td><td>60.28</td><td>82.45%</td><td>0</td><td>13.58% / 15.97%</td><td>4.01 / 3.7k</td></tr>
+        <tr class="kt-row"><td><strong>Keep Track + <code>@defop think</code></strong></td><td><strong>73.43</strong></td><td><strong>64.89</strong></td><td><strong>88.36%</strong></td><td><strong>0</strong></td><td><strong>0.00% / 0.00%</strong></td><td>4.97 / 4.6k</td></tr>
+
+        <tr class="grp-start"><td rowspan="4"><strong>Qwen2.5-7B</strong><br><span class="muted">(7B non-think)</span></td><td><code>CRANE</code> (decoupled CoT -&gt; JSON, <code>b=256</code>)</td><td>63.45</td><td>50.16</td><td>79.05%</td><td>1</td><td>17.66% / 18.43%</td><td>2.02 / 1.5k</td></tr>
+        <tr><td><code>DSPy Assertions</code> (quote assert, Suggest / Hard)</td><td>61.80 / 54.98</td><td>47.04 / 41.89</td><td>76.12%</td><td>66</td><td>10.59% / 11.08%</td><td>1.36 / 1.6k</td></tr>
+        <tr><td><code>CoVe</code> (4-step factored verification)</td><td>59.21</td><td>45.81</td><td>77.38%</td><td>194</td><td>18.22% / 18.43%</td><td>4.19 / 4.8k</td></tr>
+        <tr class="kt-row"><td><strong>Keep Track + <code>@defop think</code></strong></td><td><strong>63.68</strong></td><td><strong>54.37</strong></td><td><strong>85.37%</strong></td><td><strong>0</strong></td><td><strong>0.00% / 0.00%</strong></td><td>4.90 / 4.5k</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><strong>Matched-harness takeaway (all baselines given PR #137 <code>RetryCompactionHandler</code>):</strong> Keep Track beats <strong>all three harnesses on both Rel F1 and Joint F1 across 3/3 models</strong> (<strong>+4.21 to +10.39</strong> Joint over <code>CRANE</code>; <strong>+5.34 to +7.59</strong> over <code>DSPy Assertions</code> Suggest and <strong>+9.78 to +12.48</strong> over Hard Assert; <strong>+4.61 to +10.65</strong> over 4-step <code>CoVe</code> at matched ~4-5 calls &amp; 4.5k-6.4k tok), while none of the three achieves <code>0.00%</code> verbatim fabrication (<code>4.56%-22.31%</code> miss). <span class="muted">Giving <code>Plain CoT</code> retry compaction alone across all 7 open models cuts fails 97.7% (1,640-&gt;37) yet KT still wins 7/7 Joint F1 (+1.52 to +11.47, mean +7.88).</span></p>
+  <p class="nav"><a href="#/auditability-and-t8">&larr; Headline BioRelFact Results</a> &middot; <a href="#/benchmark-refind">Benchmark 2: REFinD &rarr;</a> &middot; <a href="#/open-models-flagship">Appendix: Non-CoT</a></p>
+  <aside class="notes">Matched-harness control across 3 representative open models (native reasoning gpt-oss-20b at medium effort, 27B biomedical non-thinking MedGemma-27B, and 7B general non-thinking Qwen2.5-7B-Instruct; 15,903 new evaluations) comparing Keep Track + @defop think against three faithful reasoning/verification harnesses from the literature, all equipped with PR #137 RetryCompactionHandler and scored strictly (no submission != NO_RELATION): (1) CRANE (Banerjee et al., ICML 2025) decouples free-text CoT from grammar-constrained JSON lowering, yet trails Keep Track by -4.21 to -10.39 Joint F1 and still fabricates 4.56%-18.27% of quotes; (2) DSPy Assertions (Singhvi et al., 2023) adds deterministic verbatim/non-mention quote assertions with up to 2 error-feedback backtracks, cutting verbatim misses to 5.02%-10.59% in Suggest mode (87.6%-96.7% pass rate) while trailing Keep Track by -5.34 to -7.59 Joint F1 in Suggest mode (-9.78 to -12.48 in strict Hard Assert mode) and suffering 66 decode failures on Qwen2.5-7B; (3) 4-step Factored Chain-of-Verification (CoVe, Dhuliawala et al., 2023) matches Keep Track's 4-5 calls and 4.5k-6.4k token budget (actually using more tokens than Keep Track on Qwen2.5-7B), yet trails Keep Track by -4.61 to -10.65 Joint F1, still fabricates 13.58%-22.31% of quotes, over-revises gpt-oss-20b below its own Step-1 draft (78.26/62.30 -> 75.88/59.37), and hits 194 failures on Qwen2.5-7B.</aside>
 </section>
 
 <section id="benchmark-refind" class="no-marks" data-date="2026-12-10">
@@ -789,7 +836,7 @@ Compiled:   distilled into LocalEquivalenceSet rule ("org:org:subsidiary_of", "w
       <div class="bench-ex" style="margin-top:8px;"><strong>Example 2 (Executive title):</strong><br>“<code>&lt;H:PER&gt;Jane Doe&lt;/H&gt;</code> <u>was appointed senior vice president</u> of <code>&lt;T:ORG&gt;Acme Corp&lt;/T&gt;</code>.”<br>-&gt; <code>per:org:title</code></div>
     </div>
   </div>
-  <p class="nav"><a href="#/auditability-and-t8">&larr; BioRelFact Auditability</a> &middot; <a href="#/refind-baselines">REFinD Results &rarr;</a> &middot; <a href="#/p1-proof-compilation">P1: Proof Compilation</a></p>
+  <p class="nav"><a href="#/harness-baselines">&larr; Reasoning-Harness Baselines</a> &middot; <a href="#/refind-baselines">REFinD Results &rarr;</a> &middot; <a href="#/p1-proof-compilation">P1: Proof Compilation</a></p>
   <aside class="notes">Introduction to REFinD (Kaur et al., SIGIR 2023) immediately preceding the REFinD results: SEC 10-K/10-Q financial filings with 20,070 official train and 4,300 official test pairs across 8 typed entity-pair families and 21 positive financial relations (relation-only, so Keep Track runs Stages 0 and 1 and skips Stage 2 with zero biomedical code). All 226 upstream shared train/test sentences are strictly stripped from training pools before P1-P3 and ICL.</aside>
 </section>
 
