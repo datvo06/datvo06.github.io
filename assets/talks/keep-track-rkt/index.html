@@ -536,7 +536,7 @@
     </div>
   </div>
   <div class="rkt-banner">
-    <strong>Strict scientific fairness:</strong> (1) Zero synthetic <code>RKT-Stress</code> items in <code>Avg4</code>. (2) Exact same LLM-decomposed 20-passage bundle, model server, and <code>reasoning_effort</code> for both <code>plain_cot</code> and RKT. (3) Zero test-time voting. (4) Report <strong>both Raw Accuracy</strong> and <strong>Grounded-Verified Accuracy</strong> (positive predictions with <code>&gt;= 1</code> fabricated quote fail verification), tested with <code>n_boot = 5,000</code> stratified paired bootstrap.
+    <strong>Strict scientific fairness:</strong> (1) Zero synthetic <code>RKT-Stress</code> items in <code>Avg4</code>. (2) Exact same LLM-decomposed 20-passage bundle, model server, and <code>reasoning_effort</code> for both <code>plain_cot</code> and RKT. (3) Zero test-time voting; strict failure scoring (<code>no submission != NO_RELATION / UNANSWERABLE</code>). (4) Report <strong>both Raw</strong> and <strong>Grounded-Verified Accuracy</strong> (positives with <code>&gt;= 1</code> fabricated quote fail verification), tested with <code>n_boot = 5,000</code> stratified paired bootstrap.
   </div>
   <aside class="notes">All evaluation runs use strictly the 4 external benchmarks (960 test items total) with zero synthetic items in Avg4, identical max_passages=20 windows, zero test-time voting, and both raw and grounded-verified metrics with 5,000-resample stratified paired bootstrap confidence intervals and p-values.</aside>
 </section>
@@ -781,6 +781,7 @@
       <p style="margin-top:6px;"><strong>Clean structural next levers:</strong></p>
       <ul>
         <li>Bind query entities to grounded leaves / <code>LinkProof</code>s on <code>multihop_qa</code> (closing Tier-2 parametric leaks deterministically).</li>
+        <li>Mount <code>@defop think</code> (<code>GroundedThinkHandler</code> / <code>FreeTextThinkHandler</code>, not yet active in RKT) to bring quarantined external CoT to non-reasoning models and Stage-2 verification.</li>
         <li>Distill H53 <code>rkt_two_step</code> train traces (including Stage-0a) rather than H43 single-step traces.</li>
       </ul>
     </div>
