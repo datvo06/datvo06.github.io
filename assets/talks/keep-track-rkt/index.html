@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Recursive Keep Track (RKT): verified multi-hop, multi-document derivations with a provenance semiring, query-blind LLM span decomposition, and kernel-verified learning.">
+  <title>Recursive Keep Track (RKT)</title>
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/reset.css">
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/reveal.css">
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/theme/white.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../keep-track/deck.css">
+  <style>
+    .reveal h1 { font-family: "IBM Plex Serif", Georgia, serif; text-transform: none; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); font-size: 2.25em; margin-bottom: 0.25em; }
+    .reveal h2 { margin-bottom: 0.35em; font-size: 1.28em; }
+    .reveal table.rkt-table { width: 100%; font-size: 0.47em; line-height: 1.26; margin: 0.14em 0; border-collapse: collapse; }
+    .reveal table.rkt-table th, .reveal table.rkt-table td { padding: 5px 7px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; vertical-align: middle; }
+    .reveal table.rkt-table th { color: var(--muted); font-weight: 600; background: #f8fafc; }
+    .reveal table.rkt-table td.num, .reveal table.rkt-table th.num { text-align: right; white-space: nowrap; }
+    .reveal table.rkt-table tr.hl-row { background: #eff6ff; }
+    .reveal table.rkt-table tr.hl-green { background: #f0fdf4; }
+    .reveal table.rkt-table tr.sep-row td { border-top: 2px solid #94a3b8; }
+
+    /* Stat pills & banners */
+    .rkt-banner { display: block; padding: 7px 12px; border-radius: 8px; background: #eff6ff; border: 1.6px solid #174ea6; border-left: 5px solid #174ea6; font-size: 0.50em; line-height: 1.34; color: #0f172a; margin: 0.12em 0 0.22em; }
+    .rkt-banner.green { background: #f0fdf4; border-color: #166534; border-left-color: #166534; }
+
+    .rkt-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; margin: 0.22em 0; }
+    .rkt-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0.20em 0; }
+    .rkt-grid-6 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0.16em 0; }
+
+    .rkt-card { border-radius: 9px; border: 1.5px solid #cbd5e1; background: #ffffff; padding: 11px 13px; font-size: 0.48em; line-height: 1.34; }
+    .rkt-card h3 { margin: 0 0 6px; font-size: 1.12em; font-weight: 700; color: var(--blue); font-family: "IBM Plex Sans", sans-serif; }
+    .rkt-card.red { border-color: #fca5a5; background: linear-gradient(180deg, #fef2f2 0%, #ffffff 32%); }
+    .rkt-card.red h3 { color: #991b1b; }
+    .rkt-card.green { border-color: #86efac; background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 32%); }
+    .rkt-card.green h3 { color: #166534; }
+    .rkt-card.purple { border-color: #d8b4fe; background: linear-gradient(180deg, #faf5ff 0%, #ffffff 32%); }
+    .rkt-card.purple h3 { color: #6b338a; }
+    .rkt-card.amber { border-color: #fcd34d; background: linear-gradient(180deg, #fffbeb 0%, #ffffff 32%); }
+    .rkt-card.amber h3 { color: #92400e; }
+    .rkt-card p { margin: 0.35em 0; }
+    .rkt-card ul { margin: 4px 0 4px 16px; padding: 0; }
+    .rkt-card li { margin: 3px 0; }
+
+    .rkt-mini-quote { margin: 6px 0; padding: 6px 8px; border-radius: 6px; background: #f8fafc; border-left: 3px solid #64748b; font-family: var(--mono); font-size: 0.90em; line-height: 1.32; color: #1e293b; }
+    .rkt-mini-quote.bad { border-left-color: #dc2626; background: #fff5f5; }
+    .rkt-mini-quote.good { border-left-color: #16a34a; background: #f0fdf4; }
+
+    .rkt-code-dark { margin: 6px 0; padding: 8px 10px; border-radius: 6px; background: #0f172a; color: #e2e8f0; font-family: var(--mono); font-size: 0.88em; line-height: 1.34; white-space: pre; overflow: hidden; border: 1px solid #334155; }
+    .rkt-code-dark .kw { color: #93c5fd; font-weight: 600; }
+    .rkt-code-dark .tp { color: #c4b5fd; }
+    .rkt-code-dark .cm { color: #94a3b8; }
+
+    .rkt-kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0.22em 0 0.14em; }
+    .rkt-kpi { padding: 8px 10px; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #f8fafc; text-align: center; }
+    .rkt-kpi .val { display: block; font-size: 0.86em; font-weight: 700; color: var(--blue); font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .rkt-kpi.green .val { color: #166534; }
+    .rkt-kpi.purple .val { color: #6b338a; }
+    .rkt-kpi .lbl { display: block; font-size: 0.39em; color: var(--muted); margin-top: 3px; line-height: 1.25; }
+
+    /* Semiring header box */
+    .semiring-eq { margin: 0.10em 0 0.14em; padding: 8px 14px; border-radius: 8px; background: #f4f6fa; border-left: 4.5px solid var(--blue); font-size: 0.54em; line-height: 1.42; }
+    .semiring-eq .eq-line { font-family: var(--mono); font-size: 1.04em; color: #0f172a; font-weight: 600; }
+    .semiring-scope { margin-top: 0.14em; padding: 7px 12px; border-radius: 7px; background: #fffbeb; border: 1.4px solid #fcd34d; border-left: 4.5px solid #d97706; font-size: 0.44em; line-height: 1.32; color: #1e293b; }
+
+    /* Flow diagram layout for #rkt-pipeline-flow */
+    #rkt-pipeline-flow h2 { font-size: 1.18em; margin-bottom: 0.25em; }
+    #rkt-pipeline-flow .flow-diagram { height: 528px; font-size: 12.2px; line-height: 1.26; }
+    #rkt-pipeline-flow .block { padding: 7px 9px; }
+    #rkt-pipeline-flow .block > strong { font-size: 13.6px; margin-bottom: 3px; }
+    #overview .nav a { margin-right: 1.15em; }
+    .rf-s0a { left: 0; top: 8px; width: 274px; height: 186px; }
+    .rf-s0b { left: 0; top: 218px; width: 274px; height: 148px; }
+    .rf-ce  { left: 0; top: 386px; width: 274px; height: 132px; background: #fef2f2 !important; border-color: #fca5a5 !important; }
+    .rf-s1  { left: 318px; top: 8px; width: 288px; height: 164px; background: #f5effb !important; border-color: #d8b4fe !important; }
+    .rf-ast { left: 318px; top: 196px; width: 288px; height: 170px; border: 2px solid #174ea6 !important; background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%) !important; box-shadow: 0 4px 12px rgba(23, 78, 166, 0.10); }
+    .rf-s3  { left: 318px; top: 386px; width: 288px; height: 132px; background: #fffbeb !important; border-color: #fcd34d !important; }
+    .rf-s2  { left: 650px; top: 8px; width: 282px; height: 222px; background: #f0fdf4 !important; border-color: #86efac !important; }
+    .rf-hol { left: 650px; top: 254px; width: 282px; height: 264px; background: #f8fafc !important; border-color: #94a3b8 !important; }
+    .rf-ker { left: 966px; top: 8px; width: 230px; height: 236px; border: 2px solid #166534 !important; background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%) !important; }
+    .rf-use { left: 966px; top: 268px; width: 230px; height: 250px; background: #eff6ff !important; border-color: #93c5fd !important; }
+
+    .rf-chip { display: inline-block; padding: 1px 6px; border-radius: 999px; font-size: 11px; font-weight: 600; background: #e0e7ff; color: #1e3a8a; margin: 2px 3px 0 0; }
+    .rf-chip.g { background: #dcfce7; color: #166534; }
+    .rf-chip.p { background: #f3e8ff; color: #6b338a; }
+    .rf-chip.r { background: #fee2e2; color: #991b1b; }
+
+    .rkt-svg-full { display: block; width: 100%; height: auto; margin: 0.10em auto; }
+    .rkt-foot { margin-top: 0.24em; font-size: 0.45em; color: var(--muted); line-height: 1.34; }
+    .tag-win { display: inline-block; padding: 1px 5px; border-radius: 4px; background: #dcfce7; color: #166534; font-weight: 600; font-size: 0.92em; }
+    .tag-loss { display: inline-block; padding: 1px 5px; border-radius: 4px; background: #fee2e2; color: #991b1b; font-weight: 600; font-size: 0.92em; }
+    .tag-zero { display: inline-block; padding: 1px 5px; border-radius: 4px; background: #e0e7ff; color: #1e3a8a; font-weight: 600; font-size: 0.92em; }
+  </style>
+</head>
+<body>
+<div class="reveal">
+<a class="research-position" href="#/overview" hidden></a>
+<div class="slides">
+
+<!-- SLIDE 1: TITLE -->
+<section id="overview" class="no-marks" data-date="2026-12-13">
+  <p class="eyebrow">Keep Track · Multi-Hop &amp; Multi-Document Extension</p>
+  <h1>Recursive Keep Track (RKT)</h1>
+  <p class="lead">Checked proof trees, an epistemic provenance semiring, and kernel-verified learning over immutable corpora</p>
+  <p class="muted">Dat Nguyen · December 2026</p>
+  <div class="rkt-kpi-strip">
+    <div class="rkt-kpi green"><span class="val">0.00%</span><span class="lbl">Quote fabrication across all runs (vs. 23-66% for CoT)</span></div>
+    <div class="rkt-kpi"><span class="val">+11.4 to +12.9</span><span class="lbl">Grounded-Verified Avg4 over CoT on 120B (p &lt; 0.0001)</span></div>
+    <div class="rkt-kpi purple"><span class="val">+5.89 Avg4</span><span class="lbl">L1+L2 learning gain on Qwen3-8B (p = 0.0004, disjoint train)</span></div>
+    <div class="rkt-kpi"><span class="val">360 passed</span><span class="lbl">Pure proof kernel + 12 Zero-LLM offline policy ablations</span></div>
+  </div>
+  <p class="nav">
+    <a href="#/why-rkt">Start talk &rarr;</a>
+    <a href="#/epistemic-semiring">Semiring</a>
+    <a href="#/rkt-pipeline-flow">Architecture</a>
+    <a href="#/results-gptoss120b">120B Results</a>
+    <a href="#/results-qwen8b">Qwen3-8B &amp; L2</a>
+    <a href="#/error-analysis-next">Error Analysis</a>
+    <a href="../keep-track/index.html">Main Keep Track Deck</a>
+  </p>
+  <aside class="notes">Dedicated technical deck for Recursive Keep Track (RKT), generalizing 1-hop Keep Track (SpanProof, RelationProof, CommitmentProof) to recursive multi-hop and multi-document derivations across BioRED, Re-DocRED, MuSiQue, and ContractNLI (960 external test items, zero synthetic items, 0.00% quote fabrication, zero test-time voting, strict max_passages=20 fairness, and 100% document-disjoint 480-item train split for L1 and L2 learning).</aside>
+</section>
+
+<!-- SLIDE 2: WHY RKT -->
+<section id="why-rkt" class="problem no-marks" data-date="2026-12-13">
+  <p class="eyebrow">1 / 3 · Problem &amp; Motivation</p>
+  <h2>Why 1-hop extraction and plain CoT break on multi-document reasoning</h2>
+  <p class="definitions">Extending Keep Track from single-sentence triples to 20-passage legal, biomedical, and multi-hop QA corpora exposes three structural failure modes that free-form Chain-of-Thought cannot rule out:</p>
+  <div class="rkt-grid-3">
+    <div class="rkt-card red fragment" data-fragment-index="1">
+      <h3>1. Pervasive Quote Fabrication</h3>
+      <p>Even with exact-quote instructions, <code>plain_cot</code> fabricates or distorts <strong>23% to 66%</strong> of cited spans across our 4 external benchmarks:</p>
+      <ul>
+        <li><code>gpt-oss-120b</code> (medium): <strong>23.3%-57.6%</strong> fab</li>
+        <li><code>Qwen3-8B</code> ZS: <strong>37.0%-66.0%</strong> fab</li>
+        <li><code>Qwen3-8B</code> LoRA+L1: <strong>32.8%-51.4%</strong> fab</li>
+      </ul>
+      <div class="rkt-mini-quote bad">A plausible answer backed by an altered quote cannot be audited or replayed.</div>
+    </div>
+    <div class="rkt-card amber fragment" data-fragment-index="2">
+      <h3>2. Hidden Context &amp; Laundering</h3>
+      <p>Multi-document clauses inherit polarity, modality, and scope from enclosing structural headers and cross-document chains:</p>
+      <div class="rkt-mini-quote bad">"Confidential Information shall <strong>not</strong> include:<br>&nbsp;&nbsp;(a) information publicly available..."</div>
+      <p>Quoting <code>(a)</code> without its governing parent flips denial into affirmation; combining hedged sentences without an idempotent algebra launders speculation into fact.</p>
+    </div>
+    <div class="rkt-card purple fragment" data-fragment-index="3">
+      <h3>3. Parametric-Memory Shortcuts</h3>
+      <p>On unanswerable multi-hop QA (MuSiQue), models answer from pretraining memory even when a required bridge document is absent:</p>
+      <div class="rkt-mini-quote bad">Q: "When did John Surtees's team, Scion's owner, and Nissan open US plants?"<br>CoT skips missing hops -&gt; answers from memory.</div>
+      <p>We need corpus-erased composition checks, recursive proof-hole repair, and explicit assumption tracking.</p>
+    </div>
+  </div>
+  <div class="rkt-banner fragment" data-fragment-index="4"><strong>Design goal:</strong> Lift 1-hop Keep Track's typed provenance guarantees into a clean, domain-agnostic recursive proof kernel with <strong>0.00% quote fabrication</strong>, <strong>0.00% epistemic laundering</strong>, zero regex heuristics, zero test-time voting, and Zero-LLM offline policy replay.</div>
+  <aside class="notes">Plain CoT achieves strong raw accuracy by reading all 20 passages holistically, but fabricates 23% to 66% of its cited quotes, drops governing clause polarity/scope, and answers unanswerable multi-hop questions using parametric memory. RKT addresses all three by separating untrusted multi-document search from a pure deterministic proof kernel and query/corpus-erased certification stages.</aside>
+</section>
+
+<!-- SLIDE 3: PURE PROOF-TERM KERNEL -->
+<section id="proof-ast" class="no-marks" data-date="2026-12-13">
+  <p class="eyebrow">Pure Proof Kernel · keeptrack/recursive.py (0 LLM calls)</p>
+  <h2>Six immutable proof-term constructors over <code>CertifiedCorpus</code></h2>
+  <div class="code-example">
+    <div class="code-reference"><button type="button">Kernel invariants &amp; cleanup · source</button><div class="source-panel" role="region" aria-label="Kernel anti-forgery invariants and deleted heuristics"><p><strong>Zero domain regex/keyword heuristics:</strong> Earlier heuristic miners (<code>mine_clause_lead_in</code>, <code>mine_topic_frame</code>, <code>mine_clause_prefix</code>, <code>mine_document_equivalences</code>) are deleted. <code>mine_structural_frames</code> walks strictly certified <code>CertifiedDoc.parent_locations</code> and cycle-guarded <code>parent_doc_id</code> ancestor chains.</p><p><strong>Unrepresentable illegal states:</strong> <code>LeafProof.commitment</code> is a read-only <code>@property</code> computing <code>compose_frame_commitment</code> over <code>GOVERNING_FRAME_KINDS</code>; <code>_check_leaf_frames</code> verifies anti-forgery of every <code>FrameProof</code> against the immutable corpus tree; <code>collect_supporting_leaves</code> traverses only <code>ChallengeProof.target</code> so defeaters never leak as supporting premises.</p></div></div>
+    <div class="rkt-grid-2">
+      <div class="rkt-card">
+        <h3>Typed Proof-Term Grammar (<code>JustificationTerm</code>)</h3>
+        <div class="rkt-code-dark"><span class="kw">type</span> <span class="tp">JustificationTerm</span> = (
+    <span class="tp">LeafProof</span> | <span class="tp">ApplyProof</span> | <span class="tp">AltProof</span> | <span class="tp">ChallengeProof</span>
+)
+<span class="cm"># 1. Atomic leaf: exact span_at + role + ScopeFacets + frames</span>
+<span class="tp">LeafProof</span>(claim, anchor, epistemic_role, blind_reading,
+          scope, cue_anchor, frames)
+<span class="cm"># 2. Sequential composition: s * (t_1, ..., t_k)</span>
+<span class="tp">ApplyProof</span>(conclusion, rule_tier, rule_id, rule_commitment,
+           premises, links, composition_status,
+           bridge_assumptions)
+<span class="cm"># 3. Parallel alternative: t_1 + t_2 (strongest branch wins)</span>
+<span class="tp">AltProof</span>(conclusion, left, right)
+<span class="cm"># 4. Defeasible attack: target defeated/disputed by defeater</span>
+<span class="tp">ChallengeProof</span>(target, defeater, kind, severity,
+               challenge_status, links)</div>
+        <p style="margin-top:6px;">Every serialized proof (<code>term_to_json</code> / <code>term_from_json</code>) replays deterministically under any <code>PolicyConfig</code> with <strong>Zero-LLM calls</strong>.</p>
+      </div>
+      <div class="rkt-card">
+        <h3>Collapsed 3-Role <code>FrameProof</code> &amp; Typed <code>LinkProof</code></h3>
+        <ul>
+          <li><strong style="color:#174ea6;"><code>governing_parent</code></strong> (<code>cost=0</code>): Certified tree ancestor in <code>parent_locations</code> (exclusion lead-in, heading); governs leaf commitment &amp; <code>ScopeFacets</code>.</li>
+          <li><strong style="color:#00654c;"><code>document_context</code></strong> (<code>cost=0</code>): Root header at <code>sent_idx=0</code> (including cross-chunk <code>parent_doc_id</code> chains); merges scope without downgrading body-sentence commitment.</li>
+          <li><strong style="color:#6b338a;"><code>discourse_antecedent</code></strong> (<code>cost=1</code>): Demand-driven neighbor via <code>read_neighbors</code>; materializes <code>frame_inheritance</code> assumption.</li>
+        </ul>
+        <div class="rkt-mini-quote good"><strong>LinkProof =</strong> <code>SpanLinkProof</code> (<code>alias</code>|<code>definition</code>|<code>inclusion</code>, blind-certified) | <code>KBLinkProof</code> (pluggable <code>resolve_kb_link</code>) | <code>AssumedLinkProof</code> (materializes <code>unchecked_coref</code>).</div>
+        <p class="muted" style="margin-top:5px;">Only affirmed symmetric <code>alias</code> and <code>KBLinkProof</code> populate <code>LocalEquivalenceSet</code> for zero-cost <code>EditedSpan</code> rewriting.</p>
+      </div>
+    </div>
+  </div>
+  <div class="rkt-banner green"><strong>Graded Speculation Ladder:</strong> <code>T0_deductive</code> &lt; <code>T1_scope_or_link</code> &lt; <code>T2_hedged</code> &lt; <code>T3_tier2_bridge</code> &lt; <code>T_disputed</code> &lt; <code>T_refuted</code> &lt; <code>T_rejected</code> - computed purely deterministically by <code>certify_derivation(term, corpus, policy)</code>.</div>
+  <aside class="notes">The kernel in keeptrack/recursive.py has zero LLM dependencies and zero regex heuristics. It defines six immutable proof dataclasses: LeafProof, FrameProof (collapsed cleanly to three domain-agnostic semantic roles), LinkProof, ApplyProof, AltProof, and ChallengeProof. Illegal (role, commitment) pairs are unrepresentable because LeafProof.commitment is a read-only property computed from governing frames and ROLE_TO_COMMITMENT.</aside>
+</section>
+
+<!-- SLIDE 4: EPISTEMIC PROVENANCE SEMIRING -->
+<section id="epistemic-semiring" class="no-marks" data-date="2026-12-13">
+  <p class="eyebrow">Formal Algebra · Positive Provenance Semiring &amp; Scope Boundary</p>
+  <h2>Why the epistemic semiring <code>(K+, max, min, doubtful, affirmed)</code> matters</h2>
+  <div class="semiring-eq">
+    <div class="eq-line">K+ = { doubtful &lt; uncommitted &lt; possible &lt; affirmed } &nbsp;|&nbsp; + = max (AltProof) &nbsp;|&nbsp; &times; = min (ApplyProof) &nbsp;|&nbsp; 0 = doubtful &nbsp;|&nbsp; 1 = affirmed</div>
+    <div>Commutative, idempotent, bounded distributive lattice (4-element Godel provenance semiring): epistemic verdicts are invariant to proof-tree shape, premise order, and recursive refactoring.</div>
+  </div>
+  <div class="rkt-grid-6">
+    <div class="rkt-card fragment" data-fragment-index="1">
+      <h3>1. Assoc. &amp; Comm. of &times;</h3>
+      <p><code>(a &times; b) &times; c = a &times; (b &times; c)</code></p>
+      <p>Flat 3-hop <code>Apply(h1,h2,h3)</code> and nested <code>Apply(Apply(h1,h2),h3)</code> from recursive <code>ProofGoal</code> always yield the exact same commitment (<code>HEDGED</code> if one hop is <code>possible</code>).</p>
+    </div>
+    <div class="rkt-card fragment" data-fragment-index="1">
+      <h3>2. Identity <code>1 = affirmed</code></h3>
+      <p><code>x &times; 1 = x</code></p>
+      <p>Wrapping a hedged sub-clause (<code>possible</code>) under an asserted ContractNLI lead-in (<code>affirmed</code>) preserves <code>possible</code> without degrading or inflating the leaf.</p>
+    </div>
+    <div class="rkt-card green fragment" data-fragment-index="2">
+      <h3>3. Idempotence of +</h3>
+      <p><code>x + x = x</code> (Anti-Laundering)</p>
+      <p>Stacking ten speculative BioRED mentions (<code>possible + possible = possible</code>) can never launder speculation into <code>affirmed</code>, while one Phase III confirmation upgrades cleanly.</p>
+    </div>
+    <div class="rkt-card fragment" data-fragment-index="2">
+      <h3>4. Zero <code>0 = doubtful</code></h3>
+      <p><code>x &times; 0 = 0</code>, <code>x + 0 = x</code></p>
+      <p>One doubtful hop collapses an <code>ApplyProof</code> chain, while an independent compliant branch in <code>AltProof</code> rescues a rejected/doubtful branch (<code>0 + x = x</code>).</p>
+    </div>
+    <div class="rkt-card purple fragment" data-fragment-index="3">
+      <h3>5. Distributivity</h3>
+      <p><code>a &times; (b + c) = (a &times; b) + (a &times; c)</code></p>
+      <p>Factoring a shared premise out of two derivations yields identical commitment to duplicating it (Green-Karvounarakis-Tannen provenance invariance).</p>
+    </div>
+    <div class="rkt-card fragment" data-fragment-index="3">
+      <h3>6. Homomorphic Replay</h3>
+      <p><code>certify(term, policy)</code></p>
+      <p>Evaluates the positive AST homomorphically into <code>K+</code>, enabling deterministic <strong>Zero-LLM</strong> replay under stricter/looser policies with zero order dependence.</p>
+    </div>
+  </div>
+  <div class="semiring-scope fragment" data-fragment-index="4">
+    <strong>Explicit Scope Boundary (outside <code>K+</code>):</strong> (a) <strong>Guarded governing-frame negation</strong> (<code>compose_frame_commitment</code>): a single <code>denied</code> <code>governing_parent</code> flips <code>affirmed -&gt; denied</code> (e.g., exclusion lists), while stacked double negation (<code>neg_count &gt;= 2</code>) conservatively collapses to <code>uncommitted</code>. (b) <strong>Dialectical conflict</strong> (<code>ChallengeProof</code>): mixing <code>denied</code> with <code>K+</code> in <code>Apply</code>/<code>Alt</code> raises <code>PolarityCompositionError</code>.
+  </div>
+  <aside class="notes">Because RKT constructs arbitrary nested ApplyProof and AltProof trees, ad-hoc if/elif rules would make verdicts depend on refactoring or premise ordering. Making the positive fragment a 4-element Godel provenance semiring guarantees associativity, commutativity, idempotence (blocking hedge laundering), identity, annihilator/fallback (0+x=x), distributivity, and order-independent Zero-LLM policy replay. Guarded governing-frame negation and ChallengeProof sit explicitly outside K+.</aside>
+</section>
+
+<!-- SLIDE 5: QUERY-BLIND LLM SPAN DECOMPOSITION -->
+<section id="span-decomposition" class="no-marks" data-date="2026-12-13">
+  <p class="eyebrow">Document Representation · H29 Lossless ExtractedSpan Trees</p>
+  <h2>Query-blind LLM <code>ExtractedSpan</code> decomposition beats flat NLP splitters</h2>
+  <div class="rkt-grid-2">
+    <div class="rkt-card">
+      <h3>Lossless Structural Tree (<code>rkt_decompose.py</code>)</h3>
+      <svg class="rkt-svg-full" viewBox="0 0 540 278" role="img" aria-label="Raw document partitioned losslessly into document_context, governing_parent, and child ExtractedSpan units">
+        <defs>
+          <marker id="dc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#174ea6"/></marker>
+        </defs>
+        <rect x="10" y="6" width="520" height="44" rx="7" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+        <text x="270" y="24" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#0f172a;">Raw Passage String (immutable CertifiedDoc root)</text>
+        <text x="270" y="40" text-anchor="middle" style="font-size:10.5px;fill:#475569;">Verified inside RetryHandler: exact verbatim start_anchor, ordered, non-overlapping, lossless partition</text>
+
+        <line x1="270" y1="50" x2="270" y2="76" stroke="#174ea6" stroke-width="1.8" marker-end="url(#dc-arr)"/>
+
+        <rect x="65" y="78" width="410" height="40" rx="7" fill="#eff6ff" stroke="#174ea6" stroke-width="1.8"/>
+        <text x="270" y="95" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:#174ea6;">unit[0] · document_context (sent_idx=0, parent=None)</text>
+        <text x="270" y="110" text-anchor="middle" style="font-size:10.5px;fill:#1e293b;">"NON-DISCLOSURE AGREEMENT - Confidentiality Obligations"</text>
+
+        <line x1="270" y1="118" x2="270" y2="144" stroke="#174ea6" stroke-width="1.8" marker-end="url(#dc-arr)"/>
+
+        <rect x="65" y="146" width="410" height="42" rx="7" fill="#faf5ff" stroke="#6b338a" stroke-width="1.8"/>
+        <text x="270" y="163" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:#6b338a;">unit[1] · governing_parent (parent=0, negated scope)</text>
+        <text x="270" y="179" text-anchor="middle" style="font-size:10.5px;fill:#1e293b;">"Confidential Information shall NOT include:"</text>
+
+        <line x1="175" y1="188" x2="135" y2="216" stroke="#174ea6" stroke-width="1.8" marker-end="url(#dc-arr)"/>
+        <line x1="365" y1="188" x2="405" y2="216" stroke="#174ea6" stroke-width="1.8" marker-end="url(#dc-arr)"/>
+
+        <rect x="12" y="218" width="246" height="50" rx="7" fill="#f0fdf4" stroke="#166534" stroke-width="1.6"/>
+        <text x="135" y="236" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#166534;">unit[2] · body (parent=1)</text>
+        <text x="135" y="252" text-anchor="middle" style="font-size:10px;fill:#1e293b;">"(a) info published by J.L. Turner..."</text>
+        <text x="135" y="263" text-anchor="middle" style="font-size:9.5px;fill:#475569;">mine_structural_frames -&gt; [unit[1], unit[0]]</text>
+
+        <rect x="282" y="218" width="246" height="50" rx="7" fill="#f0fdf4" stroke="#166534" stroke-width="1.6"/>
+        <text x="405" y="236" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#166534;">unit[3] · body (parent=1)</text>
+        <text x="405" y="252" text-anchor="middle" style="font-size:10px;fill:#1e293b;">"(b) data independently developed..."</text>
+        <text x="405" y="263" text-anchor="middle" style="font-size:9.5px;fill:#475569;">All frames certified in Stage 1 batch</text>
+      </svg>
+    </div>
+    <div class="rkt-card">
+      <h3>Why Flat NLP Splitters Hurt &amp; H29 Won</h3>
+      <p>Flat sentence segmentation (<code>pysbd</code>, H28) eliminated abbreviation breaks but orphaned legal enumerations <code>(a)/(i)/(ii)</code> with <strong>0 structural parent edges</strong>, dropping Avg4 by <strong>-1.78</strong>.</p>
+      <p>Query-blind LLM decomposition into certified <code>ExtractedSpan</code> trees (H29) cut abbreviation splits by <strong>-40.8%</strong> overall (<strong>-70.4%</strong> on ContractNLI) and recovered <strong>4,168 certified parent edges</strong> on ContractNLI:</p>
+      <table class="rkt-table" style="font-size:0.95em;margin-top:8px;">
+        <thead><tr><th><code>gpt-oss-20b</code> Bundle</th><th class="num">BioRED</th><th class="num">Re-Doc</th><th class="num">MuSiQue</th><th class="num">CNLI</th><th class="num">Avg4</th></tr></thead>
+        <tbody>
+          <tr><td>Regex split (H27)</td><td class="num">38.67</td><td class="num"><strong>53.64</strong></td><td class="num"><strong>48.03</strong></td><td class="num">65.00</td><td class="num">51.34</td></tr>
+          <tr><td>Flat <code>pysbd</code> (H28)</td><td class="num">43.36</td><td class="num">48.04</td><td class="num">46.96</td><td class="num">59.89</td><td class="num">49.56</td></tr>
+          <tr class="hl-green"><td><strong>LLM <code>ExtractedSpan</code> (H29)</strong></td><td class="num"><strong>46.46</strong></td><td class="num">51.15</td><td class="num">48.00</td><td class="num"><strong>67.50</strong></td><td class="num"><strong>53.28</strong></td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top:6px;">One offline pass per document (100% query-blind); every <code>document_context</code> and <code>governing_parent</code> frame is still modality-certified in Stage 1 (H27 + H31).</p>
+    </div>
+  </div>
+  <aside class="notes">Replacing regex splitters with flat pysbd dropped gpt-oss-20b Avg4 from 51.34 to 49.56 because pysbd emits zero parent_locations, breaking exclusion lead-ins in legal clauses. Query-blind LLM decomposition into lossless ExtractedSpan trees (H29) surged +3.72 Avg4 over pysbd and +1.94 over regex splitting, producing 4,168 certified structural parent edges on ContractNLI while deleting all legacy regex frame miners.</aside>
+</section>
+
+<!-- SLIDE 6: END-TO-END RKT PIPELINE -->
+<section id="rkt-pipeline-flow" class="no-marks" data-date="2026-12-13">
+  <p class="eyebrow">2 / 3 · End-to-End Architecture · PR #136 (H53, rkt_two_step)</p>
+  <h2>Quarantined Propose &rarr; Blind Certify &rarr; Corpus-Erased Verify &rarr; Kernel</h2>
+  <div class="code-example">
+    <div class="code-reference"><button type="button">Effectful handler stack · source</button><div class="source-panel" role="region" aria-label="RKT Effectful handler stack"><pre><code class="language-python">with metered(), _trace_recording_context(item, arm, trace_sink), \
+     handler(KeepTrackHandler(corpus=corpus, ctx=ctx)), \
+     handler(CorpusNavigationHandler(corpus=corpus)), \
+     handler({active_sketch_candidates: ..., active_selector_candidates: ...}), \
+     handler(CompactSystemPromptHandler()), \
+     handler(CompletionBudgetHandler(max_tokens=budget)), \
+     handler(RetryCompactionHandler(base_max_tokens=budget)), \
+     judge_handlers(model, base_url=base_url, reasoning_effort=effort):
+    # Stage 0a -> Zero-LLM _ground_draft_quotes (fallback Stage 0b) + bilateral CE
+    # Stage 1  -> Batched query/corpus-erased rkt_certify_leaves &amp; rkt_certify_links
+    # Stage 2  -> Corpus-erased Select^Label / Select^Comp + recursive ProofGoal + AltProof
+    # Stage 3  -> Mandatory multi-premise ChallengeProof -> certify_derivation</code></pre></div></div>
+    <div class="flow-diagram">
+      <svg viewBox="0 0 1196 528" aria-hidden="true">
+        <defs>
+          <marker id="rk-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1e3a8a"/></marker>
+          <marker id="rk-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#166534"/></marker>
+          <marker id="rk-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6b338a"/></marker>
+          <marker id="rk-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker>
+        </defs>
+        <!-- Stage 0a -> Stage 0b fallback -->
+        <path d="M137 194 V216" fill="none" stroke="#1e3a8a" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#rk-b)"/>
+        <!-- Stage 0a/0b -> Stage 1 -> Central Proof Term -->
+        <g class="fragment" data-fragment-index="1">
+          <path d="M274 96 H316" fill="none" stroke="#166534" stroke-width="2.1" marker-end="url(#rk-g)"/>
+          <path d="M274 282 H296 V132 H316" fill="none" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#rk-b)"/>
+          <path d="M462 172 V194" fill="none" stroke="#6b338a" stroke-width="2" marker-end="url(#rk-p)"/>
+        </g>
+        <!-- Central Proof Term -> Stage 2 <-> Recursive ProofGoal / AltProof -->
+        <g class="fragment" data-fragment-index="2">
+          <path d="M606 254 H628 V116 H648" fill="none" stroke="#166534" stroke-width="2" marker-end="url(#rk-g)"/>
+          <path d="M760 230 V252" fill="none" stroke="#1e3a8a" stroke-width="1.9" marker-end="url(#rk-b)"/>
+          <path d="M820 254 V232" fill="none" stroke="#1e3a8a" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#rk-b)"/>
+        </g>
+        <!-- Bilateral CE -> Stage 3 & Stage 2/3 -> Pure Kernel -> Reuse -->
+        <g class="fragment" data-fragment-index="3">
+          <path d="M274 452 H316" fill="none" stroke="#b91c1c" stroke-width="1.9" marker-end="url(#rk-r)"/>
+          <path d="M932 118 H964" fill="none" stroke="#166534" stroke-width="2.1" marker-end="url(#rk-g)"/>
+          <path d="M606 452 H628 V522 H948 V186 H964" fill="none" stroke="#b91c1c" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#rk-r)"/>
+          <path d="M1081 244 V266" fill="none" stroke="#1e3a8a" stroke-width="2" marker-end="url(#rk-b)"/>
+        </g>
+      </svg>
+
+      <!-- Col 1: Stage 0 -->
+      <div class="block rf-s0a">
+        <strong>Stage 0a · Quarantined Draft</strong>
+        <code>rkt_analyze_query</code> reads <code>CertifiedCorpusView</code> (20 passages), outputs draft label, answer, and untrusted <code>candidate_quotes</code>.
+        <div style="margin-top:5px;"><span class="rf-chip g">Zero-LLM fast path</span> <code>_ground_draft_quotes</code> verifies exact <code>span_at</code> + entity coverage (~50% skip Stage 0b).</div>
+      </div>
+      <div class="block rf-s0b">
+        <strong>Stage 0b · Grounded Fallback</strong>
+        <code>rkt_propose_sketch</code> runs only if any draft quote fails verbatim check, retaining already-grounded spans as hints. Enforces <code>KeepTrackHandler</code> + sum type <code>_SupportedSketch | _AbstainedSketch</code>.
+      </div>
+      <div class="block rf-ce fragment" data-fragment-index="2">
+        <strong>Bilateral Counterexample (H30)</strong>
+        Unconditional <code>rkt_search_counterexample</code> on refutation tasks (<code>~(forall x. P(x)) &lt;- exists x. ~P(x)</code>) + unified <code>ProofGoal</code> hole repair (H51).
+      </div>
+
+      <!-- Col 2: Stage 1 + Proof Term + Stage 3 -->
+      <div class="block rf-s1 fragment" data-fragment-index="1">
+        <strong>Stage 1 · Blind Leaf &amp; Link Certifier</strong>
+        <code>rkt_certify_leaves</code> &amp; <code>rkt_certify_links</code> are <b>query-erased &amp; corpus-erased</b>. Expands leaves to full sentences (H43), certifies all <code>FrameProof</code>s in one batch (H27), outputs <code>epistemic_role</code> + <code>ScopeFacets</code>.
+      </div>
+      <div class="block rf-ast fragment" data-fragment-index="1">
+        <strong>Certified <code>JustificationTerm</code></strong>
+        <p style="margin:3px 0;">Immutable proof AST over verified <code>ExtractedSpan</code>s:</p>
+        <span class="rf-chip">LeafProof</span><span class="rf-chip p">FrameProof</span><span class="rf-chip">SpanLink/KB</span><span class="rf-chip g">ApplyProof</span><span class="rf-chip g">AltProof</span><span class="rf-chip r">ChallengeProof</span>
+        <p style="margin:5px 0 0;color:#475569;font-size:11.5px;">Strict quarantine: Stage-0a CoT never leaks into Stage 1 or Stage 2 views.</p>
+      </div>
+      <div class="block rf-s3 fragment" data-fragment-index="3">
+        <strong>Stage 3 · Adversarial Defeater</strong>
+        <code>rkt_propose_defeaters</code> + corpus-erased <code>rkt_select_challenge</code> searches uncited sentences for exceptions, retractions, or temporal supersession -&gt; <code>ChallengeProof</code>.
+      </div>
+
+      <!-- Col 3: Stage 2 + Holes -->
+      <div class="block rf-s2 fragment" data-fragment-index="2">
+        <strong>Stage 2 · Corpus-Erased Verification</strong>
+        Reads only modality-erased <code>CertifiedPremiseContext</code> + affirmed <code>VerifiedLinkContext</code>:
+        <ul style="margin:3px 0 0 14px;padding:0;">
+          <li><code>rkt_select_label</code> (<code>doc_re</code>, Stage-0-label-erased)</li>
+          <li><code>rkt_select_comp</code> (<code>contract_nli</code>, <code>multihop_qa</code>)</li>
+          <li><code>direct_entailment</code> | <code>implicit_bridge</code> | <code>unsupported</code> + typed obligations</li>
+        </ul>
+      </div>
+      <div class="block rf-hol fragment" data-fragment-index="2">
+        <strong>Recursive <code>ProofGoal</code> &amp; <code>AltProof</code></strong>
+        <ul style="margin:4px 0 0 14px;padding:0;">
+          <li><strong>Deterministic first (0 holes):</strong> <code>ExpandContextFocus</code> (<code>read_neighbors</code>), <code>ConnectTermsFocus</code> (co-occurrence + <code>resolve_kb_link</code>).</li>
+          <li><strong>Recursive <code>rkt_fill_hole</code>:</strong> <code>_DirectHoleFill</code> or <code>_DecomposeHoleFill</code> -&gt; nested certified <code>ApplyProof</code> sub-derivations.</li>
+          <li><strong><code>AltProof</code> (<code>0 + x = x</code>):</strong> searches uncited passages on weak or rejected proofs (H53).</li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Kernel + Downstream -->
+      <div class="block rf-ker fragment" data-fragment-index="3">
+        <strong>Pure Kernel (0 LLM)</strong>
+        <code>certify_derivation</code> checks:
+        <ul style="margin:4px 0 0 14px;padding:0;">
+          <li>Exact <code>validate_span</code> offsets</li>
+          <li>Frame anti-forgery &amp; tree ancestry</li>
+          <li>Semiring <code>(K+, +, &times;)</code> + guarded negation</li>
+          <li>Symbolic temporal Allen solver</li>
+          <li><code>PolicyConfig</code> verdict &amp; speculation tier</li>
+        </ul>
+      </div>
+      <div class="block rf-use fragment" data-fragment-index="3">
+        <strong>Zero-LLM Reuse &amp; Learning</strong>
+        <ul style="margin:4px 0 0 14px;padding:0;">
+          <li><strong>12 offline ablations</strong> (0 extra LLM calls via <code>term_from_json</code>)</li>
+          <li><strong>L1 <code>ProofBank</code>:</strong> symbolic rules + verified proof-tree ICL</li>
+          <li><strong>L2 LoRA SFT:</strong> <code>TraceRecordingHandler</code> compact-JSON skill distillation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Full RKT pipeline at PR #136 (H53). Stage 0a proposes a quarantined draft with candidate_quotes; _ground_draft_quotes verifies exact span_at grounding at zero extra LLM cost, skipping Stage 0b on roughly half of items and passing partially grounded spans when Stage 0b runs. Stage 1 certifies all leaves, frames, and links blind to query and corpus. Stage 2 checks composition strictly from certified premises, dispatching recursive ProofGoal hole repairs and AltProof 0+x=x recovery. Stage 3 audits defeaters, and the pure kernel certifies the final proof term for Zero-LLM policy replay and L1/L2 learning.</aside>
+</section>
+
+<!-- SLIDE 7: TYPED VIEWS, RECURSIVE HOLES & BILATERAL -->
+<section id="recursive-holes-and-bilateral" class="no-marks" data-date="2026-12-13">
+  <p class="eyebrow">Typed Boundaries &amp; Constructive Logic · rkt_views.py &amp; rkt_runner.py</p>
+  <h2>Typed skill views, recursive <code>ProofGoal</code> holes &amp; bilateral refutation</h2>
+  <div class="rkt-grid-2">
+    <div class="rkt-card">
+      <h3>Typed Skill-Boundary Views (Zero Raw Blobs)</h3>
+      <p>No RKT <code>@Skill</code> takes untyped <code>documents: str</code> or <code>existing_premises: str</code>. Four frozen Pydantic views enforce boundary invariants by construction:</p>
+      <ul>
+        <li><code>CertifiedCorpusView</code>: renders directly from <code>CertifiedDoc.strings</code> with <code>uncited_sentences_only</code> and <code>prioritizing</code>.</li>
+        <li><code>VerifiedLinkContext</code>: unrepresentable for <code>AssumedLinkProof</code> or non-affirmed links; exposes read-only <code>LocalEquivalenceSet</code>.</li>
+        <li><code>CertifiedPremiseContext</code>: corpus-erased, modality-erased view over atomic leaves and nested <code>ApplyProof</code>s via <code>collect_supporting_leaves</code>.</li>
+        <li><code>ProofGoal</code>: recursive hole object with <code>focus: "open" | ExpandContextFocus | ConnectTermsFocus | MaterializedAssumption</code> and <code>depth &gt;= 0</code>.</li>
+      </ul>
+      <div class="rkt-mini-quote good"><code>_DirectHoleFill | _DecomposeHoleFill | _NotFoundHoleFill</code> builds nested depth-3 <code>ApplyProof</code> trees checked at every level by <code>Select^Comp</code>.</div>
+    </div>
+    <div class="rkt-card purple">
+      <h3>Constructive Nelson Bilateral Refutation</h3>
+      <p>Refuting universal/exclusive legal claims (<em>"only"</em>, <em>"all"</em>, <em>"never"</em>, <em>"exclusively"</em>) requires exhibiting one concrete grounded counter-instance rather than guessing negation:</p>
+      <div class="rkt-mini-quote"><code>~(forall x. P(x)) &lt;- exists x. ~P(x)</code> (H26)</div>
+      <ul>
+        <li><strong>Unconditional search (H30):</strong> <code>rkt_search_counterexample</code> runs alongside Stage 0 on every bilateral item.</li>
+        <li><strong>Unified hole repair (H51):</strong> if corpus-erased <code>Select^Comp</code> rejects an under-contextualized counterexample (e.g., sub-clause missing its defining header), <code>_certify_bilateral_counterexample</code> reuses <code>_solve_proof_goal</code>.</li>
+        <li><strong>Dialectical preservation:</strong> if both positive proof and counterexample certify, both remain explicit in <code>ChallengeProof(target=pos, defeater=ce)</code>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="rkt-banner"><strong>Reasoning-first constructive schemas (H45):</strong> Placing <code>scratchpad</code>/<code>reasoning</code> before the <code>kind</code>/<code>status</code> discriminator across all 5 discriminated-union schemas lifted zero-shot <code>Qwen3-8B</code> by <strong>+2.17 Avg4</strong> and <code>gpt-oss-120b</code> Re-DocRED by <strong>+2.51</strong>.</div>
+  <aside class="notes">Typed skill-boundary views in rkt_views.py keep prompt rendering cleanly out of the pure kernel while making modality leaks and unverified links unrepresentable. Recursive ProofGoal holes dispatch zero-LLM-call deterministic tactics before calling rkt_fill_hole, and bilateral counterexamples follow Nelson's constructive existential witness principle with unified hole repair.</aside>
+</section>
+
+<!-- SLIDE 8: KERNEL-VERIFIED LEARNING (L1 & L2) -->
+<section id="learning-l1-l2" class="no-marks" data-date="2026-12-13">
+  <p class="eyebrow">Learning from Verified Proofs · rkt_learning.py &amp; Thinking-Preserved LoRA</p>
+  <h2>L1 ProofBank compilation &amp; L2 compact-JSON LoRA distillation</h2>
+  <div class="rkt-banner green"><strong>100% Document-Disjoint Protocol:</strong> All L1 proof banks and L2 LoRA adapters are trained strictly on the <strong>480-item train split</strong> (120 per benchmark, zero document overlap with the 960 test items). Every learned RKT arm is compared against a fair learned <code>plain_cot</code> arm trained/prompted on the exact same 480 train items.</div>
+  <svg class="rkt-svg-full" viewBox="0 0 1160 250" role="img" aria-label="480 document-disjoint train items feed L1 ProofBank symbolic rules and ICL and L2 TraceRecordingHandler compact-JSON thinking-preserved LoRA">
+    <defs>
+      <marker id="lr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#174ea6"/></marker>
+      <marker id="lr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#166534"/></marker>
+      <marker id="lr-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6b338a"/></marker>
+    </defs>
+    <!-- Train split box -->
+    <rect x="6" y="42" width="214" height="164" rx="9" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+    <text x="113" y="68" text-anchor="middle" style="font-size:13.5px;font-weight:700;fill:#0f172a;">480 Disjoint Train Items</text>
+    <text x="113" y="90" text-anchor="middle" style="font-size:11.5px;fill:#475569;">120 BioRED · 120 Re-DocRED</text>
+    <text x="113" y="108" text-anchor="middle" style="font-size:11.5px;fill:#475569;">120 MuSiQue · 120 ContractNLI</text>
+    <rect x="18" y="124" width="190" height="66" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+    <text x="113" y="144" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:#174ea6;">Kernel-Verified Filter</text>
+    <text x="113" y="162" text-anchor="middle" style="font-size:11px;fill:#1e293b;">Keep only gold-matching,</text>
+    <text x="113" y="178" text-anchor="middle" style="font-size:11px;fill:#1e293b;">0%-fab certified derivations</text>
+
+    <!-- Arrows to L1 and L2 -->
+    <path d="M220 92 H248 V64 H272" fill="none" stroke="#166534" stroke-width="2.1" marker-end="url(#lr-g)"/>
+    <path d="M220 156 H248 V186 H272" fill="none" stroke="#6b338a" stroke-width="2.1" marker-end="url(#lr-p)"/>
+
+    <!-- L1 Box -->
+    <rect x="274" y="8" width="486" height="110" rx="9" fill="#f0fdf4" stroke="#166534" stroke-width="1.8"/>
+    <text x="290" y="31" style="font-size:13.5px;font-weight:700;fill:#166534;">L1 · Symbolic Rules + Verified Proof-Tree ICL</text>
+    <text x="290" y="52" style="font-size:11px;fill:#1e293b;">&bull; Compiles 264 verified RKT proofs into ProofBank (CompiledRule + ProofExemplar)</text>
+    <text x="290" y="72" style="font-size:11px;fill:#1e293b;">&bull; Domain-agnostic similarity gate (min_similarity = 0.25) avoids off-topic drag</text>
+    <text x="290" y="92" style="font-size:11px;fill:#1e293b;">&bull; Paired fair baseline: plain_cot L1 retrieves CotExemplar (263 train traces)</text>
+
+    <!-- L2 Box -->
+    <rect x="274" y="132" width="486" height="112" rx="9" fill="#faf5ff" stroke="#6b338a" stroke-width="1.8"/>
+    <text x="290" y="155" style="font-size:13.5px;font-weight:700;fill:#6b338a;">L2 · Thinking-Preserved Compact-JSON LoRA SFT</text>
+    <text x="290" y="176" style="font-size:11px;fill:#1e293b;">&bull; TraceRecordingHandler yields 1,103 RKT skill turns (4.19x denser than CoT's 263)</text>
+    <text x="290" y="196" style="font-size:11px;fill:#1e293b;">&bull; enable_thinking=False masks empty &lt;think&gt; into prompt -&gt; keeps Qwen3 reasoning</text>
+    <text x="290" y="216" style="font-size:11px;fill:#1e293b;">&bull; Compact JSON separators=(",",":") matches xgrammar -&gt; cuts errors 132 -&gt; 10 (+6.50)</text>
+
+    <!-- Arrows to Eval -->
+    <path d="M760 64 H784 V110 H804" fill="none" stroke="#166534" stroke-width="2.1" marker-end="url(#lr-g)"/>
+    <path d="M760 186 H784 V140 H804" fill="none" stroke="#6b338a" stroke-width="2.1" marker-end="url(#lr-p)"/>
+
+    <!-- Combined Eval Box -->
+    <rect x="806" y="42" width="348" height="164" rx="9" fill="#eff6ff" stroke="#174ea6" stroke-width="2"/>
+    <text x="980" y="68" text-anchor="middle" style="font-size:13.5px;font-weight:700;fill:#174ea6;">960-Item Held-Out Test Gains</text>
+    <text x="822" y="96" style="font-size:12px;fill:#0f172a;">&bull; Qwen3-8B RKT L1+L2 vs RKT ZS:</text>
+    <text x="836" y="114" style="font-size:12.5px;font-weight:700;fill:#166534;">53.46 &rarr; 59.35 (+5.89 Raw, p = 0.0004)</text>
+    <text x="822" y="142" style="font-size:12px;fill:#0f172a;">&bull; vs Matched CoT L1+L2 (Grounded):</text>
+    <text x="836" y="160" style="font-size:12.5px;font-weight:700;fill:#166534;">59.35 vs 49.05 (+10.30, p &lt; 0.0001)</text>
+    <text x="822" y="188" style="font-size:11px;fill:#475569;">Identical LoRA hyperparams: r=16, alpha=32, 2 ep, lr=1e-4</text>
+  </svg>
+  <p class="rkt-foot"><strong>Critical L2 engineering discovery:</strong> Training Qwen3-8B with <code>enable_thinking=True</code> puts empty <code>&lt;think&gt;&lt;/think&gt;</code> into assistant loss and lobotomizes reasoning (-3.0 Avg4); pretty-printed <code>indent=2</code> JSON collides with vLLM <code>disable_any_whitespace: true</code> (119 empty-list errors). Fixing both jumped <code>l2distill_c_rkt</code> by <strong>+6.50 Avg4</strong>.</p>
+  <aside class="notes">Two key empirical lessons from L2 LoRA distillation on Qwen3-8B: first, masking empty think tags into the prompt via enable_thinking=False keeps Qwen3's full chain-of-thought intact under vLLM's qwen3 reasoning parser. Second, serializing SFT JSON targets without whitespace matches vLLM xgrammar's disable_any_whitespace flag, dropping decoding errors from 132 to 10 and lifting Avg4 by +6.50 points.</aside>
+</section>
+
+<!-- SLIDE 9: BENCHMARKS & FAIRNESS PROTOCOL -->
+<section id="benchmarks-protocol" class="no-marks" data-date="2026-12-13">
+  <p class="eyebrow">3 / 3 · Benchmarks &amp; Evaluation Protocol</p>
+  <h2>Four external benchmarks (960 items), strict parity &amp; paired bootstrap</h2>
+  <div class="rkt-grid-2">
+    <div class="rkt-card">
+      <h3>BioRED (240 test / 120 train)</h3>
+      <p><strong>Task:</strong> Document-level biomedical relation extraction (PubMed abstracts, 8 undirected relation types + <code>NO_RELATION</code>).<br><strong>Metric:</strong> Positive <code>Rel_F1</code> + <code>NegRej%</code>.</p>
+    </div>
+    <div class="rkt-card">
+      <h3>Re-DocRED (240 test / 120 train)</h3>
+      <p><strong>Task:</strong> Cross-sentence Wikipedia relation extraction (96 directed Wikidata relations + <code>NO_RELATION</code>, dense pronoun/title coreference).<br><strong>Metric:</strong> Positive <code>Rel_F1</code> + <code>NegRej%</code>.</p>
+    </div>
+    <div class="rkt-card green">
+      <h3>MuSiQue (240 test / 120 train)</h3>
+      <p><strong>Task:</strong> 2-to-4 hop open-domain QA over 20 passages (balanced 120 Answerable + 120 Unanswerable with missing bridge hops).<br><strong>Metric:</strong> <code>Joint_QA_F1</code> + <code>UnansAcc%</code>.</p>
+    </div>
+    <div class="rkt-card purple">
+      <h3>ContractNLI (240 test / 120 train)</h3>
+      <p><strong>Task:</strong> Legal NDA entailment / contradiction / neutral classification over multi-clause documents (80 per class, nested exclusions &amp; definitions).<br><strong>Metric:</strong> 3-way <code>Acc%</code> + <code>Contra_F1</code>.</p>
+    </div>
+  </div>
+  <div class="rkt-banner">
+    <strong>Strict scientific fairness:</strong> (1) Zero synthetic <code>RKT-Stress</code> items in <code>Avg4</code>. (2) Exact same LLM-decomposed 20-passage bundle, model server, and <code>reasoning_effort</code> for both <code>plain_cot</code> and RKT. (3) Zero test-time voting; strict failure scoring (<code>no submission != NO_RELATION / UNANSWERABLE</code>). (4) Report <strong>both Raw</strong> and <strong>Grounded-Verified Accuracy</strong> (positives with <code>&gt;= 1</code> fabricated quote fail verification), tested with <code>n_boot = 5,000</code> stratified paired bootstrap.
+  </div>
+  <aside class="notes">All evaluation runs use strictly the 4 external benchmarks (960 test items total) with zero synthetic items in Avg4, identical max_passages=20 windows, zero test-time voting, and both raw and grounded-verified metrics with 5,000-resample stratified paired bootstrap confidence intervals and p-values.</aside>
+</section>
+
+<!-- SLIDE 10: RESULTS GPT-OSS-120B -->
+<section id="results-gptoss120b" class="no-marks" data-date="2026-12-13">
+  <p class="eyebrow">Results · openai/gpt-oss-120b · 960 External Test Items</p>
+  <h2><code>gpt-oss-120b</code>: +11.4 to +12.9 Grounded Avg4 &amp; raw parity in zero-shot</h2>
+  <table class="rkt-table">
+    <thead>
+      <tr>
+        <th>Regime / Arm (<code>gpt-oss-120b</code>)</th>
+        <th class="num">BioRED</th>
+        <th class="num">Re-DocRED</th>
+        <th class="num">MuSiQue</th>
+        <th class="num">ContractNLI (Acc/CF1)</th>
+        <th class="num">Raw Avg4</th>
+        <th class="num">Grounded Avg4</th>
+        <th class="num">Fab%</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>plain_cot</code> ZS (<code>medium</code>, paired)</td>
+        <td class="num">51.97</td>
+        <td class="num"><strong>65.42</strong></td>
+        <td class="num">56.88</td>
+        <td class="num"><strong>76.67</strong> / 76.92</td>
+        <td class="num"><strong>62.73</strong></td>
+        <td class="num">50.38</td>
+        <td class="num">23.3-57.6%</td>
+      </tr>
+      <tr class="hl-green">
+        <td><strong>RKT H53 <code>rkt_two_step</code> ZS (<code>medium</code>)</strong></td>
+        <td class="num"><strong>57.30</strong> <span class="tag-win">+5.33</span></td>
+        <td class="num">60.20</td>
+        <td class="num"><strong>58.08</strong> <span class="tag-win">+1.20</span></td>
+        <td class="num">71.67 / 69.39</td>
+        <td class="num">61.81</td>
+        <td class="num"><strong>61.81</strong> <span class="tag-win">+11.43</span></td>
+        <td class="num"><span class="tag-zero">0.00%</span></td>
+      </tr>
+      <tr class="sep-row">
+        <td><code>plain_cot</code> L1 (<code>k=3</code>, 480 train)</td>
+        <td class="num"><strong>61.04</strong></td>
+        <td class="num">60.25</td>
+        <td class="num">52.80</td>
+        <td class="num"><strong>81.67</strong> / 80.49</td>
+        <td class="num"><strong>63.94</strong></td>
+        <td class="num">48.57</td>
+        <td class="num">29.3-53.1%</td>
+      </tr>
+      <tr class="hl-green">
+        <td><strong>RKT H53 <code>rkt_two_step</code> L1 (<code>medium</code>)</strong></td>
+        <td class="num">56.90</td>
+        <td class="num"><strong>60.73</strong> <span class="tag-win">+0.48</span></td>
+        <td class="num"><strong>57.24</strong> <span class="tag-win">+4.44</span></td>
+        <td class="num">70.83 / 70.00</td>
+        <td class="num">61.42</td>
+        <td class="num"><strong>61.42</strong> <span class="tag-win">+12.85</span></td>
+        <td class="num"><span class="tag-zero">0.00%</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="rkt-grid-2" style="margin-top:0.18em;">
+    <div class="rkt-card green fragment" data-fragment-index="1">
+      <h3>Grounded-Verified Significance (<code>n_boot=5,000</code>)</h3>
+      <ul>
+        <li><strong>Zero-shot:</strong> <strong>+11.43 Avg4</strong> <code>[+7.96, +14.83]</code>, <strong><code>p &lt; 0.0001</code></strong>, winning all 4 benchmarks (BioRED <code>+16.33</code>, Re-DocRED <code>+6.05</code>, MuSiQue <code>+7.08</code>, ContractNLI <code>+16.25</code>).</li>
+        <li><strong>L1 ProofBank:</strong> <strong>+12.85 Avg4</strong> <code>[+9.21, +16.60]</code>, <strong><code>p &lt; 0.0001</code></strong>, with <strong><code>p_two &lt;= 0.0040</code></strong> on every individual benchmark.</li>
+      </ul>
+    </div>
+    <div class="rkt-card fragment" data-fragment-index="2">
+      <h3>Raw Accuracy &amp; Negative Rejection Highlights</h3>
+      <ul>
+        <li><strong>Zero-shot Raw:</strong> <code>61.81</code> vs <code>62.73</code> (<code>-0.92</code>, <code>p_two=0.473</code>, statistically tied); RKT beats CoT on <strong>BioRED +5.33</strong> (<code>p_one=0.032</code>) and <strong>MuSiQue +1.20</strong> (<code>Select^Comp +8.54</code>).</li>
+        <li><strong>L1 Raw:</strong> RKT beats CoT L1 on <strong>MuSiQue +4.44</strong> (<code>p_one=0.045</code>, <code>Select^Comp +10.10</code>) and <strong>Re-DocRED +0.48</strong>, and wins True Negatives on all 4 datasets.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">On openai/gpt-oss-120b with matched reasoning_effort=medium, RKT H53 hits a new zero-shot record of 61.81 Avg4 at 0.00% fabrication, beating plain_cot by +11.43 on Grounded-Verified Avg4 (p < 0.0001) across all 4 benchmarks, and reaching statistical parity on raw accuracy (-0.92, p=0.473) while winning BioRED (+5.33, p_one=0.032) and MuSiQue (+1.20). Under L1 ProofBank learning, RKT wins Grounded-Verified Avg4 by +12.85 (p < 0.0001, p <= 0.004 on every dataset) and beats CoT L1 on raw MuSiQue (+4.44, p_one=0.045) and Re-DocRED (+0.48).</aside>
+</section>
+
+<!-- SLIDE 11: RESULTS QWEN3-8B (ZS, L2, L1+L2) -->
+<section id="results-qwen8b" class="no-marks" data-date="2026-12-13">
+  <p class="eyebrow">Results · Qwen/Qwen3-8B · Zero-Shot, L2 LoRA &amp; L1+L2 (960 Items)</p>
+  <h2><code>Qwen3-8B</code>: +5.89 raw learning gain &amp; +10.30 Grounded Avg4 over CoT</h2>
+  <table class="rkt-table">
+    <thead>
+      <tr>
+        <th>Regime / Arm (<code>Qwen/Qwen3-8B</code>)</th>
+        <th class="num">BioRED</th>
+        <th class="num">Re-DocRED</th>
+        <th class="num">MuSiQue</th>
+        <th class="num">ContractNLI (Acc/CF1)</th>
+        <th class="num">Raw Avg4</th>
+        <th class="num">Grounded Avg4</th>
+        <th class="num">Fab%</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>plain_cot</code> ZS</td>
+        <td class="num">49.72</td>
+        <td class="num"><strong>56.17</strong></td>
+        <td class="num"><strong>55.26</strong></td>
+        <td class="num">67.92 / 61.19</td>
+        <td class="num"><strong>57.27</strong></td>
+        <td class="num">47.57</td>
+        <td class="num">37.0-66.0%</td>
+      </tr>
+      <tr>
+        <td>RKT H43 <code>rkt</code> ZS (baseline RKT)</td>
+        <td class="num">53.53</td>
+        <td class="num">49.02</td>
+        <td class="num">48.79</td>
+        <td class="num">62.50 / 64.90</td>
+        <td class="num">53.46</td>
+        <td class="num">53.46</td>
+        <td class="num"><span class="tag-zero">0.00%</span></td>
+      </tr>
+      <tr class="hl-row">
+        <td><strong>RKT H53 <code>rkt_two_step</code> ZS (PR #136)</strong></td>
+        <td class="num"><strong>56.25</strong> <span class="tag-win">+6.53</span></td>
+        <td class="num">51.08</td>
+        <td class="num">48.82</td>
+        <td class="num"><strong>68.33</strong> / <strong>68.06</strong></td>
+        <td class="num">56.12</td>
+        <td class="num"><strong>56.12</strong> <span class="tag-win">+8.55</span></td>
+        <td class="num"><span class="tag-zero">0.00%</span></td>
+      </tr>
+      <tr class="sep-row">
+        <td><code>l2distill_c_cot</code> L2 (480 train LoRA)</td>
+        <td class="num">54.19</td>
+        <td class="num"><strong>57.14</strong></td>
+        <td class="num"><strong>58.52</strong></td>
+        <td class="num"><strong>74.58</strong> / 69.06</td>
+        <td class="num"><strong>61.11</strong></td>
+        <td class="num">51.42</td>
+        <td class="num">31.3-45.9%</td>
+      </tr>
+      <tr class="hl-row">
+        <td><strong>RKT <code>l2distill_c_rkt</code> L2 (compact LoRA)</strong></td>
+        <td class="num">48.17</td>
+        <td class="num">50.91</td>
+        <td class="num">55.86</td>
+        <td class="num">73.75 / <strong>71.62</strong></td>
+        <td class="num">57.17</td>
+        <td class="num"><strong>57.17</strong> <span class="tag-win">+5.76</span></td>
+        <td class="num"><span class="tag-zero">0.00%</span></td>
+      </tr>
+      <tr class="sep-row">
+        <td><code>l2distill_c_cot</code> + L1 (<code>k=3</code>)</td>
+        <td class="num"><strong>61.59</strong></td>
+        <td class="num"><strong>53.56</strong></td>
+        <td class="num">55.43</td>
+        <td class="num"><strong>76.67</strong> / 79.74</td>
+        <td class="num"><strong>61.81</strong></td>
+        <td class="num">49.05</td>
+        <td class="num">32.8-51.4%</td>
+      </tr>
+      <tr class="hl-green">
+        <td><strong>RKT <code>l2distill_c_rkt</code> + L1 (<code>k=3</code>)</strong></td>
+        <td class="num">55.59</td>
+        <td class="num">53.05</td>
+        <td class="num"><strong>57.10</strong> <span class="tag-win">+1.67</span></td>
+        <td class="num">71.67 / 74.67</td>
+        <td class="num">59.35</td>
+        <td class="num"><strong>59.35</strong> <span class="tag-win">+10.30</span></td>
+        <td class="num"><span class="tag-zero">0.00%</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="rkt-grid-3" style="margin-top:0.14em;">
+    <div class="rkt-card green fragment" data-fragment-index="1">
+      <h3>ZS Grounded: +8.55 (<code>p &lt; 0.0001</code>)</h3>
+      <p>BioRED <strong>+19.21</strong> (raw <strong>+6.53</strong>, <code>p_one=0.040</code>), ContractNLI <strong>+17.50</strong> (raw <code>+6.87 CF1</code>), Raw Avg4 tied (<code>-1.15</code>, <code>p=0.493</code>).</p>
+    </div>
+    <div class="rkt-card purple fragment" data-fragment-index="2">
+      <h3>Learning Gain: +5.89 (<code>p = 0.0004</code>)</h3>
+      <p>L1+L2 lifts RKT <code>53.46 &rarr; 59.35</code> (MuSiQue <strong>+8.31</strong> <code>p=0.003</code>, CNLI <strong>+9.17</strong> <code>p=0.009</code>), surpassing ZS <code>plain_cot</code> (<code>57.27</code>) by <strong>+2.09</strong>.</p>
+    </div>
+    <div class="rkt-card green fragment" data-fragment-index="3">
+      <h3>L1+L2 Grounded: +10.30 (<code>p &lt; 0.0001</code>)</h3>
+      <p>Statistically significant on <strong>every benchmark</strong>: BioRED <code>+12.73</code> (<code>p=0.002</code>), Re-DocRED <code>+9.68</code> (<code>p=0.008</code>), MuSiQue <code>+5.44</code> (<code>p=0.029</code>), CNLI <code>+13.34</code> (<code>p=0.001</code>).</p>
+    </div>
+  </div>
+  <aside class="notes">On Qwen/Qwen3-8B, zero-shot H53 achieves +8.55 Grounded-Verified Avg4 (p < 0.0001) and beats plain_cot on raw BioRED (+6.53, p_one=0.040) and ContractNLI (+6.87 Contra_F1). Adding compact-JSON thinking-preserved L2 LoRA distillation plus L1 ProofBank lifts RKT by +5.89 Raw Avg4 (53.46 to 59.35, p=0.0004), beating zero-shot plain_cot by +2.09 and beating matched l2distill_c_cot+L1 by +10.30 Grounded-Verified Avg4 with p <= 0.0288 on every single benchmark.</aside>
+</section>
+
+<!-- SLIDE 12: ZERO-LLM ABLATIONS & BACKTRACKED DEAD ENDS -->
+<section id="ablations-and-backtracks" class="no-marks" data-date="2026-12-13">
+  <p class="eyebrow">Ablations &amp; Hypothesis Discipline · Zero-LLM Replay + Closed Dead Ends</p>
+  <h2>What the Zero-LLM ablations prove &amp; what we empirically falsified</h2>
+  <div class="rkt-grid-2">
+    <div class="rkt-card">
+      <h3>Zero-LLM Offline Policy Replay (<code>gpt-oss-120b</code> H53)</h3>
+      <table class="rkt-table" style="font-size:0.92em;">
+        <thead><tr><th>Offline Policy (0 extra calls)</th><th class="num">BioRED</th><th class="num">Re-Doc</th><th class="num">MuSiQue</th><th class="num">CNLI</th></tr></thead>
+        <tbody>
+          <tr class="hl-green"><td><strong>Full RKT H53 (<code>medium</code>)</strong></td><td class="num"><strong>57.30</strong></td><td class="num">60.20</td><td class="num"><strong>58.08</strong></td><td class="num">71.67</td></tr>
+          <tr><td><code>rkt_no_select_comp</code></td><td class="num">57.75</td><td class="num">62.93</td><td class="num">49.54 <span class="tag-loss">-8.54</span></td><td class="num">72.08</td></tr>
+          <tr><td><code>rkt_no_doc_title</code></td><td class="num">28.70 <span class="tag-loss">-28.6</span></td><td class="num">0.00 <span class="tag-loss">-60.2</span></td><td class="num">49.17</td><td class="num">39.17 <span class="tag-loss">-32.5</span></td></tr>
+          <tr class="sep-row"><td><strong>Full RKT H53 L1 (<code>medium</code>)</strong></td><td class="num"><strong>56.90</strong></td><td class="num"><strong>60.73</strong></td><td class="num"><strong>57.24</strong></td><td class="num">70.83</td></tr>
+          <tr><td><code>rkt_no_select_comp</code> (L1)</td><td class="num">57.06</td><td class="num">62.11</td><td class="num">47.14 <span class="tag-loss">-10.1</span></td><td class="num">74.17</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:6px;"><strong>Takeaways:</strong> Certified <code>document_context</code> frames are foundational (ablating them collapses Re-DocRED to 0.00 and BioRED by -28.6); corpus-erased <code>Select^Comp</code> adds <strong>+8.54 to +10.10 F1</strong> on MuSiQue and lifts Negative Rejection across every benchmark.</p>
+    </div>
+    <div class="rkt-card red">
+      <h3>Falsified Hypotheses (Backtracked Cleanly)</h3>
+      <ul>
+        <li><strong>Erasing Stage-0 label on ContractNLI (H37):</strong> Collapsed <code>Contra_F1</code> by <strong>-34.64</strong>; bilateral refutation needs explicit target polarity.</li>
+        <li><strong>Removing Stage-1 <code>blind_reading</code> (H40):</strong> Regressed both 20B (<code>-3.06</code>) and 120B (<code>-1.43</code>); blind read-back prevents modality confirmation bias.</li>
+        <li><strong>Switching <code>doc_re</code> from <code>Select^Label</code> to <code>Select^Comp</code> (H52):</strong> Over-rejected valid relations (<strong>-7.20</strong> Re-DocRED on 120B, <strong>-7.90</strong> BioRED on 8B); keeping <code>Select^Label</code> in H53 restored net-positive verification.</li>
+        <li><strong>Forced Stage-0b label commitment (H50):</strong> Spiked decoding errors (<code>2 -&gt; 9</code>) and dropped ContractNLI <code>-5.00</code>.</li>
+        <li><strong>Empty-<code>&lt;think&gt;</code> &amp; pretty-JSON LoRA:</strong> Suppressed Qwen3 reasoning (<code>-3.0</code>) and triggered <code>119</code> xgrammar empty-list failures; fixed by prompt masking + compact JSON.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">Every serialized RKT proof replays under 12 offline policy ablations at zero extra LLM cost. Ablating certified document_context frames collapses Re-DocRED from 60.20 to 0.00 and BioRED by -28.6, while Select^Comp contributes +8.54 to +10.10 F1 on MuSiQue. Equally important, we tracked and closed five empirical dead ends rather than piling on heuristics.</aside>
+</section>
+
+<!-- SLIDE 13: ERROR ANALYSIS & NEXT LEVERS -->
+<section id="error-analysis-next" class="no-marks" data-date="2026-12-13">
+  <p class="eyebrow">Candid Error Analysis · Why Raw Avg4 &amp; 8B MuSiQue Still Trail</p>
+  <h2>Exact failure mechanisms &amp; the next structural levers</h2>
+  <div class="rkt-grid-2">
+    <div class="rkt-card">
+      <h3>1. Why Raw Avg4 Trails by -0.92 (120B)</h3>
+      <p>On <code>gpt-oss-120b</code> (H53 medium), RKT <strong>beats <code>plain_cot</code> on True Negatives on all 4 benchmarks</strong> (BioRED <code>26 vs 14</code>, Re-DocRED <code>47 vs 45</code>, MuSiQue <code>91 vs 81</code>, CNLI <code>63 vs 56</code>) and lowers Wrong Positives, winning BioRED (<code>+5.33</code>) and MuSiQue (<code>+1.20</code>).</p>
+      <ul>
+        <li><strong>Re-DocRED FN asymmetry:</strong> <code>FN 51 vs 34</code> (96-way blind <code>Select^Label</code> from 1-2 isolated sentences vs full article).</li>
+        <li><strong>ContractNLI entailment FNs:</strong> <code>58/80 vs 68/80</code> (<code>Select^Comp</code> over-rejects cross-clause paraphrases; unconditional bilateral CE competes with verified entailments).</li>
+        <li><strong>Multi-stage decoding errors:</strong> <code>16/960</code> on 120B (<code>24/960</code> on 8B) vs <code>0/960</code> for unconstrained CoT (<code>~1.0-1.5</code> Raw Avg4 drag).</li>
+      </ul>
+    </div>
+    <div class="rkt-card amber">
+      <h3>2. Why the Semiring Did Not Block 8B MuSiQue FPs</h3>
+      <div class="rkt-mini-quote bad"><strong>Trace <code>musique_unans_3hop2__222979</code> (<code>leaf_count=1</code>, <code>VERIFIED</code>):</strong><br>Q: "When did John Surtees's team, Scion's owner, and Nissan open US plants?"<br>Leaf (<code>assertion</code>): "Honda, Toyota and Nissan ... opened US assembly plants"</div>
+      <p><strong>Semiring boundary:</strong> The single leaf genuinely IS an <code>affirmed</code> (<code>1</code>) verbatim assertion, so <code>1 &times; 1 = 1</code> holds. Zero-shot 8B <code>Select^Comp</code> leaked parametric memory (<em>John Surtees=Honda</em>, <em>Scion=Toyota</em>) and stamped <code>entailed</code> (<code>47</code> Unans FPs vs <code>19</code> after L1+L2 distillation).</p>
+      <p style="margin-top:6px;"><strong>Clean structural next levers:</strong></p>
+      <ul>
+        <li>Bind query entities to grounded leaves / <code>LinkProof</code>s on <code>multihop_qa</code> (closing Tier-2 parametric leaks deterministically).</li>
+        <li>Mount <code>@defop think</code> (<code>GroundedThinkHandler</code> / <code>FreeTextThinkHandler</code>, not yet active in RKT) to bring quarantined external CoT to non-reasoning models and Stage-2 verification.</li>
+        <li>Distill H53 <code>rkt_two_step</code> train traces (including Stage-0a) rather than H43 single-step traces.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="nav">
+    <a href="#/overview">&uarr; Title</a>
+    <a href="#/rkt-pipeline-flow">Architecture</a>
+    <a href="#/results-gptoss120b">120B Results</a>
+    <a href="#/results-qwen8b">Qwen3-8B &amp; L2</a>
+    <a href="../keep-track/index.html">Main Keep Track Deck</a>
+  </p>
+  <aside class="notes">Candid diagnosis of the two remaining gaps. First, on raw Avg4 (ignoring CoT's 23-66% quote fabrication), RKT beats plain_cot on True Negatives across all 4 benchmarks, and trails by only -0.92 on 120B due to Re-DocRED 96-way blind False Negatives, ContractNLI entailment rejections, and multi-stage decoding errors. Second, on Qwen3-8B zero-shot MuSiQue, 1-leaf unanswerables like John Surtees / Scion passed the semiring because the leaf truly was an affirmed assertion (1 x 1 = 1) while weak 8B Select^Comp leaked parametric knowledge. Binding query entities into the kernel and distilling H53 rkt_two_step traces directly close both gaps.</aside>
+</section>
+
+</div></div>
+<script src="https://unpkg.com/reveal.js@5.2.1/dist/reveal.js"></script>
+<script src="https://unpkg.com/reveal.js@5.2.1/plugin/highlight/highlight.js"></script>
+<script src="https://unpkg.com/reveal.js@5.2.1/plugin/notes/notes.js"></script>
+<script src="../keep-track/deck.js"></script>
+<script>
+  initKeepTrackDeck({
+    sections: [
+      ['why-rkt', '1 / 3 · Problem & Kernel'],
+      ['rkt-pipeline-flow', '2 / 3 · Architecture & Learning'],
+      ['benchmarks-protocol', '3 / 3 · Benchmarks & Analysis'],
+    ],
+  });
+</script>
+</body>
+</html>
