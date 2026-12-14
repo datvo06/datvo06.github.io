@@ -290,9 +290,9 @@
 
       <!-- Left Column: Input + Stage 0 -->
       <div class="block vq-sentence"><strong>Tagged input pair <span class="h-badge">ℋ<sub>runtime</sub></span></strong>"Thus, <code class="tag">&lt;H&gt;</code><span class="semantic-mark role-subject">TIPE2</span><code class="tag">&lt;/H&gt;</code> may be a new target for <code class="tag">&lt;T&gt;</code><span class="semantic-mark role-object">breast cancer</span><code class="tag">&lt;/T&gt;</code> chemotherapy."<div class="vq-meta">Runtime guards: <code>CompactSystemPrompt</code> (23x-41x ptok) + <code>CompletionBudget</code> + <code>RetryCompaction</code>.</div></div>
-      <div class="block vq-search"><strong>Stage 0 · Synthesize P(x) <span class="h-badge">ℋ<sub>KT</sub>∘ℋ<sub>ground</sub>∘ℋ<sub>think</sub></span></strong><p class="vq-card-body"><code>@defop think</code> / <code>NoOpThinkHandler</code> lowers 1 draw via <code>GroundedSpanHandler</code> into a typed program:</p><pre class="vq-mini-code">p = <span class="kf">refine_relation</span>(<span class="kf">span_at</span>(<span class="kn">21</span>, <span class="kn">31</span>),
+      <div class="block vq-search"><strong>Stage 0 · Synthesize P(x) <span class="h-badge">ℋ<sub>KT</sub>∘ℋ<sub>ground</sub>∘ℋ<sub>think</sub></span></strong><p class="vq-card-body">Quarantined <code>@defop think</code> projects verbatim hints, then drops raw CoT before lowering:</p><pre class="vq-mini-code">p = <span class="kf">refine_relation</span>(<span class="kf">span_at</span>(<span class="kn">21</span>, <span class="kn">31</span>),
                     <span class="ks">"MODULATES"</span>)
-rel = <span class="kf">make_relation</span>(subj, p, obj, ev)</pre><div class="vq-meta">Executed under <code>KeepTrackHandler</code> (<code>u(P,x) &lt;= B</code>, <code>0.00%</code> fab) -> <code>C<sub>1</sub>(x)</code>.</div></div>
+rel = <span class="kf">make_relation</span>(subj, p, obj, ev)</pre><div class="vq-meta">Checked by <code>KeepTrackHandler</code> (<code>u &lt;= B</code>, <code>0.00%</code> fab; <code>NoOp</code> swap in App.).</div></div>
       <span class="arrow-label vq-label-s0">exec(P)</span>
 
       <!-- Center Column: Central Proof Term Hero Card -->
@@ -371,11 +371,11 @@ rel = <span class="kf">make_relation</span>(subj, p, obj, ev)</pre><div class="v
         </div>
       </div>
 
-      <!-- Center Bottom: Stage 1 (Blind Read + Select^Q1) -->
-      <span class="arrow-label vq-label-read fragment" data-fragment-index="1">blind read (subj, pred, obj)</span>
-      <div class="block inject vq-q1 fragment" data-fragment-index="1"><strong>Stage 1 · Blind Read-Back &amp; Select<sup>Q1</sup> <span class="h-badge">τ<sub>erase</sub> · ℋ<sub>domain</sub></span></strong>
+      <!-- Center Bottom: Stage 1 (Zero-Knowledge Blind Read + Select^Q1) -->
+      <span class="arrow-label vq-label-read fragment" data-fragment-index="1">zero-knowledge read</span>
+      <div class="block inject vq-q1 fragment" data-fragment-index="1"><strong>Stage 1 · Zero-Knowledge Read-Back &amp; Select<sup>Q1</sup> <span class="h-badge">τ<sub>erase</sub> · ℋ<sub>domain</sub></span></strong>
         <dl>
-          <dt><span class="vq-term" tabindex="0">1. Context erasure<span class="vq-tip vq-tip-up" role="tooltip"><b>Context-erasure metamorphic test</b><span class="vq-tip-p">Reuses only <code>(subject, predicate, object)</code> from the Central Proof Term without showing the source sentence, then checks whether clause syntax genuinely links <code>&lt;H&gt;</code> to <code>&lt;T&gt;</code>.</span></span></span></dt><dd>reads proof spans blind; rejects wrong agents &amp; co-occurrence</dd>
+          <dt><span class="vq-term" tabindex="0">1. Dual erasure<span class="vq-tip vq-tip-up" role="tooltip"><b>Zero-knowledge (context-erased) blind read-back</b><span class="vq-tip-p">Free-text <code>@defop think</code> boosts Stage-0 discovery, so Stage 1 strips <em>both</em> raw <code>Thought.text</code> and surrounding sentence <em>s</em>, exposing only <code>(subject, predicate, object)</code> from the Proof Term to test whether the spans alone entail the claim.</span></span></span></dt><dd>erases <code>Thought.text</code> &amp; <em>s</em>; reads spans blind to catch bad agents</dd>
           <dt><span class="vq-term" tabindex="0">2. Scoped rules &amp; enum<span class="vq-tip vq-tip-up" role="tooltip"><b>Family rules + decoding-time enum guard</b><span class="vq-tip-p">Active entity-family definitions (~150 tok) + <code>OptionDomainHandler</code> narrowing <code>chosen</code> to <code>[0..|C_1|]</code>.</span></span></span></dt><dd>active family definitions (~150 tok) + <code>chosen in [0..|C<sub>1</sub>|]</code></dd>
         </dl>
         <div class="vq-norel-inline"><strong>Reject (<code>⊥</code>):</strong> short-circuits to <code>NO_RELATION</code> (skips Stage 2, 0 extra calls).</div>
@@ -400,7 +400,7 @@ rel = <span class="kf">make_relation</span>(subj, p, obj, ev)</pre><div class="v
       </div>
     </div>
   </div>
-  <aside class="notes">Proof-centric view of Keep Track's 3-stage pipeline showing why the certified Proof Term sits at the center of the architecture. Stage 0 constructs verified SpanProof terms C_1(x). Four distinct mechanisms reuse that exact same proof term: (1) Stage 1 erases sentence context and reads only (subject, predicate, object) spans blind to verify clause attachment in a single pass of Select^Q1; (2) Stage 2 (CommitmentSpanHandler) takes BOTH Stage 0's SpanProof term (reusing its predicate subterm directly on 63%-71% of positives and entity coordinates to derive the scope hull) AND Stage 1's winning relation r*, attaching a kernel-checked CommitmentProof back onto the term; (3) Zero-LLM policy replay evaluates tighter edit budgets u <= B and trust policies deterministically over stored proof terms (while Human Audit falls directly out of the central term's span_at leaves at 5-6 highlighted words and 0.00% fabrication); and (4) Zero-LLM P1-P3 corpus compilation reuses verified predicate surfaces to compile LocalEquivalenceSet for 0-LLM fast-path extraction, 61x bulk lemma auditing, and 0-call teacher-to-student transfer.</aside>
+  <aside class="notes">Proof-centric view of Keep Track's 3-stage pipeline showing how quarantined @defop think and zero-knowledge blind read-back form dual halves of one contract around the central Proof Term. Stage 0 gives the proposer free-text deliberation (@defop think) with deterministic verbatim span projection to discover candidate spans without the constrained-JSON recall drop, then discards raw Thought.text before lowering into certified SpanProof terms C_1(x). Four distinct mechanisms reuse that exact proof term: (1) Stage 1 erases BOTH raw Thought.text and source sentence s, reading only (subject, predicate, object) spans blind (zero-knowledge read-back) so persuasive reasoning cannot smuggle bad clause attachments past Select^Q1; (2) Stage 2 (CommitmentSpanHandler) takes BOTH Stage 0's SpanProof term (reusing its predicate subterm directly on 63%-71% of positives and entity coordinates to derive the scope hull) AND Stage 1's winning relation r*, attaching a kernel-checked CommitmentProof back onto the term; (3) Zero-LLM policy replay evaluates tighter edit budgets u <= B and trust policies deterministically over stored proof terms (while Human Audit falls directly out of the central term's span_at leaves at 5-6 highlighted words and 0.00% fabrication); and (4) Zero-LLM P1-P3 corpus compilation reuses verified predicate surfaces to compile LocalEquivalenceSet for 0-LLM fast-path extraction, 61x bulk lemma auditing, and 0-call teacher-to-student transfer.</aside>
 </section>
 
 <section id="formal-formulation" class="no-marks" data-date="2026-12-10">
@@ -430,7 +430,7 @@ rel = <span class="kf">make_relation</span>(subj, p, obj, ev)</pre><div class="v
             <tr><td>Propose<sub>1</sub>(x), P</td><td>Single-draw (K=1) Stage-0 synthesis emitting Keep Track program <code>P : PairInput -&gt; Relation x π</code>.</td></tr>
             <tr><td>⟦·⟧<sub>ℋ</sub>, ∘</td><td>Algebraic effect evaluation under composed handlers <code>ℋ<sub>1</sub> ∘ ℋ<sub>2</sub></code> (innermost runs first, delegating via <code>fwd()</code>).</td></tr>
             <tr><td>𝒞<sub>1</sub>(x)</td><td>Certified Stage-0 candidate set of <code>(Relation, π)</code> proof terms that passed <code>KeepTrackHandler</code>.</td></tr>
-            <tr><td>τ<sub>erase</sub>, Read, ⊥</td><td><code>τ<sub>erase</sub></code> strips <em>s</em> to only <code>(π<sub>h</sub>, π<sub>p</sub>, π<sub>o</sub>)</code>; <code>Read</code> renders a blind sentence from those spans alone; <code>⊥</code> is explicit abstention (<code>NO_RELATION</code>).</td></tr>
+            <tr><td>τ<sub>erase</sub>, Read, ⊥</td><td><code>τ<sub>erase</sub></code> strips <em>both</em> raw <code>Thought.text</code> and sentence <em>s</em> to only <code>(π<sub>h</sub>, π<sub>p</sub>, π<sub>o</sub>)</code>; <code>Read</code> performs zero-knowledge blind read-back from those spans alone; <code>⊥</code> is explicit abstention (<code>NO_RELATION</code>).</td></tr>
             <tr><td>Select<sup>Q1</sup>, r<sup>⋆</sup></td><td>Single-pass Stage-1 selector under enum guard <code>ℋ<sub>domain</sub></code> picking winning certified relation <code>r<sup>⋆</sup></code> (or <code>⊥</code>, which skips Stage 2 at 0 calls).</td></tr>
             <tr><td>Commit, ŷ(x)</td><td>Stage-2 post-triplet commitment step producing final certified output <code>ŷ(x) = (r<sup>⋆</sup>, m, π)</code>.</td></tr>
           </tbody>
@@ -482,7 +482,7 @@ rel = <span class="kf">make_relation</span>(subj, p, obj, ev)</pre><div class="v
           </math>
           <span class="vq-tip vq-tip-center" role="tooltip">
             <b>Stage 1 · Blind metamorphic selection r<sup>⋆</sup></b>
-            <span class="vq-tip-p"><code>τ<sub>erase</sub></code> strips source sentence <em>s</em> to only <code>(π<sub>h</sub>, π<sub>p</sub>, π<sub>o</sub>)</code>; <code>Read</code> renders each candidate's spans blind; <code>⊥</code> adds explicit <code>NO_RELATION</code> abstention.</span>
+            <span class="vq-tip-p"><code>τ<sub>erase</sub></code> strips <em>both</em> quarantined <code>Thought.text</code> and source sentence <em>s</em> to only <code>(π<sub>h</sub>, π<sub>p</sub>, π<sub>o</sub>)</code>; <code>Read</code> performs zero-knowledge blind read-back; <code>⊥</code> adds explicit <code>NO_RELATION</code> abstention.</span>
             <span class="vq-tip-p"><code>Select<sup>Q1</sup></code> runs once under <code>ℋ<sub>domain</sub></code> (enum constraint <code>chosen ∈ {0..|𝒞<sub>1</sub>|}</code>) to pick winning relation <code>r<sup>⋆</sup></code> or <code>⊥</code>.</span>
           </span>
         </span>
@@ -597,7 +597,7 @@ rel = <span class="kf">make_relation</span>(subj, p, obj, ev)</pre><div class="v
       </div>
 
       <div class="ff-math-card ff-meta fragment" data-fragment-index="2">
-        <div class="ff-math-label">Subtheme 2 · Context-Erasure Metamorphic Invariant</div>
+        <div class="ff-math-label">Subtheme 2 · Zero-Knowledge (Context-Erased) Read-Back Invariant</div>
         <div class="ff-eq-row">
           <span class="vq-term" tabindex="0">
             <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="P is faithful to s implies s entails Read of tau_erase of P(x)">
@@ -606,9 +606,9 @@ rel = <span class="kf">make_relation</span>(subj, p, obj, ev)</pre><div class="v
               <mi>s</mi><mo>⊨</mo><mi mathvariant="normal">Read</mi><mo stretchy="false">(</mo><msub><mi>τ</mi><mtext>erase</mtext></msub><mo stretchy="false">(</mo><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo stretchy="false">)</mo>
             </math>
             <span class="vq-tip vq-tip-right" role="tooltip">
-              <b>Context-erasure metamorphic invariant</b>
-              <span class="vq-tip-p">If program <code>P</code> genuinely captures a relation stated in <em>s</em>, then erasing all context except <code>(π<sub>h</sub>, π<sub>p</sub>, π<sub>o</sub>)</code> and reading those spans blind via <code>Read</code> must yield a claim semantically entailed (<code>⊨</code>) by <em>s</em>.</span>
-              <span class="vq-tip-p">Co-occurring or swapped-agent hallucinations fail this test and are rejected in Stage 1.</span>
+              <b>Zero-knowledge (context-erased) read-back invariant</b>
+              <span class="vq-tip-p">Free-text <code>@defop think</code> boosts Stage-0 discovery, so Stage 1 erases <em>both</em> raw <code>Thought.text</code> and surrounding sentence <em>s</em>. If <code>P</code> is faithful to <em>s</em>, reading only <code>(π<sub>h</sub>, π<sub>p</sub>, π<sub>o</sub>)</code> blind must yield a claim entailed (<code>⊨</code>) by <em>s</em>.</span>
+              <span class="vq-tip-p">Hidden leaps in <code>Thought.text</code>, co-occurrence, or swapped agents fail this test and are rejected in Stage 1.</span>
             </span>
           </span>
         </div>
@@ -618,8 +618,8 @@ rel = <span class="kf">make_relation</span>(subj, p, obj, ev)</pre><div class="v
               <msub><mi>τ</mi><mtext>erase</mtext></msub><mo stretchy="false">(</mo><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><msub><mi>π</mi><mi>h</mi></msub><mo>,</mo><msub><mi>π</mi><mi>p</mi></msub><mo>,</mo><msub><mi>π</mi><mi>o</mi></msub><mo stretchy="false">)</mo>
             </math>
             <span class="vq-tip vq-tip-right" role="tooltip">
-              <b>Context erasure projection τ<sub>erase</sub></b>
-              <span class="vq-tip-p">Drops source sentence <em>s</em>, Stage-0 thinking scratchpads, and auxiliary metadata, passing only the three verified spans <code>(head π<sub>h</sub>, predicate π<sub>p</sub>, object π<sub>o</sub>)</code> to blind <code>Read</code>.</span>
+              <b>Dual erasure projection τ<sub>erase</sub></b>
+              <span class="vq-tip-p">Drops <em>both</em> Stage-0 <code>Thought.text</code> (thought quarantine) and surrounding source sentence <em>s</em> (context erasure), passing only the three verified spans <code>(head π<sub>h</sub>, predicate π<sub>p</sub>, object π<sub>o</sub>)</code> to zero-knowledge <code>Read</code>.</span>
             </span>
           </span>
           <span>,</span>
@@ -643,7 +643,7 @@ rel = <span class="kf">make_relation</span>(subj, p, obj, ev)</pre><div class="v
       <tbody>
         <tr><td><strong>ℋ<sub>KT</sub></strong> (<code>KeepTrackHandler</code>)</td><td>Stage 0 kernel</td><td>Executes <code>P(x)</code> over immutable <code>CertifiedCorpus</code>; enforces <code>u(P,x) &lt;= B</code>, <code>validate_edge</code>, and <code>LocalEquivalenceSet</code> (cost 0)</td></tr>
         <tr><td><strong>ℋ<sub>ground</sub></strong> (<code>GroundedSpanHandler</code>)</td><td>Stage 0 lowering</td><td>Projects proposed quotes onto exact <code>span_at</code> offsets nearest <code>[h,t]</code> without inventing text (<strong>0.00%</strong> fabrication)</td></tr>
-        <tr><td><strong>ℋ<sub>think</sub></strong> (<code>@defop think</code> / <code>NoOpThinkHandler</code>)</td><td>Stage 0 &amp; 2 deliberation</td><td>Swappable quarantined CoT via <code>@defop think</code> (free-text + deterministic verbatim span projection, plus Stage-2 scratchpad) or 0-call identity <code>NoOpThinkHandler</code>; never leaks to Stage 1</td></tr>
+        <tr><td><strong>ℋ<sub>think</sub></strong> (<code>@defop think</code>, default)</td><td>Stage 0 &amp; 2 deliberation</td><td>Default quarantined free-text deliberation + 0-call verbatim span projection (plus Stage-2 scratchpad), dropped before Stage-1 zero-knowledge read-back; <code>NoOpThinkHandler</code> is the 0-call identity swap (App.)</td></tr>
         <tr><td><strong>ℋ<sub>domain</sub></strong> (<code>OptionDomainHandler</code>)</td><td>Stage 1 <code>Select<sup>Q1</sup></code></td><td>Constrains decoding enum to <code>chosen ∈ {0..|𝒞<sub>1</sub>|}</code> over blind readings <code>Read(τ<sub>erase</sub>(·))</code> + active-family rules</td></tr>
         <tr><td><strong>ℋ<sub>commit</sub></strong> (<code>CommitmentSpanHandler</code>)</td><td>Stage 2 post-triplet</td><td>Reuses <code>π<sub>p</sub></code> (63%-71%) or grounds <code>π<sub>c</sub></code> via <code>span_at</code>; deduces <code>m = δ(ρ)</code>; derives <code>π<sub>scope</sub></code> hull; checks <code>validate_answer</code></td></tr>
         <tr><td><strong>ℋ<sub>runtime</sub></strong> (<code>compact ∘ budget ∘ retry</code>)</td><td>All LLM boundaries</td><td>135-char contract (23x-41x pTok cut), bounded completion cap, retry tombstoning -&gt; <strong>0 / 53,000+</strong> open-model failures</td></tr>
