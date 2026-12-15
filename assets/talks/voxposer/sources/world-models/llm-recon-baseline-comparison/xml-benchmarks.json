@@ -1,7 +1,7 @@
 {
   "test-00": {
     "gpt54-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-00",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-00",
       "masks": "supplied",
       "selected": 4,
       "object": "StorageFurniture/47391",
@@ -50,7 +50,7 @@
       "evaluations": 8
     },
     "gem31-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-00",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-00",
       "masks": "supplied",
       "selected": 3,
       "object": "StorageFurniture/47391",
@@ -101,7 +101,7 @@
   },
   "test-01": {
     "gpt54-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-01",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-01",
       "masks": "supplied",
       "selected": 0,
       "object": "StorageFurniture/45691",
@@ -150,7 +150,7 @@
       "evaluations": 2
     },
     "gem31-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-01",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-01",
       "masks": "supplied",
       "selected": 7,
       "object": "StorageFurniture/45691",
@@ -201,7 +201,7 @@
   },
   "test-02": {
     "gpt54-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-02",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-02",
       "masks": "supplied",
       "selected": 2,
       "object": "StorageFurniture/45961",
@@ -250,7 +250,7 @@
       "evaluations": 5
     },
     "gem31-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-02",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-02",
       "masks": "supplied",
       "selected": 3,
       "object": "StorageFurniture/45961",
@@ -301,7 +301,7 @@
   },
   "test-03": {
     "gpt54-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-03",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-03",
       "masks": "supplied",
       "selected": 0,
       "object": "StorageFurniture/48452",
@@ -350,7 +350,7 @@
       "evaluations": 2
     },
     "gem31-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-03",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-03",
       "masks": "supplied",
       "selected": 0,
       "object": "StorageFurniture/48452",
@@ -401,7 +401,7 @@
   },
   "test-04": {
     "gpt54-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-04",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-04",
       "masks": "supplied",
       "selected": 0,
       "object": "Refrigerator/10905",
@@ -450,7 +450,7 @@
       "evaluations": 2
     },
     "gem31-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-04",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-04",
       "masks": "supplied",
       "selected": 4,
       "object": "Refrigerator/10905",
@@ -501,7 +501,7 @@
   },
   "test-05": {
     "gpt54-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-05",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-05",
       "masks": "supplied",
       "selected": 0,
       "object": "Laptop/9996",
@@ -550,7 +550,7 @@
       "evaluations": 2
     },
     "gem31-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-05",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-05",
       "masks": "supplied",
       "selected": 1,
       "object": "Laptop/9996",
@@ -601,7 +601,7 @@
   },
   "test-06": {
     "gpt54-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-06",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-06",
       "masks": "supplied",
       "selected": 1,
       "object": "StorageFurniture/45621",
@@ -650,7 +650,7 @@
       "evaluations": 2
     },
     "gem31-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-06",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-06",
       "masks": "supplied",
       "selected": 1,
       "object": "StorageFurniture/45621",
@@ -701,7 +701,7 @@
   },
   "test-07": {
     "gpt54-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-07",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-07",
       "masks": "supplied",
       "selected": 0,
       "object": "StorageFurniture/48490",
@@ -750,7 +750,7 @@
       "evaluations": 2
     },
     "gem31-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-07",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-07",
       "masks": "supplied",
       "selected": 1,
       "object": "StorageFurniture/48490",
@@ -801,7 +801,7 @@
   },
   "test-08": {
     "gpt54-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-08",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-08",
       "masks": "supplied",
       "selected": 0,
       "object": "Refrigerator/12054",
@@ -850,7 +850,7 @@
       "evaluations": 2
     },
     "gem31-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-08",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-08",
       "masks": "supplied",
       "selected": 2,
       "object": "Refrigerator/12054",
@@ -901,7 +901,7 @@
   },
   "test-09": {
     "gpt54-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-09",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-09",
       "masks": "supplied",
       "selected": 1,
       "object": "StorageFurniture/45717",
@@ -950,7 +950,7 @@
       "evaluations": 3
     },
     "gem31-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-09",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-09",
       "masks": "supplied",
       "selected": 2,
       "object": "StorageFurniture/45717",
@@ -1001,7 +1001,7 @@
   },
   "test-10": {
     "gpt54-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-10",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-10",
       "masks": "supplied",
       "selected": 0,
       "object": "Laptop/9992",
@@ -1050,7 +1050,7 @@
       "evaluations": 5
     },
     "gem31-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-10",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-10",
       "masks": "supplied",
       "selected": 1,
       "object": "Laptop/9992",
@@ -1101,7 +1101,7 @@
   },
   "test-11": {
     "gpt54-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-11",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-11",
       "masks": "supplied",
       "selected": 2,
       "object": "Laptop/10125",
@@ -1150,7 +1150,7 @@
       "evaluations": 8
     },
     "gem31-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-11",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-11",
       "masks": "supplied",
       "selected": 3,
       "object": "Laptop/10125",
@@ -1201,7 +1201,7 @@
   },
   "test-12": {
     "gpt54-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-12",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-12",
       "masks": "supplied",
       "selected": 0,
       "object": "StorageFurniture/46029",
@@ -1250,7 +1250,7 @@
       "evaluations": 2
     },
     "gem31-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-12",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-12",
       "masks": "supplied",
       "selected": 2,
       "object": "StorageFurniture/46029",
@@ -1301,7 +1301,7 @@
   },
   "test-13": {
     "gpt54-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-13",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-13",
       "masks": "supplied",
       "selected": 1,
       "object": "StorageFurniture/45419",
@@ -1350,7 +1350,7 @@
       "evaluations": 2
     },
     "gem31-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-13",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-13",
       "masks": "supplied",
       "selected": 4,
       "object": "StorageFurniture/45419",
@@ -1401,7 +1401,7 @@
   },
   "test-14": {
     "gpt54-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-14",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-14",
       "masks": "supplied",
       "selected": 1,
       "object": "StorageFurniture/45203",
@@ -1450,7 +1450,7 @@
       "evaluations": 2
     },
     "gem31-xml": {
-      "study": "/home/datnguyen/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-14",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-14",
       "masks": "supplied",
       "selected": 1,
       "object": "StorageFurniture/45203",
@@ -1501,7 +1501,7 @@
   },
   "test-15": {
     "gpt54-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-15",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-15",
       "masks": "supplied",
       "selected": 0,
       "object": "StorageFurniture/45146",
@@ -1562,7 +1562,7 @@
       "evaluations": 8
     },
     "gem31-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-15",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-15",
       "masks": "supplied",
       "selected": 0,
       "object": "StorageFurniture/45146",
@@ -1625,7 +1625,7 @@
   },
   "test-16": {
     "gpt54-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-16",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-16",
       "masks": "supplied",
       "selected": 0,
       "object": "StorageFurniture/48379",
@@ -1686,7 +1686,7 @@
       "evaluations": 1
     },
     "gem31-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-16",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-16",
       "masks": "supplied",
       "selected": 7,
       "object": "StorageFurniture/48379",
@@ -1749,7 +1749,7 @@
   },
   "test-17": {
     "gpt54-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-17",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-17",
       "masks": "supplied",
       "selected": 0,
       "object": "Refrigerator/10586",
@@ -1810,7 +1810,7 @@
       "evaluations": 2
     },
     "gem31-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-17",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-17",
       "masks": "supplied",
       "selected": 3,
       "object": "Refrigerator/10586",
@@ -1873,7 +1873,7 @@
   },
   "test-18": {
     "gpt54-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-18",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-18",
       "masks": "supplied",
       "selected": 1,
       "object": "StorageFurniture/46732",
@@ -1934,7 +1934,7 @@
       "evaluations": 2
     },
     "gem31-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-18",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-18",
       "masks": "supplied",
       "selected": 5,
       "object": "StorageFurniture/46732",
@@ -1997,7 +1997,7 @@
   },
   "test-19": {
     "gpt54-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-19",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-19",
       "masks": "supplied",
       "selected": 1,
       "object": "StorageFurniture/46480",
@@ -2058,7 +2058,7 @@
       "evaluations": 3
     },
     "gem31-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-19",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-19",
       "masks": "supplied",
       "selected": 0,
       "object": "StorageFurniture/46480",
@@ -2121,7 +2121,7 @@
   },
   "test-20": {
     "gpt54-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-20",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-20",
       "masks": "supplied",
       "selected": 0,
       "object": "StorageFurniture/49038",
@@ -2182,7 +2182,7 @@
       "evaluations": 1
     },
     "gem31-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-20",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-20",
       "masks": "supplied",
       "selected": 5,
       "object": "StorageFurniture/49038",
@@ -2245,7 +2245,7 @@
   },
   "test-21": {
     "gpt54-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-21",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-21",
       "masks": "supplied",
       "selected": 5,
       "object": "StorageFurniture/45162",
@@ -2306,7 +2306,7 @@
       "evaluations": 7
     },
     "gem31-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-21",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-21",
       "masks": "supplied",
       "selected": 6,
       "object": "StorageFurniture/45162",
@@ -2369,7 +2369,7 @@
   },
   "test-22": {
     "gpt54-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-22",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-22",
       "masks": "supplied",
       "selected": null,
       "failure": "no evaluated scene",
@@ -2383,7 +2383,7 @@
       "evaluations": 0
     },
     "gem31-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-22",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-22",
       "masks": "supplied",
       "selected": 1,
       "object": "Table/23472",
@@ -2446,7 +2446,7 @@
   },
   "test-23": {
     "gpt54-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-23",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-23",
       "masks": "supplied",
       "selected": 1,
       "object": "StorageFurniture/45767",
@@ -2507,7 +2507,7 @@
       "evaluations": 2
     },
     "gem31-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-23",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-23",
       "masks": "supplied",
       "selected": 1,
       "object": "StorageFurniture/45767",
@@ -2570,7 +2570,7 @@
   },
   "test-24": {
     "gpt54-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-24",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-24",
       "masks": "supplied",
       "selected": 0,
       "object": "StorageFurniture/46874",
@@ -2643,7 +2643,7 @@
       "evaluations": 1
     },
     "gem31-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-24",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-24",
       "masks": "supplied",
       "selected": 6,
       "object": "StorageFurniture/46874",
@@ -2718,7 +2718,7 @@
   },
   "test-25": {
     "gpt54-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-25",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-25",
       "masks": "supplied",
       "selected": 1,
       "object": "StorageFurniture/45332",
@@ -2803,7 +2803,7 @@
       "evaluations": 2
     },
     "gem31-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-25",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-25",
       "masks": "supplied",
       "selected": 1,
       "object": "StorageFurniture/45332",
@@ -2890,7 +2890,7 @@
   },
   "test-26": {
     "gpt54-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-26",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-26",
       "masks": "supplied",
       "selected": 1,
       "object": "StorageFurniture/45756",
@@ -2963,7 +2963,7 @@
       "evaluations": 2
     },
     "gem31-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-26",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-26",
       "masks": "supplied",
       "selected": 1,
       "object": "StorageFurniture/45756",
@@ -3038,7 +3038,7 @@
   },
   "test-27": {
     "gpt54-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-27",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-27",
       "masks": "supplied",
       "selected": 0,
       "object": "StorageFurniture/45759",
@@ -3117,7 +3117,7 @@
       "evaluations": 1
     },
     "gem31-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-27",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-27",
       "masks": "supplied",
       "selected": 2,
       "object": "StorageFurniture/45759",
@@ -3204,7 +3204,7 @@
   },
   "test-28": {
     "gpt54-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-28",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-28",
       "masks": "supplied",
       "selected": 0,
       "object": "StorageFurniture/45642",
@@ -3289,7 +3289,7 @@
       "evaluations": 1
     },
     "gem31-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-28",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-28",
       "masks": "supplied",
       "selected": 0,
       "object": "StorageFurniture/45642",
@@ -3376,7 +3376,7 @@
   },
   "test-29": {
     "gpt54-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-29",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-29",
       "masks": "supplied",
       "selected": 0,
       "object": "Table/32324",
@@ -3449,7 +3449,7 @@
       "evaluations": 1
     },
     "gem31-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-29",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-29",
       "masks": "supplied",
       "selected": 5,
       "object": "Table/32324",
@@ -3524,7 +3524,7 @@
   },
   "test-30": {
     "gpt54-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-30",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-30",
       "masks": "supplied",
       "selected": 0,
       "object": "StorageFurniture/46109",
@@ -3615,7 +3615,7 @@
       "evaluations": 3
     },
     "gem31-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-30",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-30",
       "masks": "supplied",
       "selected": 7,
       "object": "StorageFurniture/46109",
@@ -3714,7 +3714,7 @@
   },
   "test-31": {
     "gpt54-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-31",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-31",
       "masks": "supplied",
       "selected": 1,
       "object": "StorageFurniture/46172",
@@ -3883,7 +3883,7 @@
       "evaluations": 2
     },
     "gem31-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-31",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-31",
       "masks": "supplied",
       "selected": 5,
       "object": "StorageFurniture/46172",
@@ -4048,7 +4048,7 @@
   },
   "test-32": {
     "gpt54-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-32",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-32",
       "masks": "supplied",
       "selected": 0,
       "object": "StorageFurniture/45261",
@@ -4139,7 +4139,7 @@
       "evaluations": 1
     },
     "gem31-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-32",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-32",
       "masks": "supplied",
       "selected": 2,
       "object": "StorageFurniture/45261",
@@ -4238,7 +4238,7 @@
   },
   "test-33": {
     "gpt54-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-33",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-33",
       "masks": "supplied",
       "selected": 0,
       "object": "Table/22367",
@@ -4347,7 +4347,7 @@
       "evaluations": 2
     },
     "gem31-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-33",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-33",
       "masks": "supplied",
       "selected": 5,
       "object": "Table/22367",
@@ -4458,7 +4458,7 @@
   },
   "test-34": {
     "gpt54-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-34",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-34",
       "masks": "supplied",
       "selected": 0,
       "object": "StorageFurniture/49062",
@@ -4537,7 +4537,7 @@
       "evaluations": 1
     },
     "gem31-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-34",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-34",
       "masks": "supplied",
       "selected": 0,
       "object": "StorageFurniture/49062",
@@ -4648,7 +4648,7 @@
   },
   "test-35": {
     "gpt54-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-35",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-35",
       "masks": "supplied",
       "selected": 0,
       "object": "StorageFurniture/47235",
@@ -4739,7 +4739,7 @@
       "evaluations": 3
     },
     "gem31-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-35",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-35",
       "masks": "supplied",
       "selected": 5,
       "object": "StorageFurniture/47235",
@@ -4850,7 +4850,7 @@
   },
   "test-36": {
     "gpt54-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-36",
+      "study": "Marc/reconstruction-xml-20261105/runs/gpt54-xml/test-36",
       "masks": "supplied",
       "selected": 0,
       "object": "StorageFurniture/47926",
@@ -4959,7 +4959,7 @@
       "evaluations": 1
     },
     "gem31-xml": {
-      "study": "/home/amberli/Marc/reconstruction-xml-20261105/runs/gem31-xml/test-36",
+      "study": "Marc/reconstruction-xml-20261105/runs/gem31-xml/test-36",
       "masks": "supplied",
       "selected": 6,
       "object": "StorageFurniture/47926",

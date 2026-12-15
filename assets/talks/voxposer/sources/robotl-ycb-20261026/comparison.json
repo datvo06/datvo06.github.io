@@ -40,7 +40,7 @@
         ],
         "opposition_cosine": 0.0
       },
-      "reference_original_path": "/Users/datnguyen/Marc/pickup-experiments/leap-matched-20261014/hands/stock-current/runs/013_apple-x0.400-y0.000-yaw0.000-s1",
+      "reference_original_path": "Marc/pickup-experiments/leap-matched-20261014/hands/stock-current/runs/013_apple-x0.400-y0.000-yaw0.000-s1",
       "reference_video": "https://github.com/datvo06/datvo06.github.io/releases/download/voxposer-20261026/sources__robotl-ycb-20261026__apple-reference__grasp-view.mp4",
       "voxposer_video": "https://github.com/datvo06/datvo06.github.io/releases/download/voxposer-20261026/sources__robotl-ycb-20261026__apple-seed0-v2__grasp-view.mp4"
     },
@@ -80,7 +80,7 @@
         "opposition_cosine": -0.8307228164161052,
         "orientation_cosine": 0.8128980663762373
       },
-      "reference_original_path": "/Users/datnguyen/Marc/pickup-experiments/leap-matched-20261014/hands/stock-current/runs/043_phillips_screwdriver-x0.420-y0.050-yaw0.600-s1",
+      "reference_original_path": "Marc/pickup-experiments/leap-matched-20261014/hands/stock-current/runs/043_phillips_screwdriver-x0.420-y0.050-yaw0.600-s1",
       "reference_video": "https://github.com/datvo06/datvo06.github.io/releases/download/voxposer-20261026/sources__robotl-ycb-20261026__screwdriver-reference__grasp-view.mp4",
       "voxposer_video": "https://github.com/datvo06/datvo06.github.io/releases/download/voxposer-20261026/sources__robotl-ycb-20261026__screwdriver-seed0-v2__grasp-view.mp4"
     },
@@ -119,7 +119,7 @@
         "opposition_cosine": -0.953562905971961,
         "elevation": 0.5423799558562713
       },
-      "reference_original_path": "/Users/datnguyen/Marc/pickup-experiments/leap-matched-20261014/hands/stock-current/runs/048_hammer-x0.400-y0.000-yaw0.000-s1",
+      "reference_original_path": "Marc/pickup-experiments/leap-matched-20261014/hands/stock-current/runs/048_hammer-x0.400-y0.000-yaw0.000-s1",
       "reference_video": "https://github.com/datvo06/datvo06.github.io/releases/download/voxposer-20261026/sources__robotl-ycb-20261026__hammer-reference__grasp-view.mp4",
       "voxposer_video": "https://github.com/datvo06/datvo06.github.io/releases/download/voxposer-20261026/sources__robotl-ycb-20261026__hammer-seed0-v2__grasp-view.mp4"
     },
@@ -154,7 +154,7 @@
         "opposition_cosine": 0.0,
         "orientation_cosine": 0.9999999423771752
       },
-      "reference_original_path": "/Users/datnguyen/Marc/pickup-experiments/leap-matched-20261014/hands/stock-current/runs/006_mustard_bottle-x0.400-y0.000-yaw0.000-s1",
+      "reference_original_path": "Marc/pickup-experiments/leap-matched-20261014/hands/stock-current/runs/006_mustard_bottle-x0.400-y0.000-yaw0.000-s1",
       "reference_video": "https://github.com/datvo06/datvo06.github.io/releases/download/voxposer-20261026/sources__robotl-ycb-20261026__mustard-reference__grasp-view.mp4",
       "voxposer_video": "https://github.com/datvo06/datvo06.github.io/releases/download/voxposer-20261026/sources__robotl-ycb-20261026__mustard-seed0-v2__grasp-view.mp4"
     }
