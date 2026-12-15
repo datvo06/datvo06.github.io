@@ -100,16 +100,16 @@
 <div class="slides">
 
 <!-- SLIDE 1: TITLE -->
-<section id="overview" class="no-marks" data-date="2026-12-14">
-  <p class="eyebrow">Keep Track · Multi-Hop &amp; Multi-Document Extension · PR #148 Frontier</p>
+<section id="overview" class="no-marks" data-date="2026-12-15">
+  <p class="eyebrow">Keep Track · Multi-Hop &amp; Multi-Document Extension · Canonical Modular RKT</p>
   <h1>Recursive Keep Track (RKT)</h1>
-  <p class="lead">K1-K7 hardened proof trees, PosBool[X] provenance, Separation-Logic Frame Soundness &amp; Counter-Proof-Guided Synthesis</p>
+  <p class="lead">K1-K7 hardened proof trees, PosBool[X] provenance, typed RelationSchema, Frame Soundness &amp; CPGS</p>
   <p class="muted">Dat Nguyen · December 2026</p>
   <div class="rkt-kpi-strip">
-    <div class="rkt-kpi green"><span class="val">0.00% Fab</span><span class="lbl">Quote fabrication across all runs (vs. 27.5-51.2% CoT / reflexion)</span></div>
-    <div class="rkt-kpi"><span class="val">+7.4 to +12.7</span><span class="lbl">Grounded-Verified Avg4 over CoT &amp; reflexion_cot (p &lt; 0.0001)</span></div>
+    <div class="rkt-kpi green"><span class="val">0.00% Fab</span><span class="lbl">Quote fabrication across all runs (vs. 23.9-47.7% CoT / reflexion)</span></div>
+    <div class="rkt-kpi"><span class="val">+4.5 to +15.1</span><span class="lbl">Grounded-Verified Avg4 over CoT &amp; reflexion_cot (p &lt;= 0.0032)</span></div>
     <div class="rkt-kpi purple"><span class="val">0.0% vs 18-43%</span><span class="lbl">Citation flip outside Foot(t) (5,057/5,057 Frame-Sound proofs)</span></div>
-    <div class="rkt-kpi"><span class="val">370 passed</span><span class="lbl">Pure kernel + K1-K7 + PosBool[X] + 6 formal provenance pillars</span></div>
+    <div class="rkt-kpi"><span class="val">6 + 11 Modules</span><span class="lbl">keeptrack/rkt/ pure kernel (6) + experiments/rkt/ harness &amp; baselines (11)</span></div>
   </div>
   <p class="nav">
     <a href="#/why-rkt">Start talk &rarr;</a>
@@ -120,21 +120,21 @@
     <a href="#/formal-pillars-eval">6 Pillars &amp; Faithfulness</a>
     <a href="../keep-track/index.html">Main Keep Track Deck</a>
   </p>
-  <aside class="notes">Dedicated technical deck for Recursive Keep Track (RKT) at frontier PR #148 (K1-K7 hardened kernel + PosBool[X] provenance functor + Separation-Logic Frame Soundness + pre-Stage-0 clearance + Counter-Proof-Guided Synthesis). Evaluates 960 external held-out items across BioRED, Re-DocRED, MuSiQue, and ContractNLI (zero synthetic items, 0.00% quote fabrication, zero test-time voting, strict max_passages=20 fairness, full-text blake2b document-disjoint 480-item train split).</aside>
+  <aside class="notes">Dedicated technical deck for the canonical modular Recursive Keep Track (RKT) architecture: 6-module keeptrack/rkt/ pure kernel (K1-K7 + canonical hardening, PosBool[X] provenance, Separation-Logic Frame Soundness) and 11-module experiments/rkt/ CPGS harness with unified run_cot(..., arm=...) baselines, typed RelationSchema (declared or learned_only), all-task erasure-safe Stage-2 selector_icl, and multihop_qa query-anchor corpus grounding. Evaluates 960 external held-out items across BioRED, Re-DocRED, MuSiQue, and ContractNLI with 100% symmetric BioRED n_calls==0 schema parity (46/240 declared, 42/240 learned_only via 2 Wilson-LCB rules from the disjoint 480-item train split), 0.00% quote fabrication, zero test-time voting, and strict max_passages=20 fairness: gpt-oss-120b ZS hits 65.07 Raw/GV (+2.60 CoT, +3.14 Reflexion Raw; +14.50/+9.06 GV) and Qwen3-8B Con-L1 hits 62.83 Raw/GV (+2.61 CoT, +2.94 Reflexion Raw; +14.12/+15.12 GV).</aside>
 </section>
 
 <!-- SLIDE 2: WHY RKT -->
-<section id="why-rkt" class="problem no-marks" data-date="2026-12-14">
+<section id="why-rkt" class="problem no-marks" data-date="2026-12-15">
   <p class="eyebrow">1 / 3 · Problem &amp; Motivation</p>
   <h2>Why 1-hop extraction, CoT &amp; 2-turn Reflexion break on multi-doc reasoning</h2>
   <p class="definitions">Extending Keep Track from single-sentence triples to 20-passage legal, biomedical, and multi-hop QA corpora exposes three structural failure modes that free-form Chain-of-Thought and self-critique cannot rule out:</p>
   <div class="rkt-grid-3">
     <div class="rkt-card red fragment" data-fragment-index="1">
       <h3>1. Quote Fabrication &amp; Rationalization</h3>
-      <p>Even with exact-quote instructions or 2-turn <code>reflexion_cot</code>, baselines fabricate <strong>27.5% to 51.2%</strong> of cited spans across our 4 benchmarks:</p>
+      <p>Even with exact-quote instructions or 2-turn <code>reflexion_cot</code>, baselines fabricate <strong>23.9% to 47.7%</strong> of cited spans across our 4 benchmarks:</p>
       <ul>
-        <li><code>gpt-oss-120b</code>: <strong>27.5%-41.0%</strong> fab</li>
-        <li><code>Qwen3-8B</code>: <strong>47.4%-51.2%</strong> fab</li>
+        <li><code>gpt-oss-120b</code>: <strong>23.9%-37.5%</strong> fab</li>
+        <li><code>Qwen3-8B</code>: <strong>43.8%-47.7%</strong> fab</li>
         <li><strong>Post-hoc citations:</strong> even on zero-fab items, masking uncited text flips <strong>18-43%</strong> of CoT/Reflexion answers.</li>
       </ul>
       <div class="rkt-mini-quote bad">A plausible answer backed by an altered or post-hoc quote cannot be audited or replayed.</div>
@@ -152,19 +152,19 @@
       <p>We need corpus-erased composition checks, typed counter-proof repair, and formal frame soundness.</p>
     </div>
   </div>
-  <div class="rkt-banner fragment" data-fragment-index="4"><strong>Design goal:</strong> Lift 1-hop Keep Track into a K1-K7 hardened recursive proof kernel with <strong>0.00% quote fabrication</strong>, <strong>0.00% epistemic laundering</strong>, <strong>0.00% divergence outside <code>Foot(t)</code></strong>, zero domain regex heuristics, zero test-time voting, and Zero-LLM polarized policy replay.</div>
-  <aside class="notes">Both plain CoT and 2-turn reflexion_cot fabricate 27.5% to 51.2% of cited quotes, and even when they cite verbatim spans, masking uncited sentences flips 18% to 43% of their predictions. RKT isolates untrusted search from a pure deterministic proof kernel and query/corpus-erased certification stages.</aside>
+  <div class="rkt-banner fragment" data-fragment-index="4"><strong>Design goal:</strong> Lift 1-hop Keep Track into a K1-K7 hardened recursive proof kernel with <strong>0.00% quote fabrication</strong>, <strong>0.00% epistemic laundering</strong>, <strong>0.00% divergence outside <code>Foot(t)</code></strong>, zero domain regex heuristics, zero test-time voting, and zero-LLM polarized policy replay.</div>
+  <aside class="notes">Both plain CoT and 2-turn reflexion_cot fabricate 23.9% to 47.7% of cited quotes on the canonical 960-item evaluation, and even when they cite verbatim spans, masking uncited sentences flips 18% to 43% of their predictions. RKT isolates untrusted search from a pure deterministic proof kernel and query/corpus-erased certification stages.</aside>
 </section>
 
 <!-- SLIDE 3: PURE PROOF-TERM KERNEL -->
-<section id="proof-ast" class="no-marks" data-date="2026-12-14">
-  <p class="eyebrow">Pure Proof Kernel · keeptrack/recursive.py, temporal.py &amp; provenance.py (0 LLM calls)</p>
-  <h2>Six immutable proof-term constructors + K1-K7 kernel hardening</h2>
+<section id="proof-ast" class="no-marks" data-date="2026-12-15">
+  <p class="eyebrow">Pure Proof Kernel · keeptrack/rkt/{terms,grounding,navigation,temporal,kernel,provenance}.py (zero-LLM-call)</p>
+  <h2>Six immutable proof-term constructors + K1-K7 &amp; canonical hardening</h2>
   <div class="code-example">
-    <div class="code-reference"><button type="button">K1-K7 invariants &amp; cleanup · source</button><div class="source-panel" role="region" aria-label="K1-K7 kernel hardening invariants"><p><strong>K1-K7 Hardening (PR #147):</strong> (<strong>K1</strong>) Polarized <code>(P_pos, P_neg)</code> <code>ChallengeProof</code> evaluation with recursive polarity swap across nested Dung reinstatement challenges; (<strong>K2</strong>) mandatory <code>governing_parent</code> completeness (<code>governing_frame_policy="require_all"</code>, zero truncation at depth&gt;2); (<strong>K3</strong>) target-scope refinement <code>target_scope &lt;= cert.scope</code>; (<strong>K4</strong>) uniform <code>document_context</code> scope check; (<strong>K5</strong>) negation-safe <code>_token_refines</code> + associative <code>" | "</code> per-facet clashes; (<strong>K6</strong>) associative closed calendar interval intersection <code>intersect_temporal_intervals</code>; (<strong>K7</strong>) <code>KBLinkProof</code> verification against active <code>resolve_kb_link</code> handler.</p><p><strong>Zero domain regex/keyword heuristics:</strong> Legacy heuristic miners are deleted; <code>mine_structural_frames</code> walks strictly certified <code>parent_locations</code> and cycle-guarded <code>parent_doc_id</code> chains.</p></div></div>
+    <div class="code-reference"><button type="button">K1-K7 + canonical hardening · source</button><div class="source-panel" role="region" aria-label="K1-K7 and canonical kernel hardening invariants"><p><strong>Modular <code>keeptrack/rkt/</code> (6 pure modules, 0 LLM calls):</strong> <code>terms.py</code> (AST &amp; JSON), <code>grounding.py</code> (exact spans &amp; frames), <code>navigation.py</code> (corpus graph), <code>temporal.py</code> (Allen interval intersection), <code>kernel.py</code> (<code>certify_derivation</code>), <code>provenance.py</code> (<code>PosBool[X]</code> &amp; Frame Soundness).</p><p><strong>K1-K7 Hardening:</strong> (<strong>K1</strong>) Polarized <code>(P_pos, P_neg)</code> <code>ChallengeProof</code> evaluation with recursive polarity swap across nested Dung reinstatement challenges; (<strong>K2</strong>) mandatory <code>governing_parent</code> completeness (<code>governing_frame_policy="require_all"</code>, zero truncation at depth&gt;2); (<strong>K3</strong>) target-scope refinement <code>target_scope &lt;= cert.scope</code>; (<strong>K4</strong>) uniform <code>document_context</code> scope check; (<strong>K5</strong>) negation-safe <code>_token_refines</code> + associative <code>" | "</code> per-facet clashes; (<strong>K6</strong>) associative closed calendar interval intersection <code>intersect_temporal_intervals</code>; (<strong>K7</strong>) <code>KBLinkProof</code> verification against active <code>resolve_kb_link</code> handler.</p><p><strong>Canonical Kernel &amp; Harness Hardening:</strong> contravariant <code>ChallengeProof</code> depth/leaf-word isolation, cross-chunk <code>governing_parent</code> structural-kind checks, canonical sorted <code>AssumedLinkProof</code> deduplication, <code>resolve_composition_status</code> connectivity gate, and <code>assumed_bridge</code> challenge kind/severity certification. Zero domain regex heuristics.</p></div></div>
     <div class="rkt-grid-2">
       <div class="rkt-card">
-        <h3>Typed Proof-Term Grammar (<code>JustificationTerm</code>)</h3>
+        <h3>Typed Proof-Term Grammar (<code>terms.py</code>)</h3>
         <div class="rkt-code-dark"><span class="kw">type</span> <span class="tp">JustificationTerm</span> = (
     <span class="tp">LeafProof</span> | <span class="tp">ApplyProof</span> | <span class="tp">AltProof</span> | <span class="tp">ChallengeProof</span>
 )
@@ -180,31 +180,31 @@
 <span class="cm"># 4. Polarized defeasible attack: (P_pos, P_neg) swap</span>
 <span class="tp">ChallengeProof</span>(target, defeater, kind, severity,
                challenge_status, links)</div>
-        <p style="margin-top:5px;">Every serialized proof (<code>term_to_json</code> / <code>term_from_json</code>) replays deterministically under polarized <code>(P_pos, P_neg)</code> policies with <strong>Zero-LLM calls</strong>.</p>
+        <p style="margin-top:5px;">Serialized proofs (<code>term_to_json</code> / <code>term_from_json</code>) replay deterministically in <code>kernel.py</code> under polarized <code>(P_pos, P_neg)</code> policies at <strong>zero-LLM-call</strong> cost.</p>
       </div>
       <div class="rkt-card">
-        <h3>Collapsed 3-Role <code>FrameProof</code> &amp; Verified <code>LinkProof</code></h3>
+        <h3>Collapsed 3-Role <code>FrameProof</code> &amp; Hardened <code>LinkProof</code></h3>
         <ul>
-          <li><strong style="color:#174ea6;"><code>governing_parent</code></strong> (<code>cost=0</code>): Certified ancestor in <code>parent_locations</code>; mandatory completeness enforced by <strong>K2</strong> (<code>0/1,444</code> missing across PR #148 runs).</li>
+          <li><strong style="color:#174ea6;"><code>governing_parent</code></strong> (<code>cost=0</code>): Certified ancestor in <code>parent_locations</code>; <strong>K2</strong> enforces completeness (<code>0/1,444</code> missing) + cross-chunk structural-kind checks.</li>
           <li><strong style="color:#00654c;"><code>document_context</code></strong> (<code>cost=0</code>): Root header at <code>sent_idx=0</code> (and <code>parent_doc_id</code> chains); uniform <strong>K4</strong> scope compatibility without downgrading body commitment.</li>
-          <li><strong style="color:#6b338a;"><code>discourse_antecedent</code></strong> (<code>cost=1</code>): Demand-driven neighbor via <code>read_neighbors</code>; materializes <code>frame_inheritance</code>.</li>
+          <li><strong style="color:#6b338a;"><code>discourse_antecedent</code></strong> (<code>cost=1</code>): Demand-driven neighbor via <code>navigation.py</code>; materializes <code>frame_inheritance</code>.</li>
         </ul>
-        <div class="rkt-mini-quote good"><strong>LinkProof =</strong> <code>SpanLinkProof</code> (<code>alias</code>|<code>definition</code>|<code>inclusion</code>, blind-certified) | <code>KBLinkProof</code> (verified via <code>resolve_kb_link</code>, <strong>K7</strong>) | <code>AssumedLinkProof</code> (<code>unchecked_coref</code>).</div>
-        <p class="muted" style="margin-top:4px;"><strong>K5/K6:</strong> Negation-safe scope tokens + closed calendar interval intersection make scope &amp; temporal composition associative and order-independent.</p>
+        <div class="rkt-mini-quote good"><strong>LinkProof =</strong> <code>SpanLinkProof</code> (<code>alias</code>|<code>definition</code>|<code>inclusion</code>, blind-certified) | <code>KBLinkProof</code> (<code>resolve_kb_link</code>, <strong>K7</strong>) | <code>AssumedLinkProof</code> (canonical sorted dedup).</div>
+        <p class="muted" style="margin-top:4px;"><strong>Hardening:</strong> Contravariant <code>ChallengeProof</code> depth/leaf-word isolation, <code>resolve_composition_status</code> connectivity gate, <code>assumed_bridge</code> kind/severity certification, plus associative <strong>K5/K6</strong> scope/temporal composition.</p>
       </div>
     </div>
   </div>
   <div class="rkt-banner green"><strong>Polarized Speculation Ladder (K1):</strong> <code>T0_deductive</code> &lt; <code>T1_scope_or_link</code> &lt; <code>T2_hedged</code> &lt; <code>T3_tier2_bridge</code> &lt; <code>T_disputed</code> &lt; <code>T_refuted</code> &lt; <code>T_rejected</code>; acceptance is provably monotone as <code>P_pos</code> tightens and <code>P_neg</code> loosens.</div>
-  <aside class="notes">PR #147 hardened seven concrete kernel invariants (K1-K7) uncovered by our 3-round adversarial review: polarized (P_pos, P_neg) ChallengeProof monotonicity with recursive polarity swap, mandatory governing_parent completeness (0/1,444 missing on live PR #148 runs), target-scope refinement, uniform document_context scope checks, negation-safe associative scope clash merging, closed calendar interval intersection, and KBLinkProof verification.</aside>
+  <aside class="notes">The pure proof kernel lives in six modular zero-LLM-call files under keeptrack/rkt/: terms.py, grounding.py, navigation.py, temporal.py, kernel.py, and provenance.py. Beyond K1-K7 hardening (polarized (P_pos, P_neg) ChallengeProof monotonicity, mandatory governing_parent completeness with 0/1,444 missing, target-scope refinement, uniform document_context scope checks, negation-safe associative scope merging, closed calendar interval intersection, and KBLinkProof verification), canonical hardening adds contravariant ChallengeProof depth/leaf-word isolation, cross-chunk governing_parent structural-kind checks, canonical sorted AssumedLinkProof deduplication, resolve_composition_status connectivity gating, and assumed_bridge challenge kind/severity certification.</aside>
 </section>
 
 <!-- SLIDE 4: EPISTEMIC PROVENANCE SEMIRING -->
-<section id="epistemic-semiring" class="no-marks" data-date="2026-12-14">
+<section id="epistemic-semiring" class="no-marks" data-date="2026-12-15">
   <p class="eyebrow">Formal Algebra · Positive Provenance Semiring &amp; PosBool[X] Universality</p>
   <h2>Epistemic semiring <code>(K+, max, min)</code> &amp; universal <code>PosBool[X]</code> functor</h2>
   <div class="semiring-eq">
     <div class="eq-line">K+ = { doubtful &lt; uncommitted &lt; possible &lt; affirmed } &nbsp;|&nbsp; + = max (AltProof) &nbsp;|&nbsp; &times; = min (ApplyProof) &nbsp;|&nbsp; 0 = doubtful &nbsp;|&nbsp; 1 = affirmed</div>
-    <div>Commutative, idempotent, bounded distributive lattice (4-element Godel provenance semiring) factoring uniquely through the free absorptive semiring <code>PosBool[X]</code> (<code>keeptrack/provenance.py</code>).</div>
+    <div>Commutative, idempotent, bounded distributive lattice (4-element Godel provenance semiring) factoring uniquely through the free absorptive semiring <code>PosBool[X]</code> (<code>keeptrack/rkt/provenance.py</code>).</div>
   </div>
   <div class="rkt-grid-6">
     <div class="rkt-card fragment" data-fragment-index="1">
@@ -241,16 +241,16 @@
   <div class="semiring-scope fragment" data-fragment-index="4">
     <strong>Explicit Scope Boundary (outside <code>K+</code>):</strong> (a) <strong>Guarded governing-frame negation</strong> (<code>compose_frame_commitment</code>): one <code>denied</code> <code>governing_parent</code> flips <code>affirmed -&gt; denied</code>; double negation collapses conservatively to <code>uncommitted</code>. (b) <strong>Dialectical conflict</strong> (<code>ChallengeProof</code>): mixing <code>denied</code> with <code>K+</code> raises <code>PolarityCompositionError</code>; nested defeaters swap <code>(P_pos, P_neg) -&gt; (P_neg, P_pos)</code> (<strong>K1</strong>) and <code>audit_retraction</code> tracks non-monotone defeater resurrection.
   </div>
-  <aside class="notes">Because RKT constructs arbitrary nested ApplyProof and AltProof trees, the positive fragment forms a 4-element Godel provenance semiring that factors uniquely through the free absorptive semiring PosBool[X] in keeptrack/provenance.py. Guarded governing-frame negation and polarized ChallengeProof sit explicitly outside K+ with exact non-monotone retraction semantics.</aside>
+  <aside class="notes">Because RKT constructs arbitrary nested ApplyProof and AltProof trees, the positive fragment forms a 4-element Godel provenance semiring that factors uniquely through the free absorptive semiring PosBool[X] in keeptrack/rkt/provenance.py. Guarded governing-frame negation and polarized ChallengeProof sit explicitly outside K+ with exact non-monotone retraction semantics.</aside>
 </section>
 
 <!-- SLIDE 5: QUERY-BLIND LLM SPAN DECOMPOSITION -->
-<section id="span-decomposition" class="no-marks" data-date="2026-12-14">
+<section id="span-decomposition" class="no-marks" data-date="2026-12-15">
   <p class="eyebrow">Document Representation · H29 Lossless ExtractedSpan Trees</p>
   <h2>Query-blind LLM <code>ExtractedSpan</code> decomposition beats flat NLP splitters</h2>
   <div class="rkt-grid-2">
     <div class="rkt-card">
-      <h3>Lossless Structural Tree (<code>rkt_decompose.py</code>)</h3>
+      <h3>Lossless Structural Tree (<code>experiments/rkt/decompose.py</code>)</h3>
       <svg class="rkt-svg-full" viewBox="0 0 540 278" role="img" aria-label="Raw document partitioned losslessly into document_context, governing_parent, and child ExtractedSpan units">
         <defs>
           <marker id="dc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#174ea6"/></marker>
@@ -297,18 +297,21 @@
           <tr class="hl-green"><td><strong>LLM <code>ExtractedSpan</code> (H29)</strong></td><td class="num"><strong>46.46</strong></td><td class="num">51.15</td><td class="num">48.00</td><td class="num"><strong>67.50</strong></td><td class="num"><strong>53.28</strong></td></tr>
         </tbody>
       </table>
-      <p class="muted" style="margin-top:6px;">PR #147 (<strong>K2</strong>) further fixed <code>_certify_anchors_batch</code> so mandatory <code>governing_parent</code> frames are never stripped, cutting missing parent frames from <code>19 -&gt; 0</code> across <code>1,444</code> live proofs.</p>
+      <p class="muted" style="margin-top:6px;"><strong>K2</strong> + cross-chunk structural-kind checks ensure <code>_certify_anchors_batch</code> never strips or misclassifies mandatory <code>governing_parent</code> frames (<code>19 -&gt; 0</code> missing across <code>1,444</code> live proofs).</p>
     </div>
   </div>
-  <aside class="notes">Replacing regex splitters with flat pysbd dropped gpt-oss-20b Avg4 from 51.34 to 49.56 because pysbd emits zero parent_locations, breaking exclusion lead-ins in legal clauses. Query-blind LLM decomposition into lossless ExtractedSpan trees (H29) surged +3.72 Avg4 over pysbd and +1.94 over regex splitting, and K2 in PR #147 guarantees every ancestor governing_parent is attached and certified with zero omissions.</aside>
+  <aside class="notes">Replacing regex splitters with flat pysbd dropped gpt-oss-20b Avg4 from 51.34 to 49.56 because pysbd emits zero parent_locations, breaking exclusion lead-ins in legal clauses. Query-blind LLM decomposition into lossless ExtractedSpan trees (H29, experiments/rkt/decompose.py) surged +3.72 Avg4 over pysbd and +1.94 over regex splitting, and K2 plus cross-chunk structural-kind checks guarantee every ancestor governing_parent is attached and certified with zero omissions.</aside>
 </section>
 
 <!-- SLIDE 6: END-TO-END RKT PIPELINE -->
-<section id="rkt-pipeline-flow" class="no-marks" data-date="2026-12-14">
-  <p class="eyebrow">2 / 3 · End-to-End Architecture · PR #148 (rkt_cpgs + K1-K7 + provenance.py)</p>
+<section id="rkt-pipeline-flow" class="no-marks" data-date="2026-12-15">
+  <p class="eyebrow">2 / 3 · End-to-End Architecture · keeptrack/rkt/ (6) + experiments/rkt/ (11)</p>
   <h2>Quarantined Propose &rarr; Blind Certify &rarr; CPGS Repair &amp; Dialectic &rarr; Hardened Kernel</h2>
   <div class="code-example">
-    <div class="code-reference"><button type="button">Effectful handler stack · source</button><div class="source-panel" role="region" aria-label="RKT PR #148 Effectful handler stack"><pre><code class="language-python">with metered(), _trace_recording_context(item, arm, trace_sink), \
+    <div class="code-reference"><button type="button">Modular stack &amp; handlers · source</button><div class="source-panel" role="region" aria-label="Canonical RKT modular package layout and effectful handler stack"><pre><code class="language-python"># keeptrack/rkt/:   terms, grounding, navigation, temporal, kernel, provenance
+# experiments/rkt/: datasets, decompose, views, learning, common, baselines,
+#                   skills, proof_ops, cpgs, runner, eval
+with metered(), _trace_recording_context(item, arm, trace_sink), \
      handler(KeepTrackHandler(corpus=visible_corpus, ctx=ctx)), \
      handler(CorpusNavigationHandler(corpus=visible_corpus)), \
      handler({active_sketch_candidates: ..., active_selector_candidates: ...}), \
@@ -316,11 +319,11 @@
      handler(CompletionBudgetHandler(max_tokens=budget)), \
      handler(RetryCompactionHandler(base_max_tokens=budget)), \
      judge_handlers(model, base_url=base_url, reasoning_effort=effort):
-    # Pre-Stage-0 -> Fail-closed project_corpus_by_clearance (when clearance configured)
-    # Stage 0a/0b -> Quarantined draft + Zero-LLM span_at fast path + bilateral CE
-    # Stage 1     -> Batched blind leaf/frame/link certifier (K2 preserves all governing_parent)
-    # Stage 2/CPGS -> Corpus-erased Select^Label/Select^Comp + ProofDiagnostic repair + Dialectic
-    # Pure Kernel -> K1-K7 polarized certify_derivation + PosBool[X] + Foot(t) Frame Soundness</code></pre></div></div>
+    # Pre-Stage-0 -> Fail-closed project_corpus_by_clearance + SchemaPolicy (declared | learned_only)
+    # Stage 0a/0b -> Quarantined draft + zero-LLM-call span_at fast path + bilateral CE
+    # Stage 1     -> Batched blind leaf/frame/link certifier (K2 + cross-chunk kind check)
+    # Stage 2/CPGS -> Corpus-erased Select^Label/Select^Comp + all-task selector_icl + absent_from_corpus
+    # Pure Kernel -> K1-K7 + depth isolation + connectivity gate + PosBool[X] + Foot(t) Frame Soundness</code></pre></div></div>
     <div class="flow-diagram">
       <svg viewBox="0 0 1196 528" aria-hidden="true">
         <defs>
@@ -386,81 +389,81 @@
       <!-- Col 3: Stage 2 + CPGS / Holes -->
       <div class="block rf-s2 fragment" data-fragment-index="2">
         <strong>Stage 2 · Corpus-Erased Verification</strong>
-        Reads only modality-erased <code>CertifiedPremiseContext</code> + affirmed <code>VerifiedLinkContext</code>:
+        Modality-erased <code>CertifiedPremiseContext</code> + <code>VerifiedLinkContext</code> + <code>selector_icl</code>:
         <ul style="margin:3px 0 0 14px;padding:0;">
-          <li><code>rkt_select_label</code> (<code>doc_re</code>, Stage-0-label-erased)</li>
-          <li><code>rkt_select_comp</code> (<code>contract_nli</code>, <code>multihop_qa</code>, abstract schema roles)</li>
-          <li><code>direct_entailment</code> | <code>implicit_bridge</code> | <code>unsupported</code></li>
+          <li><code>rkt_select_label</code> (<code>doc_re</code>, typed <code>RelationSchema</code>, label-erased)</li>
+          <li><code>rkt_select_comp</code> (<code>contract_nli</code>, <code>multihop_qa</code>; std/con <code>selector_icl</code>)</li>
+          <li><code>select_and_build_apply</code>: <code>absent_from_corpus</code> anchor grounding</li>
         </ul>
       </div>
       <div class="block rf-hol fragment" data-fragment-index="2">
-        <strong>CPGS Diagnostic Repair &amp; Holes</strong>
+        <strong>CPGS Repair &amp; Holes (<code>cpgs.py</code>)</strong>
         <ul style="margin:4px 0 0 14px;padding:0;">
-          <li><strong>Typed <code>ProofDiagnostic</code> (H54-55):</strong> compiles kernel/selector failures into monotonic <code>rkt_repair_from_diagnostic</code>.</li>
-          <li><strong>Closed-union recovery (H59):</strong> <code>_CpgsRecovered | _CpgsAnchorsAbsent | _CpgsFallbackToSolver</code>.</li>
-          <li><strong>Recursive <code>ProofGoal</code> &amp; <code>AltProof</code>:</strong> deterministic tactics first, then nested depth-3 <code>ApplyProof</code> + <code>0 + x = x</code> recovery.</li>
+          <li><strong>Typed <code>ProofDiagnostic</code>:</strong> compiles kernel/selector failures into monotonic <code>rkt_repair_from_diagnostic</code>.</li>
+          <li><strong>Closed-union recovery:</strong> <code>_CpgsRecovered | _CpgsAnchorsAbsent | _CpgsFallbackToSolver</code> (<code>SpanLink/KBLink</code> aliases resolve).</li>
+          <li><strong>Recursive <code>ProofGoal</code> &amp; <code>AltProof</code>:</strong> deterministic tactics first, then depth-3 <code>ApplyProof</code> + <code>0 + x = x</code> rescue.</li>
         </ul>
       </div>
 
       <!-- Col 4: Kernel + Downstream -->
       <div class="block rf-ker fragment" data-fragment-index="3">
-        <strong>Pure Kernel (K1-K7, 0 LLM)</strong>
-        <code>certify_derivation</code> enforces:
+        <strong>Pure Kernel (<code>keeptrack/rkt/</code>)</strong>
+        <code>certify_derivation</code> (0 LLM):
         <ul style="margin:4px 0 0 14px;padding:0;">
           <li>Exact <code>validate_span</code> + <strong>K7</strong> KB links</li>
-          <li>Mandatory <code>governing_parent</code> (<strong>K2</strong>)</li>
-          <li>Polarized <code>(P_pos, P_neg)</code> swap (<strong>K1</strong>)</li>
-          <li>Associative scope &amp; Allen solver (<strong>K3-K6</strong>)</li>
-          <li><code>verify_frame_soundness</code> over <code>Foot(t)</code></li>
+          <li><strong>K2</strong> <code>governing_parent</code> + kind check</li>
+          <li><strong>K1</strong> <code>(P_pos, P_neg)</code> + depth isolation</li>
+          <li><strong>K3-K6</strong> scope/Allen + connectivity gate</li>
+          <li><code>verify_frame_soundness</code> (<code>Foot(t)</code>)</li>
         </ul>
       </div>
       <div class="block rf-use fragment" data-fragment-index="3">
-        <strong>Zero-LLM Provenance &amp; Learning</strong>
+        <strong>Provenance, Schema &amp; Learning</strong>
         <ul style="margin:4px 0 0 14px;padding:0;">
           <li><strong><code>PosBool[X]</code> &amp; Cut-Sets:</strong> retraction &amp; resurrection audit (0 LLM)</li>
-          <li><strong>Symbolic (<code>k=0</code>) &amp; 1:1 Contrastive / Std L1:</strong> <code>blake2b</code> disjoint + clearance-filtered <code>ProofBank</code></li>
-          <li><strong>L2 LoRA SFT:</strong> compact-JSON distillation</li>
+          <li><strong>Typed <code>RelationSchema</code>:</strong> <code>declared</code> | <code>learned_only</code> (Wilson 95% LCB)</li>
+          <li><strong><code>ProofBank</code> L1 &amp; L2 LoRA:</strong> <code>blake2b</code> disjoint, clearance-filtered, compact JSON</li>
         </ul>
       </div>
     </div>
   </div>
-  <aside class="notes">Full RKT pipeline at PR #148 (CPGS + K1-K7 + provenance.py). Replaces blind Stage-3 counter-quote vetoes with typed monotonic ProofDiagnostic repair, proof-strength-monotonic grounded dialectic, closed-union multi-hop abstention recovery, K1-K7 polarized kernel certification, and zero-LLM-call PosBool[X], Foot(t) Frame Soundness, and pre-Stage-0 clearance projection.</aside>
+  <aside class="notes">Full canonical RKT pipeline split cleanly across keeptrack/rkt/ (6 pure kernel modules) and experiments/rkt/ (11 harness, skills, CPGS, learning, and separated baseline modules). Stage 2 combines typed RelationSchema (declared or learned_only), erasure-safe selector_icl across all task types (including contract_nli and multihop_qa in standard and contrastive modes), and absent_from_corpus query-anchor grounding inside select_and_build_apply, feeding the hardened pure kernel and zero-LLM-call PosBool[X] and Foot(t) Frame Soundness analysis.</aside>
 </section>
 
-<!-- SLIDE 7: TYPED VIEWS, CPGS & BILATERAL -->
-<section id="recursive-holes-and-bilateral" class="no-marks" data-date="2026-12-14">
-  <p class="eyebrow">Typed Boundaries &amp; Counter-Proof-Guided Synthesis · rkt_views.py &amp; rkt_runner.py</p>
-  <h2>Typed skill views, monotonic CPGS synthesis &amp; bilateral refutation</h2>
+<!-- SLIDE 7: TYPED VIEWS, SCHEMA ALIGNMENT & CPGS -->
+<section id="recursive-holes-and-bilateral" class="no-marks" data-date="2026-12-15">
+  <p class="eyebrow">Typed Boundaries, Schema Alignment &amp; CPGS · experiments/rkt/{views,skills,proof_ops,cpgs}.py</p>
+  <h2>Typed views, <code>RelationSchema</code> alignment, anchor grounding &amp; CPGS</h2>
   <div class="rkt-grid-2">
     <div class="rkt-card">
-      <h3>Typed Skill-Boundary Views (Zero Raw Blobs)</h3>
-      <p>No RKT <code>@Skill</code> takes untyped <code>documents: str</code> or <code>existing_premises: str</code>. Frozen Pydantic views enforce boundary invariants by construction:</p>
+      <h3>Typed Skill Views &amp; <code>RelationSchema</code> Alignment</h3>
+      <p>Frozen Pydantic views (<code>views.py</code>) + core <code>keeptrack.types</code> schemas enforce boundary invariants by construction:</p>
       <ul>
-        <li><code>CertifiedCorpusView</code>: renders directly from <code>CertifiedDoc.strings</code> with <code>uncited_sentences_only</code> and <code>prioritizing</code>.</li>
-        <li><code>VerifiedLinkContext</code>: unrepresentable for <code>AssumedLinkProof</code> or non-affirmed links; exposes read-only <code>LocalEquivalenceSet</code>.</li>
-        <li><code>CertifiedPremiseContext</code>: corpus-erased, modality-erased view over leaves and nested <code>ApplyProof</code>s via <code>collect_supporting_leaves</code>.</li>
-        <li><code>ProofDiagnostic</code> &amp; <code>ProofGoal</code>: frozen counter-proof findings + recursive hole objects (<code>depth &gt;= 0</code>) dispatching deterministic tactics before <code>rkt_fill_hole</code>.</li>
+        <li><code>CertifiedCorpusView</code> &amp; <code>VerifiedLinkContext</code>: render from <code>CertifiedDoc.strings</code>; exclude unverified/<code>AssumedLinkProof</code> links.</li>
+        <li><code>CertifiedPremiseContext</code>: corpus- and modality-erased view over leaves and nested <code>ApplyProof</code>s via <code>collect_supporting_leaves</code>.</li>
+        <li><strong>Typed <code>RelationSchema</code> (<code>SchemaPolicy: declared | learned_only</code>):</strong> reuses <code>keeptrack.types.{RelationSchema, PredicateDefinition, RelationSignature}</code> for <code>BIORED_RELATION_SCHEMA</code> or data-driven <code>ProofBank</code> rules (<code>--no-declared-schema</code>), symmetric across RKT and <code>baselines.py</code>.</li>
+        <li><code>ProofDiagnostic</code> &amp; <code>ProofGoal</code>: frozen counter-proof findings + recursive holes (<code>depth &gt;= 0</code>) running deterministic tactics first.</li>
       </ul>
     </div>
     <div class="rkt-card purple">
-      <h3>Three Monotonic CPGS Synthesis Loops (PRs #142-#146)</h3>
+      <h3>Monotonic CPGS Loops &amp; Query-Anchor Grounding</h3>
       <ul>
-        <li><strong>1. Typed Diagnostic Repair:</strong> compiles kernel/selector failures into <code>ProofDiagnostic</code>, repairs under <code>KeepTrackHandler</code>, and accepts only strictly stronger certified proofs (symmetric on bilateral counterexamples).</li>
-        <li><strong>2. Proof-Strength-Monotonic Grounded Dialectic:</strong> merges uncited counter-evidence with the candidate proof in a single <code>CertifiedPremiseContext</code>; updates only when <code>joint_cert.verdict not in ("REJECTED", "REFUTED")</code> without regression.</li>
-        <li><strong>3. Closed-Union Abstention Recovery:</strong> returns <code>_CpgsRecovered | _CpgsAnchorsAbsent | _CpgsFallbackToSolver</code>, short-circuiting cleanly when query anchors do not exist in the corpus.</li>
+        <li><strong>1. Typed Diagnostic Repair:</strong> compiles kernel/selector failures into <code>ProofDiagnostic</code>, repairs under <code>KeepTrackHandler</code>, and accepts only strictly stronger proofs (symmetric on bilateral counterexamples).</li>
+        <li><strong>2. Grounded Dialectic &amp; <code>assumed_bridge</code>:</strong> merges uncited counter-evidence into one <code>CertifiedPremiseContext</code>; certifies <code>assumed_bridge</code> challenge kind/severity without blind vetoes.</li>
+        <li><strong>3. Query-Anchor Grounding (<code>multihop_qa</code>):</strong> <code>select_and_build_apply</code> enforces <code>absent_from_corpus</code> so unbridged parametric leaps reject cleanly while certified <code>SpanLinkProof</code>/<code>KBLinkProof</code> aliases resolve (plus closed-union recovery).</li>
       </ul>
       <div class="rkt-mini-quote good">Bilateral Nelson refutation: <code>~(forall x. P(x)) &lt;- exists x. ~P(x)</code> preserves both positive &amp; counter-proof inside polarized <code>ChallengeProof</code>.</div>
     </div>
   </div>
-  <div class="rkt-banner"><strong>Reasoning-first constructive schemas (H45) + Abstract-Role <code>Select^Comp</code> (H59):</strong> Reasoning fields precede every discriminated-union tag (<code>+2.17</code> 8B ZS), and domain-agnostic abstract schema-role instantiation lifts multi-hop composition without dataset rules.</div>
-  <aside class="notes">Typed skill-boundary views in rkt_views.py keep prompt rendering cleanly out of the pure kernel while making modality leaks and unverified links unrepresentable. Counter-Proof-Guided Synthesis replaces noisy counter-quote vetoes with three monotonic loops: typed diagnostic repair, grounded joint-evidence dialectic, and closed-union multi-hop abstention recovery.</aside>
+  <div class="rkt-banner"><strong>Modular Separation &amp; Constructive Schemas:</strong> <code>experiments/rkt/</code> isolates <code>baselines.py</code> (unified <code>run_cot(..., arm=...)</code> for <code>plain_cot</code>, <code>reflexion_cot</code>, <code>decompose_cot</code>) from <code>common.py</code>/<code>skills.py</code>/<code>proof_ops.py</code>/<code>cpgs.py</code>/<code>runner.py</code>/<code>eval.py</code>; reasoning-first unions (H45) + abstract-role <code>Select^Comp</code> (H59).</div>
+  <aside class="notes">Typed skill-boundary views in experiments/rkt/views.py keep prompt rendering cleanly out of keeptrack/rkt/ while making modality leaks and unverified links unrepresentable. Typed RelationSchema (SchemaPolicy: declared or learned_only) reuses core keeptrack.types.{RelationSchema, PredicateDefinition, RelationSignature} symmetrically across RKT and experiments/rkt/baselines.py. Inside select_and_build_apply, multihop_qa enforces absent_from_corpus query-anchor grounding so unbridged parametric leaps reject cleanly while certified SpanLinkProof and KBLinkProof aliases resolve.</aside>
 </section>
 
 <!-- SLIDE 8: KERNEL-VERIFIED & CPGS LEARNING -->
-<section id="learning-l1-l2" class="no-marks" data-date="2026-12-14">
-  <p class="eyebrow">Learning from Counter-Proofs · rkt_learning.py &amp; Clearance-Partitioned ProofBank</p>
+<section id="learning-l1-l2" class="no-marks" data-date="2026-12-15">
+  <p class="eyebrow">Learning from Counter-Proofs · experiments/rkt/learning.py &amp; Clearance-Partitioned ProofBank</p>
   <h2>Symbolic (<code>k=0</code>), 1:1 Contrastive, Standard-L1 &amp; L2 LoRA learning</h2>
-  <div class="rkt-banner green"><strong>100% Document-Disjoint Protocol (<code>blake2b</code> verified):</strong> Every <code>ProofBank</code> stores full-document <code>blake2b</code> <code>train_doc_fingerprints</code> across the 480-item train split (<code>0</code> overlap enforced by <code>assert_bank_document_disjoint</code>) and enforces non-escalating <code>filter_by_clearance</code>. Every learned RKT arm is paired against matched learned <code>plain_cot</code> &amp; <code>reflexion_cot</code>.</div>
+  <div class="rkt-banner green"><strong>100% Document-Disjoint Protocol (<code>blake2b</code> verified):</strong> Every <code>ProofBank</code> stores full-doc <code>blake2b</code> <code>train_doc_fingerprints</code> (<code>0</code> overlap via <code>assert_bank_document_disjoint</code>), enforces <code>filter_by_clearance</code>, and compiles <code>learned_only</code> <code>RelationSchema</code> (<code>--no-declared-schema</code>) symmetrically for RKT &amp; <code>baselines.py</code>.</div>
   <svg class="rkt-svg-full" viewBox="0 0 1160 250" role="img" aria-label="480 blake2b document-disjoint train items feed Symbolic k=0, 1:1 Contrastive k=4, Standard-L1 k=4, and L2 Compact-JSON LoRA">
     <defs>
       <marker id="lr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#174ea6"/></marker>
@@ -485,15 +488,15 @@
 
     <!-- Symbolic Box -->
     <rect x="274" y="6" width="486" height="76" rx="8" fill="#eff6ff" stroke="#174ea6" stroke-width="1.7"/>
-    <text x="290" y="27" style="font-size:12.8px;font-weight:700;fill:#174ea6;">1. Symbolic Policy Learning (--learning-mode symbolic, k = 0)</text>
-    <text x="290" y="47" style="font-size:10.8px;fill:#1e293b;">&bull; Wilson 95% LCB SymbolicVulnerabilityBucket + abstention-safe ConfusionBoundary</text>
-    <text x="290" y="66" style="font-size:10.8px;fill:#1e293b;">&bull; Zero exemplars at test time -&gt; 8B Sym CPGS 58.57 (+3.25 Raw vs ZS CoT, p=0.037)</text>
+    <text x="290" y="27" style="font-size:12.8px;font-weight:700;fill:#174ea6;">1. Symbolic Policy &amp; Schema Learning (--learning-mode symbolic, k = 0)</text>
+    <text x="290" y="47" style="font-size:10.8px;fill:#1e293b;">&bull; Wilson 95% LCB VulnerabilityBucket + SymbolicTypeSignatureRule -&gt; RelationSchema</text>
+    <text x="290" y="66" style="font-size:10.8px;fill:#1e293b;">&bull; 2 learned rules give 42/240 BioRED n_calls=0 parity vs 46/240 declared (0 hand rules)</text>
 
     <!-- Contrastive & Std L1 Box -->
     <rect x="274" y="90" width="486" height="76" rx="8" fill="#f0fdf4" stroke="#166534" stroke-width="1.8"/>
     <text x="290" y="111" style="font-size:12.8px;font-weight:700;fill:#166534;">2. 1:1 Contrastive vs Standard ProofBank (k = 4, Erasure-Safe)</text>
-    <text x="290" y="131" style="font-size:10.8px;fill:#1e293b;">&bull; Contrastive: 1:1 balanced (repaired, upheld) pairs + Stage-2-erased selector_icl</text>
-    <text x="290" y="150" style="font-size:10.8px;fill:#1e293b;">&bull; Standard: verified positive templates; matched against Con/Std plain_cot &amp; reflexion</text>
+    <text x="290" y="131" style="font-size:10.8px;fill:#1e293b;">&bull; Stage-2 selector_icl on doc_re, contract_nli &amp; multihop_qa (std &amp; con modes)</text>
+    <text x="290" y="150" style="font-size:10.8px;fill:#1e293b;">&bull; Preserves corpus + Stage-0-label erasure; paired vs plain_cot &amp; reflexion_cot</text>
 
     <!-- L2 Box -->
     <rect x="274" y="174" width="486" height="70" rx="8" fill="#faf5ff" stroke="#6b338a" stroke-width="1.7"/>
@@ -508,27 +511,27 @@
 
     <!-- Combined Eval Box -->
     <rect x="806" y="28" width="348" height="194" rx="9" fill="#eff6ff" stroke="#174ea6" stroke-width="2"/>
-    <text x="980" y="54" text-anchor="middle" style="font-size:13.2px;font-weight:700;fill:#174ea6;">Capacity-Dependent PR #148 Gains</text>
-    <text x="820" y="82" style="font-size:11.4px;font-weight:700;fill:#0f172a;">Qwen3-8B (needs contrastive boundaries):</text>
-    <text x="828" y="100" style="font-size:11.6px;font-weight:700;fill:#166534;">Con-L1 60.48 vs Std-L1 57.27 (+3.21, p=0.021)</text>
-    <text x="828" y="117" style="font-size:11.2px;fill:#1e293b;">+4.36 vs H53 ZS (p=0.002); +5.16 vs ZS CoT</text>
-    <text x="820" y="148" style="font-size:11.4px;font-weight:700;fill:#0f172a;">gpt-oss-120b (stronger base + templates):</text>
-    <text x="828" y="166" style="font-size:11.6px;font-weight:700;fill:#166534;">Std-L1 63.80 (6 err, Re-DocRED 66.67!)</text>
-    <text x="828" y="183" style="font-size:11.2px;fill:#1e293b;">+10.09 GV vs Std-CoT; +7.41 GV vs Reflexion</text>
-    <text x="820" y="208" style="font-size:10.5px;fill:#475569;">All RKT runs maintain 0.00% quote fabrication.</text>
+    <text x="980" y="54" text-anchor="middle" style="font-size:13.2px;font-weight:700;fill:#174ea6;">Canonical 960-Item GPU Results</text>
+    <text x="820" y="82" style="font-size:11.4px;font-weight:700;fill:#0f172a;">Qwen3-8B (low, Con-L1 k=4):</text>
+    <text x="828" y="100" style="font-size:11.4px;font-weight:700;fill:#166534;">Decl 62.83 Raw/GV (+2.61 CoT, +2.94 Refl)</text>
+    <text x="828" y="117" style="font-size:10.9px;fill:#1e293b;">Learn 62.50 matches Decl (p=0.845); +10.9-15.1 GV</text>
+    <text x="820" y="148" style="font-size:11.4px;font-weight:700;fill:#0f172a;">gpt-oss-120b (medium):</text>
+    <text x="828" y="166" style="font-size:11.4px;font-weight:700;fill:#166534;">ZS 65.07 Raw/GV (+2.60 CoT, +3.14 Refl)</text>
+    <text x="828" y="183" style="font-size:10.9px;fill:#1e293b;">Std-L1 64.94 Decl vs 64.66 Learn (p=0.855)</text>
+    <text x="820" y="208" style="font-size:10.4px;fill:#475569;">0.00% fab; +4.5 to +15.1 GV across all matched pairs.</text>
   </svg>
-  <p class="rkt-foot"><strong>Key learning takeaway:</strong> Counter-proof learning shows a clean capacity split: <code>Qwen3-8B</code> gains <strong>+3.21</strong> from 1:1 contrastive <code>(repaired, upheld)</code> proof pairs over standard positive-only L1 (same <code>k=4</code>, <code>p_two=0.0212</code>), while <code>gpt-oss-120b</code> peaks with Standard-L1 CPGS at <strong>63.80 Avg4</strong> (only <code>6/960</code> errors).</p>
-  <aside class="notes">Our learning stack spans zero-exemplar symbolic rules (Wilson 95% LCB buckets + abstention-safe confusion boundaries), 1:1 balanced contrastive counter-proof ICL, standard positive-only L1, and compact-JSON thinking-preserved L2 LoRA SFT. Every ProofBank verifies full-document blake2b disjointness at runtime and supports clearance-tag partitioning.</aside>
+  <p class="rkt-foot"><strong>Key learning takeaway:</strong> On <code>Qwen3-8B</code>, Con-L1 (<code>62.83</code>) beats ZS RKT by <strong>+3.88</strong>, ZS CoT by <strong>+6.26</strong> (<code>p_two=0.0004</code>), and matched Con-L1 CoT/Reflexion on <strong>both Raw and GV</strong>; <code>learned_only</code> (<code>62.50</code> on 8B, <code>64.66</code> on 120B) statistically matches <code>declared</code> (<code>p &gt; 0.84</code>) at <strong>0.00% fab</strong>.</p>
+  <aside class="notes">Our learning stack in experiments/rkt/learning.py spans zero-exemplar symbolic rules (Wilson 95% LCB vulnerability buckets plus 2 SymbolicTypeSignatureRules compiled into ProofBank as learned_only RelationSchema under --no-declared-schema, achieving 42/240 BioRED n_calls==0 parity vs 46/240 declared), Stage-2 erasure-safe selector_icl across doc_re, contract_nli, and multihop_qa in both standard and contrastive modes, and compact-JSON thinking-preserved L2 LoRA SFT. On the canonical 960-item evaluation, Qwen3-8B Con-L1 reaches 62.83 Raw/GV (beating both CoT and Reflexion on Raw and GV) and learned_only statistically matches declared on both 8B (62.50 vs 62.83, p=0.8448) and 120B (64.66 vs 64.94, p=0.8548).</aside>
 </section>
 
 <!-- SLIDE 9: BENCHMARKS & FAIRNESS PROTOCOL -->
-<section id="benchmarks-protocol" class="no-marks" data-date="2026-12-14">
-  <p class="eyebrow">3 / 3 · Benchmarks &amp; Evaluation Protocol</p>
+<section id="benchmarks-protocol" class="no-marks" data-date="2026-12-15">
+  <p class="eyebrow">3 / 3 · Benchmarks &amp; Evaluation Protocol · experiments/rkt/{datasets,baselines,eval}.py</p>
   <h2>Four external benchmarks (960 items), strict parity &amp; paired bootstrap</h2>
   <div class="rkt-grid-2">
     <div class="rkt-card">
       <h3>BioRED (240 test / 120 train)</h3>
-      <p><strong>Task:</strong> Document-level biomedical relation extraction (PubMed abstracts, 8 undirected relation types + <code>NO_RELATION</code>).<br><strong>Metric:</strong> Positive <code>Rel_F1</code> + <code>NegRej%</code>.</p>
+      <p><strong>Task:</strong> Document-level biomedical relation extraction (PubMed abstracts, 8 undirected relations + <code>NO_RELATION</code>; <code>SchemaPolicy: declared | learned_only</code>).<br><strong>Metric:</strong> Positive <code>Rel_F1</code> + <code>NegRej%</code>.</p>
     </div>
     <div class="rkt-card">
       <h3>Re-DocRED (240 test / 120 train)</h3>
@@ -544,15 +547,15 @@
     </div>
   </div>
   <div class="rkt-banner">
-    <strong>Strict scientific fairness:</strong> (1) Zero synthetic items in <code>Avg4</code>. (2) Exact same LLM-decomposed 20-passage bundle, model server, and <code>reasoning_effort</code> for <code>plain_cot</code>, 2-turn <code>reflexion_cot</code>, and RKT. (3) Zero test-time voting; strict failure scoring; full-document <code>blake2b</code> train/test disjointness. (4) Report <strong>both Raw</strong> and <strong>Grounded-Verified Accuracy</strong> (positives with <code>&gt;= 1</code> fabricated quote abstain), tested with <code>n_boot = 5,000</code> stratified paired bootstrap.
+    <strong>Strict scientific fairness:</strong> (1) Zero synthetic items in <code>Avg4</code>. (2) Separated <code>experiments/rkt/baselines.py</code> (unified <code>run_cot(..., arm=...)</code>) shares identical 20-passage bundles, 100% symmetric BioRED <code>n_calls == 0</code> schema parity (<code>46/240</code> <code>declared</code>, <code>42/240</code> <code>learned_only</code> via 2 Wilson-LCB rules), and <code>reasoning_effort</code> with RKT. (3) Zero test-time voting; full-doc <code>blake2b</code> train/test disjointness. (4) Report <strong>both Raw</strong> and <strong>Grounded-Verified Accuracy</strong> (<code>n_boot = 5,000</code>).
   </div>
-  <aside class="notes">All evaluation runs use strictly the 4 external benchmarks (960 test items total) with zero synthetic items in Avg4, identical max_passages=20 windows, matched plain_cot and 2-turn reflexion_cot baselines, zero test-time voting, blake2b document-disjoint train splits, and 5,000-resample stratified paired bootstrap CIs.</aside>
+  <aside class="notes">All evaluation runs use strictly the 4 external benchmarks (960 test items total) loaded via experiments/rkt/datasets.py and scored in experiments/rkt/eval.py, with zero synthetic items in Avg4, identical max_passages=20 windows, unified run_cot(..., arm=...) non-Keep-Track baselines (plain_cot, reflexion_cot, decompose_cot) in experiments/rkt/baselines.py sharing 100% symmetric BioRED n_calls==0 schema parity (46/240 declared, 42/240 learned_only via 2 Wilson-LCB SymbolicTypeSignatureRules from the disjoint 480-item train split), zero test-time voting, blake2b document-disjoint train splits, and 5,000-resample stratified paired bootstrap CIs.</aside>
 </section>
 
-<!-- SLIDE 10: MAIN RESULTS GPT-OSS-120B (PR #148) -->
-<section id="results-gptoss120b" class="no-marks" data-date="2026-12-14">
-  <p class="eyebrow">Main Results · openai/gpt-oss-120b (medium) · PR #148 Frontier (960 Items)</p>
-  <h2><code>gpt-oss-120b</code>: 63.80 Avg4, Re-DocRED 66.67 record &amp; +7.4 to +12.1 GV</h2>
+<!-- SLIDE 10: MAIN RESULTS GPT-OSS-120B -->
+<section id="results-gptoss120b" class="no-marks" data-date="2026-12-15">
+  <p class="eyebrow">Main Results · openai/gpt-oss-120b (medium) · Canonical Modular RKT GPU Evaluation (960 Items)</p>
+  <h2><code>gpt-oss-120b</code>: ZS 65.07 (+2.60/+3.14 Raw, +14.50/+9.06 GV)</h2>
   <table class="rkt-table">
     <thead>
       <tr>
@@ -560,266 +563,278 @@
         <th class="num">BioRED</th>
         <th class="num">Re-DocRED</th>
         <th class="num">MuSiQue</th>
-        <th class="num">CNLI (Acc/CF1)</th>
+        <th class="num">CNLI</th>
         <th class="num">Raw Avg4</th>
-        <th class="num">Grounded Avg4</th>
+        <th class="num">GV Avg4</th>
         <th class="num">Fab%</th>
         <th class="num">Err</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td>ZS <code>plain_cot</code></td>
-        <td class="num">50.00</td>
-        <td class="num">64.15</td>
-        <td class="num">55.83</td>
-        <td class="num">76.67 / 75.00</td>
-        <td class="num">61.66</td>
-        <td class="num">49.73</td>
-        <td class="num">38.86%</td>
+        <td>ZS <code>[declared]</code> <code>plain_cot</code></td>
+        <td class="num">54.88</td>
+        <td class="num">62.42</td>
+        <td class="num">55.92</td>
+        <td class="num">76.67</td>
+        <td class="num">62.47</td>
+        <td class="num">50.57</td>
+        <td class="num">37.45%</td>
         <td class="num">0</td>
       </tr>
       <tr>
-        <td>ZS <code>reflexion_cot</code> (2-turn)</td>
-        <td class="num">50.42</td>
-        <td class="num">60.84</td>
-        <td class="num"><strong>65.46</strong></td>
-        <td class="num">75.00 / -</td>
-        <td class="num">62.93</td>
-        <td class="num">54.44</td>
-        <td class="num">27.53%</td>
-        <td class="num">0</td>
-      </tr>
-      <tr class="hl-row">
-        <td><strong>ZS CPGS <code>rkt_cpgs</code></strong></td>
-        <td class="num">52.81</td>
-        <td class="num">61.95</td>
-        <td class="num">60.79 <span class="tag-win">+4.96</span></td>
-        <td class="num">71.67 / 72.61</td>
-        <td class="num">61.80</td>
-        <td class="num"><strong>61.80</strong> <span class="tag-win">+12.08</span></td>
-        <td class="num"><span class="tag-zero">0.00%</span></td>
-        <td class="num">22</td>
-      </tr>
-      <tr>
-        <td>Sym CPGS <code>rkt_cpgs</code> (<code>k=0</code>)</td>
-        <td class="num">54.44</td>
-        <td class="num">60.13</td>
-        <td class="num">57.84</td>
-        <td class="num">73.33 / 74.53</td>
-        <td class="num">61.44</td>
-        <td class="num"><strong>61.44</strong></td>
-        <td class="num"><span class="tag-zero">0.00%</span></td>
-        <td class="num">19</td>
-      </tr>
-      <tr class="sep-row">
-        <td>Std-L1 <code>plain_cot</code> (<code>k=4</code>)</td>
-        <td class="num"><strong>63.44</strong></td>
-        <td class="num">64.20</td>
-        <td class="num">59.48</td>
-        <td class="num"><strong>82.08 / 81.29</strong></td>
-        <td class="num"><strong>67.30</strong></td>
-        <td class="num">53.70</td>
-        <td class="num">39.20%</td>
-        <td class="num">0</td>
-      </tr>
-      <tr>
-        <td>Con-L1 <code>reflexion_cot</code> (<code>k=4</code>)</td>
-        <td class="num">61.58</td>
-        <td class="num">61.18</td>
-        <td class="num"><strong>65.54</strong></td>
-        <td class="num">75.00 / -</td>
-        <td class="num">65.83</td>
-        <td class="num">56.39</td>
-        <td class="num">30.10%</td>
+        <td>ZS <code>[declared]</code> <code>reflexion_cot</code></td>
+        <td class="num">55.28</td>
+        <td class="num">56.75</td>
+        <td class="num">62.37</td>
+        <td class="num">73.33</td>
+        <td class="num">61.93</td>
+        <td class="num">56.01</td>
+        <td class="num">23.92%</td>
         <td class="num">0</td>
       </tr>
       <tr class="hl-green">
-        <td><strong>Std-L1 CPGS <code>rkt_cpgs</code> (PR #148, K1-K7 live)</strong></td>
-        <td class="num">54.44</td>
-        <td class="num"><strong>66.67</strong> <span class="tag-win">+2.47</span></td>
-        <td class="num"><strong>61.17</strong> <span class="tag-win">+1.69</span></td>
-        <td class="num">72.92 / <strong>76.13</strong></td>
-        <td class="num"><strong>63.80</strong></td>
-        <td class="num"><strong>63.80</strong> <span class="tag-win">+10.09</span></td>
+        <td><strong>ZS <code>[declared]</code> <code>rkt_cpgs</code></strong></td>
+        <td class="num"><strong>60.19</strong></td>
+        <td class="num">60.53</td>
+        <td class="num"><strong>65.39</strong></td>
+        <td class="num">74.17</td>
+        <td class="num"><strong>65.07</strong> <span class="tag-win">+2.60</span></td>
+        <td class="num"><strong>65.07</strong> <span class="tag-win">+14.50</span></td>
         <td class="num"><span class="tag-zero">0.00%</span></td>
         <td class="num"><strong>6</strong></td>
       </tr>
-      <tr>
-        <td>Con-L1 CPGS <code>rkt_cpgs</code> (<code>k=4</code>)</td>
-        <td class="num">57.06</td>
-        <td class="num">60.90</td>
-        <td class="num">61.50</td>
-        <td class="num">71.67 / 72.37</td>
-        <td class="num">62.78</td>
-        <td class="num"><strong>62.78</strong></td>
+      <tr class="sep-row">
+        <td>Std-L1 <code>[declared]</code> <code>plain_cot</code> (<code>k=4</code>)</td>
+        <td class="num">63.44</td>
+        <td class="num">64.76</td>
+        <td class="num">60.47</td>
+        <td class="num">78.75</td>
+        <td class="num">66.86</td>
+        <td class="num">54.52</td>
+        <td class="num">36.76%</td>
+        <td class="num">0</td>
+      </tr>
+      <tr class="hl-row">
+        <td><strong>Std-L1 <code>[declared]</code> <code>rkt_cpgs</code> (<code>k=4</code>)</strong></td>
+        <td class="num">60.62</td>
+        <td class="num">61.74</td>
+        <td class="num"><strong>64.06</strong></td>
+        <td class="num">73.33</td>
+        <td class="num">64.94</td>
+        <td class="num"><strong>64.94</strong> <span class="tag-win">+10.41</span></td>
         <td class="num"><span class="tag-zero">0.00%</span></td>
-        <td class="num">15</td>
+        <td class="num"><strong>5</strong></td>
+      </tr>
+      <tr>
+        <td>Con-L1 <code>[declared]</code> <code>reflexion_cot</code> (<code>k=4</code>)</td>
+        <td class="num">59.88</td>
+        <td class="num"><strong>66.23</strong></td>
+        <td class="num"><strong>65.89</strong></td>
+        <td class="num">75.42</td>
+        <td class="num">66.86</td>
+        <td class="num">59.57</td>
+        <td class="num">26.60%</td>
+        <td class="num">0</td>
+      </tr>
+      <tr class="hl-row">
+        <td><strong>Con-L1 <code>[declared]</code> <code>rkt_cpgs</code> (<code>k=4</code>)</strong></td>
+        <td class="num">61.54</td>
+        <td class="num">60.53</td>
+        <td class="num">63.13</td>
+        <td class="num">71.25</td>
+        <td class="num">64.11</td>
+        <td class="num"><strong>64.11</strong> <span class="tag-win">+4.54</span></td>
+        <td class="num"><span class="tag-zero">0.00%</span></td>
+        <td class="num">14</td>
+      </tr>
+      <tr class="sep-row">
+        <td>Std-L1 <code>[learned_only]</code> <code>plain_cot</code> (<code>k=4</code>)</td>
+        <td class="num"><strong>68.92</strong></td>
+        <td class="num">65.41</td>
+        <td class="num">57.16</td>
+        <td class="num"><strong>79.17</strong></td>
+        <td class="num"><strong>67.66</strong></td>
+        <td class="num">55.57</td>
+        <td class="num">35.16%</td>
+        <td class="num">0</td>
+      </tr>
+      <tr class="hl-green">
+        <td><strong>Std-L1 <code>[learned_only]</code> <code>rkt_cpgs</code> (<code>k=4</code>)</strong></td>
+        <td class="num">62.84</td>
+        <td class="num">58.52</td>
+        <td class="num"><strong>64.77</strong></td>
+        <td class="num">72.50</td>
+        <td class="num">64.66</td>
+        <td class="num"><strong>64.66</strong> <span class="tag-win">+9.09</span></td>
+        <td class="num"><span class="tag-zero">0.00%</span></td>
+        <td class="num">13</td>
       </tr>
     </tbody>
   </table>
-  <div class="rkt-grid-2" style="margin-top:0.12em;">
+  <div class="rkt-grid-2" style="margin-top:0.10em;">
     <div class="rkt-card green fragment" data-fragment-index="1">
-      <h3>Grounded-Verified Dominance (<code>n_boot=5,000</code>)</h3>
+      <h3>Zero-Shot Raw + GV Dominance (<code>n_boot=5,000</code>)</h3>
       <ul>
-        <li><strong>PR #148 Std-L1 vs Std-L1 CoT:</strong> <strong>+10.09 GV</strong> <code>[+6.48, +13.69]</code>, <strong><code>p &lt; 0.0001</code></strong> (eliminating <code>39.20%</code> fabrication).</li>
-        <li><strong>PR #148 Std-L1 vs Con-L1 Reflexion:</strong> <strong>+7.41 GV</strong> <code>[+4.12, +10.77]</code>, <strong><code>p &lt; 0.0001</code></strong> (eliminating <code>30.10%</code> fabrication).</li>
-        <li><strong>ZS CPGS vs ZS CoT:</strong> <strong>+12.08 GV</strong> <code>[+8.70, +15.43]</code>, <strong><code>p &lt; 0.0001</code></strong> (+0.14 Raw; MuSiQue <code>+4.96</code>, <code>p_one=0.028</code>).</li>
+        <li><strong>ZS <code>rkt_cpgs</code> vs CoT:</strong> <strong>+2.60 Raw</strong> (<code>p_one=0.033</code>) &amp; <strong>+14.50 GV</strong> (<code>p &lt; 0.0001</code>); BioRED <strong>60.19</strong>, MuSiQue <strong>65.39</strong>, 6/960 err.</li>
+        <li><strong>ZS <code>rkt_cpgs</code> vs Reflexion:</strong> <strong>+3.14 Raw</strong> (<code>p_two=0.018</code>) &amp; <strong>+9.06 GV</strong> (<code>p &lt; 0.0001</code>), cutting <code>23.9%</code> fab to <code>0.00%</code>.</li>
+        <li><strong>L1 GV leads:</strong> Std-L1 <strong>+10.41 GV</strong> (<code>p &lt; 0.0001</code>; Raw tied <code>-1.92</code>, <code>p_two=0.1552</code>, MuSiQue 64.06 vs 60.47); Con-L1 <strong>+4.54 GV</strong> (<code>p_two=0.0032</code>).</li>
       </ul>
     </div>
     <div class="rkt-card fragment" data-fragment-index="2">
-      <h3>K1-K7 Hardening Impact (Live PR #148 vs PR #146)</h3>
+      <h3>Data-Driven <code>learned_only</code> Schema Parity</h3>
       <ul>
-        <li><strong>All-time Re-DocRED record:</strong> <code>62.71 &rarr; 66.67</code> (<strong>+3.96</strong>, beating every CoT &amp; <code>reflexion_cot</code> arm, <strong>0/240 errors</strong>).</li>
-        <li><strong>ContractNLI Contra_F1:</strong> <code>+3.05</code> (to <code>76.13</code>); total errors cut to <strong>6/960</strong> (vs <code>22</code> ZS); <code>K2 missing = 0/728</code>, <code>FrameSound = 728/728</code>.</li>
-        <li><strong>Raw learning lift:</strong> <code>+2.14</code> vs ZS CoT (<code>p_one=0.0566</code>), <code>+1.99</code> vs ZS CPGS (<code>p_one=0.0580</code>), <code>Select^Comp +5.64</code> on MuSiQue.</li>
+        <li><strong>Matches <code>declared</code> with 0 hand rules:</strong> Std-L1 <code>[learned_only]</code> <code>64.66</code> vs <code>[declared]</code> <code>64.94</code> (<code>p_two=0.8548</code>; BioRED <strong>62.84</strong> vs <code>60.62</code>).</li>
+        <li><strong>Beats <code>learned_only</code> CoT on GV:</strong> <strong>+9.09 GV</strong> (<code>64.66</code> vs <code>55.57</code>, <code>p &lt; 0.0001</code>), eliminating <code>35.2%</code> quote fabrication.</li>
+        <li><strong>100% symmetric BioRED parity:</strong> <code>46/240</code> <code>declared</code> and <code>42/240</code> <code>learned_only</code> (2 Wilson-LCB rules) short-circuit at <code>n_calls == 0</code> across all arms.</li>
       </ul>
     </div>
   </div>
-  <aside class="notes">On openai/gpt-oss-120b (medium), live K1-K7 hardened PR #148 Std-L1 CPGS achieves 63.80 Raw and Grounded-Verified Avg4 with 0.00% quote fabrication, only 6/960 errors, 0/728 missing governing_parent frames, and 728/728 Frame Soundness. It sets an all-time RKT Re-DocRED record of 66.67 beating every CoT and reflexion_cot arm, and beats matched Std-L1 plain_cot by +10.09 GV and Con-L1 reflexion_cot by +7.41 GV (both p < 0.0001).</aside>
+  <p class="rkt-foot"><em>Protocol:</em> 960 held-out items (240/dataset), <code>max_passages=20</code>, <code>blake2b</code> disjoint 480-item train split, unified <code>run_cot(..., arm=...)</code> baselines, <strong>0.00% quote fabrication</strong> across all RKT regimes.</p>
+  <aside class="notes">On openai/gpt-oss-120b (medium effort), canonical modular RKT achieves 65.07 Raw and Grounded-Verified Avg4 in Zero-Shot with 0.00% quote fabrication and only 6/960 errors, beating both plain_cot (+2.60 Raw, p_one=0.033; +14.50 GV, p<0.0001) and reflexion_cot (+3.14 Raw, p_two=0.018; +9.06 GV, p<0.0001), led by BioRED 60.19 and MuSiQue 65.39. In Std-L1 (k=4), RKT leads plain_cot by +10.41 GV (p<0.0001) while statistically tying Raw (-1.92, p_two=0.1552; MuSiQue 64.06 vs 60.47), and in Con-L1 (k=4) beats reflexion_cot by +4.54 GV (p_two=0.0032). Under learned_only (2 Wilson-LCB rules from the disjoint 480-item train split, 42/240 BioRED n_calls==0 parity), Std-L1 RKT scores 64.66, statistically matching declared (64.94, p_two=0.8548; BioRED 62.84 vs 60.62) and beating learned_only CoT by +9.09 GV (p<0.0001).</aside>
 </section>
 
-<!-- SLIDE 11: MAIN RESULTS QWEN3-8B (PR #148) -->
-<section id="results-qwen8b" class="no-marks" data-date="2026-12-14">
-  <p class="eyebrow">Main Results · Qwen/Qwen3-8B · PR #148 Frontier (960 Items)</p>
-  <h2><code>Qwen3-8B</code>: Con-L1 CPGS hits 60.48 (+3.21 vs Std-L1, +5.16 vs ZS CoT)</h2>
+<!-- SLIDE 11: MAIN RESULTS QWEN3-8B -->
+<section id="results-qwen8b" class="no-marks" data-date="2026-12-15">
+  <p class="eyebrow">Main Results · Qwen/Qwen3-8B (low) · Canonical Modular RKT GPU Evaluation (960 Items)</p>
+  <h2><code>Qwen3-8B</code>: Con-L1 62.83 (+2.61/+2.94 Raw, +14.12/+15.12 GV)</h2>
   <table class="rkt-table">
     <thead>
       <tr>
-        <th>Regime / Arm (<code>Qwen/Qwen3-8B</code>)</th>
+        <th>Regime / Arm (<code>Qwen/Qwen3-8B</code>, <code>low</code>)</th>
         <th class="num">BioRED</th>
         <th class="num">Re-DocRED</th>
         <th class="num">MuSiQue</th>
-        <th class="num">CNLI (Acc/CF1)</th>
+        <th class="num">CNLI</th>
         <th class="num">Raw Avg4</th>
-        <th class="num">Grounded Avg4</th>
+        <th class="num">GV Avg4</th>
         <th class="num">Fab%</th>
         <th class="num">Err</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td>ZS <code>plain_cot</code></td>
-        <td class="num">47.29</td>
-        <td class="num">52.89</td>
-        <td class="num">54.01</td>
-        <td class="num">67.08 / 62.77</td>
-        <td class="num">55.32</td>
-        <td class="num">44.43</td>
-        <td class="num">51.20%</td>
+        <td>ZS <code>[declared]</code> <code>plain_cot</code></td>
+        <td class="num">53.33</td>
+        <td class="num">55.56</td>
+        <td class="num">51.99</td>
+        <td class="num">65.42</td>
+        <td class="num">56.58</td>
+        <td class="num">45.12</td>
+        <td class="num">47.51%</td>
         <td class="num">0</td>
       </tr>
       <tr>
-        <td>ZS <code>reflexion_cot</code> (2-turn)</td>
-        <td class="num">50.46</td>
-        <td class="num">51.05</td>
-        <td class="num"><strong>58.69</strong></td>
-        <td class="num">65.42 / -</td>
-        <td class="num">56.41</td>
-        <td class="num">44.53</td>
-        <td class="num">49.62%</td>
+        <td>ZS <code>[declared]</code> <code>reflexion_cot</code></td>
+        <td class="num">57.62</td>
+        <td class="num">48.78</td>
+        <td class="num">57.07</td>
+        <td class="num">69.58</td>
+        <td class="num">58.26</td>
+        <td class="num">46.98</td>
+        <td class="num">47.00%</td>
         <td class="num">0</td>
       </tr>
-      <tr>
-        <td>ZS H53 <code>rkt_two_step</code> (PR #136)</td>
-        <td class="num">56.25</td>
-        <td class="num">51.08</td>
-        <td class="num">48.82</td>
-        <td class="num">68.33 / 68.06</td>
-        <td class="num">56.12</td>
-        <td class="num">56.12</td>
+      <tr class="hl-row">
+        <td><strong>ZS <code>[declared]</code> <code>rkt_cpgs</code></strong></td>
+        <td class="num">53.47</td>
+        <td class="num">52.15</td>
+        <td class="num"><strong>61.84</strong></td>
+        <td class="num">68.33</td>
+        <td class="num"><strong>58.95</strong> <span class="tag-win">+2.37</span></td>
+        <td class="num"><strong>58.95</strong> <span class="tag-win">+13.82</span></td>
         <td class="num"><span class="tag-zero">0.00%</span></td>
         <td class="num">24</td>
       </tr>
-      <tr class="hl-row">
-        <td><strong>ZS CPGS <code>rkt_cpgs</code></strong></td>
-        <td class="num">55.17</td>
-        <td class="num">50.47</td>
-        <td class="num">53.56</td>
-        <td class="num">69.17 / 73.29</td>
-        <td class="num">57.09</td>
-        <td class="num"><strong>57.09</strong> <span class="tag-win">+12.66</span></td>
-        <td class="num"><span class="tag-zero">0.00%</span></td>
-        <td class="num">27</td>
-      </tr>
-      <tr class="hl-row">
-        <td><strong>Sym CPGS <code>rkt_cpgs</code> (<code>k=0</code>)</strong></td>
-        <td class="num">56.48</td>
-        <td class="num">49.52</td>
-        <td class="num">55.78</td>
-        <td class="num">72.50 / 75.74</td>
-        <td class="num"><strong>58.57</strong></td>
-        <td class="num"><strong>58.57</strong></td>
-        <td class="num"><span class="tag-zero">0.00%</span></td>
-        <td class="num">29</td>
-      </tr>
       <tr class="sep-row">
-        <td>Std-L1 CPGS <code>rkt_cpgs</code> (<code>k=4</code>)</td>
-        <td class="num">52.54</td>
-        <td class="num">51.39</td>
-        <td class="num">50.55</td>
-        <td class="num"><strong>74.58 / 80.00</strong></td>
-        <td class="num">57.27</td>
-        <td class="num">57.27</td>
-        <td class="num"><span class="tag-zero">0.00%</span></td>
-        <td class="num">22</td>
-      </tr>
-      <tr>
-        <td>Con-L1 <code>plain_cot</code> (<code>k=4</code>)</td>
-        <td class="num"><strong>63.06</strong></td>
-        <td class="num"><strong>59.76</strong></td>
-        <td class="num">56.84</td>
-        <td class="num">67.08 / 62.69</td>
-        <td class="num"><strong>61.69</strong></td>
-        <td class="num">50.77</td>
-        <td class="num">48.82%</td>
+        <td>Con-L1 <code>[declared]</code> <code>plain_cot</code> (<code>k=4</code>)</td>
+        <td class="num">59.87</td>
+        <td class="num">52.63</td>
+        <td class="num">57.15</td>
+        <td class="num">71.25</td>
+        <td class="num">60.23</td>
+        <td class="num">48.71</td>
+        <td class="num">47.53%</td>
         <td class="num">0</td>
       </tr>
       <tr>
-        <td>Con-L1 <code>reflexion_cot</code> (<code>k=4</code>)</td>
-        <td class="num">56.41</td>
-        <td class="num">55.32</td>
-        <td class="num"><strong>61.32</strong></td>
-        <td class="num">70.42 / -</td>
-        <td class="num">60.87</td>
-        <td class="num">47.81</td>
-        <td class="num">50.13%</td>
+        <td>Con-L1 <code>[declared]</code> <code>reflexion_cot</code> (<code>k=4</code>)</td>
+        <td class="num">62.42</td>
+        <td class="num">51.85</td>
+        <td class="num">58.65</td>
+        <td class="num">66.67</td>
+        <td class="num">59.90</td>
+        <td class="num">47.71</td>
+        <td class="num">47.73%</td>
         <td class="num">0</td>
       </tr>
       <tr class="hl-green">
-        <td><strong>Con-L1 CPGS <code>rkt_cpgs</code> (PR #148, K1-K7 live)</strong></td>
-        <td class="num"><strong>58.21</strong></td>
-        <td class="num"><strong>56.71</strong></td>
-        <td class="num">53.23</td>
-        <td class="num"><strong>73.75</strong> <span class="tag-win">+6.67</span> / 74.07</td>
-        <td class="num"><strong>60.48</strong></td>
-        <td class="num"><strong>60.48</strong> <span class="tag-win">+9.71</span></td>
+        <td><strong>Con-L1 <code>[declared]</code> <code>rkt_cpgs</code> (<code>k=4</code>)</strong></td>
+        <td class="num"><strong>63.06</strong></td>
+        <td class="num">54.28</td>
+        <td class="num">58.57</td>
+        <td class="num"><strong>75.42</strong></td>
+        <td class="num"><strong>62.83</strong> <span class="tag-win">+2.61</span></td>
+        <td class="num"><strong>62.83</strong> <span class="tag-win">+14.12</span></td>
         <td class="num"><span class="tag-zero">0.00%</span></td>
-        <td class="num"><strong>16</strong></td>
+        <td class="num"><strong>18</strong></td>
+      </tr>
+      <tr class="sep-row">
+        <td>Con-L1 <code>[learned_only]</code> <code>plain_cot</code> (<code>k=4</code>)</td>
+        <td class="num"><strong>66.67</strong></td>
+        <td class="num"><strong>56.70</strong></td>
+        <td class="num">56.62</td>
+        <td class="num">73.33</td>
+        <td class="num"><strong>63.33</strong></td>
+        <td class="num">51.59</td>
+        <td class="num">44.41%</td>
+        <td class="num">0</td>
+      </tr>
+      <tr>
+        <td>Con-L1 <code>[learned_only]</code> <code>reflexion_cot</code> (<code>k=4</code>)</td>
+        <td class="num">63.33</td>
+        <td class="num">50.87</td>
+        <td class="num">56.34</td>
+        <td class="num">71.67</td>
+        <td class="num">60.55</td>
+        <td class="num">49.34</td>
+        <td class="num">43.78%</td>
+        <td class="num">0</td>
+      </tr>
+      <tr class="hl-green">
+        <td><strong>Con-L1 <code>[learned_only]</code> <code>rkt_cpgs</code> (<code>k=4</code>)</strong></td>
+        <td class="num">63.09</td>
+        <td class="num">54.10</td>
+        <td class="num"><strong>60.30</strong></td>
+        <td class="num">72.50</td>
+        <td class="num">62.50</td>
+        <td class="num"><strong>62.50</strong> <span class="tag-win">+10.91</span></td>
+        <td class="num"><span class="tag-zero">0.00%</span></td>
+        <td class="num">23</td>
       </tr>
     </tbody>
   </table>
   <div class="rkt-grid-3" style="margin-top:0.10em;">
-    <div class="rkt-card purple fragment" data-fragment-index="1">
-      <h3>Counter-Proof Gain: +3.21</h3>
-      <p>Con-L1 (<code>60.48</code>) beats Std-L1 (<code>57.27</code>, same <code>k=4</code>) by <strong>+3.21</strong> <code>[+0.42, +5.95]</code> (<code>p_two=0.0212</code>) and H53 ZS by <strong>+4.36</strong> (<code>p_two=0.0020</code>, all 4/4 datasets).</p>
+    <div class="rkt-card green fragment" data-fragment-index="1">
+      <h3>ZS Beats Both on Raw &amp; GV</h3>
+      <p>ZS <code>rkt_cpgs</code> (<code>58.95</code>) beats ZS CoT (<strong>+2.37 Raw</strong>, <strong>+13.82 GV</strong>) &amp; Reflexion (<strong>+0.68 Raw</strong>, <strong>+11.97 GV</strong>, <code>p &lt; 0.0001</code>); MuSiQue <strong>61.84</strong> (vs 51.99 / 57.07).</p>
     </div>
-    <div class="rkt-card green fragment" data-fragment-index="2">
-      <h3>Raw Beat over ZS CoT: +5.16</h3>
-      <p>Con-L1 beats ZS CoT (<code>55.32</code>) by <strong>+5.16</strong> <code>[+1.82, +8.30]</code> (<code>p_two=0.0012</code>); 0-exemplar Sym CPGS (<code>58.57</code>) beats ZS CoT by <strong>+3.25</strong> (<code>p_two=0.0368</code>).</p>
+    <div class="rkt-card purple fragment" data-fragment-index="2">
+      <h3>Con-L1 Beats Both on Raw &amp; GV</h3>
+      <p>Con-L1 <code>[decl]</code> (<code>62.83</code>) beats CoT (<strong>+2.61 Raw</strong>, <strong>+14.12 GV</strong>), Reflexion (<strong>+2.94 Raw</strong> <code>p_one=0.0456</code>, <strong>+15.12 GV</strong>), &amp; ZS CoT (<strong>+6.26</strong>, <code>p_two=0.0004</code>); CNLI <strong>75.42</strong>.</p>
     </div>
     <div class="rkt-card green fragment" data-fragment-index="3">
-      <h3>Grounded Lead: +9.71 to +12.66</h3>
-      <p>Raw parity vs Con-L1 CoT (<code>-1.21</code>, <code>p=0.436</code>) &amp; Reflexion (<code>-0.39</code>) while winning GV by <strong>+9.71</strong> / <strong>+12.66</strong> (<code>p &lt; 0.0001</code>). <code>K2 missing = 0/716</code>.</p>
+      <h3><code>learned_only</code> Matches <code>declared</code></h3>
+      <p>Con-L1 <code>[learn]</code> (<code>62.50</code>) matches <code>[decl]</code> (<code>62.83</code>, <code>p_two=0.8448</code>; BioRED <strong>63.09</strong> vs <code>63.06</code>) &amp; wins GV by <strong>+10.91 / +13.16</strong> (<code>p &lt; 0.0001</code>).</p>
     </div>
   </div>
-  <p class="rkt-foot"><em>L2 LoRA reference (PR #136):</em> Compact-JSON thinking-preserved LoRA+L1 reached <code>59.35</code> Raw/GV vs <code>l2distill_c_cot+L1</code> <code>61.81</code> Raw / <code>49.05</code> GV (<strong>+10.30 GV</strong>, <code>p &lt; 0.0001</code>). Live PR #148 Con-L1 CPGS surpasses that zero-weight-update at <strong>60.48</strong>.</p>
-  <aside class="notes">On Qwen/Qwen3-8B, live K1-K7 hardened PR #148 Con-L1 CPGS hits 60.48 Raw and Grounded-Verified Avg4 with 0.00% quote fabrication, 16 errors, 0/716 missing governing_parent frames, and 716/716 Frame Soundness. It beats Standard-L1 CPGS by +3.21 (p_two=0.0212), H53 ZS by +4.36 (p_two=0.0020), and ZS plain_cot by +5.16 (p_two=0.0012), while beating matched Con-L1 plain_cot by +9.71 GV and Con-L1 reflexion_cot by +12.66 GV (p < 0.0001).</aside>
+  <p class="rkt-foot"><em>L2 LoRA reference:</em> Prior compact-JSON thinking-preserved LoRA+L1 reached <code>59.35</code> Raw/GV (vs CoT+L1 <code>49.05</code> GV); canonical Con-L1 CPGS now hits <strong>62.83</strong> with zero weight updates and <strong>0.00% fab</strong>.</p>
+  <aside class="notes">On Qwen/Qwen3-8B (low effort), canonical modular RKT beats both plain_cot and reflexion_cot on Raw and Grounded-Verified Avg4 in both Zero-Shot and Contrastive-L1 declared regimes. ZS rkt_cpgs hits 58.95 Raw/GV (+2.37 vs CoT, +0.68 vs Reflexion Raw; +13.82/+11.97 GV, p<0.0001; MuSiQue 61.84 vs 51.99/57.07). Con-L1 declared rkt_cpgs reaches 62.83 Raw/GV (+2.61 vs CoT, +2.94 vs Reflexion p_one=0.0456, +6.26 vs ZS CoT p_two=0.0004; +14.12/+15.12 GV, p<0.0001; BioRED 63.06, Re-DocRED 54.28, ContractNLI 75.42). Under learned_only (2 Wilson-LCB rules), Con-L1 rkt_cpgs achieves 62.50 Raw/GV, statistically matching declared (p_two=0.8448; BioRED 63.09 vs 63.06) while beating plain_cot by +10.91 GV and reflexion_cot by +13.16 GV (p<0.0001) at 0.00% quote fabrication.</aside>
 </section>
 
 <!-- SLIDE 12: FORMAL PROVENANCE PROPERTIES & EXPERIMENTS 1-3 -->
-<section id="formal-pillars-eval" class="no-marks" data-date="2026-12-14">
-  <p class="eyebrow">Formal Provenance Evaluation · PR #148 (6 Surviving Pillars &amp; Experiments 1-3)</p>
+<section id="formal-pillars-eval" class="no-marks" data-date="2026-12-15">
+  <p class="eyebrow">Formal Provenance Evaluation · Verified Multi-Domain Results (6 Surviving Pillars &amp; Exp 1-3)</p>
   <h2>Frame Soundness, Citation Faithfulness &amp; Tiered Sycophancy Immunity</h2>
   <div class="rkt-banner green">
     <strong>Experiment 1 (Zero-LLM Replay, <code>5,057</code> Proofs):</strong> Separation-Logic Frame Soundness (<code>verify_frame_soundness</code>) passes <strong><code>5,057 / 5,057</code> (100.00%, 0 divergences)</strong> when every uncited doc &amp; sentence outside <code>Foot(t)</code> is redacted. <code>Foot(t)</code> spans just <strong>8.17%-8.77%</strong> of corpus sentences (<code>&gt;91%</code> provably irrelevant).
@@ -858,19 +873,19 @@
       <p class="muted" style="margin-top:4px;">On <code>8B</code> BioRED, full Stage-1+2 erasure (<code>Select^Label</code>) cuts sycophancy collapse <strong>2.4x</strong> (<code>32.7% -&gt; 13.6%</code>, <strong>+8.61 Raw / +18.48 GV</strong> vs CoT). On <code>120B</code> CNLI, RKT climbs <code>70.83 -&gt; 72.50</code> (<code>2.4%</code> collapse, <strong>+17.50 GV</strong>).</p>
     </div>
   </div>
-  <p class="rkt-foot"><strong>Six Surviving Core Pillars (PR #148):</strong> (1) Capability Grounding, Replay &amp; Pre-Stage-0 Clearance, (2) Separation-Logic Frame Soundness <code>Foot(t)</code> &amp; Staged Non-Interference, (3) Tree-Relative Structural &amp; Scope/Temporal Closure (<code>K2-K6</code>), (4) <code>PosBool[X]</code> Provenance &amp; Cut-Sets, (5) Polarized Defeasible Monotonicity (<code>K1</code>), (6) Fabrication-Invariant Proof-Sound Learning.</p>
+  <p class="rkt-foot"><strong>Six Surviving Core Pillars:</strong> (1) Capability Grounding, Replay &amp; Pre-Stage-0 Clearance, (2) Separation-Logic Frame Soundness <code>Foot(t)</code> &amp; Staged Non-Interference, (3) Tree-Relative Structural &amp; Scope/Temporal Closure (<code>K2-K6</code>), (4) <code>PosBool[X]</code> Provenance &amp; Cut-Sets, (5) Polarized Defeasible Monotonicity (<code>K1</code>), (6) Fabrication-Invariant Proof-Sound Learning.</p>
   <aside class="notes">Three targeted experiments validate the six formal provenance pillars from our 3-round adversarial review. Experiment 1 confirms 5,057/5,057 (100.00%) Separation-Logic Frame Soundness with Foot(t) spanning only 8.17-8.77% of corpus sentences. Experiment 2 shows that masking uncited sentences flips 18-43% of zero-fabrication CoT and reflexion_cot predictions, versus 0.0% outside Foot(t) for RKT. Experiment 3 confirms that full Stage-1+2 erasure in Select^Label cuts 8B BioRED sycophancy collapse 2.4x (32.7% to 13.6%, +18.48 GV vs CoT).</aside>
 </section>
 
 <!-- SLIDE 13: ZERO-LLM ABLATIONS & BACKTRACKED DEAD ENDS -->
-<section id="ablations-and-backtracks" class="no-marks" data-date="2026-12-14">
+<section id="ablations-and-backtracks" class="no-marks" data-date="2026-12-15">
   <p class="eyebrow">Ablations &amp; Hypothesis Discipline · Polarized Replay + Falsified Claims</p>
-  <h2>Zero-LLM polarized replay curves &amp; disciplined falsification</h2>
+  <h2>Zero-LLM-call polarized replay curves &amp; disciplined falsification</h2>
   <div class="rkt-grid-2">
     <div class="rkt-card">
       <h3>Polarized <code>SPECULATION_LADDER</code> &amp; Structural Ablations (0 LLM)</h3>
       <table class="rkt-table" style="font-size:0.90em;">
-        <thead><tr><th>PR #148 Polarized Policy (0 extra calls)</th><th class="num"><code>8B</code> Con-L1</th><th class="num"><code>120B</code> Std-L1</th></tr></thead>
+        <thead><tr><th>Canonical Polarized Policy (0 extra calls)</th><th class="num"><code>8B</code> Con-L1</th><th class="num"><code>120B</code> Std-L1</th></tr></thead>
         <tbody>
           <tr><td><code>T0_deductive</code> (zero assumptions, affirmed only)</td><td class="num">52.71</td><td class="num">47.41</td></tr>
           <tr><td><code>T1_scope_or_link</code> (+ scope/link assumptions)</td><td class="num">55.37</td><td class="num">53.60</td></tr>
@@ -898,24 +913,24 @@
 </section>
 
 <!-- SLIDE 14: ERROR ANALYSIS & NEXT LEVERS -->
-<section id="error-analysis-next" class="no-marks" data-date="2026-12-14">
-  <p class="eyebrow">Candid Error Analysis · What K1-K7 Solved &amp; Remaining Structural Levers</p>
-  <h2>Re-DocRED &amp; K1-K7 closed; exact remaining gaps &amp; next steps</h2>
+<section id="error-analysis-next" class="no-marks" data-date="2026-12-15">
+  <p class="eyebrow">Candid Error Analysis · Canonical Modular RKT Evaluation &amp; Remaining Levers</p>
+  <h2>Canonical 960-item GPU evaluation closed; remaining structural levers</h2>
   <div class="rkt-grid-2">
     <div class="rkt-card green">
-      <h3>1. What PR #147+#148 Closed</h3>
+      <h3>1. What Canonical Modular RKT &amp; GPU Eval Closed</h3>
       <ul>
-        <li><strong>Re-DocRED FN gap closed on 120B:</strong> PR #148 Std-L1 CPGS jumped <code>+3.96</code> to <strong>66.67</strong> (0/240 errors), beating every <code>plain_cot</code> (<code>64.20-65.86</code>) and <code>reflexion_cot</code> (<code>60.84-61.18</code>) arm on raw F1.</li>
-        <li><strong>All 7 kernel bugs (<code>K1-K7</code>) closed:</strong> <code>0/1,444</code> missing <code>governing_parent</code> frames, <code>5,057/5,057</code> Frame-Sound proofs, monotonic polarized Pareto curves, associative scope/temporal composition, and verified <code>KBLinkProof</code>s.</li>
-        <li><strong>Multi-stage error drag cut sharply:</strong> 120B errors fell from <code>22</code> (ZS) to <strong><code>6/960</code></strong>; 8B errors fell from <code>27</code> to <strong><code>16/960</code></strong>.</li>
+        <li><strong>Raw + GV wins at 0.00% fab:</strong> <code>gpt-oss-120b</code> ZS hits <strong>65.07 Raw/GV</strong> (<strong>+2.60</strong> CoT <code>p_one=0.033</code>, <strong>+3.14</strong> Reflexion <code>p_two=0.018</code>, <strong>+14.50/+9.06 GV</strong>, 6 err); <code>Qwen3-8B</code> Con-L1 hits <strong>62.83 Raw/GV</strong> (<strong>+2.61</strong> CoT, <strong>+2.94</strong> Reflexion <code>p_one=0.0456</code>, <strong>+6.26</strong> vs ZS CoT <code>p_two=0.0004</code>, <strong>+14.12/+15.12 GV</strong>).</li>
+        <li><strong>Zero-hand-schema parity (<code>learned_only</code>):</strong> 2 Wilson-LCB rules from the disjoint 480-item train split match <code>declared</code> schemas on both models (8B <code>62.50</code> vs <code>62.83</code>, <code>p=0.845</code>; 120B <code>64.66</code> vs <code>64.94</code>, <code>p=0.855</code>) under 100% symmetric BioRED <code>n_calls == 0</code> parity.</li>
+        <li><strong>Modular hardening:</strong> <code>keeptrack/rkt/</code> (6) + <code>experiments/rkt/</code> (11, unified <code>run_cot(..., arm=...)</code>), K1-K7 (<code>5,057/5,057</code> Frame Sound), contravariant depth isolation, connectivity gating, all-task erasure-safe <code>selector_icl</code>, and <code>absent_from_corpus</code> anchor grounding.</li>
       </ul>
     </div>
     <div class="rkt-card amber">
-      <h3>2. Remaining Gaps &amp; Next Structural Levers</h3>
+      <h3>2. Remaining Structural Levers</h3>
       <ul>
-        <li><strong>User-belief leakage before <code>Select^Comp</code> (Exp 3):</strong> On 8B ContractNLI, Stage-1 erasure alone left <code>11.6%</code> sycophancy collapse because the nudged query text still enters Stage 0 and <code>Select^Comp</code>. <em>Lever:</em> normalize/strip user-belief commentary from <code>target_text</code> prior to Stage 2.</li>
-        <li><strong>8B MuSiQue parametric shortcuts:</strong> Weak 8B <code>Select^Comp</code> still stamps <code>entailed</code> on some 1-leaf unanswerables (<code>1 &times; 1 = 1</code> holds for a real asserted leaf). <em>Lever:</em> distill PR #148 120B CPGS traces via compact-JSON thinking-preserved LoRA SFT.</li>
-        <li><strong><code>@defop think</code> for non-reasoning models:</strong> Mount quarantined <code>GroundedThinkHandler</code> / <code>FreeTextThinkHandler</code> inside RKT stages for models without native reasoning tokens.</li>
+        <li><strong>120B L1 Raw gap vs 1-turn CoT (<code>-1.92</code>, <code>p=0.155</code>):</strong> While RKT wins Std-L1 GV by <strong>+10.41</strong> (<code>p &lt; 0.0001</code>) and Con-L1 GV by <strong>+4.54</strong> (<code>p=0.0032</code>), L1 CoT still edges Raw on ContractNLI/BioRED at <code>36.8%</code> fabrication. <em>Lever:</em> tighter Stage-1 leaf recall and calibrated <code>Select^Comp</code> thresholds.</li>
+        <li><strong>User-belief leakage before <code>Select^Comp</code> (Exp 3):</strong> On 8B ContractNLI, Stage-1 erasure left <code>11.6%</code> sycophancy collapse because nudged queries still enter Stage 0 / <code>Select^Comp</code>. <em>Lever:</em> strip user-belief commentary from <code>target_text</code> prior to Stage 2.</li>
+        <li><strong>Trace distillation &amp; <code>@defop think</code>:</strong> Distill canonical 120B CPGS traces via compact-JSON thinking-preserved LoRA SFT, and mount quarantined <code>GroundedThinkHandler</code> / <code>FreeTextThinkHandler</code> for non-reasoning models.</li>
       </ul>
     </div>
   </div>
@@ -927,7 +942,7 @@
     <a href="#/formal-pillars-eval">6 Pillars &amp; Faithfulness</a>
     <a href="../keep-track/index.html">Main Keep Track Deck</a>
   </p>
-  <aside class="notes">PR #147 and #148 closed the Re-DocRED raw gap on gpt-oss-120b (66.67, beating every CoT and reflexion_cot arm with 0/240 errors), eliminated all seven kernel bugs (0/1,444 missing governing_parent frames and 5,057/5,057 Frame-Sound proofs), and cut 120B errors to 6/960. The three clean remaining structural levers are stripping user-belief commentary before Select^Comp, distilling PR #148 CPGS traces via compact-JSON LoRA SFT, and mounting @defop think for non-reasoning models.</aside>
+  <aside class="notes">Canonical modular RKT and its 960-item held-out GPU evaluation are complete: gpt-oss-120b ZS reaches 65.07 Raw/GV beating both CoT and Reflexion on Raw and GV, Qwen3-8B Con-L1 reaches 62.83 Raw/GV beating both CoT and Reflexion on Raw and GV, and data-driven learned_only schemas statistically match declared schemas on both models under 100% symmetric BioRED n_calls==0 parity with 0.00% quote fabrication. Remaining levers are calibrating 120B L1 Stage-1/Select^Comp recall on legal clauses, stripping user-belief commentary prior to Select^Comp, and distilling canonical 120B CPGS traces.</aside>
 </section>
 
 </div></div>
