@@ -151,6 +151,8 @@ Right now, amortized neural inference networks (simulation-based inference, neur
 
 This page introduces **Verified Amortized Inference** and tracks our implementation progress across five milestones. The core idea is a two-stage verification chain: formalize the physical specification in Lean 4, then certify (and train) the neural posterior against that specification with `auto_LiRPA`, `alpha-beta-CROWN`, and exact MILP.
 
+<p><strong>Companion slide deck:</strong> <a href="{{ '/assets/talks/verified-amortized-inference/' | relative_url }}">View the Verified Amortized Inference slides</a> (Reveal.js deck covering the two-stage pipeline, Cases 1 through 5, and the Belief-STL + Lean 4 infinite-horizon story).</p>
+
 ## The two-stage pipeline
 
 If you hand-derive a physical reachable envelope on paper and type the inequalities into Python, you leave a fragile gap in the Trusted Computing Base (TCB). A single sign error or a missed multi-bounce corner case means the neural verifier ends up certifying the wrong spec.
@@ -219,7 +221,7 @@ Here is a subtle point that trips up naive physics-informed specs. Under multimo
 
 That means physical laws constrain the **support of the posterior distribution** $q_\phi(x_T \mid y)$, not point-trajectory equality. Only *convex* invariants (such as non-penetration $h_8 \ge 0$ and the convex energy sublevel set $\frac{1}{2}v_8^2 + g h_8 \le E_{\max}$) transfer directly to the posterior mean by Jensen's inequality. For full distributional posteriors (such as our categorical histogram MLP), we certify directly that total probability mass placed outside the reachable bin set $\mathcal{R}(y)$ is bounded by $\epsilon_{\text{mass}}$.
 
-## Four property classes, four benchmarks
+## Property classes and benchmarks
 
 Formal verification of amortized inference does not require a tractable closed-form posterior. We organize verifiable specifications into four property classes across two regimes:
 
@@ -545,6 +547,16 @@ Even with **100.0%** post-contact accuracy, the standard MLP certifies only **68
   </div>
   <figcaption>Case 4 MuJoCo blind peg-in-hole trajectories (left) and certified worst-case bounds for pre-contact prior preservation (middle) and post-contact evidence sensitivity (right).</figcaption>
 </figure>
+
+### Long-horizon specifications: Belief-STL plus Lean 4 induction
+
+Many sequential state-estimation requirements are naturally temporal: global safety ($\mathbf{G}\,\varphi$), prior preservation until evidence ($\varphi_{\text{prior}} \mathbin{\mathbf{U}} \psi_{\text{contact}}$), and recovery after occlusion ($\mathbf{G}(\text{exit\_occ} \to \mathbf{F}\,\text{calibrated})$). Plain LTL alone is not enough for four reasons: (1) amortized inference specs constrain continuous probabilities, energies, and timed deadlines $\mathbf{F}_{[0, \tau_r]}$ (requiring **Belief-STL** rather than Boolean LTL); (2) distractor invariance and pre-contact non-interference compare two traces $y$ vs. $y'$ (requiring **HyperSTL**); (3) unbounded stochastic noise breaks deterministic $\mathbf{G}\,\varphi$ over long horizons without bounded-disturbance or supermartingale assumptions; and (4) directly unrolling a recurrent neural network for $T = 50$ or $100$ steps inside `auto_LiRPA` blows up exponentially via the wrapping effect.
+
+Instead of multi-step neural unrolling, we pair **1-step neural verification** (Stage 2) with **Lean 4 induction and dwell-time composition** (Stage 1) to discharge infinite-horizon Belief-STL safety and timed recovery:
+
+$$
+\mathbf{G}\big(V(e_t) \le R_{\text{occ}}\big) \;\land\; \mathbf{G}\Big(\text{exit\_occ} \to \mathbf{F}_{[0, T_{\text{vis}}]}\big(V(e_t) \le R_{\text{vis}}\big)\Big).
+$$
 
 ### Case 5: Infinite-horizon recurrent filter and repeated occlusion-recovery
 
