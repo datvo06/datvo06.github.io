@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Verified Amortized Inference: formalizing physical specifications in Lean 4 and certifying neural Bayesian posteriors with auto_LiRPA and exact MILP across single-step and infinite-horizon benchmarks.">
+  <title>Verified Amortized Inference</title>
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/reset.css">
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/reveal.css">
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/theme/white.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../keep-track/deck.css">
+  <style>
+    .reveal h1 { font-family: "IBM Plex Serif", Georgia, serif; text-transform: none; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); font-size: 2.18em; margin-bottom: 0.22em; }
+    .reveal h2 { margin-bottom: 0.30em; font-size: 1.20em; }
+
+    .vai-banner { display: block; padding: 7px 12px; border-radius: 8px; background: #eff6ff; border: 1.5px solid #174ea6; border-left: 5px solid #174ea6; font-size: 0.48em; line-height: 1.34; color: #0f172a; margin: 0.14em 0 0.22em; }
+    .vai-banner.green { background: #f0fdf4; border-color: #166534; border-left-color: #166534; }
+    .vai-banner.amber { background: #fffbeb; border-color: #b45309; border-left-color: #b45309; }
+
+    .vai-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0.16em 0; align-items: start; }
+    .vai-grid-2-wide { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 14px; margin: 0.16em 0; align-items: start; }
+    .vai-grid-2-right { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 14px; margin: 0.16em 0; align-items: start; }
+    .vai-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0.18em 0; align-items: stretch; }
+
+    .vai-card { border-radius: 9px; border: 1.5px solid #cbd5e1; background: #ffffff; padding: 10px 13px; font-size: 0.46em; line-height: 1.34; }
+    .vai-card h3 { margin: 0 0 5px; font-size: 1.08em; font-weight: 700; color: var(--blue); font-family: "IBM Plex Sans", sans-serif; }
+    .vai-card.red { border-color: #fca5a5; background: linear-gradient(180deg, #fef2f2 0%, #ffffff 30%); }
+    .vai-card.red h3 { color: #991b1b; }
+    .vai-card.green { border-color: #86efac; background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 30%); }
+    .vai-card.green h3 { color: #166534; }
+    .vai-card.purple { border-color: #d8b4fe; background: linear-gradient(180deg, #faf5ff 0%, #ffffff 30%); }
+    .vai-card.purple h3 { color: #6b338a; }
+    .vai-card.amber { border-color: #fcd34d; background: linear-gradient(180deg, #fffbeb 0%, #ffffff 30%); }
+    .vai-card.amber h3 { color: #92400e; }
+    .vai-card p { margin: 0.30em 0; }
+    .vai-card ul { margin: 4px 0 4px 16px; padding: 0; }
+    .vai-card li { margin: 3px 0; }
+
+    .vai-kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0.28em 0 0.20em; }
+    .vai-kpi { padding: 9px 10px; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #f8fafc; text-align: center; }
+    .vai-kpi.green { border-color: #86efac; background: #f0fdf4; }
+    .vai-kpi.purple { border-color: #d8b4fe; background: #faf5ff; }
+    .vai-kpi.amber { border-color: #fcd34d; background: #fffbeb; }
+    .vai-kpi .val { display: block; font-size: 0.78em; font-weight: 700; color: var(--blue); font-variant-numeric: tabular-nums; margin-bottom: 3px; }
+    .vai-kpi.green .val { color: #166534; }
+    .vai-kpi.purple .val { color: #6b338a; }
+    .vai-kpi.amber .val { color: #92400e; }
+    .vai-kpi .lbl { display: block; font-size: 0.38em; line-height: 1.28; color: #334155; }
+
+    .reveal table.vai-table { width: 100%; font-size: 0.44em; line-height: 1.26; margin: 0.14em 0; border-collapse: collapse; }
+    .reveal table.vai-table th, .reveal table.vai-table td { padding: 5px 7px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; vertical-align: middle; text-align: left; }
+    .reveal table.vai-table th { color: var(--muted); font-weight: 600; background: #f8fafc; }
+    .reveal table.vai-table td.num, .reveal table.vai-table th.num { text-align: right; white-space: nowrap; }
+    .reveal table.vai-table tr.hl-green { background: #f0fdf4; }
+    .reveal table.vai-table tr.hl-blue { background: #eff6ff; }
+    .reveal table.vai-table tr.hl-red { background: #fef2f2; }
+
+    .vai-fig-box { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 6px; text-align: center; }
+    .vai-fig-box img { display: block; margin: 0 auto; max-width: 100%; height: auto; box-shadow: none; border: 0; }
+    .vai-fig-cap { font-size: 0.39em; color: var(--muted); line-height: 1.28; margin-top: 4px; text-align: center; }
+
+    .vai-spec-strip { margin: 0.10em 0 0.16em; padding: 6px 10px; border-radius: 7px; background: #f8fafc; border-left: 4px solid var(--blue); font-size: 0.42em; line-height: 1.34; color: #1e293b; }
+    .vai-spec-strip b { color: var(--blue); }
+
+    .vai-quote { margin: 6px 0 0; padding: 5px 8px; border-radius: 6px; background: #f8fafc; border-left: 3px solid #64748b; font-size: 0.90em; line-height: 1.30; color: #1e293b; }
+    .vai-quote.bad { border-left-color: #dc2626; background: #fff5f5; }
+    .vai-quote.good { border-left-color: #16a34a; background: #f0fdf4; }
+
+    .vai-eq-box { margin: 0.16em 0; padding: 7px 12px; border-radius: 7px; background: #f4f6fa; border-left: 4px solid var(--blue); font-size: 0.50em; text-align: center; }
+    .vai-foot { margin-top: 0.16em; font-size: 0.40em; color: var(--muted); line-height: 1.32; }
+    .katex { font-size: 1.02em; }
+  </style>
+</head>
+<body>
+<div class="reveal">
+<a class="research-position" href="#/overview" hidden></a>
+<div class="slides">
+
+<!-- SLIDE 1: TITLE -->
+<section id="overview" class="no-marks" data-date="2026-12-14">
+  <p class="eyebrow">Formal Verification &middot; Amortized Bayesian Inference &middot; Lean 4 + auto_LiRPA / MILP</p>
+  <h1>Verified Amortized Inference</h1>
+  <p class="lead">Formalizing physical specifications in Lean 4 and certifying neural posteriors over continuous observation envelopes, discrete visual ambiguities, robotic contact, and infinite horizons.</p>
+  <p class="muted">Dat Nguyen &middot; December 2026</p>
+  <div class="vai-kpi-strip">
+    <div class="vai-kpi green"><span class="val">0.0000 Mass</span><span class="lbl">Certified unreachable mass on hybrid bouncing ball (vs. 56.15% standard; better NLL 1.5533)</span></div>
+    <div class="vai-kpi"><span class="val">0.0014 vs 1.0000</span><span class="lbl">100D SLCP distractor swing across 92 nuisance dims (+4.4% test accuracy)</span></div>
+    <div class="vai-kpi purple"><span class="val">100% / 100%</span><span class="lbl">MuJoCo peg-in-hole certified pre-contact &amp; decisive windows (vs. 68.8% / 18.8%)</span></div>
+    <div class="vai-kpi amber"><span class="val">$T = \infty$ ($K = 6$)</span><span class="lbl">1-step ISS contraction lifted via Lean 4 induction across repeated 3-step occlusions</span></div>
+  </div>
+  <p class="nav">
+    <a href="#/motivation">Start talk &rarr;</a>
+    <a href="#/two-stage-pipeline">Pipeline</a>
+    <a href="#/case1-bouncing-ball">Case 1: Ball</a>
+    <a href="#/case2-slcp">Case 2: SLCP</a>
+    <a href="#/case3-dsprites">Case 3: dSprites</a>
+    <a href="#/case4-mujoco">Case 4: MuJoCo</a>
+    <a href="#/case5-infinite-horizon">Case 5: $T = \infty$</a>
+    <a href="/verified-amortized-inference/">Project Page</a>
+  </p>
+  <aside class="notes">Overview of Verified Amortized Inference: a two-stage verification and certified training framework that derives physical and Bayesian specifications in Lean 4 (3 sorry-free modules, pending local lake build) and certifies neural posterior networks via auto_LiRPA CROWN, exact SciPy HiGHS MILP, and multi-start PGD across five benchmark cases.</aside>
+</section>
+
+<!-- SLIDE 2: MOTIVATION -->
+<section id="motivation" class="problem no-marks" data-date="2026-12-14">
+  <p class="eyebrow">1 / 3 &middot; Problem &amp; Motivation</p>
+  <h2>Average-case metrics hide worst-case physical &amp; Bayesian failures</h2>
+  <p class="definitions">Amortized neural inference networks (SBI, NPE, learned filters) are typically judged by held-out RMSE, NLL, SBC, or C2ST. All four measure <em>typical</em> draws and miss worst-case violations across physically valid inputs:</p>
+  <div class="vai-grid-3">
+    <div class="vai-card red">
+      <h3>1. Violating Physical Laws</h3>
+      <p>On a 1D hybrid bouncing ball occluded for 3 frames, a real standard-trained ReLU MLP achieves <strong>0.107 m</strong> held-out height RMSE.</p>
+      <ul>
+        <li>Exact HiGHS MILP finds a physically valid observation $y^*$ where it predicts $\hat{h}_8(y^*) = -0.176\,\text{m}$ (penetrating 17.6 cm into the floor).</li>
+        <li>A 64-bin histogram MLP leaks up to <strong>56.15%</strong> mass into unreachable phase-space bins.</li>
+      </ul>
+      <div class="vai-quote bad">Good average RMSE does not prevent floor penetration during occlusion.</div>
+    </div>
+    <div class="vai-card red">
+      <h3>2. Distractor &amp; Pixel Fragility</h3>
+      <p>Posterior predictions can flip completely when perturbing uninformative inputs or bounded sensor noise:</p>
+      <ul>
+        <li><strong>100D SLCP (92 distractors):</strong> standard MLP gets <strong>79.43%</strong> accuracy, yet wiggling distractors within $\delta = 1.0$ swings $P_\phi(\theta_0 > 0 \mid y)$ by <strong>1.0000</strong>.</li>
+        <li><strong>Masked dSprites CNN:</strong> <strong>97.87%</strong> accuracy, yet $\pm 0.05$ pixel noise causes <strong>0.6859</strong> error vs. exact Bayes (swing <strong>1.0000</strong>).</li>
+      </ul>
+      <div class="vai-quote bad">High held-out accuracy masks total posterior collapse on nuisance perturbations.</div>
+    </div>
+    <div class="vai-card red">
+      <h3>3. Hallucinated Certainty &amp; Drift</h3>
+      <p>In sequential perception and robotics, unverified estimators hallucinate evidence or fail to contract:</p>
+      <ul>
+        <li><strong>MuJoCo blind peg-in-hole:</strong> 100% post-contact accuracy, yet pre-contact belief swings to $[0.398, 0.605]$ before touching the plate.</li>
+        <li><strong>Recurrent filter:</strong> standard 1-step MSE filter fails steady-state invariance ($\text{MILP} = 0.206 > 0.120$) on a single visible frame.</li>
+      </ul>
+      <div class="vai-quote bad">Downstream controllers act on overconfident beliefs before evidence exists.</div>
+    </div>
+  </div>
+  <aside class="notes">Three real failure modes observed on standard-trained neural networks across our benchmarks: physical non-penetration and energy violations under occlusion, full 0-to-1 posterior flips on distractor or pixel perturbations, and pre-contact hallucination or 1-step filter non-contraction.</aside>
+</section>
+
+<!-- SLIDE 3: TWO-STAGE PIPELINE -->
+<section id="two-stage-pipeline" class="no-marks" data-date="2026-12-14">
+  <p class="eyebrow">1 / 3 &middot; Method</p>
+  <h2>Two-stage chain: Lean 4 physics-to-spec prover + neural verifier</h2>
+  <div class="vai-fig-box" style="margin-bottom: 10px;">
+    <img src="../../img/verified-amortized-inference/pipeline.svg" alt="Two-stage Lean 4 and neural verifier pipeline" style="max-height: 255px;">
+  </div>
+  <div class="vai-grid-2">
+    <div class="vai-card">
+      <h3>Stage 1: Lean 4 Physics-to-Spec Formalization</h3>
+      <ul>
+        <li>Hand-typing reachable bounds into Python leaves a fragile gap in the Trusted Computing Base (sign errors, missed bounce branches).</li>
+        <li>We formalize physical axioms and inductive theorems in 3 sorry-free Lean 4 modules (written for Lean/Mathlib <code>v4.14.0</code>, pending local <code>lake build</code>): <code>HybridBallEnvelope.lean</code>, <code>PegPreContact.lean</code>, and <code>InfiniteHorizonISS.lean</code>.</li>
+      </ul>
+    </div>
+    <div class="vai-card green">
+      <h3>Stage 2: Soundness Bracket &amp; Certified Training</h3>
+      <ul>
+        <li>Every query runs multi-start PGD, exact SciPy HiGHS MILP (where tractable), and <code>auto_LiRPA</code> CROWN over the exact valid latent box $\mathcal{Z}$.</li>
+        <li><strong>Certified training:</strong> backpropagate CROWN / CROWN-IBP upper bounds directly alongside MSE/BCE/NLL with perturbation warmup.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="vai-eq-box">
+    $\max\big(\text{Empirical max},\; \text{PGD lower bound}\big) \;\le\; \text{Exact MILP (true worst case)} \;\le\; \text{CROWN upper bound}$
+  </div>
+  <aside class="notes">Stage 1 formalizes physical invariants and infinite-horizon induction in Lean 4 without sorry (pending local lake build). Stage 2 verifies and trains amortized neural networks with auto_LiRPA CROWN and exact HiGHS MILP, always reporting the full lower-to-upper soundness bracket.</aside>
+</section>
+
+<!-- SLIDE 4: PROPERTY TAXONOMY & SUPPORT VS MEAN -->
+<section id="property-taxonomy" class="no-marks" data-date="2026-12-14">
+  <p class="eyebrow">1 / 3 &middot; Specifications</p>
+  <h2>Four property classes and why support matters more than the mean</h2>
+  <table class="vai-table" style="font-size: 0.47em;">
+    <thead>
+      <tr>
+        <th>Regime</th>
+        <th>Property class</th>
+        <th>What we certify over valid input set $\mathcal{Z}$</th>
+        <th class="num">Exact posterior needed?</th>
+        <th>Benchmark case</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Model-exact</td>
+        <td><strong>Posterior fidelity</strong></td>
+        <td>Worst-case closeness of $\hat{\mu}_\phi(y)$ or $P_\phi(\cdot \mid y)$ to an analytical Kalman or enumerable Bayes posterior.</td>
+        <td class="num">Yes</td>
+        <td>Case 1a (Kalman), Case 3 (dSprites)</td>
+      </tr>
+      <tr class="hl-blue">
+        <td>Likelihood-free</td>
+        <td><strong>Physical reachability</strong></td>
+        <td>Posterior places at most $\epsilon_{\text{mass}}$ mass outside Lean-formalized safe envelope $\mathcal{R}(y)$ under hybrid contact.</td>
+        <td class="num">No</td>
+        <td>Case 1b (Hybrid ball)</td>
+      </tr>
+      <tr class="hl-green">
+        <td>Likelihood-free</td>
+        <td><strong>Invariance &amp; prior preservation</strong></td>
+        <td>Posterior stays invariant to uninformative distractors, pixel noise, or pre-contact non-interference.</td>
+        <td class="num">No</td>
+        <td>Case 2 (100D SLCP), Case 4 (MuJoCo)</td>
+      </tr>
+      <tr>
+        <td>Likelihood-free</td>
+        <td><strong>Evidence sensitivity &amp; ISS</strong></td>
+        <td>Concentrates ($\ge 1 - \epsilon$) after decisive contact; contracts Lyapunov error $V(e_{t+1}) \le \rho V(e_t) + \gamma$ across occlusions.</td>
+        <td class="num">No</td>
+        <td>Case 4 (MuJoCo), Case 5 ($T = \infty$)</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="vai-grid-2" style="margin-top: 10px;">
+    <div class="vai-card amber">
+      <h3>Subtlety: Posterior Support vs. Posterior Mean</h3>
+      <p>Under multimodal contact (e.g., ball either falling or already bounced during occlusion), the exact posterior mean $\mathbb{E}[x_T \mid y]$ can sit in an empty gap between modes and follow <em>no single physical trajectory</em>.</p>
+      <p>Only <strong>convex</strong> invariants (non-penetration $h_8 \ge 0$, convex energy sublevel set $\frac{1}{2}v_8^2 + g h_8 \le E_{\max}$) transfer to the mean by Jensen's inequality.</p>
+    </div>
+    <div class="vai-card purple">
+      <h3>Certifying Full Distributional Posteriors</h3>
+      <p>For a 64-bin categorical histogram MLP with logits $z_\phi(y)$, we certify worst-case unreachable mass directly via a sound logit-margin upper bound:</p>
+      <p style="text-align: center; margin: 6px 0;">$\sum_{k \notin \mathcal{R}} \mathrm{softmax}(z_\phi)_k \;\le\; \sigma\!\left(\mathrm{logsumexp}_{k \notin \mathcal{R}}\,\overline{z_k - z_{j^*}}\right)$</p>
+      <p>Every pairwise difference $z_k - z_{j^*}$ is linear in the logits, so <code>auto_LiRPA</code> bounds it directly.</p>
+    </div>
+  </div>
+  <aside class="notes">Verification does not require a closed-form posterior. Three of our four property classes are completely likelihood-free. Under multimodal contact, physical laws constrain posterior support, not point trajectories; convex invariants transfer to means via Jensen's inequality, while categorical posteriors are certified via sound logit-margin bounds.</aside>
+</section>
+
+<!-- SLIDE 5: CASE 1 MOTIVATING ANIMATION & ENVELOPE -->
+<section id="case1-bouncing-ball" class="no-marks" data-date="2026-12-14">
+  <p class="eyebrow">2 / 3 &middot; Case 1: 1D Occluded Bouncing Ball</p>
+  <h2>Real MILP counterexample: Standard MSE penetrates the floor</h2>
+  <div class="vai-spec-strip">
+    <b>Input:</b> 11D latent box $z = (h_1, v_1, w_{1:4}, \nu_{1:5}) \mapsto y = M_y z + b_y \in \mathbb{R}^5$ ($5$ visible frames, $L = 3$ blind). &nbsp;|&nbsp;
+    <b>Arch:</b> <code>PointMLP</code> ($5 \to 32 \to 32 \to 2$, ReLU) &amp; <code>CategoricalHistogramMLP</code> ($64$ bins). &nbsp;|&nbsp;
+    <b>Spec:</b> mode-agnostic Lean 4 envelope across unknown bounce count $N \ge 0$ &amp; restitution $e \in [0, 1]$.
+  </div>
+  <div class="vai-grid-2-wide">
+    <div class="vai-fig-box">
+      <img src="../../img/verified-amortized-inference/bouncing_ball_occlusion.gif" alt="Animated 1D occluded bouncing ball MILP counterexample" style="max-height: 410px;">
+      <div class="vai-fig-cap">Real HiGHS MILP witness $y^* = [0.681, 0.833, 1.091, 0.853, 0.920]$: real Standard MSE MLP (red X, $h = -0.176\,\text{m}$) vs. CROWN-IBP certified MLP (green diamond, $h = +0.223\,\text{m}$).</div>
+    </div>
+    <div class="vai-card">
+      <h3>Three Mode-Agnostic Lean 4 Invariants</h3>
+      <p>Instead of enumerating bounce modes, <code>HybridBallEnvelope.lean</code> proves three convex invariants by induction over any finite $N$ impacts:</p>
+      <ul>
+        <li><strong>Non-penetration:</strong> $h_8 \ge 0$.</li>
+        <li><strong>Passive energy decay:</strong> $\frac{d}{dt}\sqrt{2E(t)} \le \bar{w}$ in flight and $e \in [0, 1]$ at impact give
+        $$\sqrt{2E(t_8)} \le \sqrt{2E(t_5)} + \bar{w}\tau.$$</li>
+        <li><strong>Upward-only floor ($\lambda_n \ge 0$):</strong> acceleration $\ge -(g + \bar{w})$ lower-bounds $v_8$ and $h_8$.</li>
+      </ul>
+      <div class="vai-fig-box" style="margin-top: 6px; padding: 4px;">
+        <img src="../../img/verified-amortized-inference/bouncing_ball_envelope.svg" alt="Phase space envelope and MILP witness" style="max-height: 155px;">
+      </div>
+    </div>
+  </div>
+  <aside class="notes">On the exact same real MILP witness observation y*, a real standard-trained MSE MLP penetrates 17.6 cm below the floor while the same architecture trained with CROWN-IBP stays strictly inside the Lean-formalized convex paraboloid outer-approximated by 12 linear tangent halfspaces.</aside>
+</section>
+
+<!-- SLIDE 6: CASE 1 RESULTS -->
+<section id="case1-results" class="no-marks" data-date="2026-12-14">
+  <p class="eyebrow">2 / 3 &middot; Case 1a &amp; 1b Verified Results</p>
+  <h2>Kalman fidelity ($L \in \{0..5\}$) &amp; hybrid reachability ($L = 3$)</h2>
+  <div class="vai-grid-2">
+    <div>
+      <div class="vai-fig-box">
+        <img src="../../img/verified-amortized-inference/m1_occlusion_sweep.svg" alt="Case 1a occlusion sweep" style="max-height: 365px;">
+        <div class="vai-fig-cap">Case 1a (linear-Gaussian free flight): at $L = 5$, NN RMSE is $0.1921\,\text{m}$ (Kalman $0.1827\,\text{m}$); exact MILP certifies $0.0720\,\text{m}$ discrepancy in $0.17\,\text{s}$ (CROWN $0.0743\,\text{m}$).</div>
+      </div>
+      <div class="vai-banner" style="margin-top: 8px;">
+        <strong>Key finding:</strong> PGD-AT shrinks exact MILP violation on the hybrid point MLP ($-0.0733 \le 0$), yet leaves CROWN loose at <strong>$+14.76$</strong> (uncertifiable by bound propagation). CROWN-IBP certifies <strong>both</strong> below zero.
+      </div>
+    </div>
+    <div>
+      <div class="vai-card" style="margin-bottom: 10px;">
+        <h3>Case 1b: Hybrid Point MLP (14 halfspaces; $\le 0$ is safe)</h3>
+        <table class="vai-table" style="font-size: 0.96em;">
+          <thead>
+            <tr>
+              <th>Training regime</th>
+              <th class="num">Exact MILP</th>
+              <th class="num">CROWN UB</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hl-red"><td>Standard MSE</td><td class="num">+0.1763</td><td class="num">+9.39</td><td>Violates floor</td></tr>
+            <tr><td>PGD-AT</td><td class="num">-0.0733</td><td class="num">+14.76</td><td>Uncertifiable</td></tr>
+            <tr class="hl-green"><td><strong>CROWN-IBP</strong></td><td class="num"><strong>-0.1789</strong></td><td class="num"><strong>-0.1268</strong></td><td><strong>Certified safe</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="vai-card green">
+        <h3>Case 1b: Categorical Histogram MLP (64 bins, $L = 3$)</h3>
+        <table class="vai-table" style="font-size: 0.96em;">
+          <thead>
+            <tr>
+              <th>Training regime</th>
+              <th class="num">CROWN unreach. mass</th>
+              <th class="num">Held-out NLL</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hl-red"><td>Standard NLL</td><td class="num">0.5615</td><td class="num">1.5578</td></tr>
+            <tr><td>PGD-AT</td><td class="num">0.0489</td><td class="num">1.5719</td></tr>
+            <tr class="hl-green"><td><strong>CROWN-IBP certified</strong></td><td class="num"><strong>0.0000</strong></td><td class="num"><strong>1.5533</strong></td></tr>
+          </tbody>
+        </table>
+        <div class="vai-quote good">Zero certified unreachable mass with <strong>better</strong> held-out NLL than standard training.</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Left shows Case 1a affine Kalman fidelity across occlusion lengths L=0..5. Right shows Case 1b hybrid reachability: CROWN-IBP certifies strict interiority on the point MLP (-0.1268 <= 0) and drives 64-bin histogram unreachable mass from 56.15% to 0.0000 while improving NLL.</aside>
+</section>
+
+<!-- SLIDE 7: CASE 2 100D SLCP -->
+<section id="case2-slcp" class="no-marks" data-date="2026-12-14">
+  <p class="eyebrow">2 / 3 &middot; Case 2: 100D SLCP-Distractors ($\delta = 1.0$)</p>
+  <h2>Locking down 92 nuisance dimensions boosts accuracy by +4.4%</h2>
+  <div class="vai-spec-strip">
+    <b>Input:</b> $y = [x_{\text{inf}}, x_{\text{dist}}] \in \mathbb{R}^{100}$; hold 8 informative dims fixed, perturb 92 distractors in $\ell_\infty$ box $\pm 1.0$. &nbsp;|&nbsp;
+    <b>Output:</b> $\max \sigma(f_\phi) - \min \sigma(f_\phi)$ for $P(\theta_0 > 0 \mid y)$. &nbsp;|&nbsp;
+    <b>Arch:</b> <code>PointMLP</code> ($100 \to 32 \to 32 \to 1$, ReLU).
+  </div>
+  <div class="vai-grid-2-wide">
+    <div class="vai-fig-box">
+      <img src="../../img/verified-amortized-inference/m2_certified_comparison.svg" alt="Case 1b and Case 2 certified training comparison" style="max-height: 410px;">
+      <div class="vai-fig-cap">Hybrid bouncing ball (left) and 100D SLCP distractors (right). Note: Panel B PGD-AT is an untuned $\lambda = 2.5$ baseline that collapsed to 50.2% accuracy (fair tuning queued in M5b).</div>
+    </div>
+    <div>
+      <div class="vai-card" style="margin-bottom: 10px;">
+        <h3>100D SLCP Results (32 test points, $\delta = 1.0$)</h3>
+        <table class="vai-table" style="font-size: 0.92em;">
+          <thead>
+            <tr>
+              <th>Regime</th>
+              <th class="num">Acc</th>
+              <th class="num">BCE</th>
+              <th class="num">PGD</th>
+              <th class="num">CROWN</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hl-red"><td>Standard</td><td class="num">79.43%</td><td class="num">0.5770</td><td class="num">0.9945</td><td class="num">1.0000</td></tr>
+            <tr class="hl-green"><td><strong>CROWN-IBP</strong></td><td class="num"><strong>83.80%</strong></td><td class="num"><strong>0.3759</strong></td><td class="num"><strong>0.0014</strong></td><td class="num"><strong>0.0014</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="vai-card green">
+        <h3>Why Certified Invariance Helps Generalization</h3>
+        <ul>
+          <li>Penalizing CROWN logit width across the 92 distractor coordinates acts as an exact structural regularizer against spurious correlations.</li>
+          <li><strong>Max CROWN swing</strong> across all 32 test points is <strong>0.0041</strong> (mean <strong>0.0014</strong>, matching PGD to 4 decimals).</li>
+          <li>Cuts test BCE by <strong>35%</strong> ($0.5770 \to 0.3759$) while lifting accuracy from <strong>79.43%</strong> to <strong>83.80%</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">On 100D SLCP with 92 nuisance distractors, standard training swings from 0 to 1 under delta=1.0 distractor perturbations. CROWN-IBP locks the certified swing to 0.0014 (tight with PGD) while acting as a structural regularizer that raises accuracy +4.4% and cuts BCE 35%.</aside>
+</section>
+
+<!-- SLIDE 8: CASE 3 MASKED DSPRITES -->
+<section id="case3-dsprites" class="no-marks" data-date="2026-12-14">
+  <p class="eyebrow">2 / 3 &middot; Case 3: Masked dSprites Visual Posterior (CNN)</p>
+  <h2>Certifying pixel-level calibration without peeking at $P^*$</h2>
+  <div class="vai-spec-strip">
+    <b>Input:</b> 2-channel $32 \times 32$ tensor $[x_{\text{img}}, m]$; perturb visible pixels within $\epsilon_{\text{pix}} = 0.05$ (mask channel $m$ fixed) on 20 ambiguous scenes ($P^* \in [0.15, 0.85]$). &nbsp;|&nbsp;
+    <b>Arch:</b> <code>SmallPosteriorCNN</code> ($2 \to 8 \to 16 \to 16 \to 32 \to 1$).
+  </div>
+  <div class="vai-banner">
+    <strong>Zero oracle supervision:</strong> all three CNNs train <em>only</em> on sampled binary labels <code>(masked_img, 1[left])</code>; exact 1,024-state Bayesian enumeration $P^*(\text{left} \mid x_{\text{img}}, m)$ is used <em>exclusively</em> at verification time.
+  </div>
+  <table class="vai-table" style="font-size: 0.50em; margin: 0.24em 0;">
+    <thead>
+      <tr>
+        <th>Training regime (Masked dSprites, $\epsilon_{\text{pix}} = 0.05$, 20 ambiguous scenes)</th>
+        <th class="num">Test Acc</th>
+        <th class="num">Clean MAE vs $P^*$</th>
+        <th class="num">PGD Err LB</th>
+        <th class="num">CROWN Err UB</th>
+        <th class="num">CROWN Swing</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="hl-red">
+        <td>Standard CNN</td>
+        <td class="num">97.87%</td>
+        <td class="num">0.1434</td>
+        <td class="num">0.6859</td>
+        <td class="num">0.6859</td>
+        <td class="num">1.0000</td>
+      </tr>
+      <tr>
+        <td>PGD-AT</td>
+        <td class="num">98.53%</td>
+        <td class="num">0.1909</td>
+        <td class="num">0.1911</td>
+        <td class="num">0.2016</td>
+        <td class="num">0.0200</td>
+      </tr>
+      <tr class="hl-green">
+        <td><strong>CROWN-IBP certified</strong></td>
+        <td class="num"><strong>98.00%</strong></td>
+        <td class="num"><strong>0.0773</strong></td>
+        <td class="num"><strong>0.0775</strong></td>
+        <td class="num"><strong>0.0775</strong></td>
+        <td class="num"><strong>0.0004</strong></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="vai-grid-2" style="margin-top: 10px;">
+    <div class="vai-card red">
+      <h3>Why Standard CNN &amp; PGD-AT Fall Short</h3>
+      <ul>
+        <li>Standard CNN hits <strong>97.87%</strong> accuracy, yet a tiny $\pm 0.05$ visible-pixel nudge drives worst-case Bayes error to <strong>0.6859</strong> (full <strong>1.0000</strong> swing).</li>
+        <li>PGD-AT shrinks pixel swing to <strong>0.0200</strong>, but degrades clean calibration MAE from <strong>0.1434</strong> to <strong>0.1909</strong>.</li>
+      </ul>
+    </div>
+    <div class="vai-card green">
+      <h3>CROWN-IBP Cuts Both Clean &amp; Worst-Case Error</h3>
+      <ul>
+        <li>Training on binary labels plus pixel-interval logit-width stability halves clean MAE vs. exact Bayes (<strong>0.1434 $\to$ 0.0773</strong>).</li>
+        <li>Certifies razor-tight <strong>0.0775</strong> worst-case Bayes error (<code>PGD = CROWN = 0.0775</code>, swing <strong>0.0004</strong>) at <strong>98.00%</strong> accuracy.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">On 32x32 masked dSprites, SmallPosteriorCNN trains only on sampled binary labels, never seeing the exact 1,024-state Bayesian posterior P*. Adding CROWN-IBP pixel-interval stability both halves clean calibration error against P* and certifies 0.0775 worst-case error (0.0004 swing) tightly matching PGD.</aside>
+</section>
+
+<!-- SLIDE 9: CASE 4 MUJOCO PEG-IN-HOLE -->
+<section id="case4-mujoco" class="no-marks" data-date="2026-12-14">
+  <p class="eyebrow">2 / 3 &middot; Case 4: Blind Peg-in-Hole Robotics in MuJoCo</p>
+  <h2>Pre-contact prior preservation + decisive post-contact sensitivity</h2>
+  <div class="vai-spec-strip">
+    <b>Input:</b> 30D proprioceptive window ($6 \times 5$: $q_x, q_z, \dot{q}_x, \dot{q}_z, z_{\text{cmd}}$), noise $\lvert \nu_q \rvert \le 1.5\,\text{mm}$, $\lvert \nu_{\dot{q}} \rvert \le 0.015\,\text{m/s}$. &nbsp;|&nbsp;
+    <b>Arch:</b> <code>PointMLP</code> ($30 \to 24 \to 24 \to 1$). &nbsp;|&nbsp;
+    <b>Lean 4:</b> <code>PegPreContact.lean</code> (non-interference, decisive probe, passivity).
+  </div>
+  <div class="vai-grid-2-wide">
+    <div class="vai-fig-box">
+      <img src="../../img/verified-amortized-inference/peg_in_hole_rollout.gif" alt="Animated MuJoCo blind peg-in-hole rollouts" style="max-height: 410px;">
+      <div class="vai-fig-cap">Real MuJoCo left/right rollouts + live sliding-window CROWN bands: CROWN-IBP stays pinned at 0.500 pre-contact ($t \le 0.22\,\text{s}$) and snaps cleanly to $\ge 0.987$ (left) or $\le 0.001$ (right).</div>
+    </div>
+    <div>
+      <div class="vai-card" style="margin-bottom: 8px;">
+        <h3>MuJoCo Certification (16 pre / 16 decisive)</h3>
+        <table class="vai-table" style="font-size: 0.88em;">
+          <thead>
+            <tr>
+              <th>Regime</th>
+              <th class="num">Pre CROWN</th>
+              <th class="num">Pre $\le .05$</th>
+              <th class="num">Dec min $P$</th>
+              <th class="num">Dec $\ge .95$</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hl-red"><td>Standard</td><td class="num">0.0455</td><td class="num">68.8%</td><td class="num">0.9302</td><td class="num">18.8%</td></tr>
+            <tr><td>PGD-AT</td><td class="num">0.0022</td><td class="num">100.0%</td><td class="num">0.9844</td><td class="num">100.0%</td></tr>
+            <tr class="hl-green"><td><strong>CROWN-IBP</strong></td><td class="num"><strong>0.0000</strong></td><td class="num"><strong>100.0%</strong></td><td class="num"><strong>0.9883</strong></td><td class="num"><strong>100.0%</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="vai-card green">
+        <h3>Physics &amp; Exactness Checks</h3>
+        <ul>
+          <li><strong>100% Post Acc</strong> across all 3 models, yet Standard certifies only <strong>68.8%</strong> pre-contact and <strong>18.8%</strong> decisive windows.</li>
+          <li><strong>Exact MILP match:</strong> CROWN-IBP matches HiGHS MILP to 4 decimals (<code>0.0000</code> pre, <code>0.9883</code> decisive).</li>
+          <li><strong>Actuated passivity:</strong> 120 MuJoCo rollouts satisfy $\Delta E \le W_{\text{act}}$ ($\max = -0.0062\,\text{J}$).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">In 2-DOF blind MuJoCo peg-in-hole probing, PegPreContact.lean formalizes pre-contact causal non-interference, decisive probe elimination, and actuated work-energy passivity. Training on all sliding window offsets with CROWN-IBP certifies 100% of pre-contact and decisive windows, matching exact MILP to four decimals.</aside>
+</section>
+
+<!-- SLIDE 10: WHY LTL IS NOT ENOUGH (BELIEF-STL + INDUCTION) -->
+<section id="why-not-plain-ltl" class="no-marks" data-date="2026-12-14">
+  <p class="eyebrow">3 / 3 &middot; Long-Horizon Specifications</p>
+  <h2>Why plain LTL is not enough: Belief-STL + inductive lifting</h2>
+  <div class="vai-grid-2">
+    <div class="vai-card red">
+      <h3>Where LTL Helps vs. Four Fundamental Gaps</h3>
+      <p><strong>Naturally temporal specs:</strong> invariance ($\mathbf{G}\,\varphi$), prior until contact ($\varphi_{\text{prior}} \mathbin{\mathbf{U}} \psi_{\text{contact}}$), occlusion recovery ($\mathbf{G}(\text{exit\_occ} \to \mathbf{F}\,\text{cal})$).</p>
+      <ul>
+        <li><strong>Continuous &amp; probabilistic predicates:</strong> LTL is Boolean; inference needs real-valued probabilities, energies, and timed deadlines $\mathbf{F}_{[0, \tau_r]}$ (<strong>Belief-STL</strong>).</li>
+        <li><strong>Relational hyperproperties:</strong> distractor invariance and pre-contact non-interference compare <em>two</em> traces $y$ vs. $y'$ (<strong>HyperSTL</strong>).</li>
+        <li><strong>Unbounded stochastic noise:</strong> Gaussian noise breaks deterministic $\mathbf{G}\,\varphi$ w.p. 1 over $T \to \infty$ (needs bounded noise or supermartingales).</li>
+        <li><strong>Unrolling blow-up (biggest bottleneck):</strong> LTL is a spec language, not a proof engine; unrolling a recurrent NN for $T = 50$ steps in <code>auto_LiRPA</code> explodes via the wrapping effect.</li>
+      </ul>
+    </div>
+    <div class="vai-card green">
+      <h3>Four Compositional Long-Horizon Proof Patterns</h3>
+      <ul>
+        <li><strong>1. 1-Step ISS Contraction + Lean 4 Induction ($T = \infty$):</strong> certify 1 step $\lVert e_{t+1} \rVert_P \le \rho \lVert e_t \rVert_P + \gamma$ ($\rho < 1$) via CROWN/MILP; lift to $\mathbf{G}(\lVert e_t \rVert_P \le \bar{e})$ forever in Lean 4 with zero wrapping blow-up.</li>
+        <li><strong>2. Switched-System Dwell-Time (Repeated Occlusions):</strong> pair $L_{\max}$-step occlusion growth with $K$-step visible contraction to prove $\mathbf{G}(V \le R_{\text{occ}}) \land \mathbf{G}(\text{exit\_occ} \to \mathbf{F}_{[0, K]}(V \le R_{\text{vis}}))$.</li>
+        <li><strong>3. Bounded Sliding-Window Reduction:</strong> Lean bounds reachable $W$-step windows $\mathcal{T}_{\text{reach}}$; Stage 2 verifies the $W$-step MLP once (Case 4).</li>
+        <li><strong>4. Supermartingale Barriers:</strong> 1-step drift $\mathbb{E}[V_{t+1} \mid e_t] \le V_t - c$ + Ville's inequality for unbounded noise.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="vai-banner green">
+    <strong>Why Lean 4 + neural verification must work together:</strong> neural verifiers alone are finite-horizon; Lean 4 induction lifts 1-step neural certificates to $t = \infty$, proving properties neither tool can establish alone.
+  </div>
+  <aside class="notes">This slide explains the core conceptual bridge to long-horizon verification: Belief-STL expresses timed probabilistic and physical properties, while Lean 4 induction and dwell-time composition discharge infinite horizons from 1-step neural certificates without multi-step CROWN unrolling blow-up.</aside>
+</section>
+
+<!-- SLIDE 11: CASE 5 INFINITE-HORIZON ISS -->
+<section id="case5-infinite-horizon" class="no-marks" data-date="2026-12-14">
+  <p class="eyebrow">3 / 3 &middot; Case 5: Infinite-Horizon Recurrent Filter ($T = \infty$)</p>
+  <h2>1-step ISS contraction + Lean 4 dwell-time lifting across occlusions</h2>
+  <div class="vai-fig-box" style="margin-bottom: 8px;">
+    <img src="../../img/verified-amortized-inference/m5_infinite_horizon_iss.svg" alt="Case 5 1-step ISS contraction curve and 200-step repeated occlusion rollout" style="max-height: 295px;">
+  </div>
+  <div class="vai-grid-2-right">
+    <div class="vai-card">
+      <h3>Stage 1 + Stage 2 Decomposition</h3>
+      <ul>
+        <li><strong>Model:</strong> KalmanNet-style residual filter $\hat{x}_{t+1} = F\hat{x}_t + b + G u_t + g_\phi(h_{\text{pred}}, v_{\text{pred}}, r_{t+1})$ ($3 \to 24 \to 24 \to 2$).</li>
+        <li><strong>Lyapunov norm:</strong> $V(e) = \max(\lvert e_h \rvert, 0.06 \lvert e_v \rvert)$; steady ball $R_{\text{vis}} = 0.120$, 3-step blind bound $R_{\text{occ}} = 0.729$.</li>
+        <li><strong>Lean 4 (<code>InfiniteHorizonISS.lean</code>):</strong> proves <code>iss_geometric_bound</code>, <code>shell_contraction_recovery</code>, and <code>switched_occlusion_shell_global_safety</code> (zero <code>sorry</code>, pending <code>lake build</code>).</li>
+      </ul>
+    </div>
+    <div>
+      <table class="vai-table" style="font-size: 0.43em; margin-top: 0;">
+        <thead>
+          <tr>
+            <th>Recurrent Filter ($R_{\text{vis}}=0.120$, $R_{\text{occ}}=0.729$)</th>
+            <th class="num">RMSE $h$</th>
+            <th class="num">$R_{\text{vis}}$ MILP</th>
+            <th class="num">$R_{\text{vis}}$ CROWN</th>
+            <th class="num">$R_{\text{occ}}$ CROWN</th>
+            <th class="num">Dwell $K$</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="hl-red"><td>Standard 1-step MSE</td><td class="num">0.0667 m</td><td class="num">0.2060</td><td class="num">2.3733</td><td class="num">4.7114</td><td class="num">Fails</td></tr>
+          <tr class="hl-green"><td><strong>CROWN 1-step ISS</strong></td><td class="num"><strong>0.0299 m</strong></td><td class="num"><strong>0.1038</strong></td><td class="num"><strong>0.1038</strong></td><td class="num"><strong>0.4977</strong></td><td class="num"><strong>6 frames</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="vai-banner green" style="margin-top: 7px;">
+        <strong>6-step certified chain (CROWN == MILP on inner shells):</strong><br>
+        <code>0.7290 &rarr; 0.4977 &rarr; 0.3398 &rarr; 0.2411 &rarr; 0.1794 &rarr; 0.1409 &rarr; 0.1168</code> ($\le 0.1200$), cutting clean position RMSE by <strong>55%</strong> ($0.0667 \to 0.0299\,\text{m}$).
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Case 5 combines Stage 2 1-step Lyapunov shell verification with Stage 1 Lean 4 induction in InfiniteHorizonISS.lean. Standard 1-step MSE fails invariance on a single step (MILP = 0.2060 > 0.1200). CROWN 1-step ISS cuts clean position RMSE more than in half, certifies steady-state invariance to four decimals (CROWN = MILP = 0.1038), and certifies a 6-frame nested recovery chain from 3-step occlusion that lifts to infinite-horizon safety and timed recovery.</aside>
+</section>
+
+<!-- SLIDE 12: STATUS & ROADMAP -->
+<section id="status-roadmap" class="no-marks" data-date="2026-12-14">
+  <p class="eyebrow">3 / 3 &middot; Engineering Status &amp; Next Steps</p>
+  <h2>Milestones 1 through 5a verified; solver sweeps &amp; paper next</h2>
+  <div class="vai-grid-2">
+    <div class="vai-card green">
+      <h3>Completed &amp; Verified (Milestones 1 to 5a)</h3>
+      <ul>
+        <li><strong>Core library (<code>vai/</code>):</strong> <code>PointMLP</code>, <code>CategoricalHistogramMLP</code>, <code>SmallPosteriorCNN</code>, <code>auto_LiRPA</code> CROWN, exact SciPy HiGHS MILP, multi-start PGD, and certified trainers.</li>
+        <li><strong>Five benchmarks live:</strong> 1D ballistic Kalman + hybrid bouncing ball, 100D SLCP distractors, 32x32 masked dSprites CNN, 2-DOF MuJoCo blind peg-in-hole, and infinite-horizon 1-step ISS recurrent filter.</li>
+        <li><strong>Lean 4 Stage 1 modules (zero <code>sorry</code>, pending <code>lake build</code>):</strong> <code>HybridBallEnvelope.lean</code>, <code>PegPreContact.lean</code>, <code>InfiniteHorizonISS.lean</code>.</li>
+        <li><strong>Quality gate:</strong> <strong>24 / 24</strong> behavioral <code>pytest</code> invariants, <code>ruff</code>, and <code>mypy</code> passing across all 26 source files.</li>
+      </ul>
+    </div>
+    <div class="vai-card amber">
+      <h3>Next Levers (Milestone 5b)</h3>
+      <ul>
+        <li><strong>Compile Lean 4 proofs end-to-end:</strong> run <code>lake build</code> on a Lean <code>v4.14.0</code> + Mathlib machine to close the Stage 1 build check.</li>
+        <li><strong>Fair PGD-AT tuning on SLCP:</strong> sweep $\lambda_{\text{spec}} \in \{0.1, 0.3, 1.0\}$ to replace the collapsed untuned $\lambda = 2.5$ baseline cleanly.</li>
+        <li><strong>Solver scalability &amp; tightness sweeps:</strong> compare <code>Gurobi</code> MILP/MIQCP vs. <code>alpha-beta-CROWN</code> (with/without branch-and-bound) across width, depth, and tangent halfspace count.</li>
+        <li><strong>Reproducible artifacts &amp; manuscript:</strong> export <code>ONNX</code> + <code>vnnlib</code> verification suites and draft the paper.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="nav">
+    <a href="#/overview">&uarr; Title</a>
+    <a href="#/two-stage-pipeline">Pipeline</a>
+    <a href="#/case1-bouncing-ball">Ball</a>
+    <a href="#/case2-slcp">SLCP</a>
+    <a href="#/case3-dsprites">dSprites</a>
+    <a href="#/case4-mujoco">MuJoCo</a>
+    <a href="#/case5-infinite-horizon">$T = \infty$ ISS</a>
+    <a href="/verified-amortized-inference/">Companion Project Page</a>
+  </p>
+  <aside class="notes">Summary of completed Milestones 1 through 5a (all 5 benchmark cases, 24/24 behavioral tests, ruff/mypy clean, 3 sorry-free Lean 4 modules pending lake build) and remaining Milestone 5b deliverables (local Lean build, fair SLCP PGD-AT tuning, solver scalability sweeps, ONNX/vnnlib benchmark export, and manuscript).</aside>
+</section>
+
+</div></div>
+<script src="https://unpkg.com/reveal.js@5.2.1/dist/reveal.js"></script>
+<script src="https://unpkg.com/reveal.js@5.2.1/plugin/highlight/highlight.js"></script>
+<script src="https://unpkg.com/reveal.js@5.2.1/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="../keep-track/deck.js"></script>
+<script>
+  initKeepTrackDeck({
+    sections: [
+      ['motivation', '1 / 3 · Problem & Pipeline'],
+      ['case1-bouncing-ball', '2 / 3 · Single-Horizon Cases'],
+      ['why-not-plain-ltl', '3 / 3 · Long Horizons & Roadmap'],
+    ],
+    onReady: () => {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+          ],
+          throwOnError: false,
+        });
+      }
+    },
+  });
+</script>
+</body>
+</html>
