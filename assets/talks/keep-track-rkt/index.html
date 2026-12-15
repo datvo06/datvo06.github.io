@@ -917,7 +917,7 @@ with metered(), _trace_recording_context(item, arm, trace_sink), \
     <div class="rkt-card amber">
       <h3>2. Active Re-Eval &amp; Remaining Structural Levers</h3>
       <ul>
-        <li><strong>Live GPU re-evaluation in progress:</strong> Re-running 960-item <code>gpt-oss-120b</code> &amp; <code>Qwen3-8B</code> suites (with <code>declared</code> and <code>learned_only</code> schemas) to quantify typed-schema, all-task <code>selector_icl</code>, and <code>multihop_qa</code> anchor-grounding gains; results will update this PR.</li>
+        <li><strong>Live GPU re-evaluation in progress:</strong> Re-running 960-item <code>gpt-oss-120b</code> &amp; <code>Qwen3-8B</code> suites (with <code>declared</code> and <code>learned_only</code> schemas) to quantify typed-schema, all-task <code>selector_icl</code>, and <code>multihop_qa</code> anchor-grounding gains; results will update this deck.</li>
         <li><strong>User-belief leakage before <code>Select^Comp</code> (Exp 3):</strong> On 8B ContractNLI, Stage-1 erasure left <code>11.6%</code> sycophancy collapse because nudged queries still enter Stage 0 / <code>Select^Comp</code>. <em>Lever:</em> strip user-belief commentary from <code>target_text</code> prior to Stage 2.</li>
         <li><strong>Trace distillation &amp; <code>@defop think</code>:</strong> Distill canonical 120B CPGS traces via compact-JSON thinking-preserved LoRA SFT, and mount quarantined <code>GroundedThinkHandler</code> / <code>FreeTextThinkHandler</code> for non-reasoning models.</li>
       </ul>
@@ -931,7 +931,7 @@ with metered(), _trace_recording_context(item, arm, trace_sink), \
     <a href="#/formal-pillars-eval">6 Pillars &amp; Faithfulness</a>
     <a href="../keep-track/index.html">Main Keep Track Deck</a>
   </p>
-  <aside class="notes">Canonical modularization separates the 6-module pure kernel in keeptrack/rkt/ from the 11-module harness and isolated baselines in experiments/rkt/, closing all K1-K7 and canonical kernel/harness hardening invariants while landing typed RelationSchema (declared and learned_only), all-task erasure-safe selector_icl, and absent_from_corpus query-anchor grounding in select_and_build_apply. Live GPU re-evaluation of these Stage-2 and schema fixes on 960-item gpt-oss-120b and Qwen3-8B suites is in progress and will update this PR once complete.</aside>
+  <aside class="notes">Canonical modularization separates the 6-module pure kernel in keeptrack/rkt/ from the 11-module harness and isolated baselines in experiments/rkt/, closing all K1-K7 and canonical kernel/harness hardening invariants while landing typed RelationSchema (declared and learned_only), all-task erasure-safe selector_icl, and absent_from_corpus query-anchor grounding in select_and_build_apply. Live GPU re-evaluation of these Stage-2 and schema fixes on 960-item gpt-oss-120b and Qwen3-8B suites is in progress and will update this deck once complete.</aside>
 </section>
 
 </div></div>
