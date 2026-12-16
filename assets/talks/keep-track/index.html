@@ -153,8 +153,9 @@
     #future-typed-boundaries .definitions { margin: 0.12em 0 0.22em; font-size: 0.6em; line-height: 1.3; }
     #future-typed-boundaries table.study-cases { font-size: 0.52em; line-height: 1.28; margin: 0.18em 0; }
     #future-typed-boundaries table.study-cases th, #future-typed-boundaries table.study-cases td { padding: 4px 8px; }
-    #future-typed-boundaries .note { margin: 0.2em 0 0; font-size: 0.54em; }
-    #future-typed-boundaries .nav { margin-top: 0.25em; font-size: 0.56em; }
+    #future-typed-boundaries .legend { margin: 0.14em 0 0; font-size: 0.45em; line-height: 1.28; color: var(--muted, #475569); }
+    #future-typed-boundaries .note { margin: 0.18em 0 0; font-size: 0.52em; }
+    #future-typed-boundaries .nav { margin-top: 0.22em; font-size: 0.56em; }
     #open-models-flagship h2 { margin-bottom: 0.10em; }
     #open-models-flagship .think-card, #auditability-and-t8 .think-card { position: relative; padding: 5px 8px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 0.44em; line-height: 1.26; margin: 0.06em 0 0.14em; }
     #open-models-flagship .think-card:has(.vq-term:hover, .vq-term:focus, .vq-term:focus-within),
@@ -1641,9 +1642,10 @@ Wrong positive sibling (same pairs as FN #2)        52 (26.1%) [48+ 4]    39 (28
       </tbody>
     </table>
   </div>
+  <p class="legend fragment" data-fragment-index="1"><strong>Legend:</strong> <strong>ZS</strong> = zero-shot; <strong>GV</strong> = Grounded-Verified (0% fab); <strong>Std-L1</strong> = Level-1 positive-only <code>ProofBank</code> ICL (<code>--learning-mode standard</code>, <code>k=4</code> verified proofs from <code>blake2b</code> disjoint <code>480</code>-item bank); <strong>Con-L1</strong> = Level-1 contrastive <code>ProofBank</code> ICL (<code>--learning-mode contrastive</code>, <code>k=4</code> 1:1 repaired vs. upheld <code>ContrastiveExemplar</code> pairs).</p>
   <p class="note fragment" data-fragment-index="4">Together, generic <code>@defop think</code>, Assume-Guarantee <code>SubtaskSpec</code> CEGIS, epistemic commitment, and Zero-LLM compilation lift 1-hop RE and multi-doc RKT onto one unified, verifiable proof term.</p>
   <p class="nav"><a href="../keep-track-rkt/index.html">Dedicated Recursive Keep Track (RKT) deck &rarr;</a> &middot; <a href="archive.html#/research-map">Prior iterations archive</a> &middot; <a href="#/open-models-flagship">Appendix: Non-CoT Results &rarr;</a></p>
-  <aside class="notes">Current open problems and extension to multi-doc Recursive Keep Track (RKT). The exact same domain-polymorphic @defop think algebra and Assume-Guarantee SubtaskSpec CEGIS extend directly to multi-doc RKT across all 3 open models (n=960 held-out across BioRED, Re-DocRED, MuSiQue, ContractNLI) at 0.00% fabrication: Qwen3-8B hits 59.55 ZS / 62.83 Con-L1, gpt-oss-20b hits 62.47 ZS (+5.75 Raw / +21.71 GV vs pure plain_cot), and gpt-oss-120b hits 64.98 ZS / 64.77 Std-L1 (+15.25 GV). Remaining research directions include backporting Select^Label and FrameProof to 1-hop RE, evaluating CommitmentProof on legal/clinical facticity corpora, and compiling multi-hop symbolic rules and standalone effect-harness benchmarks.</aside>
+  <aside class="notes">Current open problems and extension to multi-doc Recursive Keep Track (RKT). The exact same domain-polymorphic @defop think algebra and Assume-Guarantee SubtaskSpec CEGIS extend directly to multi-doc RKT across all 3 open models (n=960 held-out across BioRED, Re-DocRED, MuSiQue, ContractNLI) at 0.00% fabrication: Qwen3-8B hits 59.55 zero-shot (ZS) / 62.83 Con-L1 (Level-1 contrastive ProofBank ICL, k=4 1:1 repaired vs. upheld ContrastiveExemplar pairs), gpt-oss-20b hits 62.47 ZS (+5.75 Raw / +21.71 Grounded-Verified GV vs pure plain_cot), and gpt-oss-120b hits 64.98 ZS / 64.77 Std-L1 (Level-1 positive-only ProofBank ICL, k=4 verified proofs from the blake2b document-disjoint 480-item bank; +15.25 GV). Remaining research directions include backporting Select^Label and FrameProof to 1-hop RE, evaluating CommitmentProof on legal/clinical facticity corpora, and compiling multi-hop symbolic rules and standalone effect-harness benchmarks.</aside>
 </section>
 
 <section id="open-models-flagship" class="no-marks" data-date="2026-12-15">
