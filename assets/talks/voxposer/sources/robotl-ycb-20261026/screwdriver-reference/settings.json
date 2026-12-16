@@ -1,6 +1,6 @@
 {
-  "input": "/home/datnguyen/Marc/leap-matched-20261014/hands/stock-current/cases/043_phillips_screwdriver-x0.420-y0.050-yaw0.600/fixture",
-  "output": "/home/datnguyen/Marc/leap-matched-20261014/hands/stock-current/runs/043_phillips_screwdriver-x0.420-y0.050-yaw0.600-s1",
+  "input": "Marc/leap-matched-20261014/hands/stock-current/cases/043_phillips_screwdriver-x0.420-y0.050-yaw0.600/fixture",
+  "output": "Marc/leap-matched-20261014/hands/stock-current/runs/043_phillips_screwdriver-x0.420-y0.050-yaw0.600-s1",
   "duration": 150.0,
   "horizon": 4.0,
   "replan": 0.25,

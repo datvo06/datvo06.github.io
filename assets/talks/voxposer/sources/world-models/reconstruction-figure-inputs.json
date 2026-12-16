@@ -7,13 +7,13 @@
         {
           "name": "tabletop",
           "split": "train",
-          "rgb": "/home/amberli/babyrobot/captures/exp_20260917_141030/look_01/bundle/30264679/rgb.png",
-          "masks": "/home/amberli/Marc/robotl-reconstruction/results/tabletop-camera-local/masks.npz",
+          "rgb": "babyrobot/captures/exp_20260917_141030/look_01/bundle/30264679/rgb.png",
+          "masks": "Marc/robotl-reconstruction/results/tabletop-camera-local/masks.npz",
           "object_ids": [
             "grey",
             "green"
           ],
-          "xyz": "/home/amberli/babyrobot/captures/exp_20260917_141030/look_01/bundle/30264679/xyz.npy",
+          "xyz": "babyrobot/captures/exp_20260917_141030/look_01/bundle/30264679/xyz.npy",
           "depth": null,
           "depth_convention": "z",
           "scale_to_m": 1.0,
@@ -65,7 +65,7 @@
         }
       ],
       "provenance": {
-        "bundle": "/home/amberli/babyrobot/captures/exp_20260917_141030/look_01/bundle/30264679",
+        "bundle": "babyrobot/captures/exp_20260917_141030/look_01/bundle/30264679",
         "calibration": "camera-local; robot transform unknown",
         "mask_selection": "{\"pixels\": [[\"grey\", \"400\", \"340\"], [\"green\", \"505\", \"390\"]], \"indices\": [22, 2]}",
         "timing": "unknown; archived static capture only"
@@ -84,13 +84,13 @@
         {
           "name": "tabletop",
           "split": "train",
-          "rgb": "/home/amberli/babyrobot/captures/exp_20260917_141030/look_01/bundle/30264679/rgb.png",
-          "masks": "/home/amberli/Marc/robotl-reconstruction/results/tabletop-domino-reuse-20261028-v2/masks.npz",
+          "rgb": "babyrobot/captures/exp_20260917_141030/look_01/bundle/30264679/rgb.png",
+          "masks": "Marc/robotl-reconstruction/results/tabletop-domino-reuse-20261028-v2/masks.npz",
           "object_ids": [
             "grey",
             "green"
           ],
-          "xyz": "/home/amberli/babyrobot/captures/exp_20260917_141030/look_01/bundle/30264679/xyz.npy",
+          "xyz": "babyrobot/captures/exp_20260917_141030/look_01/bundle/30264679/xyz.npy",
           "depth": null,
           "depth_convention": null,
           "scale_to_m": 1.0,
@@ -142,7 +142,7 @@
         }
       ],
       "provenance": {
-        "bundle": "/home/amberli/babyrobot/captures/exp_20260917_141030/look_01/bundle/30264679",
+        "bundle": "babyrobot/captures/exp_20260917_141030/look_01/bundle/30264679",
         "calibration": "camera-local; robot transform unknown",
         "mask_selection": "{\"pixels\": [[\"grey\", \"400\", \"340\"], [\"green\", \"505\", \"390\"]], \"indices\": [22, 2]}",
         "timing": "unknown; archived static capture only",

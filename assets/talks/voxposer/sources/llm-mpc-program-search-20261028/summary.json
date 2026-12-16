@@ -93,7 +93,7 @@
               "replay_steps": 59160,
               "initialization_steps": 5110,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/improvement-button/programs/14e08062d8e1caa9a8a06609bb66b9104ba761bfec5d474c8b97d5ee106ff8b1/trial-1",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/improvement-button/programs/14e08062d8e1caa9a8a06609bb66b9104ba761bfec5d474c8b97d5ee106ff8b1/trial-1",
               "trial_id": 1
             },
             {
@@ -112,7 +112,7 @@
               "replay_steps": 18632,
               "initialization_steps": 2910,
               "error": "RuntimeError: No feasible program proposal",
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/improvement-button/programs/14e08062d8e1caa9a8a06609bb66b9104ba761bfec5d474c8b97d5ee106ff8b1/trial-2",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/improvement-button/programs/14e08062d8e1caa9a8a06609bb66b9104ba761bfec5d474c8b97d5ee106ff8b1/trial-2",
               "trial_id": 2
             },
             {
@@ -131,7 +131,7 @@
               "replay_steps": 59160,
               "initialization_steps": 5110,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/improvement-button/programs/14e08062d8e1caa9a8a06609bb66b9104ba761bfec5d474c8b97d5ee106ff8b1/trial-3",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/improvement-button/programs/14e08062d8e1caa9a8a06609bb66b9104ba761bfec5d474c8b97d5ee106ff8b1/trial-3",
               "trial_id": 3
             },
             {
@@ -150,7 +150,7 @@
               "replay_steps": 59160,
               "initialization_steps": 5110,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/improvement-button/programs/14e08062d8e1caa9a8a06609bb66b9104ba761bfec5d474c8b97d5ee106ff8b1/trial-4",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/improvement-button/programs/14e08062d8e1caa9a8a06609bb66b9104ba761bfec5d474c8b97d5ee106ff8b1/trial-4",
               "trial_id": 4
             }
           ]
@@ -181,7 +181,7 @@
               "replay_steps": 59160,
               "initialization_steps": 5110,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/improvement-button/programs/561011071f9c95eca3bd8f1afcf9a75c2cd5fc2ea4597ff70b55dcbf859d134b/trial-5",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/improvement-button/programs/561011071f9c95eca3bd8f1afcf9a75c2cd5fc2ea4597ff70b55dcbf859d134b/trial-5",
               "trial_id": 5
             },
             {
@@ -200,7 +200,7 @@
               "replay_steps": 16448,
               "initialization_steps": 2740,
               "error": "No feasible program proposal",
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/improvement-button/programs/561011071f9c95eca3bd8f1afcf9a75c2cd5fc2ea4597ff70b55dcbf859d134b/trial-6",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/improvement-button/programs/561011071f9c95eca3bd8f1afcf9a75c2cd5fc2ea4597ff70b55dcbf859d134b/trial-6",
               "trial_id": 6
             },
             {
@@ -219,7 +219,7 @@
               "replay_steps": 59160,
               "initialization_steps": 5110,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/improvement-button/programs/561011071f9c95eca3bd8f1afcf9a75c2cd5fc2ea4597ff70b55dcbf859d134b/trial-7",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/improvement-button/programs/561011071f9c95eca3bd8f1afcf9a75c2cd5fc2ea4597ff70b55dcbf859d134b/trial-7",
               "trial_id": 7
             },
             {
@@ -238,7 +238,7 @@
               "replay_steps": 59160,
               "initialization_steps": 5110,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/improvement-button/programs/561011071f9c95eca3bd8f1afcf9a75c2cd5fc2ea4597ff70b55dcbf859d134b/trial-8",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/improvement-button/programs/561011071f9c95eca3bd8f1afcf9a75c2cd5fc2ea4597ff70b55dcbf859d134b/trial-8",
               "trial_id": 8
             }
           ]
@@ -305,7 +305,7 @@
               "replay_steps": 1280,
               "initialization_steps": 810,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/synthesis-button/programs/8b268ec02f4842cd1cfab8c8b0dcb3b6dab909d9579fa4c7fcb57dea887a4b4a/trial-1",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/synthesis-button/programs/8b268ec02f4842cd1cfab8c8b0dcb3b6dab909d9579fa4c7fcb57dea887a4b4a/trial-1",
               "trial_id": 1
             },
             {
@@ -324,7 +324,7 @@
               "replay_steps": 1280,
               "initialization_steps": 810,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/synthesis-button/programs/8b268ec02f4842cd1cfab8c8b0dcb3b6dab909d9579fa4c7fcb57dea887a4b4a/trial-2",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/synthesis-button/programs/8b268ec02f4842cd1cfab8c8b0dcb3b6dab909d9579fa4c7fcb57dea887a4b4a/trial-2",
               "trial_id": 2
             },
             {
@@ -343,7 +343,7 @@
               "replay_steps": 1280,
               "initialization_steps": 810,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/synthesis-button/programs/8b268ec02f4842cd1cfab8c8b0dcb3b6dab909d9579fa4c7fcb57dea887a4b4a/trial-3",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/synthesis-button/programs/8b268ec02f4842cd1cfab8c8b0dcb3b6dab909d9579fa4c7fcb57dea887a4b4a/trial-3",
               "trial_id": 3
             },
             {
@@ -362,7 +362,7 @@
               "replay_steps": 1280,
               "initialization_steps": 810,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/synthesis-button/programs/8b268ec02f4842cd1cfab8c8b0dcb3b6dab909d9579fa4c7fcb57dea887a4b4a/trial-4",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/synthesis-button/programs/8b268ec02f4842cd1cfab8c8b0dcb3b6dab909d9579fa4c7fcb57dea887a4b4a/trial-4",
               "trial_id": 4
             }
           ]
@@ -393,7 +393,7 @@
               "replay_steps": 6120,
               "initialization_steps": 1710,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/synthesis-button/programs/c9e7e81f36f693db46ae7e987cb4aef3560bec0669e5cfbe0ab289c4e5fbd91c/trial-6",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/synthesis-button/programs/c9e7e81f36f693db46ae7e987cb4aef3560bec0669e5cfbe0ab289c4e5fbd91c/trial-6",
               "trial_id": 6
             },
             {
@@ -412,7 +412,7 @@
               "replay_steps": 2912,
               "initialization_steps": 1210,
               "error": "No feasible program proposal",
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/synthesis-button/programs/c9e7e81f36f693db46ae7e987cb4aef3560bec0669e5cfbe0ab289c4e5fbd91c/trial-5",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/synthesis-button/programs/c9e7e81f36f693db46ae7e987cb4aef3560bec0669e5cfbe0ab289c4e5fbd91c/trial-5",
               "trial_id": 5
             },
             {
@@ -431,7 +431,7 @@
               "replay_steps": 6120,
               "initialization_steps": 1710,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/synthesis-button/programs/c9e7e81f36f693db46ae7e987cb4aef3560bec0669e5cfbe0ab289c4e5fbd91c/trial-7",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/synthesis-button/programs/c9e7e81f36f693db46ae7e987cb4aef3560bec0669e5cfbe0ab289c4e5fbd91c/trial-7",
               "trial_id": 7
             },
             {
@@ -450,7 +450,7 @@
               "replay_steps": 6120,
               "initialization_steps": 1710,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/synthesis-button/programs/c9e7e81f36f693db46ae7e987cb4aef3560bec0669e5cfbe0ab289c4e5fbd91c/trial-8",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/synthesis-button/programs/c9e7e81f36f693db46ae7e987cb4aef3560bec0669e5cfbe0ab289c4e5fbd91c/trial-8",
               "trial_id": 8
             }
           ]
@@ -517,7 +517,7 @@
               "replay_steps": 80920,
               "initialization_steps": 5960,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/improvement-saucepan/programs/14e08062d8e1caa9a8a06609bb66b9104ba761bfec5d474c8b97d5ee106ff8b1/trial-2",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/improvement-saucepan/programs/14e08062d8e1caa9a8a06609bb66b9104ba761bfec5d474c8b97d5ee106ff8b1/trial-2",
               "trial_id": 2
             },
             {
@@ -536,7 +536,7 @@
               "replay_steps": 80920,
               "initialization_steps": 5960,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/improvement-saucepan/programs/14e08062d8e1caa9a8a06609bb66b9104ba761bfec5d474c8b97d5ee106ff8b1/trial-1",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/improvement-saucepan/programs/14e08062d8e1caa9a8a06609bb66b9104ba761bfec5d474c8b97d5ee106ff8b1/trial-1",
               "trial_id": 1
             },
             {
@@ -555,7 +555,7 @@
               "replay_steps": 80920,
               "initialization_steps": 5960,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/improvement-saucepan/programs/14e08062d8e1caa9a8a06609bb66b9104ba761bfec5d474c8b97d5ee106ff8b1/trial-3",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/improvement-saucepan/programs/14e08062d8e1caa9a8a06609bb66b9104ba761bfec5d474c8b97d5ee106ff8b1/trial-3",
               "trial_id": 3
             },
             {
@@ -574,7 +574,7 @@
               "replay_steps": 80920,
               "initialization_steps": 5960,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/improvement-saucepan/programs/14e08062d8e1caa9a8a06609bb66b9104ba761bfec5d474c8b97d5ee106ff8b1/trial-4",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/improvement-saucepan/programs/14e08062d8e1caa9a8a06609bb66b9104ba761bfec5d474c8b97d5ee106ff8b1/trial-4",
               "trial_id": 4
             }
           ]
@@ -605,7 +605,7 @@
               "replay_steps": 6120,
               "initialization_steps": 1710,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/improvement-saucepan/programs/790cef609d08f3f9397f3b084285ce5f21b4b1fa5fa0ff5bd7954514014023c5/trial-5",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/improvement-saucepan/programs/790cef609d08f3f9397f3b084285ce5f21b4b1fa5fa0ff5bd7954514014023c5/trial-5",
               "trial_id": 5
             },
             {
@@ -624,7 +624,7 @@
               "replay_steps": 6120,
               "initialization_steps": 1710,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/improvement-saucepan/programs/790cef609d08f3f9397f3b084285ce5f21b4b1fa5fa0ff5bd7954514014023c5/trial-6",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/improvement-saucepan/programs/790cef609d08f3f9397f3b084285ce5f21b4b1fa5fa0ff5bd7954514014023c5/trial-6",
               "trial_id": 6
             },
             {
@@ -643,7 +643,7 @@
               "replay_steps": 6120,
               "initialization_steps": 1710,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/improvement-saucepan/programs/790cef609d08f3f9397f3b084285ce5f21b4b1fa5fa0ff5bd7954514014023c5/trial-7",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/improvement-saucepan/programs/790cef609d08f3f9397f3b084285ce5f21b4b1fa5fa0ff5bd7954514014023c5/trial-7",
               "trial_id": 7
             },
             {
@@ -662,7 +662,7 @@
               "replay_steps": 6120,
               "initialization_steps": 1710,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/improvement-saucepan/programs/790cef609d08f3f9397f3b084285ce5f21b4b1fa5fa0ff5bd7954514014023c5/trial-8",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/improvement-saucepan/programs/790cef609d08f3f9397f3b084285ce5f21b4b1fa5fa0ff5bd7954514014023c5/trial-8",
               "trial_id": 8
             }
           ]
@@ -729,7 +729,7 @@
               "replay_steps": 14280,
               "initialization_steps": 2560,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/synthesis-saucepan/programs/92ebde77862023783c9462071b30758f726faf315022d9a5feb43f335e506819/trial-1",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/synthesis-saucepan/programs/92ebde77862023783c9462071b30758f726faf315022d9a5feb43f335e506819/trial-1",
               "trial_id": 1
             },
             {
@@ -748,7 +748,7 @@
               "replay_steps": 14280,
               "initialization_steps": 2560,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/synthesis-saucepan/programs/92ebde77862023783c9462071b30758f726faf315022d9a5feb43f335e506819/trial-2",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/synthesis-saucepan/programs/92ebde77862023783c9462071b30758f726faf315022d9a5feb43f335e506819/trial-2",
               "trial_id": 2
             },
             {
@@ -767,7 +767,7 @@
               "replay_steps": 14280,
               "initialization_steps": 2560,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/synthesis-saucepan/programs/92ebde77862023783c9462071b30758f726faf315022d9a5feb43f335e506819/trial-3",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/synthesis-saucepan/programs/92ebde77862023783c9462071b30758f726faf315022d9a5feb43f335e506819/trial-3",
               "trial_id": 3
             },
             {
@@ -786,7 +786,7 @@
               "replay_steps": 14280,
               "initialization_steps": 2560,
               "error": null,
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/synthesis-saucepan/programs/92ebde77862023783c9462071b30758f726faf315022d9a5feb43f335e506819/trial-4",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/synthesis-saucepan/programs/92ebde77862023783c9462071b30758f726faf315022d9a5feb43f335e506819/trial-4",
               "trial_id": 4
             }
           ]
@@ -817,7 +817,7 @@
               "replay_steps": 0,
               "initialization_steps": 20,
               "error": "No feasible program proposal",
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/synthesis-saucepan/programs/63a76234e13bc002369d2ee5df2eff21daf4927bf841327a0e6c545465957f54/trial-5",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/synthesis-saucepan/programs/63a76234e13bc002369d2ee5df2eff21daf4927bf841327a0e6c545465957f54/trial-5",
               "trial_id": 5
             },
             {
@@ -836,7 +836,7 @@
               "replay_steps": 0,
               "initialization_steps": 20,
               "error": "No feasible program proposal",
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/synthesis-saucepan/programs/63a76234e13bc002369d2ee5df2eff21daf4927bf841327a0e6c545465957f54/trial-6",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/synthesis-saucepan/programs/63a76234e13bc002369d2ee5df2eff21daf4927bf841327a0e6c545465957f54/trial-6",
               "trial_id": 6
             },
             {
@@ -855,7 +855,7 @@
               "replay_steps": 0,
               "initialization_steps": 20,
               "error": "No feasible program proposal",
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/synthesis-saucepan/programs/63a76234e13bc002369d2ee5df2eff21daf4927bf841327a0e6c545465957f54/trial-7",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/synthesis-saucepan/programs/63a76234e13bc002369d2ee5df2eff21daf4927bf841327a0e6c545465957f54/trial-7",
               "trial_id": 7
             },
             {
@@ -874,7 +874,7 @@
               "replay_steps": 0,
               "initialization_steps": 20,
               "error": "No feasible program proposal",
-              "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/synthesis-saucepan/programs/63a76234e13bc002369d2ee5df2eff21daf4927bf841327a0e6c545465957f54/trial-8",
+              "artifact_path": "Marc/guided-mpc-program-search-20261028/results/synthesis-saucepan/programs/63a76234e13bc002369d2ee5df2eff21daf4927bf841327a0e6c545465957f54/trial-8",
               "trial_id": 8
             }
           ]
@@ -913,7 +913,7 @@
           "replay_steps": 59160,
           "initialization_steps": 5110,
           "error": null,
-          "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/reference-button/case-0-101"
+          "artifact_path": "Marc/guided-mpc-program-search-20261028/results/reference-button/case-0-101"
         },
         {
           "reset_seed": 1,
@@ -931,7 +931,7 @@
           "replay_steps": 18632,
           "initialization_steps": 2910,
           "error": "RuntimeError: No feasible program proposal",
-          "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/reference-button/case-1-102"
+          "artifact_path": "Marc/guided-mpc-program-search-20261028/results/reference-button/case-1-102"
         },
         {
           "reset_seed": 2,
@@ -949,7 +949,7 @@
           "replay_steps": 59160,
           "initialization_steps": 5110,
           "error": null,
-          "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/reference-button/case-2-103"
+          "artifact_path": "Marc/guided-mpc-program-search-20261028/results/reference-button/case-2-103"
         },
         {
           "reset_seed": 3,
@@ -967,7 +967,7 @@
           "replay_steps": 59160,
           "initialization_steps": 5110,
           "error": null,
-          "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/reference-button/case-3-104"
+          "artifact_path": "Marc/guided-mpc-program-search-20261028/results/reference-button/case-3-104"
         }
       ],
       "allowance": {
@@ -996,7 +996,7 @@
           "replay_steps": 80920,
           "initialization_steps": 5960,
           "error": null,
-          "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/reference-saucepan/case-0-101"
+          "artifact_path": "Marc/guided-mpc-program-search-20261028/results/reference-saucepan/case-0-101"
         },
         {
           "reset_seed": 1,
@@ -1014,7 +1014,7 @@
           "replay_steps": 80920,
           "initialization_steps": 5960,
           "error": null,
-          "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/reference-saucepan/case-1-102"
+          "artifact_path": "Marc/guided-mpc-program-search-20261028/results/reference-saucepan/case-1-102"
         },
         {
           "reset_seed": 2,
@@ -1032,7 +1032,7 @@
           "replay_steps": 80920,
           "initialization_steps": 5960,
           "error": null,
-          "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/reference-saucepan/case-2-103"
+          "artifact_path": "Marc/guided-mpc-program-search-20261028/results/reference-saucepan/case-2-103"
         },
         {
           "reset_seed": 3,
@@ -1050,7 +1050,7 @@
           "replay_steps": 80920,
           "initialization_steps": 5960,
           "error": null,
-          "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/reference-saucepan/case-3-104"
+          "artifact_path": "Marc/guided-mpc-program-search-20261028/results/reference-saucepan/case-3-104"
         }
       ],
       "allowance": {
@@ -1092,7 +1092,7 @@
           "replay_steps": 59160,
           "initialization_steps": 5110,
           "error": null,
-          "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/heldout-button/reference-4-201",
+          "artifact_path": "Marc/guided-mpc-program-search-20261028/results/heldout-button/reference-4-201",
           "conditions": [
             "reference",
             "improvement"
@@ -1116,7 +1116,7 @@
           "replay_steps": 3872,
           "initialization_steps": 1380,
           "error": "No feasible program proposal",
-          "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/heldout-button/reference-5-202",
+          "artifact_path": "Marc/guided-mpc-program-search-20261028/results/heldout-button/reference-5-202",
           "conditions": [
             "reference",
             "improvement"
@@ -1140,7 +1140,7 @@
           "replay_steps": 59160,
           "initialization_steps": 5110,
           "error": null,
-          "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/heldout-button/reference-6-203",
+          "artifact_path": "Marc/guided-mpc-program-search-20261028/results/heldout-button/reference-6-203",
           "conditions": [
             "reference",
             "improvement"
@@ -1164,7 +1164,7 @@
           "replay_steps": 34592,
           "initialization_steps": 3930,
           "error": "No feasible program proposal",
-          "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/heldout-button/reference-7-204",
+          "artifact_path": "Marc/guided-mpc-program-search-20261028/results/heldout-button/reference-7-204",
           "conditions": [
             "reference",
             "improvement"
@@ -1203,7 +1203,7 @@
           "replay_steps": 80920,
           "initialization_steps": 5960,
           "error": null,
-          "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/heldout-saucepan/reference-4-201",
+          "artifact_path": "Marc/guided-mpc-program-search-20261028/results/heldout-saucepan/reference-4-201",
           "conditions": [
             "reference",
             "improvement"
@@ -1227,7 +1227,7 @@
           "replay_steps": 80920,
           "initialization_steps": 5960,
           "error": null,
-          "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/heldout-saucepan/reference-5-202",
+          "artifact_path": "Marc/guided-mpc-program-search-20261028/results/heldout-saucepan/reference-5-202",
           "conditions": [
             "reference",
             "improvement"
@@ -1251,7 +1251,7 @@
           "replay_steps": 80920,
           "initialization_steps": 5960,
           "error": null,
-          "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/heldout-saucepan/reference-6-203",
+          "artifact_path": "Marc/guided-mpc-program-search-20261028/results/heldout-saucepan/reference-6-203",
           "conditions": [
             "reference",
             "improvement"
@@ -1275,7 +1275,7 @@
           "replay_steps": 80920,
           "initialization_steps": 5960,
           "error": null,
-          "artifact_path": "/home/datnguyen/Marc/guided-mpc-program-search-20261028/results/heldout-saucepan/reference-7-204",
+          "artifact_path": "Marc/guided-mpc-program-search-20261028/results/heldout-saucepan/reference-7-204",
           "conditions": [
             "reference",
             "improvement"
