@@ -123,7 +123,7 @@
     <a href="#/appendix-schema-ablation">Appendix</a>
     <a href="../keep-track/index.html">Keep Track Deck</a>
   </p>
-  <aside class="notes">Dedicated technical deck for the canonical modular Recursive Keep Track (RKT) architecture: 8-module keeptrack/rkt/ pure kernel (K1-K7 + canonical hardening, PosBool[X] provenance, Separation-Logic Frame Soundness, Assume-Guarantee SubtaskSpec CEGIS, and generic @defop think instantiations) plus 11-module experiments/rkt/ CPGS harness. Across all 3 open models (Qwen3-8B, gpt-oss-20b, gpt-oss-120b) on 960 external held-out items (BioRED, Re-DocRED, MuSiQue, ContractNLI) with 0.00% quote fabrication and zero test-time voting: Qwen3-8B ZS spec_cegis+noop hits 59.55 (-17% calls, +4.23 Raw p_two=0.0144 / +15.12 GV vs Pure plain_cot) and Con-L1 hits 62.83; gpt-oss-20b ZS spec_cegis+corpus_grounded hits 62.47 (+5.75 Raw p=0.0024 / +21.71 GV vs Pure plain_cot; +5.52 Raw p=0.0040 / +16.48 GV vs Pure reflexion_cot) and Con-L1 spec_cegis+noop hits 61.81; gpt-oss-120b ZS spec_cegis+noop hits 64.98 (parity with 65.07 at -6.8% calls / -7.8% tokens, +3.31 Raw p=0.0348 / +15.25 GV vs Pure plain_cot) and Std-L1 spec_cegis+corpus_grounded hits 64.77 with a declared-schema 120B RKT BioRED high (61.63) and all-time 120B RKT Re-DocRED high (64.50). Schema-assisted baseline ablation is in Appendix.</aside>
+  <aside class="notes">Dedicated technical deck for the canonical modular Recursive Keep Track (RKT) architecture: 8-module keeptrack/rkt/ pure kernel (K1-K7 + canonical hardening, PosBool[X] provenance, Separation-Logic Frame Soundness, Assume-Guarantee SubtaskSpec CEGIS, and generic @defop think instantiations) plus 11-module experiments/rkt/ CPGS harness. Across all 3 open models (Qwen3-8B, gpt-oss-20b, gpt-oss-120b) on 960 external held-out items (BioRED, Re-DocRED, MuSiQue, ContractNLI) with 0.00% quote fabrication and zero test-time voting: Qwen3-8B zero-shot (ZS) spec_cegis+noop hits 59.55 (-17% calls, +4.23 Raw p_two=0.0144 / +15.12 Grounded-Verified [GV, 0% fab] vs Pure plain_cot) and Level-1 1:1 balanced repaired/upheld contrastive ProofBank in-context learning (Con-L1, k=4) hits 62.83; gpt-oss-20b ZS spec_cegis+corpus_grounded hits 62.47 (+5.75 Raw p=0.0024 / +21.71 GV vs Pure plain_cot; +5.52 Raw p=0.0040 / +16.48 GV vs Pure reflexion_cot) and Con-L1 spec_cegis+noop hits 61.81; gpt-oss-120b ZS spec_cegis+noop hits 64.98 (parity with 65.07 at -6.8% calls / -7.8% tokens, +3.31 Raw p=0.0348 / +15.25 GV vs Pure plain_cot) and Level-1 positive-only ProofBank in-context learning (Std-L1, k=4) spec_cegis+corpus_grounded hits 64.77 with a declared-schema 120B RKT BioRED high (61.63) and all-time 120B RKT Re-DocRED high (64.50). Schema-assisted baseline ablation is in Appendix.</aside>
 </section>
 
 <!-- SLIDE 2: WHY RKT -->
@@ -498,69 +498,70 @@ with metered(), _trace_recording_context(item, arm, trace_sink), \
 <!-- SLIDE 9: KERNEL-VERIFIED & CPGS LEARNING -->
 <section id="learning-l1-l2" class="no-marks" data-date="2026-12-16">
   <p class="eyebrow">Learning from Counter-Proofs · experiments/rkt/learning.py &amp; Clearance-Partitioned ProofBank</p>
-  <h2>Symbolic (<code>k=0</code>), 1:1 Contrastive, Standard-L1 &amp; L2 LoRA learning</h2>
+  <h2><code>ZS</code>, Symbolic (<code>k=0</code>), <code>Std-L1</code>, <code>Con-L1</code> &amp; L2 LoRA learning</h2>
   <div class="rkt-banner green"><strong>100% Document-Disjoint Protocol (<code>blake2b</code> verified):</strong> Every <code>ProofBank</code> stores full-doc <code>blake2b</code> <code>train_doc_fingerprints</code> (<code>0</code> overlap via <code>assert_bank_document_disjoint</code>), enforces <code>filter_by_clearance</code>, and compiles RKT <code>learned_only</code> <code>RelationSchema</code> (<code>--no-declared-schema</code>); pure baselines stay grammar-only over <code>item.candidate_labels</code>.</div>
-  <svg class="rkt-svg-full" viewBox="0 0 1160 250" role="img" aria-label="480 blake2b document-disjoint train items feed Symbolic k=0, 1:1 Contrastive k=4, Standard-L1 k=4, and L2 Compact-JSON LoRA">
+  <svg class="rkt-svg-full" viewBox="0 0 1160 256" role="img" aria-label="480 blake2b document-disjoint train items feed ZS zero-shot vs Symbolic k=0, Std-L1 positive-only ProofBank k=4, Con-L1 1:1 balanced repaired vs upheld contrastive ProofBank k=4, and L2 Compact-JSON LoRA">
     <defs>
       <marker id="lr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#174ea6"/></marker>
       <marker id="lr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#166534"/></marker>
       <marker id="lr-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6b338a"/></marker>
     </defs>
     <!-- Train split box -->
-    <rect x="6" y="34" width="214" height="182" rx="9" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
-    <text x="113" y="60" text-anchor="middle" style="font-size:13.5px;font-weight:700;fill:#0f172a;">480 Disjoint Train Items</text>
-    <text x="113" y="80" text-anchor="middle" style="font-size:11.2px;fill:#475569;">120 BioRED · 120 Re-DocRED</text>
-    <text x="113" y="98" text-anchor="middle" style="font-size:11.2px;fill:#475569;">120 MuSiQue · 120 ContractNLI</text>
-    <rect x="18" y="114" width="190" height="88" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
-    <text x="113" y="134" text-anchor="middle" style="font-size:11.2px;font-weight:700;fill:#174ea6;">Kernel-Verified Filter</text>
-    <text x="113" y="152" text-anchor="middle" style="font-size:10.6px;fill:#1e293b;">0%-fab certified derivations</text>
-    <text x="113" y="168" text-anchor="middle" style="font-size:10.6px;fill:#1e293b;">blake2b full-doc disjointness</text>
-    <text x="113" y="184" text-anchor="middle" style="font-size:10.6px;fill:#1e293b;">Clearance-tag partitioning</text>
+    <rect x="6" y="36" width="214" height="184" rx="9" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+    <text x="113" y="62" text-anchor="middle" style="font-size:13.5px;font-weight:700;fill:#0f172a;">480 Disjoint Train Items</text>
+    <text x="113" y="82" text-anchor="middle" style="font-size:11.2px;fill:#475569;">120 BioRED · 120 Re-DocRED</text>
+    <text x="113" y="100" text-anchor="middle" style="font-size:11.2px;fill:#475569;">120 MuSiQue · 120 ContractNLI</text>
+    <rect x="18" y="116" width="190" height="88" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+    <text x="113" y="136" text-anchor="middle" style="font-size:11.2px;font-weight:700;fill:#174ea6;">Kernel-Verified Filter</text>
+    <text x="113" y="154" text-anchor="middle" style="font-size:10.6px;fill:#1e293b;">0%-fab certified derivations</text>
+    <text x="113" y="170" text-anchor="middle" style="font-size:10.6px;fill:#1e293b;">blake2b full-doc disjointness</text>
+    <text x="113" y="186" text-anchor="middle" style="font-size:10.6px;fill:#1e293b;">Clearance-tag partitioning</text>
 
     <!-- Arrows -->
-    <path d="M220 76 H248 V48 H272" fill="none" stroke="#174ea6" stroke-width="2" marker-end="url(#lr-b)"/>
-    <path d="M220 125 H272" fill="none" stroke="#166534" stroke-width="2.1" marker-end="url(#lr-g)"/>
-    <path d="M220 174 H248 V204 H272" fill="none" stroke="#6b338a" stroke-width="2" marker-end="url(#lr-p)"/>
+    <path d="M220 78 H248 V40 H272" fill="none" stroke="#174ea6" stroke-width="2" marker-end="url(#lr-b)"/>
+    <path d="M220 131 H272" fill="none" stroke="#166534" stroke-width="2.1" marker-end="url(#lr-g)"/>
+    <path d="M220 182 H248 V219 H272" fill="none" stroke="#6b338a" stroke-width="2" marker-end="url(#lr-p)"/>
 
     <!-- Symbolic Box -->
-    <rect x="274" y="6" width="486" height="76" rx="8" fill="#eff6ff" stroke="#174ea6" stroke-width="1.7"/>
-    <text x="290" y="27" style="font-size:12.8px;font-weight:700;fill:#174ea6;">1. Symbolic Policy &amp; Schema Learning (--learning-mode symbolic, k = 0)</text>
-    <text x="290" y="47" style="font-size:10.8px;fill:#1e293b;">&bull; Wilson 95% LCB VulnerabilityBucket + SymbolicTypeSignatureRule -&gt; RelationSchema</text>
-    <text x="290" y="66" style="font-size:10.8px;fill:#1e293b;">&bull; 2 learned rules give 42/240 BioRED 0-call RKT filtering vs 46/240 declared (0 hand rules)</text>
+    <rect x="274" y="4" width="486" height="72" rx="8" fill="#eff6ff" stroke="#174ea6" stroke-width="1.7"/>
+    <text x="290" y="23" style="font-size:12.6px;font-weight:700;fill:#174ea6;">1. ZS (zero-shot) vs Symbolic (k = 0, --learning-mode symbolic)</text>
+    <text x="290" y="42" style="font-size:10.5px;fill:#1e293b;">&bull; ZS: 0 train exemplars; Symbolic (k=0): Wilson 95% LCB + SymbolicTypeSignatureRule</text>
+    <text x="290" y="60" style="font-size:10.5px;fill:#1e293b;">&bull; 2 learned rules give 42/240 BioRED 0-call RKT filtering vs 46/240 declared (0 hand rules)</text>
 
-    <!-- Contrastive & Std L1 Box -->
-    <rect x="274" y="90" width="486" height="76" rx="8" fill="#f0fdf4" stroke="#166534" stroke-width="1.8"/>
-    <text x="290" y="111" style="font-size:12.8px;font-weight:700;fill:#166534;">2. 1:1 Contrastive vs Standard ProofBank (k = 4, Erasure-Safe)</text>
-    <text x="290" y="131" style="font-size:10.8px;fill:#1e293b;">&bull; Stage-2 selector_icl on doc_re, contract_nli &amp; multihop_qa (std &amp; con modes)</text>
-    <text x="290" y="150" style="font-size:10.8px;fill:#1e293b;">&bull; Preserves corpus + Stage-0-label erasure; paired vs pure CoT &amp; reflexion_cot</text>
+    <!-- Std-L1 & Con-L1 Box -->
+    <rect x="274" y="84" width="486" height="94" rx="8" fill="#f0fdf4" stroke="#166534" stroke-width="1.8"/>
+    <text x="290" y="103" style="font-size:12.6px;font-weight:700;fill:#166534;">2. Level-1 ProofBank ICL (k = 4, Erasure-Safe Stage-2 selector_icl)</text>
+    <text x="290" y="122" style="font-size:10.5px;fill:#1e293b;">&bull; <tspan style="font-weight:700;fill:#166534;">Std-L1</tspan>: Level-1 positive-only ProofBank ICL (k=4 verified proofs, 480-item bank)</text>
+    <text x="290" y="141" style="font-size:10.5px;fill:#1e293b;">&bull; <tspan style="font-weight:700;fill:#166534;">Con-L1</tspan>: Level-1 1:1 balanced repaired vs upheld contrastive ProofBank (k=4)</text>
+    <text x="290" y="160" style="font-size:10.5px;fill:#1e293b;">&bull; Covers doc_re, contract_nli &amp; multihop_qa; preserves corpus + Stage-0-label erasure</text>
 
     <!-- L2 Box -->
-    <rect x="274" y="174" width="486" height="70" rx="8" fill="#faf5ff" stroke="#6b338a" stroke-width="1.7"/>
-    <text x="290" y="195" style="font-size:12.8px;font-weight:700;fill:#6b338a;">3. L2 · Thinking-Preserved Compact-JSON LoRA SFT</text>
-    <text x="290" y="214" style="font-size:10.8px;fill:#1e293b;">&bull; TraceRecordingHandler yields 1,103 turns (4.19x denser than CoT); prompt-masked &lt;think&gt;</text>
-    <text x="290" y="232" style="font-size:10.8px;fill:#1e293b;">&bull; Compact JSON separators=(",",":") matches xgrammar -&gt; cuts errors 132 -&gt; 10 (+6.50)</text>
+    <rect x="274" y="186" width="486" height="66" rx="8" fill="#faf5ff" stroke="#6b338a" stroke-width="1.7"/>
+    <text x="290" y="205" style="font-size:12.6px;font-weight:700;fill:#6b338a;">3. L2 · Thinking-Preserved Compact-JSON LoRA SFT</text>
+    <text x="290" y="224" style="font-size:10.5px;fill:#1e293b;">&bull; TraceRecordingHandler yields 1,103 turns (4.19x denser than CoT); prompt-masked &lt;think&gt;</text>
+    <text x="290" y="241" style="font-size:10.5px;fill:#1e293b;">&bull; Compact JSON separators=(",",":") matches xgrammar -&gt; cuts errors 132 -&gt; 10 (+6.50)</text>
 
     <!-- Arrows to Eval -->
-    <path d="M760 44 H784 V102 H804" fill="none" stroke="#174ea6" stroke-width="2" marker-end="url(#lr-b)"/>
-    <path d="M760 128 H804" fill="none" stroke="#166534" stroke-width="2.1" marker-end="url(#lr-g)"/>
-    <path d="M760 208 H784 V154 H804" fill="none" stroke="#6b338a" stroke-width="2" marker-end="url(#lr-p)"/>
+    <path d="M760 40 H784 V98 H804" fill="none" stroke="#174ea6" stroke-width="2" marker-end="url(#lr-b)"/>
+    <path d="M760 131 H804" fill="none" stroke="#166534" stroke-width="2.1" marker-end="url(#lr-g)"/>
+    <path d="M760 219 H784 V162 H804" fill="none" stroke="#6b338a" stroke-width="2" marker-end="url(#lr-p)"/>
 
     <!-- Combined Eval Box -->
-    <rect x="806" y="18" width="348" height="214" rx="9" fill="#eff6ff" stroke="#174ea6" stroke-width="2"/>
-    <text x="980" y="42" text-anchor="middle" style="font-size:13.0px;font-weight:700;fill:#174ea6;">All 3 Open Models · n = 960 (vs Pure)</text>
-    <text x="820" y="66" style="font-size:11.0px;font-weight:700;fill:#0f172a;">Qwen3-8B (thinking):</text>
-    <text x="828" y="83" style="font-size:10.8px;font-weight:700;fill:#166534;">ZS spec+noop 59.55 (+4.23 Raw, +15.12 GV)</text>
-    <text x="828" y="99" style="font-size:10.4px;fill:#1e293b;">Con-L1 62.83 Decl / 62.50 Learn (+11.7-15.0 GV)</text>
-    <text x="820" y="122" style="font-size:11.0px;font-weight:700;fill:#0f172a;">gpt-oss-20b:</text>
-    <text x="828" y="139" style="font-size:10.8px;font-weight:700;fill:#166534;">ZS spec+c_gnd 62.47 (+5.75 Raw, +21.71 GV)</text>
-    <text x="828" y="155" style="font-size:10.4px;fill:#1e293b;">Con-L1 spec+noop 61.81 (+17.64 GV vs Pure)</text>
-    <text x="820" y="178" style="font-size:11.0px;font-weight:700;fill:#0f172a;">gpt-oss-120b (medium):</text>
-    <text x="828" y="195" style="font-size:10.8px;font-weight:700;fill:#166534;">ZS spec+noop 64.98 / Std 65.07 (+15.3 GV)</text>
-    <text x="828" y="211" style="font-size:10.4px;fill:#1e293b;">Std-L1 64.77-64.94 (64.66 Learn; +11.0 GV)</text>
-    <text x="820" y="226" style="font-size:9.8px;fill:#475569;">0.00% fab; all GV p &lt; 0.0001.</text>
+    <rect x="806" y="16" width="348" height="224" rx="9" fill="#eff6ff" stroke="#174ea6" stroke-width="2"/>
+    <text x="980" y="40" text-anchor="middle" style="font-size:13.0px;font-weight:700;fill:#174ea6;">All 3 Open Models · n = 960 (vs Pure)</text>
+    <text x="820" y="64" style="font-size:11.0px;font-weight:700;fill:#0f172a;">Qwen3-8B (thinking):</text>
+    <text x="828" y="81" style="font-size:10.8px;font-weight:700;fill:#166534;">ZS spec+noop 59.55 (+4.23 Raw, +15.12 GV)</text>
+    <text x="828" y="97" style="font-size:10.4px;fill:#1e293b;">Con-L1 62.83 Decl / 62.50 Learn (+11.7-15.0 GV)</text>
+    <text x="820" y="120" style="font-size:11.0px;font-weight:700;fill:#0f172a;">gpt-oss-20b:</text>
+    <text x="828" y="137" style="font-size:10.8px;font-weight:700;fill:#166534;">ZS spec+c_gnd 62.47 (+5.75 Raw, +21.71 GV)</text>
+    <text x="828" y="153" style="font-size:10.4px;fill:#1e293b;">Con-L1 spec+noop 61.81 (+17.64 GV vs Pure)</text>
+    <text x="820" y="176" style="font-size:11.0px;font-weight:700;fill:#0f172a;">gpt-oss-120b (medium):</text>
+    <text x="828" y="193" style="font-size:10.8px;font-weight:700;fill:#166534;">ZS spec+noop 64.98 / Std 65.07 (+15.3 GV)</text>
+    <text x="828" y="209" style="font-size:10.4px;fill:#1e293b;">Std-L1 64.77-64.94 (64.66 Learn; +11.0 GV)</text>
+    <text x="820" y="229" style="font-size:9.8px;fill:#475569;">GV = Grounded-Verified (0.00% fab); all p &lt; 0.0001.</text>
   </svg>
   <p class="rkt-foot"><strong>Key learning takeaway:</strong> On <code>Qwen3-8B</code>, Con-L1 (<code>62.83</code>) beats Pure ZS CoT by <strong>+7.52 Raw / +18.40 GV</strong>; on <code>gpt-oss-20b</code>, Con-L1 <code>spec_cegis + noop</code> (<code>61.81</code>) wins <strong>+17.64 GV</strong>; on <code>120B</code>, Std-L1 <code>spec_cegis + corpus_grounded</code> (<code>64.77</code>) sets the declared BioRED high (<code>61.63</code>) &amp; all-time Re-DocRED high (<code>64.50</code>) while <code>learned_only</code> matches <code>declared</code> (<code>p &gt; 0.84</code>).</p>
-  <aside class="notes">Our learning stack in experiments/rkt/learning.py spans zero-exemplar symbolic rules (Wilson 95% LCB vulnerability buckets plus 2 SymbolicTypeSignatureRules compiled into ProofBank as RKT learned_only RelationSchema under --no-declared-schema, achieving 42/240 BioRED 0-call filtering vs 46/240 declared), Stage-2 erasure-safe selector_icl across doc_re, contract_nli, and multihop_qa in both standard and contrastive modes, and compact-JSON thinking-preserved L2 LoRA SFT. Across all 3 open models on 960 held-out items against pure grammar-only baselines: Qwen3-8B ZS spec_cegis+noop reaches 59.55 (+4.23 Raw p=0.0144, +15.12 GV) and Con-L1 reaches 62.83 (+7.52 Raw / +18.40 GV vs Pure ZS CoT); gpt-oss-20b ZS spec_cegis+corpus_grounded hits 62.47 (+5.75 Raw p=0.0024, +21.71 GV) and Con-L1 spec_cegis+noop hits 61.81 (+17.64 GV); gpt-oss-120b ZS spec_cegis+noop hits 64.98 (matching 65.07 at -6.8% calls) and Std-L1 spec_cegis+corpus_grounded hits 64.77 (declared BioRED high 61.63, all-time Re-DocRED high 64.50). Learned_only statistically matches declared on both 8B (62.50 vs 62.83, p=0.845) and 120B (64.66 vs 64.94, p=0.855) with +7.7 to +21.7 GV leads at p<0.0001.</aside>
+  <aside class="notes">Our learning stack in experiments/rkt/learning.py contrasts zero-shot (ZS) and zero-exemplar symbolic rules (Symbolic k=0: Wilson 95% LCB vulnerability buckets plus 2 SymbolicTypeSignatureRules compiled into ProofBank as RKT learned_only RelationSchema under --no-declared-schema, achieving 42/240 BioRED 0-call filtering vs 46/240 declared) against two Level-1 ProofBank in-context learning (ICL) regimes over the blake2b document-disjoint 480-item train bank: Std-L1 (Level-1 positive-only ProofBank ICL, k=4 verified proofs) and Con-L1 (Level-1 1:1 balanced repaired vs upheld contrastive ProofBank ICL, k=4), both running Stage-2 erasure-safe selector_icl across doc_re, contract_nli, and multihop_qa, plus compact-JSON thinking-preserved L2 LoRA SFT. Across all 3 open models on 960 held-out items against pure grammar-only baselines (reporting Raw and Grounded-Verified [GV, 0% fab]): Qwen3-8B ZS spec_cegis+noop reaches 59.55 (+4.23 Raw p=0.0144, +15.12 GV) and Con-L1 reaches 62.83 (+7.52 Raw / +18.40 GV vs Pure ZS CoT); gpt-oss-20b ZS spec_cegis+corpus_grounded hits 62.47 (+5.75 Raw p=0.0024, +21.71 GV) and Con-L1 spec_cegis+noop hits 61.81 (+17.64 GV); gpt-oss-120b ZS spec_cegis+noop hits 64.98 (matching 65.07 at -6.8% calls) and Std-L1 spec_cegis+corpus_grounded hits 64.77 (declared BioRED high 61.63, all-time Re-DocRED high 64.50). Learned_only statistically matches declared on both 8B (62.50 vs 62.83, p=0.845) and 120B (64.66 vs 64.94, p=0.855) with +7.7 to +21.7 GV leads at p<0.0001.</aside>
 </section>
 
 <!-- SLIDE 10: BENCHMARKS & FAIRNESS PROTOCOL -->
@@ -586,7 +587,7 @@ with metered(), _trace_recording_context(item, arm, trace_sink), \
     </div>
   </div>
   <div class="rkt-banner">
-    <strong>Strict scientific fairness:</strong> (1) Zero synthetic items in <code>Avg4</code>. (2) Pure <code>plain_cot</code> &amp; <code>reflexion_cot</code> (<code>experiments/rkt/baselines.py</code>) use identical 20-passage bundles, <code>reasoning_effort</code>, and grammar-level constrained decoding (<code>candidate_schema_override</code> over <code>item.candidate_labels</code>, zero semantic schema); RKT applies Keep Track's semantic <code>RelationSchema</code> (<code>46/240</code> <code>declared</code>, <code>42/240</code> <code>learned_only</code> BioRED 0-call; schema-assisted baseline ablation in <a href="#/appendix-schema-ablation">Appendix</a>). (3) Zero test-time voting; full-doc <code>blake2b</code> disjointness. (4) Report <strong>Raw</strong> &amp; <strong>GV Accuracy</strong> (<code>n_boot=5,000</code>).
+    <strong>Strict scientific fairness:</strong> (1) Zero synthetic items in <code>Avg4</code>. (2) Pure <code>plain_cot</code> &amp; <code>reflexion_cot</code> (<code>experiments/rkt/baselines.py</code>) use identical 20-passage bundles, <code>reasoning_effort</code>, and grammar-level constrained decoding (<code>candidate_schema_override</code> over <code>item.candidate_labels</code>, zero semantic schema); RKT applies Keep Track's semantic <code>RelationSchema</code> (<code>46/240</code> <code>declared</code>, <code>42/240</code> <code>learned_only</code> BioRED 0-call; schema-assisted baseline ablation in <a href="#/appendix-schema-ablation">Appendix</a>). (3) Zero test-time voting; full-doc <code>blake2b</code> disjointness. (4) Report <strong>Raw</strong> &amp; <strong>Grounded-Verified (GV, 0% fab)</strong> Accuracy (<code>n_boot=5,000</code>).
   </div>
   <aside class="notes">All evaluation runs use strictly the 4 external benchmarks (960 test items total) loaded via experiments/rkt/datasets.py and scored in experiments/rkt/eval.py, with zero synthetic items in Avg4 and identical max_passages=20 windows and reasoning_effort. Main slides compare Pure baselines (plain_cot and reflexion_cot in experiments/rkt/baselines.py using only grammar-level constrained decoding via candidate_schema_override over item.candidate_labels, zero semantic RelationSchema) against Canonical RKT (which applies Keep Track's semantic RelationSchema filtering: 46/240 declared ontology or 42/240 learned_only via 2 Wilson-LCB rules on BioRED at 0 LLM calls). The schema-assisted baseline ablation is provided in Appendix Slide 17. Zero test-time voting, blake2b document-disjoint train splits, and 5,000-resample stratified paired bootstrap CIs.</aside>
 </section>
@@ -725,7 +726,7 @@ with metered(), _trace_recording_context(item, arm, trace_sink), \
       </ul>
     </div>
   </div>
-  <p class="rkt-foot"><em>Protocol:</em> 960 held-out items (240/dataset), <code>max_passages=20</code>, <code>blake2b</code> disjoint 480-item train split, pure grammar-only baselines vs RKT (<strong>0.00% fab</strong>).</p>
+  <p class="rkt-foot"><em>Legend &amp; protocol:</em> <strong>ZS</strong> = zero-shot; <strong>GV</strong> = Grounded-Verified (<strong>0% fab</strong>); <strong>Std-L1</strong> = positive <code>ProofBank</code> ICL (<code>k=4</code>); <strong>Con-L1</strong> = 1:1 contrastive repaired/upheld <code>ProofBank</code> ICL (<code>k=4</code>). 960 held-out items (<code>max_passages=20</code>), <code>blake2b</code> disjoint 480-item train bank, pure baselines vs RKT.</p>
   <aside class="notes">On openai/gpt-oss-120b (medium effort), ZS spec_cegis + noop hits 64.98 Raw/GV at 0.00% fabrication, statistically matching Canonical ZS standard + noop (65.07, p_two=0.96) with -6.8% fewer calls (5.21 vs 5.59) and -7.8% fewer tokens while lifting Re-DocRED +2.42 (62.95 vs 60.53). Against Pure ZS plain_cot (61.66/49.73), it wins +3.31 Raw (p_two=0.0348) and +15.25 GV (p<0.0001), and beats Pure ZS reflexion_cot by +2.05 Raw / +10.54 GV (p<0.0001). Under Std-L1 (k=4), spec_cegis + corpus_grounded (64.77) sets the declared-schema 120B RKT BioRED high (61.63; learned_only reached 62.84) and the all-time 120B RKT Re-DocRED high (64.50, beating both Pure ZS and Pure Std-L1 plain_cot) while winning +11.07 GV (p<0.0001). Learned-only parity (64.66 vs 64.94, p=0.855) and schema-assisted baseline ablation are preserved in Appendix.</aside>
 </section>
 
