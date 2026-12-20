@@ -61,29 +61,32 @@
     .arc-foot { margin-top: 0.14em; font-size: 0.39em; color: var(--muted); line-height: 1.30; }
     .katex { font-size: 1.00em; }
 
-    /* Interactive Trace + Thinking Walkthrough Debugger */
-    .tw-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 0.08em 0 0.14em; }
-    .tw-tabs, .tw-controls { display: flex; align-items: center; gap: 5px; }
-    .tw-btn { font-family: "IBM Plex Sans", sans-serif; font-size: 0.36em; font-weight: 600; padding: 4px 9px; border-radius: 6px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #334155; cursor: pointer; line-height: 1.2; }
+    /* Interactive Trace + Thinking + Argument Graph Debugger */
+    .tw-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin: 0.06em 0 0.12em; }
+    .tw-tabs, .tw-controls { display: flex; align-items: center; gap: 4px; }
+    .tw-btn { font-family: "IBM Plex Sans", sans-serif; font-size: 0.34em; font-weight: 600; padding: 3px 8px; border-radius: 6px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #334155; cursor: pointer; line-height: 1.2; }
     .tw-btn:hover { border-color: #174ea6; color: #174ea6; }
     .tw-btn.active { background: #174ea6; border-color: #174ea6; color: #ffffff; }
     .tw-btn.teal.active { background: #0f766e; border-color: #0f766e; color: #ffffff; }
-    .tw-layout { display: grid; grid-template-columns: 292px minmax(0, 1fr); gap: 12px; align-items: start; }
-    .tw-vis-card { border: 1.5px solid #cbd5e1; border-radius: 9px; background: #ffffff; padding: 8px; text-align: center; }
-    .tw-vis-stage { position: relative; width: 256px; margin: 0 auto; }
-    .tw-vis-stage img, .tw-vis-stage canvas { display: block; width: 256px; height: auto; margin: 0 auto; image-rendering: pixelated; border-radius: 4px; border: 1px solid #cbd5e1; box-shadow: none; }
+    .tw-layout { display: grid; grid-template-columns: 248px minmax(0, 1.06fr) minmax(0, 1.00fr); gap: 9px; align-items: start; }
+    .tw-vis-card { border: 1.5px solid #cbd5e1; border-radius: 8px; background: #ffffff; padding: 6px; text-align: center; }
+    .tw-vis-stage { position: relative; width: 232px; margin: 0 auto; }
+    .tw-vis-stage img, .tw-vis-stage canvas { display: block; width: 232px; height: auto; margin: 0 auto; image-rendering: pixelated; border-radius: 4px; border: 1px solid #cbd5e1; box-shadow: none; }
     .tw-vis-stage [hidden] { display: none !important; }
-    .tw-vis-cap { margin-top: 5px; font-family: "IBM Plex Mono", monospace; font-size: 0.33em; line-height: 1.30; color: #1e293b; text-align: left; background: #f8fafc; padding: 5px 7px; border-radius: 5px; border: 1px solid #e2e8f0; }
-    .tw-right { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
-    .tw-detail { border: 1.5px solid #174ea6; border-left: 5px solid #174ea6; border-radius: 8px; background: #f8fafc; padding: 7px 10px; font-size: 0.38em; line-height: 1.34; text-align: left; }
-    .tw-detail-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-family: "IBM Plex Mono", monospace; font-size: 0.94em; font-weight: 600; color: #0f172a; }
-    .tw-thought { margin: 3px 0; color: #0f172a; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 5px; padding: 5px 7px; }
-    .tw-signals { margin-top: 4px; font-family: "IBM Plex Mono", monospace; font-size: 0.88em; color: #0f766e; }
-    .tw-list { border: 1.5px solid #cbd5e1; border-radius: 8px; background: #ffffff; max-height: 274px; overflow-y: auto; text-align: left; }
-    .tw-row { display: grid; grid-template-columns: 44px 72px 118px minmax(0, 1fr); gap: 6px; align-items: center; padding: 4px 8px; border-bottom: 1px solid #f1f5f9; font-size: 0.35em; line-height: 1.24; cursor: pointer; }
+    .tw-vis-cap { margin-top: 5px; font-family: "IBM Plex Mono", monospace; font-size: 0.30em; line-height: 1.28; color: #1e293b; text-align: left; background: #f8fafc; padding: 5px 6px; border-radius: 5px; border: 1px solid #e2e8f0; }
+    .tw-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .tw-detail { border: 1.5px solid #174ea6; border-left: 4px solid #174ea6; border-radius: 8px; background: #f8fafc; padding: 6px 8px; font-size: 0.34em; line-height: 1.30; text-align: left; }
+    .tw-detail-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 3px; font-family: "IBM Plex Mono", monospace; font-size: 0.94em; font-weight: 600; color: #0f172a; }
+    .tw-origin-line { font-family: "IBM Plex Sans", sans-serif; font-size: 0.96em; color: #174ea6; font-weight: 700; margin-bottom: 3px; }
+    .tw-chips { display: flex; flex-wrap: wrap; gap: 3px; margin: 3px 0; }
+    .tw-chip { display: inline-block; padding: 1px 5px; border-radius: 4px; font-family: "IBM Plex Mono", monospace; font-size: 0.86em; font-weight: 600; background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .tw-thought { margin: 3px 0 0; color: #0f172a; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 5px; padding: 4px 6px; }
+    .tw-signals { margin-top: 3px; font-family: "IBM Plex Mono", monospace; font-size: 0.86em; color: #0f766e; }
+    .tw-list { border: 1.5px solid #cbd5e1; border-radius: 8px; background: #ffffff; max-height: 222px; overflow-y: auto; text-align: left; }
+    .tw-row { display: grid; grid-template-columns: 34px 62px 92px minmax(0, 1fr); gap: 4px; align-items: center; padding: 3px 6px; border-bottom: 1px solid #f1f5f9; font-size: 0.31em; line-height: 1.22; cursor: pointer; }
     .tw-row:hover { background: #eff6ff; }
     .tw-row.selected { background: #dbeafe; font-weight: 600; }
-    .tw-badge { display: inline-block; padding: 1px 5px; border-radius: 4px; font-family: "IBM Plex Mono", monospace; font-size: 0.88em; font-weight: 600; text-align: center; }
+    .tw-badge { display: inline-block; padding: 1px 4px; border-radius: 4px; font-family: "IBM Plex Mono", monospace; font-size: 0.86em; font-weight: 600; text-align: center; }
     .tw-badge.llm { background: #fef3c7; color: #92400e; }
     .tw-badge.compiled { background: #ccfbf1; color: #0f766e; }
     .tw-badge.probe { background: #dbeafe; color: #1d4ed8; }
@@ -91,7 +94,25 @@
     .tw-badge.win { background: #dcfce7; color: #166534; }
     .tw-badge.over { background: #fee2e2; color: #991b1b; }
     .tw-row-note { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #334155; }
-    .tw-row-acts { font-family: "IBM Plex Mono", monospace; font-size: 0.90em; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tw-row-acts { font-family: "IBM Plex Mono", monospace; font-size: 0.88em; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tw-graph-card { border: 1.5px solid #0f766e; border-radius: 8px; background: #ffffff; padding: 6px 8px; text-align: left; }
+    .tw-graph-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 4px; }
+    .tw-graph-title { font-family: "IBM Plex Sans", sans-serif; font-size: 0.36em; font-weight: 700; color: #0f766e; }
+    .tw-graph-stats { font-family: "IBM Plex Mono", monospace; font-size: 0.30em; color: #334155; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 5px; padding: 3px 6px; margin-bottom: 5px; }
+    .tw-graph-body { max-height: 312px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+    .tw-gnode { border: 1px solid #e2e8f0; border-radius: 5px; padding: 4px 6px; font-size: 0.31em; line-height: 1.24; background: #f8fafc; }
+    .tw-gnode.driving { border: 1.5px solid #174ea6; background: #eff6ff; box-shadow: inset 3px 0 0 #174ea6; }
+    .tw-gnode-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-family: "IBM Plex Mono", monospace; font-weight: 600; color: #0f172a; }
+    .tw-gnode-claim { color: #334155; margin-top: 2px; }
+    .tw-gnode-ev { font-family: "IBM Plex Mono", monospace; font-size: 0.88em; color: #64748b; margin-top: 1px; }
+    .tw-edge { font-family: "IBM Plex Mono", monospace; font-size: 0.30em; line-height: 1.26; padding: 3px 5px; border-radius: 4px; background: #f8fafc; border-left: 3px solid #0f766e; color: #1e293b; }
+    .tw-edge.attack { border-left-color: #dc2626; background: #fef2f2; color: #991b1b; }
+    .tw-vbadge { display: inline-block; padding: 0px 4px; border-radius: 3px; font-size: 0.86em; font-weight: 700; }
+    .tw-vbadge.VERIFIED { background: #dcfce7; color: #166534; }
+    .tw-vbadge.CONDITIONAL { background: #fef3c7; color: #92400e; }
+    .tw-vbadge.REFUTED { background: #fee2e2; color: #991b1b; }
+    .tw-vbadge.REJECTED { background: #f1f5f9; color: #64748b; text-decoration: line-through; }
+    .tw-vbadge.HEDGED { background: #e2e8f0; color: #475569; }
   </style>
 </head>
 <body>
@@ -509,13 +530,26 @@
       </div>
       <div class="tw-vis-cap" id="tw-vis-cap">Loading trace...</div>
     </div>
-    <div class="tw-right">
+    <div class="tw-col">
       <div class="tw-detail" id="tw-detail">
         <div class="tw-detail-head"><span id="tw-detail-title">Turn detail</span><span id="tw-detail-meta"></span></div>
+        <div class="tw-origin-line" id="tw-origin-line"></div>
+        <div class="tw-chips" id="tw-driving-chips"></div>
         <div class="tw-thought" id="tw-detail-thought"></div>
         <div class="tw-signals" id="tw-detail-signals"></div>
       </div>
       <div class="tw-list" id="tw-list" aria-label="Turn-by-turn trace list"></div>
+    </div>
+    <div class="tw-graph-card">
+      <div class="tw-graph-head">
+        <span class="tw-graph-title" id="tw-graph-title">Maintained Argument Graph</span>
+        <div class="tw-controls">
+          <button type="button" class="tw-btn teal active" id="tw-gmode-nodes">Nodes</button>
+          <button type="button" class="tw-btn teal" id="tw-gmode-edges">Edges</button>
+        </div>
+      </div>
+      <div class="tw-graph-stats" id="tw-graph-stats"></div>
+      <div class="tw-graph-body" id="tw-graph-body"></div>
     </div>
   </div>
   <aside class="notes">Interactive trace debugger built from verbatim eval_v10_25games_r2 replay bundles and events.jsonl logs. Switch between ls20 (L1 solved via compiled planner after T06 wall repair), sb26 (CLICK_SELECT unlocking select-and-swap by T10), and g50t (switch door unmasked and T10 SPACE green-clone hash collision). View the animated GIF or click any turn row to freeze on that turn's before/after 64x64 frame with diff highlighting and mouse click crosshairs.</aside>
@@ -597,10 +631,11 @@
       gameId: 'ls20',
       turnIdx: 6,
       mode: 'gif',
+      graphMode: 'nodes',
       showBefore: false,
       showDiff: true,
     };
-    var defaultTurnByGame = { ls20: 6, sb26: 10, g50t: 9 };
+    var defaultTurnByGame = { ls20: 6, sb26: 10, g50t: 15 };
     var renderedGameId = '';
     var renderedTurnIdx = -1;
     var renderedRows = [];
@@ -610,9 +645,16 @@
     var capEl = document.getElementById('tw-vis-cap');
     var detailTitle = document.getElementById('tw-detail-title');
     var detailMeta = document.getElementById('tw-detail-meta');
+    var originLine = document.getElementById('tw-origin-line');
+    var drivingChips = document.getElementById('tw-driving-chips');
     var detailThought = document.getElementById('tw-detail-thought');
     var detailSignals = document.getElementById('tw-detail-signals');
     var listEl = document.getElementById('tw-list');
+    var graphTitle = document.getElementById('tw-graph-title');
+    var graphStats = document.getElementById('tw-graph-stats');
+    var graphBody = document.getElementById('tw-graph-body');
+    var btnGnodes = document.getElementById('tw-gmode-nodes');
+    var btnGedges = document.getElementById('tw-gmode-edges');
     var btnGif = document.getElementById('tw-mode-gif');
     var btnStep = document.getElementById('tw-mode-step');
     var btnPrev = document.getElementById('tw-prev');
@@ -731,31 +773,119 @@
       }
 
       var bInfo = badgeInfo(turn);
-      var actPreview = turn.actions.slice(0, 6).join(', ') + (turn.actions.length > 6 ? ', ...' : '');
+      var actPreview = turn.actions.slice(0, 5).join(', ') + (turn.actions.length > 5 ? ', ...' : '');
       detailTitle.innerHTML =
         '<span>T' + String(turn.turn).padStart(2, '0') + ' (s' + turn.step_before + '&rarr;s' + turn.step_after + ', L' + turn.level + ')</span> ' +
         '<span class="tw-badge ' + bInfo[0] + '">' + bInfo[1] + '</span>';
       detailMeta.textContent =
         'req=' + turn.llm_requests +
-        ' | ver=' + turn.verified +
-        ' ref=' + turn.refuted +
-        ' surp=' + turn.surprises +
+        ' | surp=' + turn.surprises +
         ' forb=' + turn.spec_forbidden +
         ' | ' + turn.stop_reason;
+      originLine.textContent = 'Origin: ' + turn.action_origin;
+
+      drivingChips.textContent = '';
+      var drivingSet = {};
+      if (turn.driving_hyp_ids && turn.driving_hyp_ids.length) {
+        var lblChip = document.createElement('span');
+        lblChip.style.fontWeight = '600';
+        lblChip.style.color = '#334155';
+        lblChip.textContent = 'Driven by:';
+        drivingChips.appendChild(lblChip);
+        turn.driving_hyp_ids.forEach(function (hid) {
+          drivingSet[hid] = true;
+          var chip = document.createElement('span');
+          chip.className = 'tw-chip';
+          chip.textContent = hid;
+          drivingChips.appendChild(chip);
+        });
+      }
+
       detailThought.textContent = '';
       var actStrong = document.createElement('strong');
       actStrong.textContent = 'Actions (' + turn.executed + '): ';
       var actCode = document.createElement('code');
       actCode.textContent = actPreview;
-      var br = document.createElement('br');
+      var br1 = document.createElement('br');
+      var whyStrong = document.createElement('strong');
+      whyStrong.textContent = 'Why: ';
+      var whySpan = document.createElement('span');
+      whySpan.textContent = turn.origin_reason;
+      var br2 = document.createElement('br');
       var noteStrong = document.createElement('strong');
-      noteStrong.textContent = 'Thinking / Kernel Note: ';
+      noteStrong.textContent = 'Note: ';
       var noteSpan = document.createElement('span');
       noteSpan.textContent = turn.note;
-      detailThought.append(actStrong, actCode, br, noteStrong, noteSpan);
+      detailThought.append(actStrong, actCode, br1, whyStrong, whySpan, br2, noteStrong, noteSpan);
       detailSignals.textContent = turn.signals.length
-        ? turn.signals.join('  |  ')
+        ? turn.signals.join(' | ')
         : 'No HUD/coupling alerts at this step.';
+
+      btnGnodes.classList.toggle('active', state.graphMode === 'nodes');
+      btnGedges.classList.toggle('active', state.graphMode === 'edges');
+      var gSnap = turn.graph;
+      graphTitle.textContent = 'ArgumentGraph @ s' + turn.step_after;
+      var rejCount = Math.max(
+        0,
+        gSnap.hyp_count - gSnap.verified_count - gSnap.conditional_count - gSnap.refuted_count - gSnap.hedged_count
+      );
+      graphStats.textContent =
+        gSnap.obs_count + ' obs · ' + gSnap.hyp_count + ' hyps · ' + gSnap.edge_count + ' edges | ' +
+        gSnap.verified_count + ' VER · ' + gSnap.conditional_count + ' COND · ' +
+        gSnap.refuted_count + ' REF' + (rejCount ? ' · ' + rejCount + ' REJ' : '') + ' · ' + gSnap.hedged_count + ' HDG';
+
+      graphBody.textContent = '';
+      if (state.graphMode === 'nodes') {
+        if (!gSnap.nodes.length) {
+          var emptyN = document.createElement('div');
+          emptyN.className = 'tw-gnode';
+          emptyN.textContent = 'No hypotheses registered yet (bootstrap phase).';
+          graphBody.appendChild(emptyN);
+        } else {
+          var sortedNodes = gSnap.nodes.slice().sort(function (a, b) {
+            var ad = drivingSet[a.hyp_id] ? 0 : 1;
+            var bd = drivingSet[b.hyp_id] ? 0 : 1;
+            return ad - bd;
+          });
+          sortedNodes.forEach(function (node) {
+            var card = document.createElement('div');
+            var isDrv = Boolean(drivingSet[node.hyp_id]);
+            card.className = 'tw-gnode' + (isDrv ? ' driving' : '');
+            var top = document.createElement('div');
+            top.className = 'tw-gnode-top';
+            var idEl = document.createElement('span');
+            idEl.textContent = (isDrv ? '★ ' : '') + node.hyp_id;
+            var vb = document.createElement('span');
+            vb.className = 'tw-vbadge ' + node.verdict;
+            vb.textContent = node.verdict + ' (cut=' + node.min_cut + ')';
+            top.append(idEl, vb);
+            var claimEl = document.createElement('div');
+            claimEl.className = 'tw-gnode-claim';
+            claimEl.textContent = node.claim;
+            var evEl = document.createElement('div');
+            evEl.className = 'tw-gnode-ev';
+            var supTxt = node.support_steps.length ? '+s[' + node.support_steps.join(',') + ']' : '+[]';
+            var atkTxt = node.attack_steps.length ? ' -s[' + node.attack_steps.join(',') + ']' : '';
+            evEl.textContent = node.kind + ' · ' + supTxt + atkTxt;
+            card.append(top, claimEl, evEl);
+            graphBody.appendChild(card);
+          });
+        }
+      } else {
+        if (!gSnap.edges.length) {
+          var emptyE = document.createElement('div');
+          emptyE.className = 'tw-edge';
+          emptyE.textContent = 'No support/attack edges yet.';
+          graphBody.appendChild(emptyE);
+        } else {
+          gSnap.edges.forEach(function (eLine) {
+            var eDiv = document.createElement('div');
+            eDiv.className = 'tw-edge' + (eLine.indexOf(' -> ') >= 0 ? ' attack' : '');
+            eDiv.textContent = eLine;
+            graphBody.appendChild(eDiv);
+          });
+        }
+      }
 
       if (renderedGameId !== state.gameId) {
         listEl.textContent = '';
@@ -815,6 +945,8 @@
     });
     btnBa.addEventListener('click', function () { state.mode = 'step'; state.showBefore = !state.showBefore; render(); });
     btnDiff.addEventListener('click', function () { state.mode = 'step'; state.showDiff = !state.showDiff; render(); });
+    btnGnodes.addEventListener('click', function () { state.graphMode = 'nodes'; render(); });
+    btnGedges.addEventListener('click', function () { state.graphMode = 'edges'; render(); });
 
     render();
   })();
