@@ -230,7 +230,7 @@
   <p class="lead">Checking whether extracted relations<br>follow from their sources</p>
   <p class="muted">Dat Nguyen</p>
   <p class="note">August to December 2026</p>
-  <p class="nav"><a href="#/source-support">Start talk →</a><a href="#/auditability-and-t8">9-Model Results</a><a href="#/p1-proof-compilation">REFinD P1-P3</a><a href="../keep-track-rkt/index.html">RKT Deck</a><a href="archive.html#/research-map">Prior iterations archive (46 slides)</a><a href="https://github.com/datvo06/keep-track">Repository</a></p>
+  <p class="nav"><a href="#/source-support">Start talk →</a><a href="#/auditability-and-t8">9-Model Results</a><a href="#/p1-proof-compilation">REFinD P1-P3</a><a href="../keep-track-rkt/index.html">RKT Deck</a><a href="../arc3-keep-track/index.html">ARC-3 Deck</a><a href="archive.html#/research-map">Archive (46 slides)</a><a href="https://github.com/datvo06/keep-track">Repository</a></p>
 </section>
 
 <section id="source-support" class="problem">
@@ -1644,7 +1644,7 @@ Wrong positive sibling (same pairs as FN #2)        52 (26.1%) [48+ 4]    39 (28
   </div>
   <p class="legend fragment" data-fragment-index="1"><strong>Legend:</strong> <strong>ZS</strong> = zero-shot; <strong>GV</strong> = Grounded-Verified (0% fab); <strong>Std-L1</strong> = Level-1 positive-only <code>ProofBank</code> ICL (<code>--learning-mode standard</code>, <code>k=4</code> verified proofs from <code>blake2b</code> disjoint <code>480</code>-item bank); <strong>Con-L1</strong> = Level-1 contrastive <code>ProofBank</code> ICL (<code>--learning-mode contrastive</code>, <code>k=4</code> 1:1 repaired vs. upheld <code>ContrastiveExemplar</code> pairs).</p>
   <p class="note fragment" data-fragment-index="4">Together, generic <code>@defop think</code>, Assume-Guarantee <code>SubtaskSpec</code> CEGIS, epistemic commitment, and Zero-LLM compilation lift 1-hop RE and multi-doc RKT onto one unified, verifiable proof term.</p>
-  <p class="nav"><a href="../keep-track-rkt/index.html">Dedicated Recursive Keep Track (RKT) deck &rarr;</a> &middot; <a href="archive.html#/research-map">Prior iterations archive</a> &middot; <a href="#/open-models-flagship">Appendix: Non-CoT Results &rarr;</a></p>
+  <p class="nav"><a href="../keep-track-rkt/index.html">Dedicated Recursive Keep Track (RKT) deck &rarr;</a> &middot; <a href="../arc3-keep-track/index.html">ARC-AGI-3 deck &rarr;</a> &middot; <a href="archive.html#/research-map">Prior iterations archive</a> &middot; <a href="#/open-models-flagship">Appendix: Non-CoT Results &rarr;</a></p>
   <aside class="notes">Current open problems and extension to multi-doc Recursive Keep Track (RKT). The exact same domain-polymorphic @defop think algebra and Assume-Guarantee SubtaskSpec CEGIS extend directly to multi-doc RKT across all 3 open models (n=960 held-out across BioRED, Re-DocRED, MuSiQue, ContractNLI) at 0.00% fabrication: Qwen3-8B hits 59.55 zero-shot (ZS) / 62.83 Con-L1 (Level-1 contrastive ProofBank ICL, k=4 1:1 repaired vs. upheld ContrastiveExemplar pairs), gpt-oss-20b hits 62.47 ZS (+5.75 Raw / +21.71 Grounded-Verified GV vs pure plain_cot), and gpt-oss-120b hits 64.98 ZS / 64.77 Std-L1 (Level-1 positive-only ProofBank ICL, k=4 verified proofs from the blake2b document-disjoint 480-item bank; +15.25 GV). Remaining research directions include backporting Select^Label and FrameProof to 1-hop RE, evaluating CommitmentProof on legal/clinical facticity corpora, and compiling multi-hop symbolic rules and standalone effect-harness benchmarks.</aside>
 </section>
 
