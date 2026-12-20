@@ -111,6 +111,7 @@
     .tw-vbadge.VERIFIED { background: #dcfce7; color: #166534; }
     .tw-vbadge.CONDITIONAL { background: #fef3c7; color: #92400e; }
     .tw-vbadge.REFUTED { background: #fee2e2; color: #991b1b; }
+    .tw-vbadge.REJECTED { background: #f1f5f9; color: #64748b; text-decoration: line-through; }
     .tw-vbadge.HEDGED { background: #e2e8f0; color: #475569; }
   </style>
 </head>
@@ -824,10 +825,14 @@
       btnGedges.classList.toggle('active', state.graphMode === 'edges');
       var gSnap = turn.graph;
       graphTitle.textContent = 'ArgumentGraph @ s' + turn.step_after;
+      var rejCount = Math.max(
+        0,
+        gSnap.hyp_count - gSnap.verified_count - gSnap.conditional_count - gSnap.refuted_count - gSnap.hedged_count
+      );
       graphStats.textContent =
         gSnap.obs_count + ' obs · ' + gSnap.hyp_count + ' hyps · ' + gSnap.edge_count + ' edges | ' +
         gSnap.verified_count + ' VER · ' + gSnap.conditional_count + ' COND · ' +
-        gSnap.refuted_count + ' REF · ' + gSnap.hedged_count + ' HDG';
+        gSnap.refuted_count + ' REF' + (rejCount ? ' · ' + rejCount + ' REJ' : '') + ' · ' + gSnap.hedged_count + ' HDG';
 
       graphBody.textContent = '';
       if (state.graphMode === 'nodes') {
