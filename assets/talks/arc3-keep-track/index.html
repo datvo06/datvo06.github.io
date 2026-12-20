@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Keep Track on ARC-AGI-3: zero-LLM provenance kernel, divergence-safe quotient state, compiled frontier planning, blinded partial laws, and 25-game matched evaluation.">
+  <title>Keep Track on ARC-AGI-3</title>
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/reset.css">
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/reveal.css">
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@5.2.1/dist/theme/white.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../keep-track/deck.css">
+  <style>
+    .reveal h1 { font-family: "IBM Plex Serif", Georgia, serif; text-transform: none; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); font-size: 2.15em; margin-bottom: 0.20em; }
+    .reveal h2 { margin-bottom: 0.28em; font-size: 1.18em; }
+
+    .arc-banner { display: block; padding: 7px 12px; border-radius: 8px; background: #eff6ff; border: 1.5px solid #174ea6; border-left: 5px solid #174ea6; font-size: 0.47em; line-height: 1.34; color: #0f172a; margin: 0.14em 0 0.22em; }
+    .arc-banner.green { background: #f0fdf4; border-color: #166534; border-left-color: #166534; }
+    .arc-banner.amber { background: #fffbeb; border-color: #b45309; border-left-color: #b45309; }
+
+    .arc-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin: 0.16em 0; align-items: stretch; }
+    .arc-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0.18em 0; align-items: stretch; }
+
+    .arc-card { border-radius: 9px; border: 1.5px solid #cbd5e1; background: #ffffff; padding: 10px 12px; font-size: 0.45em; line-height: 1.34; }
+    .arc-card h3 { margin: 0 0 5px; font-size: 1.06em; font-weight: 700; color: var(--blue); font-family: "IBM Plex Sans", sans-serif; }
+    .arc-card.red { border-color: #fca5a5; background: linear-gradient(180deg, #fef2f2 0%, #ffffff 30%); }
+    .arc-card.red h3 { color: #991b1b; }
+    .arc-card.green { border-color: #86efac; background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 30%); }
+    .arc-card.green h3 { color: #166534; }
+    .arc-card.amber { border-color: #fcd34d; background: linear-gradient(180deg, #fffbeb 0%, #ffffff 30%); }
+    .arc-card.amber h3 { color: #92400e; }
+    .arc-card.teal { border-color: #99f6e4; background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 30%); }
+    .arc-card.teal h3 { color: #0f766e; }
+    .arc-card p { margin: 0.28em 0; }
+    .arc-card ul { margin: 4px 0 4px 16px; padding: 0; }
+    .arc-card li { margin: 3px 0; }
+
+    .arc-kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0.26em 0 0.20em; }
+    .arc-kpi { padding: 9px 10px; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #f8fafc; text-align: center; }
+    .arc-kpi.green { border-color: #86efac; background: #f0fdf4; }
+    .arc-kpi.teal { border-color: #99f6e4; background: #f0fdfa; }
+    .arc-kpi.amber { border-color: #fcd34d; background: #fffbeb; }
+    .arc-kpi .val { display: block; font-size: 0.78em; font-weight: 700; color: var(--blue); font-variant-numeric: tabular-nums; margin-bottom: 3px; }
+    .arc-kpi.green .val { color: #166534; }
+    .arc-kpi.teal .val { color: #0f766e; }
+    .arc-kpi.amber .val { color: #92400e; }
+    .arc-kpi .lbl { display: block; font-size: 0.37em; line-height: 1.28; color: #334155; }
+
+    .reveal table.arc-table { width: 100%; font-size: 0.43em; line-height: 1.26; margin: 0.14em 0; border-collapse: collapse; }
+    .reveal table.arc-table th, .reveal table.arc-table td { padding: 5px 7px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; vertical-align: middle; text-align: left; }
+    .reveal table.arc-table th { color: var(--muted); font-weight: 600; background: #f8fafc; }
+    .reveal table.arc-table td.num, .reveal table.arc-table th.num { text-align: right; white-space: nowrap; }
+    .reveal table.arc-table tr.hl-green { background: #f0fdf4; font-weight: 600; }
+    .reveal table.arc-table tr.hl-blue { background: #eff6ff; }
+    .reveal table.arc-table tr.hl-red { background: #fef2f2; }
+
+    .arc-eq-box { margin: 0.14em 0; padding: 7px 12px; border-radius: 7px; background: #f4f6fa; border-left: 4px solid var(--blue); font-size: 0.48em; text-align: center; }
+    .arc-svg-wrap { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 10px; margin: 0.14em 0; }
+    .arc-foot { margin-top: 0.14em; font-size: 0.39em; color: var(--muted); line-height: 1.30; }
+    .katex { font-size: 1.00em; }
+  </style>
+</head>
+<body>
+<div class="reveal">
+<a class="research-position" href="#/overview" hidden></a>
+<div class="slides">
+
+<!-- SLIDE 1: TITLE -->
+<section id="overview" class="no-marks" data-date="2026-12-19">
+  <p class="eyebrow">Keep Track + Effectful &middot; Interactive World-Model Synthesis &middot; ARC-AGI-3</p>
+  <h1>Keep Track on ARC-AGI-3</h1>
+  <p class="lead">Porting zero-LLM provenance semirings, divergence-safe quotient state, blinded partial laws, and compiled frontier planning onto interactive grid games.</p>
+  <p class="muted">Dat Nguyen &middot; December 2026 &middot; <code>datvo06/arc3-keep-track</code> (PR #12, 125 tests)</p>
+  <div class="arc-kpi-strip">
+    <div class="arc-kpi green"><span class="val">3 / 183 (3 / 89)</span><span class="lbl">25-game levels solved (<code>ls20</code>, <code>vc33</code>, <code>lp85</code>); matches published GIST on Reg-12</span></div>
+    <div class="arc-kpi teal"><span class="val">0.40 req/act</span><span class="lbl">436 LLM calls over 1,101 actions (-68.0% total calls vs GIST 1,361 / 1.31 r/a)</span></div>
+    <div class="arc-kpi"><span class="val">203 Compiled</span><span class="lbl">Zero-LLM compiled actions across 9 games (+66 CEGIS probes, 80 verified rules)</span></div>
+    <div class="arc-kpi green"><span class="val">25 / 25 Replay</span><span class="lbl">Fresh-process zero-LLM policy replay (1,101 transitions, 63 HUD proofs, 64 laws, 0 errors)</span></div>
+  </div>
+  <p class="nav">
+    <a href="#/problem">Start talk &rarr;</a>
+    <a href="#/architecture">Architecture</a>
+    <a href="#/pr12-fixes">PR #12 Fixes</a>
+    <a href="#/main-results">25-Game Results</a>
+    <a href="../keep-track/index.html">Keep Track Deck</a>
+    <a href="https://github.com/datvo06/arc3-keep-track/pull/12">PR #12</a>
+  </p>
+  <aside class="notes">Keep Track on ARC-AGI-3 ports our zero-LLM provenance kernel, polarized replay, defeasible quotient identity, blinded executable partial laws, and compiled planning onto interactive 64x64 grid puzzles via effectful algebraic handlers. On the matched 25-game benchmark with Qwen3.5-27B-FP8 (80 actions / 480s), PR #12 reaches 3/183 levels (3/89 on Regression-12 matching published GIST), cuts total LLM requests by 68.0% (436 vs 1,361, 0.40 vs 1.31 req/act), executes 203 compiled zero-LLM actions across 9 games, and passes 25/25 fresh-process ReplayBundle checks with 0 runtime errors.</aside>
+</section>
+
+<!-- SLIDE 2: PROBLEM -->
+<section id="problem" class="no-marks" data-date="2026-12-19">
+  <p class="eyebrow">1 / 3 &middot; Problem &amp; Baseline Audit</p>
+  <h2>Why prose world models fail on ARC-AGI-3</h2>
+  <div class="arc-banner amber">
+    Unmodified <code>GIST-DSLab/arc3-effectful</code> on <code>Qwen/Qwen3.5-27B-FP8</code> burns <strong>1,361</strong> LLM calls for <strong>1,040</strong> actions (<code>1.31 req/act</code>) with <strong>5</strong> runtime errors across 25 games because verification, state identity, and context compaction are left to unconstrained prose.
+  </div>
+  <div class="arc-grid-3">
+    <div class="arc-card red fragment" data-fragment-index="1">
+      <h3>1. Self-certifying world models</h3>
+      <ul>
+        <li>LLM prose notes assert movement or goal rules without independent trace replay.</li>
+        <li>A trivial check returning <code>True</code> or predicting static background cells can certify false claims.</li>
+        <li>Retracted or contradicted beliefs remain live in downstream planning.</li>
+      </ul>
+    </div>
+    <div class="arc-card amber fragment" data-fragment-index="2">
+      <h3>2. HUD timers mask dead loops</h3>
+      <ul>
+        <li>Row-0 or row-63 step counters change on every move, so raw board hashes never repeat.</li>
+        <li>No-op wall bumps look like novel states, defeating loop detection.</li>
+        <li>Conversely, masking a predictive indicator or switch-operated door hides real state.</li>
+      </ul>
+    </div>
+    <div class="arc-card red fragment" data-fragment-index="3">
+      <h3>3. Prompt bloat &amp; retry collapse</h3>
+      <ul>
+        <li><code>AgentLoop</code> + <code>FrameworkDocumenter</code> dumped <strong>96,522 chars</strong> (~27k tokens) into <code>msg[0]</code> on every request.</li>
+        <li>Left almost no room inside the 32k vLLM context window, causing overflow crashes and 22-37s turns.</li>
+        <li>Emergency trimming could orphan tool-call/tool-response message pairs.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="arc-foot fragment" data-fragment-index="4">Core requirement: keep the LLM as an untrusted proposer and move observation diffing, law certification, state identity, and multi-step planning into a zero-LLM trusted computing base.</p>
+  <aside class="notes">Three concrete failure modes explain why prose agents stall on ARC-AGI-3: self-certifying beliefs with no independent replay, HUD timers that break raw state equality while naive masking can hide doors or indicators, and a 96.5 KB system prompt that starved the 32k vLLM context window.</aside>
+</section>
+
+<!-- SLIDE 3: ARCHITECTURE -->
+<section id="architecture" class="no-marks" data-date="2026-12-19">
+  <p class="eyebrow">1 / 3 &middot; Problem &amp; Kernel Architecture</p>
+  <h2>Closed-loop Keep Track + Effectful handler stack</h2>
+  <div class="arc-svg-wrap">
+    <svg viewBox="0 0 960 250" width="100%" height="232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Keep Track ARC-AGI-3 closed-loop handler architecture">
+      <defs>
+        <marker id="arrB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#174ea6"/></marker>
+        <marker id="arrG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#166534"/></marker>
+        <marker id="arrA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#b45309"/></marker>
+      </defs>
+      <!-- Box 1: Trace -->
+      <rect x="16" y="34" width="182" height="104" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+      <text x="107" y="57" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="700" fill="#0f172a">CertifiedTrace</text>
+      <text x="107" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#334155">trace.py + segmentation.py</text>
+      <text x="107" y="96" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#475569">Immutable grids, diffs,</text>
+      <text x="107" y="112" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#475569">connected objects &amp; hashes</text>
+      <text x="107" y="128" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="#0f766e" font-weight="600">0 LLM calls</text>
+
+      <!-- Arrow 1->2 -->
+      <line x1="198" y1="86" x2="236" y2="86" stroke="#174ea6" stroke-width="2" marker-end="url(#arrB)"/>
+
+      <!-- Box 2: Kernel -->
+      <rect x="236" y="20" width="254" height="132" rx="8" fill="#eff6ff" stroke="#174ea6" stroke-width="1.8"/>
+      <text x="363" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="700" fill="#174ea6">Zero-LLM Certification Kernel</text>
+      <text x="363" y="61" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.4" fill="#1e3a8a">kernel.py &middot; quotient.py &middot; partial_laws.py</text>
+      <text x="363" y="81" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#0f172a">PosBool[X] &amp; polarized replay</text>
+      <text x="363" y="97" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#0f172a">Divergence-safe QuotientView</text>
+      <text x="363" y="113" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#0f172a">Blinded forward laws + Tier-0 lift</text>
+      <text x="363" y="129" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#0f172a">CLICK_SELECT / CYCLE / COUPLING</text>
+      <text x="363" y="145" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="#166534" font-weight="600">Unified CertificationPolicy</text>
+
+      <!-- Arrow 2->3 -->
+      <line x1="490" y1="86" x2="524" y2="86" stroke="#166534" stroke-width="2" marker-end="url(#arrG)"/>
+
+      <!-- Box 3: Compiled Planner -->
+      <rect x="528" y="20" width="204" height="132" rx="8" fill="#f0fdf4" stroke="#166534" stroke-width="1.8"/>
+      <text x="630" y="42" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="700" fill="#166534">Zero-LLM Planner Stack</text>
+      <text x="630" y="61" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#14532d">planner.py &middot; cegis.py</text>
+      <text x="630" y="81" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#0f172a">Composed partial-law search</text>
+      <text x="630" y="97" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#0f172a">Compiled symbolic A* + Frontier</text>
+      <text x="630" y="113" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#0f172a">Minimax &amp; CEGIS probing</text>
+      <text x="630" y="129" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#0f172a">Loop cap (2 turns) &amp; retirement</text>
+      <text x="630" y="145" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="#166534" font-weight="600">203 compiled acts + 66 probes</text>
+
+      <!-- Arrow 3->4 (PlanBlocked) -->
+      <line x1="732" y1="86" x2="770" y2="86" stroke="#b45309" stroke-width="2" marker-end="url(#arrA)"/>
+      <text x="751" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#92400e">Blocked</text>
+
+      <!-- Box 4: LLM Proposer -->
+      <rect x="774" y="28" width="170" height="116" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+      <text x="859" y="50" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="700" fill="#92400e">LLM Proposer</text>
+      <text x="859" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#78350f">prompts.py &middot; handlers.py</text>
+      <text x="859" y="88" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#0f172a">2.4 KB system prompt</text>
+      <text x="859" y="104" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#0f172a">RetryCompactionHandler</text>
+      <text x="859" y="120" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#0f172a">REPL + Graph + @think</text>
+      <text x="859" y="136" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="#92400e" font-weight="600">0.40 req/act</text>
+
+      <!-- Bottom feedback & ReplayBundle -->
+      <rect x="240" y="178" width="492" height="54" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+      <text x="486" y="200" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">Self-Contained ReplayBundle (replay.py &rarr; replay_bundle.json)</text>
+      <text x="486" y="219" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#134e4a">Persists trace, HUD proofs, versioned laws, retractions, and policy for fresh-process 0-LLM replay</text>
+      <line x1="363" y1="152" x2="363" y2="176" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arrG)"/>
+      <line x1="630" y1="152" x2="630" y2="176" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arrG)"/>
+
+      <!-- Feedback path from right to left -->
+      <path d="M 859 144 L 859 242 L 107 242 L 107 140" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arrB)"/>
+      <rect x="330" y="232" width="312" height="16" fill="#ffffff"/>
+      <text x="486" y="244" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="#334155">Execute stepwise batch &rarr; repair rules &rarr; certify</text>
+    </svg>
+  </div>
+  <div class="arc-grid-2">
+    <div class="arc-card fragment" data-fragment-index="1">
+      <h3>Prompt &amp; retry infrastructure</h3>
+      <p>Split renderers into <code>prompts.py</code>, dropped <code>FrameworkDocumenter()</code> (<strong>96,522 &rarr; 2,462 chars</strong>), ported <code>RetryCompactionHandler</code> (doubling <code>max_tokens</code> + escalating <code>frequency_penalty</code>), and preserved tool-call group boundaries during emergency compaction.</p>
+    </div>
+    <div class="arc-card teal fragment" data-fragment-index="2">
+      <h3>Single eligibility boundary</h3>
+      <p><code>derive_eligible_planning_context</code> filters rules, HUD masks, graph verdicts, and CEGIS exclusions through one shared <code>CertificationPolicy</code> used by automatic planning, frontier escape, CEGIS probing, REPL helpers, and offline replay.</p>
+    </div>
+  </div>
+  <aside class="notes">Every action passes through an immutable CertifiedTrace into the zero-LLM certification kernel. Whenever the planner stack can act via composed partial laws, compiled symbolic A*, frontier escape, or CEGIS probing, it runs with 0 LLM calls. Only on PlanBlocked does control reach the LLM proposer, now backed by a 2.4 KB system prompt and RetryCompactionHandler.</aside>
+</section>
+
+<!-- SLIDE 4: PROVENANCE & QUOTIENT -->
+<section id="provenance-and-quotient" class="no-marks" data-date="2026-12-19">
+  <p class="eyebrow">2 / 3 &middot; Formal Core &amp; Observation Algebra</p>
+  <h2>Provenance semiring and divergence-safe quotient state</h2>
+  <div class="arc-eq-box">
+    $$P_{\mathrm{HUD}} = \sum_{(i,j)} x_i x_j \qquad P_{\mathrm{divergence}} = x_a \cdot x_b \cdot P_{\mathrm{mask}} \qquad \operatorname{Replay}(\operatorname{Derive}(T, H), P) = \operatorname{Derive}_P(T, H)$$
+  </div>
+  <div class="arc-grid-2">
+    <div class="arc-card fragment" data-fragment-index="1">
+      <h3>Sum-of-products HUD proofs (<code>PosBool[X]</code>)</h3>
+      <ul>
+        <li>Each causal HUD region requires witness pairs from distinct non-inside actions ($x_i x_j$), never single-action sums ($x_i + x_j$).</li>
+        <li><strong>Countdown-click fix (<code>vc33</code>):</strong> clicking inside a HUD bar only disqualifies it if cells <em>outside</em> the bbox change.</li>
+        <li><strong>Switch-door cadence guard (<code>g50t</code>):</strong> once $\ge 8$ transitions exist, non-standalone clusters changing on $&lt; 25\%$ of steps are rejected as gameplay gates, not HUDs.</li>
+      </ul>
+    </div>
+    <div class="arc-card teal fragment" data-fragment-index="2">
+      <h3>Divergence-safe masks (<code>quotient.py</code>)</h3>
+      <ul>
+        <li><code>build_divergence_safe_quotient_view</code> separates two distinct causes of quotient nondeterminism:</li>
+        <li><strong>Condition B (predictive indicator):</strong> if an unmasked cell inside a HUD bbox predicts the divergent successor, emit <code>PredictiveMaskRefutation</code> and automatically unmask that region.</li>
+        <li><strong>Condition C2 (latent state):</strong> if full raw frames also agree before diverging, preserve the mask and surface a latent-state witness.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="arc-foot fragment" data-fragment-index="3">Replay equivalence holds across HUD masks, <code>QuotientView</code>, law verdicts, CEGIS exclusions, and plan eligibility with zero LLM calls (verified on 25/25 persisted <code>replay_bundle.json</code> artifacts).</p>
+  <aside class="notes">Keep Track's PosBool[X] semiring represents HUD evidence as a sum of conjunctive pairs rather than additive single steps. Divergence-safe quotient views automatically unmask predictive indicators while preserving latent-state witnesses, and the cadence guard prevents switch-operated doors like g50t's red gate from being misclassified as HUDs.</aside>
+</section>
+
+<!-- SLIDE 5: PARTIAL LAWS & FRONTIER -->
+<section id="partial-laws-and-frontier" class="no-marks" data-date="2026-12-19">
+  <p class="eyebrow">2 / 3 &middot; Executable Laws &amp; Zero-LLM Planning</p>
+  <h2>Blinded partial laws, Tier-0 lifting, and frontier escape</h2>
+  <div class="arc-grid-2">
+    <div class="arc-card fragment" data-fragment-index="1">
+      <h3>Blinded forward prediction + Tier-0 lifting</h3>
+      <ul>
+        <li><code>PartialLawSpec.predict(before, action)</code> sees only <code>(before, action)</code>, never <code>after</code>; kernel independently scores support, counterexamples, and <code>LawInapplicable</code> abstentions.</li>
+        <li><code>lift_tier0_rules_to_partial_laws</code> automatically lifts verified Tier-0 rules into certified partial laws for composed <code>propose_goal_spec</code> search and <code>ReplayBundle</code> export.</li>
+        <li>Reusing canonical <code>click_matches_trigger</code> inside <code>_SAFE_SANDBOX_BUILTINS</code> keeps worst-case lifted rules at <strong>194</strong> AST nodes (limit <code>250</code>).</li>
+      </ul>
+    </div>
+    <div class="arc-card green fragment" data-fragment-index="2">
+      <h3>Frontier planner &amp; zero-LLM mechanics</h3>
+      <ul>
+        <li><code>discover_frontier_plans</code> / <code>compile_frontier_escape_plan</code> compiles bounded zero-LLM paths to novel salient targets or farthest unvisited bboxes when stalling with verified actor rules.</li>
+        <li><code>CLICK_SELECT</code>: suppresses fake relative-motion rules when <code>MOUSE(r, c)</code> pulls a highlight frame directly onto <code>(r, c)</code> (<code>sb26</code> palette selector).</li>
+        <li><code>CLICK_TOGGLE/CYCLE</code> &amp; <code>STATEFUL_COUPLING</code>: deterministically summarize tile toggles and mode switches (<code>SPACE</code>, select-then-apply) with reset boundary isolation.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="arc-banner green fragment" data-fragment-index="3">
+    <strong>Impact on versioned laws in offline replay:</strong> Automatic Tier-0 lifting raised certified versioned partial laws persisted in <code>replay_bundle.json</code> from <strong>1</strong> (PR #7) to <strong>64</strong> across the 25-game benchmark, all replaying cleanly in fresh Python processes.
+  </div>
+  <aside class="notes">Blinded forward prediction translates Keep Track's context-erasure principle to interactive games: candidate laws predict from before and action alone, and the kernel verifies against after. Tier-0 lifting automatically turns kernel-verified motion rules into certified partial laws (64 across 25 games), while zero-LLM mechanics detect click-select cursors, cycles, and stateful couplings.</aside>
+</section>
+
+<!-- SLIDE 6: PR #12 EMPIRICAL FIXES -->
+<section id="pr12-fixes" class="no-marks" data-date="2026-12-19">
+  <p class="eyebrow">3 / 3 &middot; Empirical Forensics &amp; PR #12 Fixes</p>
+  <h2>Four bugs exposed by v10 r1 and fixed in <code>a12a6ea</code></h2>
+  <table class="arc-table">
+    <thead>
+      <tr>
+        <th>Bug surfaced in v10 r1 (<code>b98493e</code>)</th>
+        <th>Root cause</th>
+        <th>General fix in <code>a12a6ea</code></th>
+        <th>Measured r1 &rarr; r2 effect</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="fragment" data-fragment-index="1">
+        <td><strong>Stale CEGIS rule bans</strong><br><span class="muted"><code>ls20</code>, <code>g50t</code>, <code>cn04</code></span></td>
+        <td><code>refine_from_counterexamples</code> ran before <code>induce_world_model_from_trace</code> learned wall blockers; exclusions never cleared after repair.</td>
+        <td>Repair &amp; verify first in <code>run.py</code>; filter <code>surviving_cegis_exclusions</code> to active counterexamples in <code>ops.py</code> (keeping manual forbids).</td>
+        <td><strong><code>ls20</code> 0/7 &rarr; 1/7</strong> (2 &rarr; 50 compiled acts); <code>g50t</code> <code>spec_forbidden=0</code> all game.</td>
+      </tr>
+      <tr class="fragment" data-fragment-index="2">
+        <td><strong>Repeating compiled goal loop</strong><br><span class="muted"><code>re86</code> (50 acts), <code>sk48</code> (59 acts)</span></td>
+        <td>Non-terminal goals that completed a batch without clearing the level were re-planned endlessly with 0 LLM turns.</td>
+        <td>Retire non-frontier goals after 2 completed no-progress batches; yield to LLM after 2 consecutive zero-progress compiled turns.</td>
+        <td><code>sk48</code> 59 &rarr; 2 compiled acts (13 LLM turns restored); <code>ls20</code> L1 clear preserved.</td>
+      </tr>
+      <tr class="fragment" data-fragment-index="3">
+        <td><strong>Click cursor &amp; switch door</strong><br><span class="muted"><code>sb26</code>, <code>g50t</code></span></td>
+        <td>Selection ring jumping onto <code>MOUSE(r,c)</code> induced fake relative avatar rules; <code>g50t</code> door changed on 5/66 steps and got masked as HUD.</td>
+        <td>Suppress relative motion when click lands inside <code>after_bbox</code> (emit <code>CLICK_SELECT</code>); require &ge;25% cadence or standalone tick for HUDs.</td>
+        <td><code>sb26</code> 22 &rarr; 32 acts (LLM learned select-then-swap by T10); <code>g50t</code> door unmasked.</td>
+      </tr>
+      <tr class="fragment" data-fragment-index="4">
+        <td><strong>Tier-0 AST limit overflow</strong><br><span class="muted"><code>lf52</code>, <code>r11l</code>, <code>s5i5</code>, <code>sb26</code></span></td>
+        <td>Inlined trigger + multi-color blocker tuple reached <code>251 &gt; 250</code> AST nodes on final <code>ReplayBundle</code> export.</td>
+        <td>Expose canonical <code>click_matches_trigger</code> in sandbox builtins and pack single-char blockers into one string literal (194 AST nodes).</td>
+        <td><strong>4 &rarr; 0 errors</strong>; <strong>25/25</strong> <code>replay_bundle.json</code> exported &amp; replayed cleanly.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="arc-foot fragment" data-fragment-index="5">Every fix is backed by a behavioral unit test in <code>tests/test_frontier_and_mechanics.py</code> (125 total tests, strict <code>mypy</code> + <code>ruff</code> clean, 0 commit-gate findings).</p>
+  <aside class="notes">Running v10 r1 across all 25 games immediately exposed four concrete, general bugs: stale CEGIS bans that permanently locked out repaired wall-blocked rules, repeating compiled goal loops, click-cursor and switch-door misclassifications, and a 251-node AST overflow in lifted Tier-0 mouse rules. Fixing all four in a12a6ea lifted ls20 back to 1/7 with 50 compiled actions and brought export errors to 0.</aside>
+</section>
+
+<!-- SLIDE 7: MAIN 25-GAME RESULTS -->
+<section id="main-results" class="no-marks" data-date="2026-12-19">
+  <p class="eyebrow">3 / 3 &middot; Matched 25-Game Evaluation</p>
+  <h2>25-game benchmark progression (<code>Qwen/Qwen3.5-27B-FP8</code>)</h2>
+  <p class="arc-foot" style="margin-top:0; margin-bottom:6px;">Matched budget: 80 actions / 480s / 12 reqs per turn across 12 regression games (89 levels) + 13 extension games (94 levels) = 183 levels (3 H100 pods).</p>
+  <table class="arc-table">
+    <thead>
+      <tr>
+        <th>System</th>
+        <th class="num">Total Lvls</th>
+        <th class="num">Reg-12</th>
+        <th class="num">Ext-13</th>
+        <th class="num">Actions</th>
+        <th class="num">LLM Reqs</th>
+        <th class="num">Req/Act</th>
+        <th class="num">Compiled</th>
+        <th class="num">Errors</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Published GIST baseline (<code>arc3-effectful</code>)</td>
+        <td class="num"><strong>4 / 183</strong></td>
+        <td class="num">3 / 89</td>
+        <td class="num"><strong>1 / 94</strong></td>
+        <td class="num">1,040</td>
+        <td class="num">1,361</td>
+        <td class="num">1.31</td>
+        <td class="num">0</td>
+        <td class="num">5</td>
+      </tr>
+      <tr>
+        <td>Fresh GIST control</td>
+        <td class="num">2 / 183</td>
+        <td class="num">2 / 89</td>
+        <td class="num">0 / 94</td>
+        <td class="num">841</td>
+        <td class="num">1,210</td>
+        <td class="num">1.44</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+      </tr>
+      <tr>
+        <td>PR #7 <code>keep_track</code> (98 tests)</td>
+        <td class="num">2 / 183</td>
+        <td class="num">2 / 89</td>
+        <td class="num">0 / 94</td>
+        <td class="num">774</td>
+        <td class="num">664</td>
+        <td class="num">0.86</td>
+        <td class="num">122</td>
+        <td class="num">0</td>
+      </tr>
+      <tr>
+        <td>v9 strict (PR #11 consolidation)</td>
+        <td class="num">1 / 183</td>
+        <td class="num">1 / 89</td>
+        <td class="num">0 / 94</td>
+        <td class="num">447</td>
+        <td class="num">675</td>
+        <td class="num">1.51</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+      </tr>
+      <tr>
+        <td>PR #12 v10 r1 (<code>b98493e</code>, pre-fix)</td>
+        <td class="num">2 / 183</td>
+        <td class="num">2 / 89</td>
+        <td class="num">0 / 94</td>
+        <td class="num">1,182</td>
+        <td class="num">456</td>
+        <td class="num">0.39</td>
+        <td class="num">164</td>
+        <td class="num">4 (AST)</td>
+      </tr>
+      <tr class="hl-green fragment" data-fragment-index="1">
+        <td>PR #12 v10 r2 (<code>a12a6ea</code>, 125 tests)</td>
+        <td class="num">3 / 183</td>
+        <td class="num">3 / 89</td>
+        <td class="num">0 / 94</td>
+        <td class="num">1,101</td>
+        <td class="num">436 (-68.0%)</td>
+        <td class="num">0.40 (-69.5%)</td>
+        <td class="num">203</td>
+        <td class="num">0</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="arc-grid-2 fragment" data-fragment-index="2">
+    <div class="arc-card green">
+      <h3>Regression-12 parity at 3x fewer calls</h3>
+      <p>v10 r2 solves <strong>3/89</strong> Reg-12 levels (<code>ls20</code> 1/7, <code>vc33</code> 1/7, <code>lp85</code> 1/8), matching published GIST's <code>3/89</code> while cutting Reg-12 requests from <strong>670 &rarr; 221</strong> (<code>0.46</code> vs <code>1.44 req/act</code>).</p>
+    </div>
+    <div class="arc-card teal">
+      <h3>Extension-13 throughput &amp; compilation</h3>
+      <p>v10 r2 executes <strong>621</strong> Ext-13 actions (+7.8% vs published GIST's 576) with <strong>152</strong> compiled zero-LLM actions and <strong>215</strong> LLM requests (<code>0.35 req/act</code>), plus <strong>49</strong> verified rules and 0 errors.</p>
+    </div>
+  </div>
+  <aside class="notes">Across the full 25-game benchmark, PR #12 v10 r2 recovers to 3/183 levels (matching published GIST on Regression-12 at 3/89 and outperforming fresh GIST control 2/183, PR #7 2/183, and v9 1/183), while cutting total LLM requests by 68.0% (436 vs 1,361), reaching 1,101 total actions and 203 compiled zero-LLM actions with 0 errors.</aside>
+</section>
+
+<!-- SLIDE 8: TRAJECTORY CASE STUDIES -->
+<section id="per-game-highlights" class="no-marks" data-date="2026-12-19">
+  <p class="eyebrow">3 / 3 &middot; Verbatim Trajectory Evidence</p>
+  <h2>What changed inside real 25-game trajectories</h2>
+  <div class="arc-grid-3">
+    <div class="arc-card green fragment" data-fragment-index="1">
+      <h3><code>ls20-9607627b</code> (1/7, 50 compiled)</h3>
+      <ul>
+        <li><code>T06</code>: compiled planner hit wall &rarr; kernel repaired <code>blocked_by_colors</code> without banning rules (<code>spec_forbidden=0</code>).</li>
+        <li><code>T07</code>: <strong>4 compiled actions, 0 LLM calls &rarr; Level 1 cleared</strong>.</li>
+        <li>Full game: <strong>77</strong> acts, <strong>50</strong> compiled, <strong>16</strong> LLM reqs (<code>0.21 req/act</code>).</li>
+      </ul>
+    </div>
+    <div class="arc-card teal fragment" data-fragment-index="2">
+      <h3><code>sb26-7fbdac44</code> (32 acts, 0 false rules)</h3>
+      <ul>
+        <li><code>CLICK_SELECT</code> replaced fake white-ring avatar rules.</li>
+        <li><code>T10-T11</code>: LLM correctly deduced <em>select palette color &rarr; click gray canvas slot to swap</em>.</li>
+        <li><code>T13-T15</code>: shifted from 1-click guessing to 2-action select-and-place batches.</li>
+      </ul>
+    </div>
+    <div class="arc-card fragment" data-fragment-index="3">
+      <h3><code>g50t-5849a774</code> (55 acts, 8 rules)</h3>
+      <ul>
+        <li><code>spec_forbidden=0</code> held across all turns (stale <code>DOWN</code> ban gone).</li>
+        <li>Red switch-operated gate <code>(37,14,43,25)</code> stayed unmasked while row-63 timer remained masked.</li>
+        <li>Remaining blocker: <code>SPACE</code> spawns green clone sharing inner black hash <code>4c4cad</code>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="arc-banner fragment" data-fragment-index="4">
+    <strong>Zero-LLM replay audit on <code>eval_v10_25games_r2</code>:</strong> Fresh Python process replay of all <strong>25/25</strong> <code>replay_bundle.json</code> files under both original policy and strict override (<code>min_supporting_steps=3</code>, <code>revoked_steps={1}</code>) passed with <strong>0 crashes</strong> across <strong>1,101</strong> transitions, <strong>63</strong> HUD proofs, and <strong>64</strong> versioned partial laws.
+  </div>
+  <aside class="notes">Inspecting individual r2 trajectories confirms every fix fired as intended: ls20 cleared Level 1 in 4 zero-LLM compiled actions immediately after a repaired wall bump; sb26 deduced the select-and-swap palette mechanic once fake cursor-avatar rules were removed; and g50t kept spec_forbidden=0 and unmasked its switch-operated door.</aside>
+</section>
+
+<!-- SLIDE 9: NEXT DIRECTIONS -->
+<section id="next-steps" class="no-marks" data-date="2026-12-19">
+  <p class="eyebrow">3 / 3 &middot; Remaining Gaps &amp; Next Directions</p>
+  <h2>Closing the Extension-13 solving gap</h2>
+  <div class="arc-grid-2">
+    <div class="arc-card amber fragment" data-fragment-index="1">
+      <h3>What still blocks Extension-13 (0/94)</h3>
+      <ul>
+        <li><strong>Multi-instance object identity:</strong> identical inner shapes on distinct entities (e.g., <code>g50t</code> blue avatar vs green clone sharing <code>4c4cad</code>) need composite/enclosing-color identity.</li>
+        <li><strong>Low LLM partial-law proposal rate:</strong> 27B FP8 relies on kernel-lifted Tier-0 laws (64) rather than synthesizing custom non-translational <code>predict_code</code> laws for switches, rotations, and pattern-matching goals.</li>
+        <li><strong>Wall-clock latency on click games:</strong> 20-26s per LLM call caps click-heavy puzzles (<code>sb26</code>, <code>su15</code>, <code>ft09</code>) at ~20-35 actions inside 480s.</li>
+      </ul>
+    </div>
+    <div class="arc-card green fragment" data-fragment-index="2">
+      <h3>Next engineering milestones</h3>
+      <ul>
+        <li><strong>Composite entity segmentation:</strong> bind nested inner shapes to their enclosing multi-color sprite so cloned/dual-control actors never collide in motion matching.</li>
+        <li><strong>Residual-triggered law synthesis:</strong> prompt blinded <code>predict_code</code> proposals whenever non-HUD unexplained residuals persist across 2+ transitions.</li>
+        <li><strong>Stronger proposer on the same TCB:</strong> evaluate frontier reasoning models directly over the unchanged zero-LLM verification, quotient, and replay stack.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="nav">
+    <a href="#/overview">&uarr; Title</a>
+    <a href="#/architecture">Architecture</a>
+    <a href="#/pr12-fixes">PR #12 Fixes</a>
+    <a href="#/main-results">25-Game Results</a>
+    <a href="../keep-track/index.html">Keep Track Deck</a>
+    <a href="https://github.com/datvo06/arc3-keep-track/pull/12">PR #12</a>
+  </p>
+  <aside class="notes">The deterministic TCB is now clean, fast, and verified end-to-end across 25 games. Closing the Extension-13 solving gap points to three concrete next levers: composite multi-color sprite identity to prevent inner-shape hash collisions, residual-triggered blinded partial-law synthesis for non-translational mechanics, and evaluating stronger reasoning models on the exact same zero-LLM kernel.</aside>
+</section>
+
+</div></div>
+<script src="https://unpkg.com/reveal.js@5.2.1/dist/reveal.js"></script>
+<script src="https://unpkg.com/reveal.js@5.2.1/plugin/highlight/highlight.js"></script>
+<script src="https://unpkg.com/reveal.js@5.2.1/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="../keep-track/deck.js"></script>
+<script>
+  initKeepTrackDeck({
+    sections: [
+      ['problem', '1 / 3 · Problem & Architecture'],
+      ['provenance-and-quotient', '2 / 3 · Kernel & Partial Laws'],
+      ['pr12-fixes', '3 / 3 · Fixes, Results & Next'],
+    ],
+    onReady: function (reveal) {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+          ],
+          throwOnError: false,
+        });
+        reveal.layout();
+      }
+    },
+  });
+</script>
+</body>
+</html>
