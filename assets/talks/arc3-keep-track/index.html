@@ -160,7 +160,7 @@
       <text x="363" y="145" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="#166534" font-weight="600">Unified CertificationPolicy</text>
 
       <!-- Arrow 2->3 -->
-      <line x1="486" y1="86" x2="524" y2="86" stroke="#166534" stroke-width="2" marker-end="url(#arrG)"/>
+      <line x1="490" y1="86" x2="524" y2="86" stroke="#166534" stroke-width="2" marker-end="url(#arrG)"/>
 
       <!-- Box 3: Compiled Planner -->
       <rect x="528" y="20" width="204" height="132" rx="8" fill="#f0fdf4" stroke="#166534" stroke-width="1.8"/>
@@ -496,17 +496,18 @@
       ['provenance-and-quotient', '2 / 3 · Kernel & Partial Laws'],
       ['pr12-fixes', '3 / 3 · Fixes, Results & Next'],
     ],
-  });
-  document.addEventListener('DOMContentLoaded', function () {
-    if (typeof renderMathInElement === 'function') {
-      renderMathInElement(document.body, {
-        delimiters: [
-          { left: '$$', right: '$$', display: true },
-          { left: '$', right: '$', display: false },
-        ],
-        throwOnError: false,
-      });
-    }
+    onReady: function (reveal) {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+          ],
+          throwOnError: false,
+        });
+        reveal.layout();
+      }
+    },
   });
 </script>
 </body>
